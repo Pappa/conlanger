@@ -3909,7 +3909,7 @@ sections:
     raw: ({C,#}V[-long])ʔ → ({C,#}Vː[+falling tone])∅ / _C
     stages:
     - '{V[-long]ʔ,ʔ}'
-    - '{V[tone: 51]∅,∅}'
+    - '{V[tone:51]∅,∅}'
     env: '#_C, C_C, _C'
   - rule_id: Gros-Ventre-j
     source: index_diachronica.html:1699
@@ -47299,7 +47299,7 @@ sections:
     raw: Vˀ → V[+high tone]
     stages:
     - Vˀ
-    - 'V[tone: 55]'
+    - V[tone:55]
   status: skipped
 - section: Proto-Athabaskan to Chilcotin
   index: 29.1.1.1.4
@@ -47332,7 +47332,7 @@ sections:
     raw: Vˀ → V[+high tone]
     stages:
     - Vˀ
-    - 'V[tone: 55]'
+    - V[tone:55]
   status: skipped
 - section: Proto-Athabaskan to Chipewyan
   index: 29.1.1.1.5
@@ -47370,7 +47370,7 @@ sections:
     raw: Vˀ → V[+high tone]
     stages:
     - Vˀ
-    - 'V[tone: 55]'
+    - V[tone:55]
   status: skipped
 - section: Proto-Athabaskan to Dakelh
   index: 29.1.1.1.6
@@ -47594,7 +47594,7 @@ sections:
     raw: Vˀ → V[+low tone]
     stages:
     - Vˀ
-    - 'V[tone: 11]'
+    - V[tone:11]
   status: skipped
 - section: Proto-Athabaskan to Han
   index: 29.1.1.1.11
@@ -47637,7 +47637,7 @@ sections:
     raw: Vˀ → V[+low tone]
     stages:
     - Vˀ
-    - 'V[tone: 11]'
+    - V[tone:11]
   status: skipped
 - section: Proto-Athabaskan to Holikachuk
   index: 29.1.1.1.12
@@ -47683,7 +47683,7 @@ sections:
     raw: Vˀ → V[+low tone]
     stages:
     - Vˀ
-    - 'V[tone: 11]'
+    - V[tone:11]
   - rule_id: Holikachuk-w
     source: index_diachronica.html:10094
     raw: w (→ b?) → m
@@ -47773,7 +47773,7 @@ sections:
     raw: Vˀ → V[+low tone]
     stages:
     - Vˀ
-    - 'V[tone: 11]'
+    - V[tone:11]
   - rule_id: Lower-Koyukon-w
     source: index_diachronica.html:10115
     raw: w (→ b?) → m
@@ -47826,7 +47826,7 @@ sections:
     raw: Vˀ → V[+low tone] → V[-tone]
     stages:
     - Vˀ
-    - 'V[tone: 11]'
+    - V[tone:11]
     - V[-tone]
   - rule_id: Upper-Koyukon-w
     source: index_diachronica.html:10127
@@ -47896,7 +47896,7 @@ sections:
     raw: Vˀ → V[+low tone]
     stages:
     - Vˀ
-    - 'V[tone: 11]'
+    - V[tone:11]
   status: skipped
 - section: Proto-Athabaskan to Sekani
   index: 29.1.1.1.18
@@ -47938,7 +47938,7 @@ sections:
     raw: Vˀ → V[+high tone]
     stages:
     - Vˀ
-    - 'V[tone: 55]'
+    - V[tone:55]
   status: skipped
 - section: Proto-Athabaskan to Proto-Southern Athabaskan
   index: 29.1.1.1.19
@@ -48565,7 +48565,7 @@ sections:
     raw: Vˀ → V[+high tone]
     stages:
     - Vˀ
-    - 'V[tone: 55]'
+    - V[tone:55]
   - rule_id: Kaska-TS-TŠ,TŠʷ
     source: index_diachronica.html:10299
     raw: TS {TŠ,TŠʷ} → TH TS
@@ -48638,7 +48638,7 @@ sections:
     raw: Vˀ → V[+high tone]
     stages:
     - Vˀ
-    - 'V[tone: 55]'
+    - V[tone:55]
   - rule_id: Tanacross-Vɲ
     source: index_diachronica.html:10320
     raw: Vɲ → V[+nas]
@@ -48712,7 +48712,7 @@ sections:
       but ‘still clear in verbal prefixes’”)
     stages:
     - Vˀ
-    - 'V[tone: 11]'
+    - V[tone:11]
     comment: (“since then partially neutralized in noun and verb stems, but ‘still
       clear in verbal prefixes’”)
   - rule_id: Lower-Tanana-e-a-ɑ,ʊ
@@ -48805,7 +48805,7 @@ sections:
     raw: Vˀ → V[+low tone] (→ V[-tone] in “young speakers by 1980”)
     stages:
     - Vˀ
-    - 'V[tone: 11]'
+    - V[tone:11]
     - V[-tone] in)
     comment: (; “young speakers by 1980”
   status: skipped
@@ -48883,7 +48883,7 @@ sections:
     raw: Vˀ → V[+high tone]
     stages:
     - Vˀ
-    - 'V[tone: 55]'
+    - V[tone:55]
   status: skipped
 - section: Proto-Athabaskan to Southern Tutchone
   index: 29.1.1.1.42
@@ -48930,7 +48930,7 @@ sections:
     raw: Vˀ → V[+low tone]
     stages:
     - Vˀ
-    - 'V[tone: 11]'
+    - V[tone:11]
   - rule_id: Southern-Tutchone-A
     source: index_diachronica.html:10386
     raw: A → F (some slight POA changes; alveolars become dentals, for instance)
@@ -53040,8 +53040,8 @@ sections:
     source: index_diachronica.html:11399
     raw: V3ʔ → V3(ː)ʔ / _#
     stages:
-    - 'V[tone: 55]ʔ'
-    - 'V[tone: 55](ː)ʔ'
+    - V[tone:55]ʔ
+    - V[tone:55](ː)ʔ
     env: _#
   - rule_id: Comox-ʔ
     source: index_diachronica.html:11400
@@ -53055,43 +53055,43 @@ sections:
     raw: ʔ → ∅ V3R_V
     stages:
     - ʔ
-    - '∅ V[tone: 55]R_V'
+    - ∅ V[tone:55]R_V
   - rule_id: Comox-a3~ə3
     source: index_diachronica.html:11402
     raw: '{a3~ə3} → {ə3,a3}'
     stages:
-    - '{a[tone: 55]~ə[tone: 55]}'
-    - '{ə[tone: 55],a[tone: 55]}'
+    - '{a[tone:55]~ə[tone:55]}'
+    - '{ə[tone:55],a[tone:55]}'
   - rule_id: Comox-a3~i3
     source: index_diachronica.html:11403
     raw: '{a3~i3} → i3'
     stages:
-    - '{a[tone: 55]~i[tone: 55]}'
-    - 'i[tone: 55]'
+    - '{a[tone:55]~i[tone:55]}'
+    - i[tone:55]
   - rule_id: Comox-a1~i1
     source: index_diachronica.html:11404
     raw: '{a1~i1} → {a1,ə1}'
     stages:
-    - '{a[tone: 11]~i[tone: 11]}'
-    - '{a[tone: 11],ə[tone: 11]}'
+    - '{a[tone:11]~i[tone:11]}'
+    - '{a[tone:11],ə[tone:11]}'
   - rule_id: Comox-i3~ə3
     source: index_diachronica.html:11405
     raw: '{i3~ə3} → ə3'
     stages:
-    - '{i[tone: 55]~ə[tone: 55]}'
-    - 'ə[tone: 55]'
+    - '{i[tone:55]~ə[tone:55]}'
+    - ə[tone:55]
   - rule_id: Comox-i3~ə1
     source: index_diachronica.html:11406
     raw: '{i3~ə1} → {ə1,i1,i3}'
     stages:
-    - '{i[tone: 55]~ə[tone: 11]}'
-    - '{ə[tone: 11],i[tone: 11],i[tone: 55]}'
+    - '{i[tone:55]~ə[tone:11]}'
+    - '{ə[tone:11],i[tone:11],i[tone:55]}'
   - rule_id: Comox-i1~ə1
     source: index_diachronica.html:11407
     raw: '{i1~ə1} → i1'
     stages:
-    - '{i[tone: 11]~ə[tone: 11]}'
-    - 'i[tone: 11]'
+    - '{i[tone:11]~ə[tone:11]}'
+    - i[tone:11]
   status: skipped
 - section: Proto-Central Salish to Chilliwack Halkomelem
   index: 35.1.2
@@ -53128,15 +53128,15 @@ sections:
     source: index_diachronica.html:11416
     raw: V3h → V3ː / _C
     stages:
-    - 'V[tone: 55]h'
-    - 'V[tone: 55]ː'
+    - V[tone:55]h
+    - V[tone:55]ː
     env: _C
   - rule_id: Chilliwack-Halkomelem-V3ʔ
     source: index_diachronica.html:11417
     raw: V3ʔ → V3(ː) / _#
     stages:
-    - 'V[tone: 55]ʔ'
-    - 'V[tone: 55](ː)'
+    - V[tone:55]ʔ
+    - V[tone:55](ː)
     env: _#
   - rule_id: Chilliwack-Halkomelem-ʔ
     source: index_diachronica.html:11418
@@ -53144,13 +53144,13 @@ sections:
     stages:
     - ʔ
     - ∅
-    env: 'V[tone: 11]_#'
+    env: V[tone:11]_#
   - rule_id: Chilliwack-Halkomelem-V3ʔ_2
     source: index_diachronica.html:11419
     raw: V3ʔ → V3ː / _O
     stages:
-    - 'V[tone: 55]ʔ'
-    - 'V[tone: 55]ː'
+    - V[tone:55]ʔ
+    - V[tone:55]ː
     env: _O
   - rule_id: Chilliwack-Halkomelem-∅
     source: index_diachronica.html:11420
@@ -53158,76 +53158,76 @@ sections:
     stages:
     - ∅
     - V₀
-    env: 'V:[+stress]₀[tone: 55]_'
+    env: V:[+stress]₀[tone:55]_
   - rule_id: Chilliwack-Halkomelem-V3ʔR
     source: index_diachronica.html:11421
     raw: V3ʔR → V3ːR
     stages:
-    - 'V[tone: 55]ʔR'
-    - 'V[tone: 55]ːR'
+    - V[tone:55]ʔR
+    - V[tone:55]ːR
   - rule_id: Chilliwack-Halkomelem-ʔ_2
     source: index_diachronica.html:11422
     raw: ʔ → ∅ / VR_V3
     stages:
     - ʔ
     - ∅
-    env: 'VR_V[tone: 55]'
+    env: VR_V[tone:55]
   - rule_id: Chilliwack-Halkomelem-lʔn
     source: index_diachronica.html:11423
     raw: lʔn → lː / V3_V
     stages:
     - lʔn
     - lː
-    env: 'V[tone: 55]_V'
+    env: V[tone:55]_V
   - rule_id: Chilliwack-Halkomelem-ʔ_3
     source: index_diachronica.html:11424
     raw: ʔ → ∅ / V1_#
     stages:
     - ʔ
     - ∅
-    env: 'V[tone: 11]_#'
+    env: V[tone:11]_#
   - rule_id: Chilliwack-Halkomelem-u3-u1,a1-a3-i1
     source: index_diachronica.html:11425
     raw: u3 {u1,a1} a3 i1 → a3 ə1 ɛ3 {i1,ə1}
     stages:
-    - 'u[tone: 55] {u[tone: 11],a[tone: 11]} a[tone: 55] i[tone: 11]'
-    - 'a[tone: 55] ə[tone: 11] ɛ[tone: 55] {i[tone: 11],ə[tone: 11]}'
+    - u[tone:55] {u[tone:11],a[tone:11]} a[tone:55] i[tone:11]
+    - a[tone:55] ə[tone:11] ɛ[tone:55] {i[tone:11],ə[tone:11]}
   - rule_id: Chilliwack-Halkomelem-u3~ə3
     source: index_diachronica.html:11426
     raw: '{u3~ə3} → {o3,ə3,a3}'
     stages:
-    - '{u[tone: 55]~ə[tone: 55]}'
-    - '{o[tone: 55],ə[tone: 55],a[tone: 55]}'
+    - '{u[tone:55]~ə[tone:55]}'
+    - '{o[tone:55],ə[tone:55],a[tone:55]}'
   - rule_id: Chilliwack-Halkomelem-a3~ə3
     source: index_diachronica.html:11427
     raw: '{a3~ə3} → {ɛ3,ə3}'
     stages:
-    - '{a[tone: 55]~ə[tone: 55]}'
-    - '{ɛ[tone: 55],ə[tone: 55]}'
+    - '{a[tone:55]~ə[tone:55]}'
+    - '{ɛ[tone:55],ə[tone:55]}'
   - rule_id: Chilliwack-Halkomelem-a3~i3
     source: index_diachronica.html:11428
     raw: '{a3~i3} → ɛ3'
     stages:
-    - '{a[tone: 55]~i[tone: 55]}'
-    - 'ɛ[tone: 55]'
+    - '{a[tone:55]~i[tone:55]}'
+    - ɛ[tone:55]
   - rule_id: Chilliwack-Halkomelem-i3~e3
     source: index_diachronica.html:11429
     raw: '{i3~e3} → {ə3,i3}'
     stages:
-    - '{i[tone: 55]~e[tone: 55]}'
-    - '{ə[tone: 55],i[tone: 55]}'
+    - '{i[tone:55]~e[tone:55]}'
+    - '{ə[tone:55],i[tone:55]}'
   - rule_id: Chilliwack-Halkomelem-i3~ə1
     source: index_diachronica.html:11430
     raw: '{i3~ə1} → ə1'
     stages:
-    - '{i[tone: 55]~ə[tone: 11]}'
-    - 'ə[tone: 11]'
+    - '{i[tone:55]~ə[tone:11]}'
+    - ə[tone:11]
   - rule_id: Chilliwack-Halkomelem-i1~ə1
     source: index_diachronica.html:11431
     raw: '{i1~ə1} → ə1'
     stages:
-    - '{i[tone: 11]~ə[tone: 11]}'
-    - 'ə[tone: 11]'
+    - '{i[tone:11]~ə[tone:11]}'
+    - ə[tone:11]
 - section: Proto-Central Salish to Cowichan Halkomelem
   index: 35.1.3
   citation: Pogostick Man, from Galloway, Brent (1982), “Proto-Central Salish Phonology
@@ -53257,64 +53257,64 @@ sections:
     source: index_diachronica.html:11439
     raw: V3h → V3ː / _C
     stages:
-    - 'V[tone: 55]h'
-    - 'V[tone: 55]ː'
+    - V[tone:55]h
+    - V[tone:55]ː
     env: _C
   - rule_id: Cowichan-Halkomelem-V03ʔV0
     source: index_diachronica.html:11440
     raw: V₀3ʔ(V₀) → {V₀3ː,V₀3ʔV₀}
     stages:
-    - 'V₀[tone: 55]ʔ(V₀)'
-    - '{V₀[tone: 55]ː,V₀[tone: 55]ʔV₀}'
+    - V₀[tone:55]ʔ(V₀)
+    - '{V₀[tone:55]ː,V₀[tone:55]ʔV₀}'
   - rule_id: Cowichan-Halkomelem-V3ʔR
     source: index_diachronica.html:11441
     raw: V3ʔR → {V3ʔR,V3ːRʔ} / _V
     stages:
-    - 'V[tone: 55]ʔR'
-    - '{V[tone: 55]ʔR,V[tone: 55]ːRʔ}'
+    - V[tone:55]ʔR
+    - '{V[tone:55]ʔR,V[tone:55]ːRʔ}'
     env: _V
   - rule_id: Cowichan-Halkomelem-a3-u3-a1,u1-i1
     source: index_diachronica.html:11442
     raw: a3 u3 {a1,u1} i1 → ɛ3 a3 ə1 {i1,ə1}
     stages:
-    - 'a[tone: 55] u[tone: 55] {a[tone: 11],u[tone: 11]} i[tone: 11]'
-    - 'ɛ[tone: 55] a[tone: 55] ə[tone: 11] {i[tone: 11],ə[tone: 11]}'
+    - a[tone:55] u[tone:55] {a[tone:11],u[tone:11]} i[tone:11]
+    - ɛ[tone:55] a[tone:55] ə[tone:11] {i[tone:11],ə[tone:11]}
   - rule_id: Cowichan-Halkomelem-a3~ə3
     source: index_diachronica.html:11443
     raw: '{a3~ə3} → ə3'
     stages:
-    - '{a[tone: 55]~ə[tone: 55]}'
-    - 'ə[tone: 55]'
+    - '{a[tone:55]~ə[tone:55]}'
+    - ə[tone:55]
   - rule_id: Cowichan-Halkomelem-a3~i3
     source: index_diachronica.html:11444
     raw: '{a3~i3} → a3'
     stages:
-    - '{a[tone: 55]~i[tone: 55]}'
-    - 'a[tone: 55]'
+    - '{a[tone:55]~i[tone:55]}'
+    - a[tone:55]
   - rule_id: Cowichan-Halkomelem-a1~i1
     source: index_diachronica.html:11445
     raw: '{a1~i1} → ə1'
     stages:
-    - '{a[tone: 11]~i[tone: 11]}'
-    - 'ə[tone: 11]'
+    - '{a[tone:11]~i[tone:11]}'
+    - ə[tone:11]
   - rule_id: Cowichan-Halkomelem-i3~e3
     source: index_diachronica.html:11446
     raw: '{i3~e3} → {ə3,i3}'
     stages:
-    - '{i[tone: 55]~e[tone: 55]}'
-    - '{ə[tone: 55],i[tone: 55]}'
+    - '{i[tone:55]~e[tone:55]}'
+    - '{ə[tone:55],i[tone:55]}'
   - rule_id: Cowichan-Halkomelem-i3~ə1
     source: index_diachronica.html:11447
     raw: '{i3~ə1} → ə1'
     stages:
-    - '{i[tone: 55]~ə[tone: 11]}'
-    - 'ə[tone: 11]'
+    - '{i[tone:55]~ə[tone:11]}'
+    - ə[tone:11]
   - rule_id: Cowichan-Halkomelem-i1~ə1
     source: index_diachronica.html:11448
     raw: '{i1~ə1} → ə1'
     stages:
-    - '{i[tone: 11]~ə[tone: 11]}'
-    - 'ə[tone: 11]'
+    - '{i[tone:11]~ə[tone:11]}'
+    - ə[tone:11]
   status: skipped
 - section: Proto-Central Salish to Musqueam Halkomelem
   index: 35.1.4
@@ -53345,77 +53345,77 @@ sections:
     source: index_diachronica.html:11456
     raw: V3h → V3ː / _C
     stages:
-    - 'V[tone: 55]h'
-    - 'V[tone: 55]ː'
+    - V[tone:55]h
+    - V[tone:55]ː
     env: _C
   - rule_id: Musqueam-Halkomelem-V3ʔ
     source: index_diachronica.html:11457
     raw: V3ʔ → V3{ː,ʔ} / _O
     stages:
-    - 'V[tone: 55]ʔ'
-    - 'V[tone: 55]{ː,ʔ}'
+    - V[tone:55]ʔ
+    - V[tone:55]{ː,ʔ}
     env: _O
   - rule_id: Musqueam-Halkomelem-V03ʔV0
     source: index_diachronica.html:11458
     raw: V₀3ʔV₀ → {V3ː,V₀3ʔV₀}
     stages:
-    - 'V₀[tone: 55]ʔV₀'
-    - '{V[tone: 55]ː,V₀[tone: 55]ʔV₀}'
+    - V₀[tone:55]ʔV₀
+    - '{V[tone:55]ː,V₀[tone:55]ʔV₀}'
   - rule_id: Musqueam-Halkomelem-V3ʔR
     source: index_diachronica.html:11459
     raw: V3ʔR → {V3ʔR,V3ːRʔ} / _V
     stages:
-    - 'V[tone: 55]ʔR'
-    - '{V[tone: 55]ʔR,V[tone: 55]ːRʔ}'
+    - V[tone:55]ʔR
+    - '{V[tone:55]ʔR,V[tone:55]ːRʔ}'
     env: _V
   - rule_id: Musqueam-Halkomelem-u3-u1,a1-a3-i1
     source: index_diachronica.html:11460
     raw: u3 {u1,a1} a3 i1 → a3 ə1 ɛ3 {i1,ə1}
     stages:
-    - 'u[tone: 55] {u[tone: 11],a[tone: 11]} a[tone: 55] i[tone: 11]'
-    - 'a[tone: 55] ə[tone: 11] ɛ[tone: 55] {i[tone: 11],ə[tone: 11]}'
+    - u[tone:55] {u[tone:11],a[tone:11]} a[tone:55] i[tone:11]
+    - a[tone:55] ə[tone:11] ɛ[tone:55] {i[tone:11],ə[tone:11]}
   - rule_id: Musqueam-Halkomelem-u3~ə3
     source: index_diachronica.html:11461
     raw: '{u3~ə3} → ə3'
     stages:
-    - '{u[tone: 55]~ə[tone: 55]}'
-    - 'ə[tone: 55]'
+    - '{u[tone:55]~ə[tone:55]}'
+    - ə[tone:55]
   - rule_id: Musqueam-Halkomelem-a3~ə3
     source: index_diachronica.html:11462
     raw: '{a3~ə3} → {ɛ3,ə3}'
     stages:
-    - '{a[tone: 55]~ə[tone: 55]}'
-    - '{ɛ[tone: 55],ə[tone: 55]}'
+    - '{a[tone:55]~ə[tone:55]}'
+    - '{ɛ[tone:55],ə[tone:55]}'
   - rule_id: Musqueam-Halkomelem-a3~i3
     source: index_diachronica.html:11463
     raw: '{a3~i3} → {a3,ɛ3}'
     stages:
-    - '{a[tone: 55]~i[tone: 55]}'
-    - '{a[tone: 55],ɛ[tone: 55]}'
+    - '{a[tone:55]~i[tone:55]}'
+    - '{a[tone:55],ɛ[tone:55]}'
   - rule_id: Musqueam-Halkomelem-a1~i1
     source: index_diachronica.html:11464
     raw: '{a1~i1} → {ə1,ɛ1}'
     stages:
-    - '{a[tone: 11]~i[tone: 11]}'
-    - '{ə[tone: 11],ɛ[tone: 11]}'
+    - '{a[tone:11]~i[tone:11]}'
+    - '{ə[tone:11],ɛ[tone:11]}'
   - rule_id: Musqueam-Halkomelem-i3~e3
     source: index_diachronica.html:11465
     raw: '{i3~e3} → {ə3,i3}'
     stages:
-    - '{i[tone: 55]~e[tone: 55]}'
-    - '{ə[tone: 55],i[tone: 55]}'
+    - '{i[tone:55]~e[tone:55]}'
+    - '{ə[tone:55],i[tone:55]}'
   - rule_id: Musqueam-Halkomelem-i3~ə1
     source: index_diachronica.html:11466
     raw: '{i3~ə1} → ə1'
     stages:
-    - '{i[tone: 55]~ə[tone: 11]}'
-    - 'ə[tone: 11]'
+    - '{i[tone:55]~ə[tone:11]}'
+    - ə[tone:11]
   - rule_id: Musqueam-Halkomelem-i1~ə1
     source: index_diachronica.html:11467
     raw: '{i1~ə1} → ə1'
     stages:
-    - '{i[tone: 11]~ə[tone: 11]}'
-    - 'ə[tone: 11]'
+    - '{i[tone:11]~ə[tone:11]}'
+    - ə[tone:11]
   status: skipped
 - section: Proto-Central Salish to Klallam
   index: 35.1.5
@@ -53475,76 +53475,76 @@ sections:
     source: index_diachronica.html:11479
     raw: V₀3ʔ(V₀) → V₀3ʔV₀
     stages:
-    - 'V₀[tone: 55]ʔ(V₀)'
-    - 'V₀[tone: 55]ʔV₀'
+    - V₀[tone:55]ʔ(V₀)
+    - V₀[tone:55]ʔV₀
   - rule_id: Klallam-u1
     source: index_diachronica.html:11480
     raw: u1 → ə1
     stages:
-    - 'u[tone: 11]'
-    - 'ə[tone: 11]'
+    - u[tone:11]
+    - ə[tone:11]
   - rule_id: Klallam-a3
     source: index_diachronica.html:11481
     raw: a3 → u3 / {Cʷ[+uvular],Kʷ,w}
     stages:
-    - 'a[tone: 55]'
-    - 'u[tone: 55]'
+    - a[tone:55]
+    - u[tone:55]
     env: '{Cʷ[-fr,+bk,-hi,-lo],Kʷ,w}'
   - rule_id: Klallam-a3_2
     source: index_diachronica.html:11482
     raw: a3 → u3 / _{Cu,Cʷ[+uvular],w}
     stages:
-    - 'a[tone: 55]'
-    - 'u[tone: 55]'
+    - a[tone:55]
+    - u[tone:55]
     env: _{Cu,Cʷ[-fr,+bk,-hi,-lo],w}
   - rule_id: Klallam-a1
     source: index_diachronica.html:11483
     raw: a1 → ə1
     stages:
-    - 'a[tone: 11]'
-    - 'ə[tone: 11]'
+    - a[tone:11]
+    - ə[tone:11]
   - rule_id: Klallam-u3~ə3
     source: index_diachronica.html:11484
     raw: '{u3~ə3} → ə3'
     stages:
-    - '{u[tone: 55]~ə[tone: 55]}'
-    - 'ə[tone: 55]'
+    - '{u[tone:55]~ə[tone:55]}'
+    - ə[tone:55]
   - rule_id: Klallam-a3~ə3
     source: index_diachronica.html:11485
     raw: '{a3~ə3} → ə3'
     stages:
-    - '{a[tone: 55]~ə[tone: 55]}'
-    - 'ə[tone: 55]'
+    - '{a[tone:55]~ə[tone:55]}'
+    - ə[tone:55]
   - rule_id: Klallam-a3~i3
     source: index_diachronica.html:11486
     raw: '{a3~i3} → ə3'
     stages:
-    - '{a[tone: 55]~i[tone: 55]}'
-    - 'ə[tone: 55]'
+    - '{a[tone:55]~i[tone:55]}'
+    - ə[tone:55]
   - rule_id: Klallam-a1~i1
     source: index_diachronica.html:11487
     raw: '{a1~i1} → ə1'
     stages:
-    - '{a[tone: 11]~i[tone: 11]}'
-    - 'ə[tone: 11]'
+    - '{a[tone:11]~i[tone:11]}'
+    - ə[tone:11]
   - rule_id: Klallam-i3~ə3
     source: index_diachronica.html:11488
     raw: '{i3~ə3} → ə3'
     stages:
-    - '{i[tone: 55]~ə[tone: 55]}'
-    - 'ə[tone: 55]'
+    - '{i[tone:55]~ə[tone:55]}'
+    - ə[tone:55]
   - rule_id: Klallam-i3~ə1
     source: index_diachronica.html:11489
     raw: '{i3~ə1} → ə1'
     stages:
-    - '{i[tone: 55]~ə[tone: 11]}'
-    - 'ə[tone: 11]'
+    - '{i[tone:55]~ə[tone:11]}'
+    - ə[tone:11]
   - rule_id: Klallam-i1~ə1
     source: index_diachronica.html:11490
     raw: '{i1~ə1} → ə1'
     stages:
-    - '{i[tone: 11]~ə[tone: 11]}'
-    - 'ə[tone: 11]'
+    - '{i[tone:11]~ə[tone:11]}'
+    - ə[tone:11]
   status: skipped
 - section: Proto-Central Salish to Lushootseed
   index: 35.1.6
@@ -53594,15 +53594,15 @@ sections:
     source: index_diachronica.html:11501
     raw: V3h → V3{ː,ʔ} / _C
     stages:
-    - 'V[tone: 55]h'
-    - 'V[tone: 55]{ː,ʔ}'
+    - V[tone:55]h
+    - V[tone:55]{ː,ʔ}
     env: _C
   - rule_id: Lushootseed-V3ʔ
     source: index_diachronica.html:11502
     raw: V3ʔ → V3(ʔ) / _O
     stages:
-    - 'V[tone: 55]ʔ'
-    - 'V[tone: 55](ʔ)'
+    - V[tone:55]ʔ
+    - V[tone:55](ʔ)
     env: _O
   - rule_id: Lushootseed-Rʔ
     source: index_diachronica.html:11503
@@ -53610,49 +53610,49 @@ sections:
     stages:
     - Rʔ
     - ʔR
-    env: 'V[tone: 55]C'
+    env: V[tone:55]C
   - rule_id: Lushootseed-i1
     source: index_diachronica.html:11504
     raw: i1 → {i1,ə1}
     stages:
-    - 'i[tone: 11]'
-    - '{i[tone: 11],ə[tone: 11]}'
+    - i[tone:11]
+    - '{i[tone:11],ə[tone:11]}'
   - rule_id: Lushootseed-u3~ə3
     source: index_diachronica.html:11505
     raw: '{u3~ə3} → a3'
     stages:
-    - '{u[tone: 55]~ə[tone: 55]}'
-    - 'a[tone: 55]'
+    - '{u[tone:55]~ə[tone:55]}'
+    - a[tone:55]
   - rule_id: Lushootseed-a3~ə3
     source: index_diachronica.html:11506
     raw: '{a3~ə3} → {ə3,a3}'
     stages:
-    - '{a[tone: 55]~ə[tone: 55]}'
-    - '{ə[tone: 55],a[tone: 55]}'
+    - '{a[tone:55]~ə[tone:55]}'
+    - '{ə[tone:55],a[tone:55]}'
   - rule_id: Lushootseed-a1~i1
     source: index_diachronica.html:11507
     raw: '{a1~i1} → i1'
     stages:
-    - '{a[tone: 11]~i[tone: 11]}'
-    - 'i[tone: 11]'
+    - '{a[tone:11]~i[tone:11]}'
+    - i[tone:11]
   - rule_id: Lushootseed-i3~ə3
     source: index_diachronica.html:11508
     raw: '{i3~ə3} → {i1,ə1}'
     stages:
-    - '{i[tone: 55]~ə[tone: 55]}'
-    - '{i[tone: 11],ə[tone: 11]}'
+    - '{i[tone:55]~ə[tone:55]}'
+    - '{i[tone:11],ə[tone:11]}'
   - rule_id: Lushootseed-i3~ə1
     source: index_diachronica.html:11509
     raw: '{i3~ə1} → {i3,i1}'
     stages:
-    - '{i[tone: 55]~ə[tone: 11]}'
-    - '{i[tone: 55],i[tone: 11]}'
+    - '{i[tone:55]~ə[tone:11]}'
+    - '{i[tone:55],i[tone:11]}'
   - rule_id: Lushootseed-i1~ə1
     source: index_diachronica.html:11510
     raw: '{i1~ə1} → {ə1,i1}'
     stages:
-    - '{i[tone: 11]~ə[tone: 11]}'
-    - '{ə[tone: 11],i[tone: 11]}'
+    - '{i[tone:11]~ə[tone:11]}'
+    - '{ə[tone:11],i[tone:11]}'
 - section: Proto-Central Salish to Nooksack
   index: 35.1.7
   citation: Pogostick Man, from Galloway, Brent (1982), “Proto-Central Salish Phonology
@@ -53698,112 +53698,112 @@ sections:
     stages:
     - ∅
     - V₀
-    env: 'V:[+stress]₀[tone: 55]ʔ_'
+    env: V:[+stress]₀[tone:55]ʔ_
   - rule_id: Nooksack-ʔR
     source: index_diachronica.html:11521
     raw: ʔR → {ʔS,R} / V3_V
     stages:
     - ʔR
     - '{ʔS,R}'
-    env: 'V[tone: 55]_V'
+    env: V[tone:55]_V
   - rule_id: Nooksack-ʔ
     source: index_diachronica.html:11522
     raw: ʔ → ∅ / VR_V3
     stages:
     - ʔ
     - ∅
-    env: 'VR_V[tone: 55]'
+    env: VR_V[tone:55]
   - rule_id: Nooksack-ʔ_2
     source: index_diachronica.html:11523
     raw: ʔ → ∅ / V3R_{C,#}
     stages:
     - ʔ
     - ∅
-    env: 'V[tone: 55]R_{C,#}'
+    env: V[tone:55]R_{C,#}
   - rule_id: Nooksack-ʔ_3
     source: index_diachronica.html:11524
     raw: ʔ → ∅ / V1R_#
     stages:
     - ʔ
     - ∅
-    env: 'V[tone: 11]R_#'
+    env: V[tone:11]R_#
   - rule_id: Nooksack-ʔ_4
     source: index_diachronica.html:11525
     raw: ʔ → ∅ / V1_#
     stages:
     - ʔ
     - ∅
-    env: 'V[tone: 11]_#'
+    env: V[tone:11]_#
   - rule_id: Nooksack-a1-u3-u1-i1
     source: index_diachronica.html:11526
     raw: a1 u3 u1 i1 → æ2 o3 o1 i2
     stages:
-    - 'a[tone: 11] u[tone: 55] u[tone: 11] i[tone: 11]'
-    - 'æ[tone: 33] o[tone: 55] o[tone: 11] i[tone: 33]'
+    - a[tone:11] u[tone:55] u[tone:11] i[tone:11]
+    - æ[tone:33] o[tone:55] o[tone:11] i[tone:33]
   - rule_id: Nooksack-ə1
     source: index_diachronica.html:11527
     raw: ə1 → æ2 / a3C(C)_
     stages:
-    - 'ə[tone: 11]'
-    - 'æ[tone: 33]'
-    env: 'a[tone: 55]C(C)_'
+    - ə[tone:11]
+    - æ[tone:33]
+    env: a[tone:55]C(C)_
   - rule_id: Nooksack-ə1_2
     source: index_diachronica.html:11528
     raw: ə1 → æ2 / _C(C)a3
     stages:
-    - 'ə[tone: 11]'
-    - 'æ[tone: 33]'
-    env: '_C(C)a[tone: 55]'
+    - ə[tone:11]
+    - æ[tone:33]
+    env: _C(C)a[tone:55]
   - rule_id: Nooksack-ə1_3
     source: index_diachronica.html:11529
     raw: ə1 → æ2 / in some other unspecified circumstances
     stages:
-    - 'ə[tone: 11]'
-    - 'æ[tone: 33]'
+    - ə[tone:11]
+    - æ[tone:33]
     comment: in some other unspecified circumstances; sporadic
     sporadic: true
   - rule_id: Nooksack-u3~ə3
     source: index_diachronica.html:11530
     raw: '{u3~ə3} → o3'
     stages:
-    - '{u[tone: 55]~ə[tone: 55]}'
-    - 'o[tone: 55]'
+    - '{u[tone:55]~ə[tone:55]}'
+    - o[tone:55]
   - rule_id: Nooksack-a3~ə3
     source: index_diachronica.html:11531
     raw: '{a3~ə3} → æ3'
     stages:
-    - '{a[tone: 55]~ə[tone: 55]}'
-    - 'æ[tone: 55]'
+    - '{a[tone:55]~ə[tone:55]}'
+    - æ[tone:55]
   - rule_id: Nooksack-a3~i3
     source: index_diachronica.html:11532
     raw: '{a3~i3} → æ3'
     stages:
-    - '{a[tone: 55]~i[tone: 55]}'
-    - 'æ[tone: 55]'
+    - '{a[tone:55]~i[tone:55]}'
+    - æ[tone:55]
   - rule_id: Nooksack-a1~i1
     source: index_diachronica.html:11533
     raw: '{a1~i1} → æ2'
     stages:
-    - '{a[tone: 11]~i[tone: 11]}'
-    - 'æ[tone: 33]'
+    - '{a[tone:11]~i[tone:11]}'
+    - æ[tone:33]
   - rule_id: Nooksack-i3~e3
     source: index_diachronica.html:11534
     raw: '{i3~e3} → {i3.ə3}'
     stages:
-    - '{i[tone: 55]~e[tone: 55]}'
-    - '{i[tone: 55].ə[tone: 55]}'
+    - '{i[tone:55]~e[tone:55]}'
+    - '{i[tone:55].ə[tone:55]}'
   - rule_id: Nooksack-i3~ə1
     source: index_diachronica.html:11535
     raw: '{i3~ə1} → i3'
     stages:
-    - '{i[tone: 55]~ə[tone: 11]}'
-    - 'i[tone: 55]'
+    - '{i[tone:55]~ə[tone:11]}'
+    - i[tone:55]
   - rule_id: Nooksack-i1~ə1
     source: index_diachronica.html:11536
     raw: '{i1~ə1} → {i2,ə1}'
     stages:
-    - '{i[tone: 11]~ə[tone: 11]}'
-    - '{i[tone: 33],ə[tone: 11]}'
+    - '{i[tone:11]~ə[tone:11]}'
+    - '{i[tone:33],ə[tone:11]}'
 - section: Proto-Central Salish to Lummi Northern Straits
   index: 35.1.8
   citation: Pogostick Man, from Galloway, Brent (1982), “Proto-Central Salish Phonology
@@ -53871,89 +53871,89 @@ sections:
     stages:
     - ʔ
     - ∅
-    env: 'V[tone: 55]l_nV'
+    env: V[tone:55]l_nV
   - rule_id: Lummi-Northern-Straits-ʔ_2
     source: index_diachronica.html:11550
     raw: ʔ → {∅,ʔ} / V3R_{C,#}
     stages:
     - ʔ
     - '{∅,ʔ}'
-    env: 'V[tone: 55]R_{C,#}'
+    env: V[tone:55]R_{C,#}
   - rule_id: Lummi-Northern-Straits-u3-u1
     source: index_diachronica.html:11551
     raw: u3 u1 → o3 ə1
     stages:
-    - 'u[tone: 55] u[tone: 11]'
-    - 'o[tone: 55] ə[tone: 11]'
+    - u[tone:55] u[tone:11]
+    - o[tone:55] ə[tone:11]
   - rule_id: Lummi-Northern-Straits-a3
     source: index_diachronica.html:11552
     raw: a3 → o3 / {{C[+ uvular],K}ʷ,w}_
     stages:
-    - 'a[tone: 55]'
-    - 'o[tone: 55]'
+    - a[tone:55]
+    - o[tone:55]
     env: '{C[-fr,+bk,-hi,-lo]ʷ,Kʷ,w}_'
   - rule_id: Lummi-Northern-Straits-a3_2
     source: index_diachronica.html:11553
     raw: a3 → o3 / _{Cu,C[+ uvular]ʷ,w}
     stages:
-    - 'a[tone: 55]'
-    - 'o[tone: 55]'
+    - a[tone:55]
+    - o[tone:55]
     env: _{Cu,C[-fr,+bk,-hi,-lo]ʷ,w}
   - rule_id: Lummi-Northern-Straits-a3_3
     source: index_diachronica.html:11554
     raw: a3 → e3 / else
     stages:
-    - 'a[tone: 55]'
-    - 'e[tone: 55]'
+    - a[tone:55]
+    - e[tone:55]
     exception: _{Cu,C[-fr,+bk,-hi,-lo]ʷ,w}
   - rule_id: Lummi-Northern-Straits-a1
     source: index_diachronica.html:11555
     raw: a1 → ə1
     stages:
-    - 'a[tone: 11]'
-    - 'ə[tone: 11]'
+    - a[tone:11]
+    - ə[tone:11]
   - rule_id: Lummi-Northern-Straits-u3~ə3
     source: index_diachronica.html:11556
     raw: '{u3~ə3} → ə1'
     stages:
-    - '{u[tone: 55]~ə[tone: 55]}'
-    - 'ə[tone: 11]'
+    - '{u[tone:55]~ə[tone:55]}'
+    - ə[tone:11]
   - rule_id: Lummi-Northern-Straits-a3~ə3
     source: index_diachronica.html:11557
     raw: '{a3~ə3} → ə3'
     stages:
-    - '{a[tone: 55]~ə[tone: 55]}'
-    - 'ə[tone: 55]'
+    - '{a[tone:55]~ə[tone:55]}'
+    - ə[tone:55]
   - rule_id: Lummi-Northern-Straits-a3~i3
     source: index_diachronica.html:11558
     raw: '{a3~i3} → ə3'
     stages:
-    - '{a[tone: 55]~i[tone: 55]}'
-    - 'ə[tone: 55]'
+    - '{a[tone:55]~i[tone:55]}'
+    - ə[tone:55]
   - rule_id: Lummi-Northern-Straits-a1~i1
     source: index_diachronica.html:11559
     raw: '{a1~i1} → ə1'
     stages:
-    - '{a[tone: 11]~i[tone: 11]}'
-    - 'ə[tone: 11]'
+    - '{a[tone:11]~i[tone:11]}'
+    - ə[tone:11]
   - rule_id: Lummi-Northern-Straits-i3~e3
     source: index_diachronica.html:11560
     raw: '{i3~e3} → ə3'
     stages:
-    - '{i[tone: 55]~e[tone: 55]}'
-    - 'ə[tone: 55]'
+    - '{i[tone:55]~e[tone:55]}'
+    - ə[tone:55]
   - rule_id: Lummi-Northern-Straits-i3~ə1
     source: index_diachronica.html:11561
     raw: '{i3~ə1} → ə1'
     stages:
-    - '{i[tone: 55]~ə[tone: 11]}'
-    - 'ə[tone: 11]'
+    - '{i[tone:55]~ə[tone:11]}'
+    - ə[tone:11]
   - rule_id: Lummi-Northern-Straits-i1~ə1
     source: index_diachronica.html:11562
     raw: '{i1~ə1} → ə1'
     stages:
-    - '{i[tone: 11]~ə[tone: 11]}'
-    - 'ə[tone: 11]'
+    - '{i[tone:11]~ə[tone:11]}'
+    - ə[tone:11]
   status: skipped
 - section: Proto-Central Salish to Saanich Northern Straits
   index: 35.1.9
@@ -54025,8 +54025,8 @@ sections:
     source: index_diachronica.html:11576
     raw: V3h → V3(ː) / _C
     stages:
-    - 'V[tone: 55]h'
-    - 'V[tone: 55](ː)'
+    - V[tone:55]h
+    - V[tone:55](ː)
     env: _C
   - rule_id: Saanich-Northern-Straits-ʔR
     source: index_diachronica.html:11577
@@ -54034,62 +54034,62 @@ sections:
     stages:
     - ʔR
     - Rʔ
-    env: 'V[tone: 55]_V'
+    env: V[tone:55]_V
   - rule_id: Saanich-Northern-Straits-u3-u1
     source: index_diachronica.html:11578
     raw: u3 u1 → a3 ə1
     stages:
-    - 'u[tone: 55] u[tone: 11]'
-    - 'a[tone: 55] ə[tone: 11]'
+    - u[tone:55] u[tone:11]
+    - a[tone:55] ə[tone:11]
   - rule_id: Saanich-Northern-Straits-a3
     source: index_diachronica.html:11579
     raw: a3 → e3 / ! {{C[+ uvular],K}ʷ,w}_ or when _{Cu,C[+ uvular]ʷ,w}
     stages:
-    - 'a[tone: 55]'
-    - 'e[tone: 55]'
+    - a[tone:55]
+    - e[tone:55]
     exception: '{C[-fr,+bk,-hi,-lo]ʷ,Kʷ,w}_, _{Cu,C[-fr,+bk,-hi,-lo]ʷ,w}'
   - rule_id: Saanich-Northern-Straits-a1
     source: index_diachronica.html:11580
     raw: a1 → ə1
     stages:
-    - 'a[tone: 11]'
-    - 'ə[tone: 11]'
+    - a[tone:11]
+    - ə[tone:11]
   - rule_id: Saanich-Northern-Straits-a3~ə3
     source: index_diachronica.html:11581
     raw: '{a3~ə3} → {ə3,e3}'
     stages:
-    - '{a[tone: 55]~ə[tone: 55]}'
-    - '{ə[tone: 55],e[tone: 55]}'
+    - '{a[tone:55]~ə[tone:55]}'
+    - '{ə[tone:55],e[tone:55]}'
   - rule_id: Saanich-Northern-Straits-a3~i3
     source: index_diachronica.html:11582
     raw: '{a3~i3} → ə3'
     stages:
-    - '{a[tone: 55]~i[tone: 55]}'
-    - 'ə[tone: 55]'
+    - '{a[tone:55]~i[tone:55]}'
+    - ə[tone:55]
   - rule_id: Saanich-Northern-Straits-a1~i1
     source: index_diachronica.html:11583
     raw: '{a1~i1} → ə1'
     stages:
-    - '{a[tone: 11]~i[tone: 11]}'
-    - 'ə[tone: 11]'
+    - '{a[tone:11]~i[tone:11]}'
+    - ə[tone:11]
   - rule_id: Saanich-Northern-Straits-i3~e3
     source: index_diachronica.html:11584
     raw: '{i3~e3} → {ə3,i3}'
     stages:
-    - '{i[tone: 55]~e[tone: 55]}'
-    - '{ə[tone: 55],i[tone: 55]}'
+    - '{i[tone:55]~e[tone:55]}'
+    - '{ə[tone:55],i[tone:55]}'
   - rule_id: Saanich-Northern-Straits-i3~ə1
     source: index_diachronica.html:11585
     raw: '{i3~ə1} → ə1'
     stages:
-    - '{i[tone: 55]~ə[tone: 11]}'
-    - 'ə[tone: 11]'
+    - '{i[tone:55]~ə[tone:11]}'
+    - ə[tone:11]
   - rule_id: Saanich-Northern-Straits-i1~ə1
     source: index_diachronica.html:11586
     raw: '{i1~ə1} → {ə1,i1}'
     stages:
-    - '{i[tone: 11]~ə[tone: 11]}'
-    - '{ə[tone: 11],i[tone: 11]}'
+    - '{i[tone:11]~ə[tone:11]}'
+    - '{ə[tone:11],i[tone:11]}'
 - section: Proto-Central Salish to Songish Northern Straits
   index: 35.1.10
   citation: Pogostick Man, from Galloway, Brent (1982), “Proto-Central Salish Phonology
@@ -54155,77 +54155,77 @@ sections:
     source: index_diachronica.html:11599
     raw: V3h → V3ː / _C
     stages:
-    - 'V[tone: 55]h'
-    - 'V[tone: 55]ː'
+    - V[tone:55]h
+    - V[tone:55]ː
     env: _C
   - rule_id: Songish-Northern-Straits-u3-u1
     source: index_diachronica.html:11600
     raw: u3 u1 → a3 ə1
     stages:
-    - 'u[tone: 55] u[tone: 11]'
-    - 'a[tone: 55] ə[tone: 11]'
+    - u[tone:55] u[tone:11]
+    - a[tone:55] ə[tone:11]
   - rule_id: Songish-Northern-Straits-a3
     source: index_diachronica.html:11601
     raw: a3 → a3 / {{C[+ uvular],K}ʷ,w}_
     stages:
-    - 'a[tone: 55]'
-    - 'a[tone: 55]'
+    - a[tone:55]
+    - a[tone:55]
     env: '{C[-fr,+bk,-hi,-lo]ʷ,Kʷ,w}_'
   - rule_id: Songish-Northern-Straits-a3_2
     source: index_diachronica.html:11602
     raw: a3 → a3 / _{Cu,C[+ uvular]ʷ,w}
     stages:
-    - 'a[tone: 55]'
-    - 'a[tone: 55]'
+    - a[tone:55]
+    - a[tone:55]
     env: _{Cu,C[-fr,+bk,-hi,-lo]ʷ,w}
   - rule_id: Songish-Northern-Straits-a1
     source: index_diachronica.html:11603
     raw: a1 → ə1
     stages:
-    - 'a[tone: 11]'
-    - 'ə[tone: 11]'
+    - a[tone:11]
+    - ə[tone:11]
   - rule_id: Songish-Northern-Straits-u3~ə3
     source: index_diachronica.html:11604
     raw: '{u3~ə3} → ə3'
     stages:
-    - '{u[tone: 55]~ə[tone: 55]}'
-    - 'ə[tone: 55]'
+    - '{u[tone:55]~ə[tone:55]}'
+    - ə[tone:55]
   - rule_id: Songish-Northern-Straits-a3~ə3
     source: index_diachronica.html:11605
     raw: '{a3~ə3} → ə3'
     stages:
-    - '{a[tone: 55]~ə[tone: 55]}'
-    - 'ə[tone: 55]'
+    - '{a[tone:55]~ə[tone:55]}'
+    - ə[tone:55]
   - rule_id: Songish-Northern-Straits-a3~i3
     source: index_diachronica.html:11606
     raw: '{a3~i3} → ə3'
     stages:
-    - '{a[tone: 55]~i[tone: 55]}'
-    - 'ə[tone: 55]'
+    - '{a[tone:55]~i[tone:55]}'
+    - ə[tone:55]
   - rule_id: Songish-Northern-Straits-a1~i1
     source: index_diachronica.html:11607
     raw: '{a1~i1} → {ə1,e1}'
     stages:
-    - '{a[tone: 11]~i[tone: 11]}'
-    - '{ə[tone: 11],e[tone: 11]}'
+    - '{a[tone:11]~i[tone:11]}'
+    - '{ə[tone:11],e[tone:11]}'
   - rule_id: Songish-Northern-Straits-i3~e3
     source: index_diachronica.html:11608
     raw: '{i3~e3} → ə3'
     stages:
-    - '{i[tone: 55]~e[tone: 55]}'
-    - 'ə[tone: 55]'
+    - '{i[tone:55]~e[tone:55]}'
+    - ə[tone:55]
   - rule_id: Songish-Northern-Straits-i3~ə1
     source: index_diachronica.html:11609
     raw: '{i3~ə1} → ə1'
     stages:
-    - '{i[tone: 55]~ə[tone: 11]}'
-    - 'ə[tone: 11]'
+    - '{i[tone:55]~ə[tone:11]}'
+    - ə[tone:11]
   - rule_id: Songish-Northern-Straits-i1~ə1
     source: index_diachronica.html:11610
     raw: '{i1~ə1} → ə1'
     stages:
-    - '{i[tone: 11]~ə[tone: 11]}'
-    - 'ə[tone: 11]'
+    - '{i[tone:11]~ə[tone:11]}'
+    - ə[tone:11]
   status: skipped
 - section: Proto-Central Salish to Sooke Northern Straits
   index: 35.1.11
@@ -54291,69 +54291,69 @@ sections:
     source: index_diachronica.html:11623
     raw: u3 u1 → a3 ə1
     stages:
-    - 'u[tone: 55] u[tone: 11]'
-    - 'a[tone: 55] ə[tone: 11]'
+    - u[tone:55] u[tone:11]
+    - a[tone:55] ə[tone:11]
   - rule_id: Sooke-Northern-Straits-a3
     source: index_diachronica.html:11624
     raw: a3 → {a3,o3} / {{C[+ uvular],K}ʷ,w}_
     stages:
-    - 'a[tone: 55]'
-    - '{a[tone: 55],o[tone: 55]}'
+    - a[tone:55]
+    - '{a[tone:55],o[tone:55]}'
     env: '{C[-fr,+bk,-hi,-lo]ʷ,Kʷ,w}_'
   - rule_id: Sooke-Northern-Straits-a3_2
     source: index_diachronica.html:11625
     raw: a3 → e3
     stages:
-    - 'a[tone: 55]'
-    - 'e[tone: 55]'
+    - a[tone:55]
+    - e[tone:55]
   - rule_id: Sooke-Northern-Straits-a1
     source: index_diachronica.html:11626
     raw: a1 → ə1
     stages:
-    - 'a[tone: 11]'
-    - 'ə[tone: 11]'
+    - a[tone:11]
+    - ə[tone:11]
   - rule_id: Sooke-Northern-Straits-u3~ə3
     source: index_diachronica.html:11627
     raw: '{u3~ə3} → ə3'
     stages:
-    - '{u[tone: 55]~ə[tone: 55]}'
-    - 'ə[tone: 55]'
+    - '{u[tone:55]~ə[tone:55]}'
+    - ə[tone:55]
   - rule_id: Sooke-Northern-Straits-a3~ə3
     source: index_diachronica.html:11628
     raw: '{a3~ə3} → ə3'
     stages:
-    - '{a[tone: 55]~ə[tone: 55]}'
-    - 'ə[tone: 55]'
+    - '{a[tone:55]~ə[tone:55]}'
+    - ə[tone:55]
   - rule_id: Sooke-Northern-Straits-a3~i3
     source: index_diachronica.html:11629
     raw: '{a3~i3} → ə3'
     stages:
-    - '{a[tone: 55]~i[tone: 55]}'
-    - 'ə[tone: 55]'
+    - '{a[tone:55]~i[tone:55]}'
+    - ə[tone:55]
   - rule_id: Sooke-Northern-Straits-a1~i1
     source: index_diachronica.html:11630
     raw: '{a1~i1} → ə1'
     stages:
-    - '{a[tone: 11]~i[tone: 11]}'
-    - 'ə[tone: 11]'
+    - '{a[tone:11]~i[tone:11]}'
+    - ə[tone:11]
   - rule_id: Sooke-Northern-Straits-i3~e3
     source: index_diachronica.html:11631
     raw: '{i3~e3} → ə3'
     stages:
-    - '{i[tone: 55]~e[tone: 55]}'
-    - 'ə[tone: 55]'
+    - '{i[tone:55]~e[tone:55]}'
+    - ə[tone:55]
   - rule_id: Sooke-Northern-Straits-i3~ə1
     source: index_diachronica.html:11632
     raw: '{i3~ə1} → ə1'
     stages:
-    - '{i[tone: 55]~ə[tone: 11]}'
-    - 'ə[tone: 11]'
+    - '{i[tone:55]~ə[tone:11]}'
+    - ə[tone:11]
   - rule_id: Sooke-Northern-Straits-i1~ə1
     source: index_diachronica.html:11633
     raw: '{i1~ə1} → ə1'
     stages:
-    - '{i[tone: 11]~ə[tone: 11]}'
-    - 'ə[tone: 11]'
+    - '{i[tone:11]~ə[tone:11]}'
+    - ə[tone:11]
   status: skipped
 - section: Proto-Central Salish to Pentlatch
   index: 35.1.12
@@ -54385,50 +54385,50 @@ sections:
     stages:
     - ʔ
     - ∅
-    env: 'V[tone: 55]_O'
+    env: V[tone:55]_O
   - rule_id: Pentlatch-ʔ_2
     source: index_diachronica.html:11642
     raw: ʔ → ∅ / V3R_{V,#}
     stages:
     - ʔ
     - ∅
-    env: 'V[tone: 55]R_{V,#}'
+    env: V[tone:55]R_{V,#}
   - rule_id: Pentlatch-i1
     source: index_diachronica.html:11643
     raw: i1 → ə1
     stages:
-    - 'i[tone: 11]'
-    - 'ə[tone: 11]'
+    - i[tone:11]
+    - ə[tone:11]
   - rule_id: Pentlatch-a3~ə3
     source: index_diachronica.html:11644
     raw: '{a3~ə3} → ə3'
     stages:
-    - '{a[tone: 55]~ə[tone: 55]}'
-    - 'ə[tone: 55]'
+    - '{a[tone:55]~ə[tone:55]}'
+    - ə[tone:55]
   - rule_id: Pentlatch-a1~i1
     source: index_diachronica.html:11645
     raw: '{a1~i1} → {i1,ə1}'
     stages:
-    - '{a[tone: 11]~i[tone: 11]}'
-    - '{i[tone: 11],ə[tone: 11]}'
+    - '{a[tone:11]~i[tone:11]}'
+    - '{i[tone:11],ə[tone:11]}'
   - rule_id: Pentlatch-i3~e3
     source: index_diachronica.html:11646
     raw: '{i3~e3} → {ə3,i3}'
     stages:
-    - '{i[tone: 55]~e[tone: 55]}'
-    - '{ə[tone: 55],i[tone: 55]}'
+    - '{i[tone:55]~e[tone:55]}'
+    - '{ə[tone:55],i[tone:55]}'
   - rule_id: Pentlatch-i3~ə1
     source: index_diachronica.html:11647
     raw: '{i3~ə1} → i3'
     stages:
-    - '{i[tone: 55]~ə[tone: 11]}'
-    - 'i[tone: 55]'
+    - '{i[tone:55]~ə[tone:11]}'
+    - i[tone:55]
   - rule_id: Pentlatch-i1~ə1
     source: index_diachronica.html:11648
     raw: '{i1~ə1} → {i1,∅}'
     stages:
-    - '{i[tone: 11]~ə[tone: 11]}'
-    - '{i[tone: 11],∅}'
+    - '{i[tone:11]~ə[tone:11]}'
+    - '{i[tone:11],∅}'
 - section: Proto-Central Salish to Sechelt
   index: 35.1.13
   citation: Pogostick Man, from Galloway, Brent (1982), “Proto-Central Salish Phonology
@@ -54460,62 +54460,62 @@ sections:
     stages:
     - ʔ
     - ∅
-    env: 'V_V[tone: 55]'
+    env: V_V[tone:55]
   - rule_id: Sechelt-ʔ_3
     source: index_diachronica.html:11657
     raw: ʔ → ∅ / V1_#
     stages:
     - ʔ
     - ∅
-    env: 'V[tone: 11]_#'
+    env: V[tone:11]_#
   - rule_id: Sechelt-i1
     source: index_diachronica.html:11658
     raw: i1 → {i1,ə1j}
     stages:
-    - 'i[tone: 11]'
-    - '{i[tone: 11],ə[tone: 11]j}'
+    - i[tone:11]
+    - '{i[tone:11],ə[tone:11]j}'
   - rule_id: Sechelt-u3~ə3
     source: index_diachronica.html:11659
     raw: '{u3~ə3} → u3'
     stages:
-    - '{u[tone: 55]~ə[tone: 55]}'
-    - 'u[tone: 55]'
+    - '{u[tone:55]~ə[tone:55]}'
+    - u[tone:55]
   - rule_id: Sechelt-a3~ə3
     source: index_diachronica.html:11660
     raw: '{a3~ə3} → ə3'
     stages:
-    - '{a[tone: 55]~ə[tone: 55]}'
-    - 'ə[tone: 55]'
+    - '{a[tone:55]~ə[tone:55]}'
+    - ə[tone:55]
   - rule_id: Sechelt-a3~i3
     source: index_diachronica.html:11661
     raw: '{a3~i3} → i3'
     stages:
-    - '{a[tone: 55]~i[tone: 55]}'
-    - 'i[tone: 55]'
+    - '{a[tone:55]~i[tone:55]}'
+    - i[tone:55]
   - rule_id: Sechelt-a1~i1
     source: index_diachronica.html:11662
     raw: '{a1~i1} → {i1,ə1}'
     stages:
-    - '{a[tone: 11]~i[tone: 11]}'
-    - '{i[tone: 11],ə[tone: 11]}'
+    - '{a[tone:11]~i[tone:11]}'
+    - '{i[tone:11],ə[tone:11]}'
   - rule_id: Sechelt-i3~e3
     source: index_diachronica.html:11663
     raw: '{i3~e3} → {ə3,i3}'
     stages:
-    - '{i[tone: 55]~e[tone: 55]}'
-    - '{ə[tone: 55],i[tone: 55]}'
+    - '{i[tone:55]~e[tone:55]}'
+    - '{ə[tone:55],i[tone:55]}'
   - rule_id: Sechelt-i3~ə1
     source: index_diachronica.html:11664
     raw: '{i3~ə1} → i3'
     stages:
-    - '{i[tone: 55]~ə[tone: 11]}'
-    - 'i[tone: 55]'
+    - '{i[tone:55]~ə[tone:11]}'
+    - i[tone:55]
   - rule_id: Sechelt-i1~ə1
     source: index_diachronica.html:11665
     raw: '{i1~ə1} → {i1,∅}'
     stages:
-    - '{i[tone: 11]~ə[tone: 11]}'
-    - '{i[tone: 11],∅}'
+    - '{i[tone:11]~ə[tone:11]}'
+    - '{i[tone:11],∅}'
 - section: Proto-Central Salish to Sqamish
   index: 35.1.14
   citation: Pogostick Man, from Galloway, Brent (1982), “Proto-Central Salish Phonology
@@ -54547,55 +54547,55 @@ sections:
     stages:
     - ʔR
     - Rʔ
-    env: 'V[tone: 55]_V'
+    env: V[tone:55]_V
   - rule_id: Sqamish-u1
     source: index_diachronica.html:11674
     raw: u1 → {u1,ə1}
     stages:
-    - 'u[tone: 11]'
-    - '{u[tone: 11],ə[tone: 11]}'
+    - u[tone:11]
+    - '{u[tone:11],ə[tone:11]}'
   - rule_id: Sqamish-u3~ə3
     source: index_diachronica.html:11675
     raw: '{u3~ə3} → ə3'
     stages:
-    - '{u[tone: 55]~ə[tone: 55]}'
-    - 'ə[tone: 55]'
+    - '{u[tone:55]~ə[tone:55]}'
+    - ə[tone:55]
   - rule_id: Sqamish-a3~ə3
     source: index_diachronica.html:11676
     raw: '{a3~ə3} → {a3,ə3}'
     stages:
-    - '{a[tone: 55]~ə[tone: 55]}'
-    - '{a[tone: 55],ə[tone: 55]}'
+    - '{a[tone:55]~ə[tone:55]}'
+    - '{a[tone:55],ə[tone:55]}'
   - rule_id: Sqamish-a3~i3
     source: index_diachronica.html:11677
     raw: '{a3~i3} → i3'
     stages:
-    - '{a[tone: 55]~i[tone: 55]}'
-    - 'i[tone: 55]'
+    - '{a[tone:55]~i[tone:55]}'
+    - i[tone:55]
   - rule_id: Sqamish-a1~i1
     source: index_diachronica.html:11678
     raw: '{a1~i1} → i1'
     stages:
-    - '{a[tone: 11]~i[tone: 11]}'
-    - 'i[tone: 11]'
+    - '{a[tone:11]~i[tone:11]}'
+    - i[tone:11]
   - rule_id: Sqamish-i3~e3
     source: index_diachronica.html:11679
     raw: '{i3~e3} → {ə3,i3}'
     stages:
-    - '{i[tone: 55]~e[tone: 55]}'
-    - '{ə[tone: 55],i[tone: 55]}'
+    - '{i[tone:55]~e[tone:55]}'
+    - '{ə[tone:55],i[tone:55]}'
   - rule_id: Sqamish-i3~ə1
     source: index_diachronica.html:11680
     raw: '{i3~ə1} → i3'
     stages:
-    - '{i[tone: 55]~ə[tone: 11]}'
-    - 'i[tone: 55]'
+    - '{i[tone:55]~ə[tone:11]}'
+    - i[tone:55]
   - rule_id: Sqamish-i1~ə1
     source: index_diachronica.html:11681
     raw: '{i1~ə1} → {i1,∅}'
     stages:
-    - '{i[tone: 11]~ə[tone: 11]}'
-    - '{i[tone: 11],∅}'
+    - '{i[tone:11]~ə[tone:11]}'
+    - '{i[tone:11],∅}'
   status: skipped
 - section: Proto-Central Salish to Twana
   index: 35.1.15
@@ -54634,70 +54634,70 @@ sections:
     stages:
     - ʔR
     - ʔ{R,b}
-    env: 'V[tone: 55]_V'
+    env: V[tone:55]_V
   - rule_id: Twana-Rʔ
     source: index_diachronica.html:11691
     raw: Rʔ → ʔR / V3_#
     stages:
     - Rʔ
     - ʔR
-    env: 'V[tone: 55]_#'
+    env: V[tone:55]_#
   - rule_id: Twana-ʔ
     source: index_diachronica.html:11692
     raw: ʔ → ∅ / V1R_#
     stages:
     - ʔ
     - ∅
-    env: 'V[tone: 11]R_#'
+    env: V[tone:11]R_#
   - rule_id: Twana-ʔ_2
     source: index_diachronica.html:11693
     raw: ʔ → ∅ / V3R_C
     stages:
     - ʔ
     - ∅
-    env: 'V[tone: 55]R_C'
+    env: V[tone:55]R_C
   - rule_id: Twana-u3-u1
     source: index_diachronica.html:11694
     raw: u3 u1 → o3 ə1
     stages:
-    - 'u[tone: 55] u[tone: 11]'
-    - 'o[tone: 55] ə[tone: 11]'
+    - u[tone:55] u[tone:11]
+    - o[tone:55] ə[tone:11]
   - rule_id: Twana-a3~ə3
     source: index_diachronica.html:11695
     raw: '{a3~ə3} → {ə3,a3}'
     stages:
-    - '{a[tone: 55]~ə[tone: 55]}'
-    - '{ə[tone: 55],a[tone: 55]}'
+    - '{a[tone:55]~ə[tone:55]}'
+    - '{ə[tone:55],a[tone:55]}'
   - rule_id: Twana-a3~i3
     source: index_diachronica.html:11696
     raw: '{a3~i3} → a3'
     stages:
-    - '{a[tone: 55]~i[tone: 55]}'
-    - 'a[tone: 55]'
+    - '{a[tone:55]~i[tone:55]}'
+    - a[tone:55]
   - rule_id: Twana-a1~i1
     source: index_diachronica.html:11697
     raw: '{a1~i1} → {i1,ə1}'
     stages:
-    - '{a[tone: 11]~i[tone: 11]}'
-    - '{i[tone: 11],ə[tone: 11]}'
+    - '{a[tone:11]~i[tone:11]}'
+    - '{i[tone:11],ə[tone:11]}'
   - rule_id: Twana-i3~e3
     source: index_diachronica.html:11698
     raw: '{i3~e3} → {i3,ə3}'
     stages:
-    - '{i[tone: 55]~e[tone: 55]}'
-    - '{i[tone: 55],ə[tone: 55]}'
+    - '{i[tone:55]~e[tone:55]}'
+    - '{i[tone:55],ə[tone:55]}'
   - rule_id: Twana-i3~ə1
     source: index_diachronica.html:11699
     raw: '{i3~ə1} → {i3,i1}'
     stages:
-    - '{i[tone: 55]~ə[tone: 11]}'
-    - '{i[tone: 55],i[tone: 11]}'
+    - '{i[tone:55]~ə[tone:11]}'
+    - '{i[tone:55],i[tone:11]}'
   - rule_id: Twana-i1~ə1
     source: index_diachronica.html:11700
     raw: '{i1~ə1} → i1'
     stages:
-    - '{i[tone: 11]~ə[tone: 11]}'
-    - 'i[tone: 11]'
+    - '{i[tone:11]~ə[tone:11]}'
+    - i[tone:11]
 - section: Interior Salish
   index: '35.2'
 - section: Proto-Interior Salish to Columbian and Okanagan Nasal-to-Vowel Shifts
@@ -58146,7 +58146,7 @@ sections:
     raw: '{wV,jV} → Vː[+low falling tone]'
     stages:
     - '{wV,jV}'
-    - 'Vː[tone: 21]'
+    - Vː[tone:21]
   - rule_id: Cherokee-V
     source: index_diachronica.html:12351
     raw: V → ∅ / C_hC
@@ -58159,7 +58159,7 @@ sections:
     raw: Vʔ → Vː[+low falling tone] / _C
     stages:
     - Vʔ
-    - 'Vː[tone: 21]'
+    - Vː[tone:21]
     env: _C
   - rule_id: Cherokee-Vh,Vʔ
     source: index_diachronica.html:12353
@@ -58179,14 +58179,14 @@ sections:
     raw: V[+nas] → aː[+high rising tone]
     stages:
     - V[+nas]
-    - 'aː[tone: 45]'
+    - aː[tone:45]
   - rule_id: Cherokee-∅
     source: index_diachronica.html:12356
     raw: ∅ → Vː[+high rising tone] / C_# (“usually one of [/aː iː ʌ̃ː/ with this tone],
       the conditions are unclear”)
     stages:
     - ∅
-    - 'Vː[tone: 45]'
+    - Vː[tone:45]
     env: C_#
     comment: (“usually one of [/aː iː ʌ̃ː/ with this tone], the conditions are unclear”)
   - rule_id: Cherokee-iji
@@ -59152,7 +59152,7 @@ sections:
     raw: V → V[+high tone] / _$”V
     stages:
     - V
-    - 'V[tone: 55]'
+    - V[tone:55]
     env: _$V:[+stress]
   - rule_id: Onondaga-aː-oː-õː
     source: index_diachronica.html:12523
@@ -59287,7 +59287,7 @@ sections:
     raw: ”V → ”Vː[+falling tone] / _{ʔ,hR}
     stages:
     - V:[+stress]
-    - 'V:[+stress]ː[tone: 51]'
+    - V:[+stress]ː[tone:51]
     env: _{ʔ,hR}
   - rule_id: Proto-Mohawk-Oneida-ʔ
     source: index_diachronica.html:12547
@@ -59295,14 +59295,14 @@ sections:
     stages:
     - ʔ
     - ∅
-    env: 'V:[+stress]ː[tone: 51]_C'
+    env: V:[+stress]ː[tone:51]_C
   - rule_id: Proto-Mohawk-Oneida-h
     source: index_diachronica.html:12548
     raw: h → ∅ / ”Vː[+falling tone]_R
     stages:
     - h
     - ∅
-    env: 'V:[+stress]ː[tone: 51]_R'
+    env: V:[+stress]ː[tone:51]_R
   - rule_id: Proto-Mohawk-Oneida-h_2
     source: index_diachronica.html:12549
     raw: h → ∅ / _#
@@ -59610,7 +59610,7 @@ sections:
     source: index_diachronica.html:12600
     raw: ”Vː[+falling tone] → ”V[-long -falling tone]
     stages:
-    - 'V:[+stress]ː[tone: 51]'
+    - V:[+stress]ː[tone:51]
     - V:[+stress][-long -falling tone]
   - rule_id: Oneida-Vː
     source: index_diachronica.html:12601
@@ -59644,15 +59644,15 @@ sections:
     source: index_diachronica.html:12606
     raw: — Vː[+falling tone]C(C)V(H) → V̊ː[+falling tone]C̊(C̊)V̊(H̊) / _#
     stages:
-    - 'Vː[tone: 51]C(C)V(H)'
-    - 'V̊ː[tone: 51]C̊(C̊)V̊(H̊)'
+    - Vː[tone:51]C(C)V(H)
+    - V̊ː[tone:51]C̊(C̊)V̊(H̊)
     env: _#
   - rule_id: Oneida-—-CVː+falling-tone
     source: index_diachronica.html:12607
     raw: — CVː[+falling tone] → C̊V̊ː[+falling tone] / _#
     stages:
-    - 'CVː[tone: 51]'
-    - 'C̊V̊ː[tone: 51]'
+    - CVː[tone:51]
+    - C̊V̊ː[tone:51]
     env: _#
   - rule_id: Oneida-—-CVʔ
     source: index_diachronica.html:12608
@@ -64657,16 +64657,16 @@ sections:
     source: index_diachronica.html:13626
     raw: V[+ low tone] → ∅ / C_hV[+ high tone]
     stages:
-    - 'V[tone: 11]'
+    - V[tone:11]
     - ∅
-    env: 'C_hV[tone: 55]'
+    env: C_hV[tone:55]
   - rule_id: Move-V+-low-tone_2
     source: index_diachronica.html:13627
     raw: V[+ low tone] → ∅ / C_CV[+ high tone] if both vowels are the same
     stages:
-    - 'V[tone: 11]'
+    - V[tone:11]
     - ∅
-    env: 'C_CV[tone: 55] if both vowels are the same'
+    env: C_CV[tone:55] if both vowels are the same
 - section: Proto-Gorokan to Siane
   index: 41.5.1.9
   citation: 'Pogostick Man, from Haiman, John (1987), “Proto-Gorokan Syllable Structure”.

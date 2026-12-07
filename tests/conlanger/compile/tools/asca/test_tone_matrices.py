@@ -33,14 +33,14 @@ def _tone_feature_mappings() -> dict[str, FeatureMapping]:
 @pytest.mark.parametrize(
     ("input", "expected"),
     [
-        ("V[tone: 5]", "V:[tone: 5]"),
-        ("V:[+long][tone: 51]", "V:[+long, tone: 51]"),
-        ("V:[+long][tone: 21]", "V:[+long, tone: 21]"),
-        ("a:[+long][tone: 35]", "a:[+long, tone: 35]"),
-        ("V:[+stress][tone: 51]", "V:[+stress, tone: 51]"),
-        ("V:[tone: 5]", "V:[tone: 5]"),
-        ("{C,#}V:[+long][tone: 51]∅", "{C,#}V:[+long, tone: 51]∅"),
-        ("V:[+stress]ː[tone: 51]", "V:[+stress]ː[tone: 51]"),
+        ("V[tone:5]", "V:[tone:5]"),
+        ("V:[+long][tone:51]", "V:[+long, tone:51]"),
+        ("V:[+long][tone:21]", "V:[+long, tone:21]"),
+        ("a:[+long][tone:35]", "a:[+long, tone:35]"),
+        ("V:[+stress][tone:51]", "V:[+stress, tone:51]"),
+        ("V:[tone:5]", "V:[tone:5]"),
+        ("{C,#}V:[+long][tone:51]∅", "{C,#}V:[+long, tone:51]∅"),
+        ("V:[+stress]ː[tone:51]", "V:[+stress]ː[tone:51]"),
     ],
 )
 def test_normalize_asca_tone_matrices(input, expected):
@@ -52,13 +52,13 @@ def test_length_then_tone_merge_for_index_length_mark():
         "Vː[+falling tone]",
         _tone_feature_mappings(),
     )
-    assert mapped == "Vː[tone: 51]"
+    assert mapped == "Vː[tone:51]"
 
 
 def test_compile_stress_length_tone_merges():
     assert (
-        compile_asca_rule_fields("V:[+stress]ː[tone: 51]", "V")
-        == "V:[+stress, +long, tone: 51] > V"
+        compile_asca_rule_fields("V:[+stress]ː[tone:51]", "V")
+        == "V:[+stress, +long, tone:51] > V"
     )
 
 

@@ -20,7 +20,7 @@ from conlanger.scripts.config_loaders import load_compiler_config
         ("P > C:[+labial][+spread]", "P > C:[+labial, +spread]"),
         ("V:[+long] C:[+spread]", "V:[+long] C:[+spread]"),
         ("V:[+long][+spread]", "V:[+long, +spread]"),
-        ("V:[+long][tone: 51]", "V:[+long, tone: 51]"),
+        ("V:[+long][tone:51]", "V:[+long, tone:51]"),
         ("b:[+spread,+voice][+long]", "b:[+spread,+voice, +long]"),
         ("[+labial][+spread]", "[+labial, +spread]"),
         ("V:[+front]:[+stress]", "V:[+front, +stress]"),

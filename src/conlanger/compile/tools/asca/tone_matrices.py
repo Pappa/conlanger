@@ -53,10 +53,10 @@ def normalize_asca_adjacent_feature_matrices(text: str) -> str:
 
 
 def normalize_asca_tone_matrices(text: str) -> str:
-    """Merge adjacent ``[tone: N]`` into prior matrices and ensure ``seg:[tone: N]``.
+    """Merge adjacent ``[tone:N]`` into prior matrices and ensure ``seg:[tone:N]``.
 
-    ASCA rejects incomplete adjacent tone matrices (``V:[+long][tone: 51]``) and
-    bare attachments without a colon on substitution output (``V[tone: 5]``).
+    ASCA rejects incomplete adjacent tone matrices (``V:[+long][tone:51]``) and
+    bare attachments without a colon on substitution output (``V[tone:5]``).
     Negated Index tone (``[-tone]``) is left untouched upstream.
     """
     if not text:

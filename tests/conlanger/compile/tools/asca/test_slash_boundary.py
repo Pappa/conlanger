@@ -16,8 +16,8 @@ from conlanger.compile.tools.asca.slash_boundary import (
             "({C,#}Vː[+falling tone]) / _C",
         ),
         (
-            "{C,#,V:[+long, tone: 51]}∅ / _C",
-            "{C,#,V:[+long, tone: 51]} / _C",
+            "{C,#,V:[+long, tone:51]}∅ / _C",
+            "{C,#,V:[+long, tone:51]} / _C",
         ),
         ("{∅,h}", "{∅,h}"),
         ("χ > h / #_", "χ > h / #_"),

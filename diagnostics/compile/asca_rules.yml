@@ -3164,9 +3164,9 @@ sections:
     source: index_diachronica.html:1698
     alternatives:
     - input: V:[-long]ʔ
-      output: 'V:[tone: 51]'
+      output: V:[tone:51]
       env: '#_C, C_C, _C'
-      rule: 'V:[-long]ʔ > V:[tone: 51] / #_C, C_C, _C'
+      rule: 'V:[-long]ʔ > V:[tone:51] / #_C, C_C, _C'
     - input: ʔ
       output: ∅
       env: '#_C, C_C, _C'
@@ -43110,93 +43110,93 @@ sections:
     rule: lʲ > l
   - rule_id: Chilliwack-Halkomelem-V3h
     source: index_diachronica.html:11416
-    input: 'V:[tone: 55]h'
-    output: 'V:[tone: 55, +long]'
+    input: V:[tone:55]h
+    output: V:[tone:55, +long]
     env: _C
-    rule: 'V:[tone: 55]h > V:[tone: 55, +long] / _C'
+    rule: V:[tone:55]h > V:[tone:55, +long] / _C
   - rule_id: Chilliwack-Halkomelem-V3ʔ
     source: index_diachronica.html:11417
-    input: 'V:[tone: 55]ʔ'
-    output: '{V:[tone: 55],Vː:[tone: 55]}'
+    input: V:[tone:55]ʔ
+    output: '{V:[tone:55],Vː:[tone:55]}'
     env: _#
-    rule: 'V:[tone: 55]ʔ > {V:[tone: 55],Vː:[tone: 55]} / _#'
+    rule: V:[tone:55]ʔ > {V:[tone:55],Vː:[tone:55]} / _#
   - rule_id: Chilliwack-Halkomelem-ʔ
     source: index_diachronica.html:11418
     input: ʔ
     output: ∅
-    env: 'V:[tone: 11]_#'
-    rule: 'ʔ > ∅ / V:[tone: 11]_#'
+    env: V:[tone:11]_#
+    rule: ʔ > ∅ / V:[tone:11]_#
   - rule_id: Chilliwack-Halkomelem-V3ʔ_2
     source: index_diachronica.html:11419
-    input: 'V:[tone: 55]ʔ'
-    output: 'V:[tone: 55, +long]'
+    input: V:[tone:55]ʔ
+    output: V:[tone:55, +long]
     env: _O
-    rule: 'V:[tone: 55]ʔ > V:[tone: 55, +long] / _O'
+    rule: V:[tone:55]ʔ > V:[tone:55, +long] / _O
   - rule_id: Chilliwack-Halkomelem-∅
     source: index_diachronica.html:11420
     input: ∅
     output: '0'
-    env: 'V:[+stress]=0:[tone: 55]_'
-    rule: '∅ > 0 / V:[+stress]=0:[tone: 55]_'
+    env: V:[+stress]=0:[tone:55]_
+    rule: ∅ > 0 / V:[+stress]=0:[tone:55]_
   - rule_id: Chilliwack-Halkomelem-V3ʔR
     source: index_diachronica.html:11421
-    input: 'V:[tone: 55]ʔ:[+son,-syl]'
-    output: 'V:[tone: 55, +long, +son,-syl]'
-    rule: 'V:[tone: 55]ʔ:[+son,-syl] > V:[tone: 55, +long, +son,-syl]'
+    input: V:[tone:55]ʔ:[+son,-syl]
+    output: V:[tone:55, +long, +son,-syl]
+    rule: V:[tone:55]ʔ:[+son,-syl] > V:[tone:55, +long, +son,-syl]
   - rule_id: Chilliwack-Halkomelem-ʔ_2
     source: index_diachronica.html:11422
     input: ʔ
     output: ∅
-    env: 'V:[+son,-syl]_V:[tone: 55]'
-    rule: 'ʔ > ∅ / V:[+son,-syl]_V:[tone: 55]'
+    env: V:[+son,-syl]_V:[tone:55]
+    rule: ʔ > ∅ / V:[+son,-syl]_V:[tone:55]
   - rule_id: Chilliwack-Halkomelem-lʔn
     source: index_diachronica.html:11423
     input: lʔn
     output: l:[+long]
-    env: 'V:[tone: 55]_V'
-    rule: 'lʔn > l:[+long] / V:[tone: 55]_V'
+    env: V:[tone:55]_V
+    rule: lʔn > l:[+long] / V:[tone:55]_V
   - rule_id: Chilliwack-Halkomelem-ʔ_3
     source: index_diachronica.html:11424
     input: ʔ
     output: ∅
-    env: 'V:[tone: 11]_#'
-    rule: 'ʔ > ∅ / V:[tone: 11]_#'
+    env: V:[tone:11]_#
+    rule: ʔ > ∅ / V:[tone:11]_#
   - rule_id: Chilliwack-Halkomelem-u3-u1,a1-a3-i1
     source: index_diachronica.html:11425
-    input: 'u:[tone: 55] {u:[tone: 11],a:[tone: 11]} a:[tone: 55] i:[tone: 11]'
-    output: 'a:[tone: 55] ə:[tone: 11] ɛ:[tone: 55] {i:[tone: 11],ə:[tone: 11]}'
-    rule: 'u:[tone: 55] {u:[tone: 11],a:[tone: 11]} a:[tone: 55] i:[tone: 11] > a:[tone:
-      55] ə:[tone: 11] ɛ:[tone: 55] {i:[tone: 11],ə:[tone: 11]}'
+    input: u:[tone:55] {u:[tone:11],a:[tone:11]} a:[tone:55] i:[tone:11]
+    output: a:[tone:55] ə:[tone:11] ɛ:[tone:55] {i:[tone:11],ə:[tone:11]}
+    rule: u:[tone:55] {u:[tone:11],a:[tone:11]} a:[tone:55] i:[tone:11] > a:[tone:55]
+      ə:[tone:11] ɛ:[tone:55] {i:[tone:11],ə:[tone:11]}
   - rule_id: Chilliwack-Halkomelem-u3~ə3
     source: index_diachronica.html:11426
-    input: '{u:[tone: 55],ə:[tone: 55]}'
-    output: '{o:[tone: 55],ə:[tone: 55],a:[tone: 55]}'
-    rule: '{u:[tone: 55],ə:[tone: 55]} > {o:[tone: 55],ə:[tone: 55],a:[tone: 55]}'
+    input: '{u:[tone:55],ə:[tone:55]}'
+    output: '{o:[tone:55],ə:[tone:55],a:[tone:55]}'
+    rule: '{u:[tone:55],ə:[tone:55]} > {o:[tone:55],ə:[tone:55],a:[tone:55]}'
   - rule_id: Chilliwack-Halkomelem-a3~ə3
     source: index_diachronica.html:11427
-    input: '{a:[tone: 55],ə:[tone: 55]}'
-    output: '{ɛ:[tone: 55],ə:[tone: 55]}'
-    rule: '{a:[tone: 55],ə:[tone: 55]} > {ɛ:[tone: 55],ə:[tone: 55]}'
+    input: '{a:[tone:55],ə:[tone:55]}'
+    output: '{ɛ:[tone:55],ə:[tone:55]}'
+    rule: '{a:[tone:55],ə:[tone:55]} > {ɛ:[tone:55],ə:[tone:55]}'
   - rule_id: Chilliwack-Halkomelem-a3~i3
     source: index_diachronica.html:11428
-    input: '{a:[tone: 55],i:[tone: 55]}'
-    output: 'ɛ:[tone: 55]'
-    rule: '{a:[tone: 55],i:[tone: 55]} > ɛ:[tone: 55]'
+    input: '{a:[tone:55],i:[tone:55]}'
+    output: ɛ:[tone:55]
+    rule: '{a:[tone:55],i:[tone:55]} > ɛ:[tone:55]'
   - rule_id: Chilliwack-Halkomelem-i3~e3
     source: index_diachronica.html:11429
-    input: '{i:[tone: 55],e:[tone: 55]}'
-    output: '{ə:[tone: 55],i:[tone: 55]}'
-    rule: '{i:[tone: 55],e:[tone: 55]} > {ə:[tone: 55],i:[tone: 55]}'
+    input: '{i:[tone:55],e:[tone:55]}'
+    output: '{ə:[tone:55],i:[tone:55]}'
+    rule: '{i:[tone:55],e:[tone:55]} > {ə:[tone:55],i:[tone:55]}'
   - rule_id: Chilliwack-Halkomelem-i3~ə1
     source: index_diachronica.html:11430
-    input: '{i:[tone: 55],ə:[tone: 11]}'
-    output: 'ə:[tone: 11]'
-    rule: '{i:[tone: 55],ə:[tone: 11]} > ə:[tone: 11]'
+    input: '{i:[tone:55],ə:[tone:11]}'
+    output: ə:[tone:11]
+    rule: '{i:[tone:55],ə:[tone:11]} > ə:[tone:11]'
   - rule_id: Chilliwack-Halkomelem-i1~ə1
     source: index_diachronica.html:11431
-    input: '{i:[tone: 11],ə:[tone: 11]}'
-    output: 'ə:[tone: 11]'
-    rule: '{i:[tone: 11],ə:[tone: 11]} > ə:[tone: 11]'
+    input: '{i:[tone:11],ə:[tone:11]}'
+    output: ə:[tone:11]
+    rule: '{i:[tone:11],ə:[tone:11]} > ə:[tone:11]'
 - section: Proto-Central Salish to Lushootseed
   index: 35.1.6
   rules:
@@ -43239,61 +43239,61 @@ sections:
     rule: w j > ɡʷ dz / _V
   - rule_id: Lushootseed-V3h
     source: index_diachronica.html:11501
-    input: 'V:[tone: 55]h'
-    output: 'V:[tone: 55]{V:[+long],ʔ}'
+    input: V:[tone:55]h
+    output: V:[tone:55]{V:[+long],ʔ}
     env: _C
-    rule: 'V:[tone: 55]h > V:[tone: 55]{V:[+long],ʔ} / _C'
+    rule: V:[tone:55]h > V:[tone:55]{V:[+long],ʔ} / _C
   - rule_id: Lushootseed-V3ʔ
     source: index_diachronica.html:11502
-    input: 'V:[tone: 55]ʔ'
-    output: '{V:[tone: 55],Vʔ:[tone: 55]}'
+    input: V:[tone:55]ʔ
+    output: '{V:[tone:55],Vʔ:[tone:55]}'
     env: _O
-    rule: 'V:[tone: 55]ʔ > {V:[tone: 55],Vʔ:[tone: 55]} / _O'
+    rule: V:[tone:55]ʔ > {V:[tone:55],Vʔ:[tone:55]} / _O
   - rule_id: Lushootseed-Rʔ
     source: index_diachronica.html:11503
     input: '[+son,-syl]ʔ'
     output: ʔ:[+son,-syl]
-    env: 'V:[tone: 55]C'
-    rule: '[+son,-syl]ʔ > ʔ:[+son,-syl] / V:[tone: 55]C'
+    env: V:[tone:55]C
+    rule: '[+son,-syl]ʔ > ʔ:[+son,-syl] / V:[tone:55]C'
   - rule_id: Lushootseed-i1
     source: index_diachronica.html:11504
     alternatives:
-    - input: 'i:[tone: 11]'
-      output: 'i:[tone: 11]'
-      rule: 'i:[tone: 11] > i:[tone: 11]'
-    - input: 'i:[tone: 11]'
-      output: 'ə:[tone: 11]'
-      rule: 'i:[tone: 11] > ə:[tone: 11]'
+    - input: i:[tone:11]
+      output: i:[tone:11]
+      rule: i:[tone:11] > i:[tone:11]
+    - input: i:[tone:11]
+      output: ə:[tone:11]
+      rule: i:[tone:11] > ə:[tone:11]
   - rule_id: Lushootseed-u3~ə3
     source: index_diachronica.html:11505
-    input: '{u:[tone: 55],ə:[tone: 55]}'
-    output: 'a:[tone: 55]'
-    rule: '{u:[tone: 55],ə:[tone: 55]} > a:[tone: 55]'
+    input: '{u:[tone:55],ə:[tone:55]}'
+    output: a:[tone:55]
+    rule: '{u:[tone:55],ə:[tone:55]} > a:[tone:55]'
   - rule_id: Lushootseed-a3~ə3
     source: index_diachronica.html:11506
-    input: '{a:[tone: 55],ə:[tone: 55]}'
-    output: '{ə:[tone: 55],a:[tone: 55]}'
-    rule: '{a:[tone: 55],ə:[tone: 55]} > {ə:[tone: 55],a:[tone: 55]}'
+    input: '{a:[tone:55],ə:[tone:55]}'
+    output: '{ə:[tone:55],a:[tone:55]}'
+    rule: '{a:[tone:55],ə:[tone:55]} > {ə:[tone:55],a:[tone:55]}'
   - rule_id: Lushootseed-a1~i1
     source: index_diachronica.html:11507
-    input: '{a:[tone: 11],i:[tone: 11]}'
-    output: 'i:[tone: 11]'
-    rule: '{a:[tone: 11],i:[tone: 11]} > i:[tone: 11]'
+    input: '{a:[tone:11],i:[tone:11]}'
+    output: i:[tone:11]
+    rule: '{a:[tone:11],i:[tone:11]} > i:[tone:11]'
   - rule_id: Lushootseed-i3~ə3
     source: index_diachronica.html:11508
-    input: '{i:[tone: 55],ə:[tone: 55]}'
-    output: '{i:[tone: 11],ə:[tone: 11]}'
-    rule: '{i:[tone: 55],ə:[tone: 55]} > {i:[tone: 11],ə:[tone: 11]}'
+    input: '{i:[tone:55],ə:[tone:55]}'
+    output: '{i:[tone:11],ə:[tone:11]}'
+    rule: '{i:[tone:55],ə:[tone:55]} > {i:[tone:11],ə:[tone:11]}'
   - rule_id: Lushootseed-i3~ə1
     source: index_diachronica.html:11509
-    input: '{i:[tone: 55],ə:[tone: 11]}'
-    output: '{i:[tone: 55],i:[tone: 11]}'
-    rule: '{i:[tone: 55],ə:[tone: 11]} > {i:[tone: 55],i:[tone: 11]}'
+    input: '{i:[tone:55],ə:[tone:11]}'
+    output: '{i:[tone:55],i:[tone:11]}'
+    rule: '{i:[tone:55],ə:[tone:11]} > {i:[tone:55],i:[tone:11]}'
   - rule_id: Lushootseed-i1~ə1
     source: index_diachronica.html:11510
-    input: '{i:[tone: 11],ə:[tone: 11]}'
-    output: '{ə:[tone: 11],i:[tone: 11]}'
-    rule: '{i:[tone: 11],ə:[tone: 11]} > {ə:[tone: 11],i:[tone: 11]}'
+    input: '{i:[tone:11],ə:[tone:11]}'
+    output: '{ə:[tone:11],i:[tone:11]}'
+    rule: '{i:[tone:11],ə:[tone:11]} > {ə:[tone:11],i:[tone:11]}'
 - section: Proto-Central Salish to Nooksack
   index: 35.1.7
   rules:
@@ -43334,101 +43334,101 @@ sections:
     source: index_diachronica.html:11520
     input: ∅
     output: '0'
-    env: 'V:[+stress]=0:[tone: 55]ʔ_'
-    rule: '∅ > 0 / V:[+stress]=0:[tone: 55]ʔ_'
+    env: V:[+stress]=0:[tone:55]ʔ_
+    rule: ∅ > 0 / V:[+stress]=0:[tone:55]ʔ_
   - rule_id: Nooksack-ʔR
     source: index_diachronica.html:11521
     alternatives:
     - input: ʔ:[+son,-syl]
       output: ʔP
-      env: 'V:[tone: 55]_V'
-      rule: 'ʔ:[+son,-syl] > ʔP / V:[tone: 55]_V'
+      env: V:[tone:55]_V
+      rule: ʔ:[+son,-syl] > ʔP / V:[tone:55]_V
     - input: ʔ:[+son,-syl]
       output: '[+son,-syl]'
-      env: 'V:[tone: 55]_V'
-      rule: 'ʔ:[+son,-syl] > [+son,-syl] / V:[tone: 55]_V'
+      env: V:[tone:55]_V
+      rule: ʔ:[+son,-syl] > [+son,-syl] / V:[tone:55]_V
   - rule_id: Nooksack-ʔ
     source: index_diachronica.html:11522
     input: ʔ
     output: ∅
-    env: 'V:[+son,-syl]_V:[tone: 55]'
-    rule: 'ʔ > ∅ / V:[+son,-syl]_V:[tone: 55]'
+    env: V:[+son,-syl]_V:[tone:55]
+    rule: ʔ > ∅ / V:[+son,-syl]_V:[tone:55]
   - rule_id: Nooksack-ʔ_2
     source: index_diachronica.html:11523
     input: ʔ
     output: ∅
-    env: 'V:[tone: 55, +son,-syl]_{C,#}'
-    rule: 'ʔ > ∅ / V:[tone: 55, +son,-syl]_{C,#}'
+    env: V:[tone:55, +son,-syl]_{C,#}
+    rule: ʔ > ∅ / V:[tone:55, +son,-syl]_{C,#}
   - rule_id: Nooksack-ʔ_3
     source: index_diachronica.html:11524
     input: ʔ
     output: ∅
-    env: 'V:[tone: 11, +son,-syl]_#'
-    rule: 'ʔ > ∅ / V:[tone: 11, +son,-syl]_#'
+    env: V:[tone:11, +son,-syl]_#
+    rule: ʔ > ∅ / V:[tone:11, +son,-syl]_#
   - rule_id: Nooksack-ʔ_4
     source: index_diachronica.html:11525
     input: ʔ
     output: ∅
-    env: 'V:[tone: 11]_#'
-    rule: 'ʔ > ∅ / V:[tone: 11]_#'
+    env: V:[tone:11]_#
+    rule: ʔ > ∅ / V:[tone:11]_#
   - rule_id: Nooksack-a1-u3-u1-i1
     source: index_diachronica.html:11526
-    input: 'a:[tone: 11] u:[tone: 55] u:[tone: 11] i:[tone: 11]'
-    output: 'æ:[tone: 33] o:[tone: 55] o:[tone: 11] i:[tone: 33]'
-    rule: 'a:[tone: 11] u:[tone: 55] u:[tone: 11] i:[tone: 11] > æ:[tone: 33] o:[tone:
-      55] o:[tone: 11] i:[tone: 33]'
+    input: a:[tone:11] u:[tone:55] u:[tone:11] i:[tone:11]
+    output: æ:[tone:33] o:[tone:55] o:[tone:11] i:[tone:33]
+    rule: a:[tone:11] u:[tone:55] u:[tone:11] i:[tone:11] > æ:[tone:33] o:[tone:55]
+      o:[tone:11] i:[tone:33]
   - rule_id: Nooksack-ə1
     source: index_diachronica.html:11527
-    input: 'ə:[tone: 11]'
-    output: 'æ:[tone: 33]'
-    env: 'a:[tone: 55]{C,CC}_'
-    rule: 'ə:[tone: 11] > æ:[tone: 33] / a:[tone: 55]{C,CC}_'
+    input: ə:[tone:11]
+    output: æ:[tone:33]
+    env: a:[tone:55]{C,CC}_
+    rule: ə:[tone:11] > æ:[tone:33] / a:[tone:55]{C,CC}_
   - rule_id: Nooksack-ə1_2
     source: index_diachronica.html:11528
-    input: 'ə:[tone: 11]'
-    output: 'æ:[tone: 33]'
-    env: '_C(C)a:[tone: 55]'
-    rule: 'ə:[tone: 11] > æ:[tone: 33] / _C(C)a:[tone: 55]'
+    input: ə:[tone:11]
+    output: æ:[tone:33]
+    env: _C(C)a:[tone:55]
+    rule: ə:[tone:11] > æ:[tone:33] / _C(C)a:[tone:55]
   - rule_id: Nooksack-ə1_3
     source: index_diachronica.html:11529
-    input: 'ə:[tone: 11]'
-    output: 'æ:[tone: 33]'
-    rule: 'ə:[tone: 11] > æ:[tone: 33]'
+    input: ə:[tone:11]
+    output: æ:[tone:33]
+    rule: ə:[tone:11] > æ:[tone:33]
   - rule_id: Nooksack-u3~ə3
     source: index_diachronica.html:11530
-    input: '{u:[tone: 55],ə:[tone: 55]}'
-    output: 'o:[tone: 55]'
-    rule: '{u:[tone: 55],ə:[tone: 55]} > o:[tone: 55]'
+    input: '{u:[tone:55],ə:[tone:55]}'
+    output: o:[tone:55]
+    rule: '{u:[tone:55],ə:[tone:55]} > o:[tone:55]'
   - rule_id: Nooksack-a3~ə3
     source: index_diachronica.html:11531
-    input: '{a:[tone: 55],ə:[tone: 55]}'
-    output: 'æ:[tone: 55]'
-    rule: '{a:[tone: 55],ə:[tone: 55]} > æ:[tone: 55]'
+    input: '{a:[tone:55],ə:[tone:55]}'
+    output: æ:[tone:55]
+    rule: '{a:[tone:55],ə:[tone:55]} > æ:[tone:55]'
   - rule_id: Nooksack-a3~i3
     source: index_diachronica.html:11532
-    input: '{a:[tone: 55],i:[tone: 55]}'
-    output: 'æ:[tone: 55]'
-    rule: '{a:[tone: 55],i:[tone: 55]} > æ:[tone: 55]'
+    input: '{a:[tone:55],i:[tone:55]}'
+    output: æ:[tone:55]
+    rule: '{a:[tone:55],i:[tone:55]} > æ:[tone:55]'
   - rule_id: Nooksack-a1~i1
     source: index_diachronica.html:11533
-    input: '{a:[tone: 11],i:[tone: 11]}'
-    output: 'æ:[tone: 33]'
-    rule: '{a:[tone: 11],i:[tone: 11]} > æ:[tone: 33]'
+    input: '{a:[tone:11],i:[tone:11]}'
+    output: æ:[tone:33]
+    rule: '{a:[tone:11],i:[tone:11]} > æ:[tone:33]'
   - rule_id: Nooksack-i3~e3
     source: index_diachronica.html:11534
-    input: '{i:[tone: 55],e:[tone: 55]}'
-    output: '{i:[tone: 55]ə:[tone: 55]}'
-    rule: '{i:[tone: 55],e:[tone: 55]} > {i:[tone: 55]ə:[tone: 55]}'
+    input: '{i:[tone:55],e:[tone:55]}'
+    output: '{i:[tone:55]ə:[tone:55]}'
+    rule: '{i:[tone:55],e:[tone:55]} > {i:[tone:55]ə:[tone:55]}'
   - rule_id: Nooksack-i3~ə1
     source: index_diachronica.html:11535
-    input: '{i:[tone: 55],ə:[tone: 11]}'
-    output: 'i:[tone: 55]'
-    rule: '{i:[tone: 55],ə:[tone: 11]} > i:[tone: 55]'
+    input: '{i:[tone:55],ə:[tone:11]}'
+    output: i:[tone:55]
+    rule: '{i:[tone:55],ə:[tone:11]} > i:[tone:55]'
   - rule_id: Nooksack-i1~ə1
     source: index_diachronica.html:11536
-    input: '{i:[tone: 11],ə:[tone: 11]}'
-    output: '{i:[tone: 33],ə:[tone: 11]}'
-    rule: '{i:[tone: 11],ə:[tone: 11]} > {i:[tone: 33],ə:[tone: 11]}'
+    input: '{i:[tone:11],ə:[tone:11]}'
+    output: '{i:[tone:33],ə:[tone:11]}'
+    rule: '{i:[tone:11],ə:[tone:11]} > {i:[tone:33],ə:[tone:11]}'
 - section: Proto-Central Salish to Saanich Northern Straits
   index: 35.1.9
   rules:
@@ -43489,63 +43489,63 @@ sections:
     rule: j w > tʃ kʷ / _V
   - rule_id: Saanich-Northern-Straits-V3h
     source: index_diachronica.html:11576
-    input: 'V:[tone: 55]h'
-    output: '{V:[tone: 55],Vː:[tone: 55]}'
+    input: V:[tone:55]h
+    output: '{V:[tone:55],Vː:[tone:55]}'
     env: _C
-    rule: 'V:[tone: 55]h > {V:[tone: 55],Vː:[tone: 55]} / _C'
+    rule: V:[tone:55]h > {V:[tone:55],Vː:[tone:55]} / _C
   - rule_id: Saanich-Northern-Straits-ʔR
     source: index_diachronica.html:11577
     input: ʔ:[+son,-syl]
     output: '[+son,-syl]ʔ'
-    env: 'V:[tone: 55]_V'
-    rule: 'ʔ:[+son,-syl] > [+son,-syl]ʔ / V:[tone: 55]_V'
+    env: V:[tone:55]_V
+    rule: ʔ:[+son,-syl] > [+son,-syl]ʔ / V:[tone:55]_V
   - rule_id: Saanich-Northern-Straits-u3-u1
     source: index_diachronica.html:11578
-    input: 'u:[tone: 55] u:[tone: 11]'
-    output: 'a:[tone: 55] ə:[tone: 11]'
-    rule: 'u:[tone: 55] u:[tone: 11] > a:[tone: 55] ə:[tone: 11]'
+    input: u:[tone:55] u:[tone:11]
+    output: a:[tone:55] ə:[tone:11]
+    rule: u:[tone:55] u:[tone:11] > a:[tone:55] ə:[tone:11]
   - rule_id: Saanich-Northern-Straits-a3
     source: index_diachronica.html:11579
-    input: 'a:[tone: 55]'
-    output: 'e:[tone: 55]'
+    input: a:[tone:55]
+    output: e:[tone:55]
     exception: '{C:[-fr,+bk,-hi,-lo]ʷ,C:[-front,+back,+hi,-lo,+round],w}_, _{Cu,C:[-fr,+bk,-hi,-lo]ʷ,w}'
-    rule: 'a:[tone: 55] > e:[tone: 55] // {C:[-fr,+bk,-hi,-lo]ʷ,C:[-front,+back,+hi,-lo,+round],w}_,
-      _{Cu,C:[-fr,+bk,-hi,-lo]ʷ,w}'
+    rule: a:[tone:55] > e:[tone:55] // {C:[-fr,+bk,-hi,-lo]ʷ,C:[-front,+back,+hi,-lo,+round],w}_,
+      _{Cu,C:[-fr,+bk,-hi,-lo]ʷ,w}
   - rule_id: Saanich-Northern-Straits-a1
     source: index_diachronica.html:11580
-    input: 'a:[tone: 11]'
-    output: 'ə:[tone: 11]'
-    rule: 'a:[tone: 11] > ə:[tone: 11]'
+    input: a:[tone:11]
+    output: ə:[tone:11]
+    rule: a:[tone:11] > ə:[tone:11]
   - rule_id: Saanich-Northern-Straits-a3~ə3
     source: index_diachronica.html:11581
-    input: '{a:[tone: 55],ə:[tone: 55]}'
-    output: '{ə:[tone: 55],e:[tone: 55]}'
-    rule: '{a:[tone: 55],ə:[tone: 55]} > {ə:[tone: 55],e:[tone: 55]}'
+    input: '{a:[tone:55],ə:[tone:55]}'
+    output: '{ə:[tone:55],e:[tone:55]}'
+    rule: '{a:[tone:55],ə:[tone:55]} > {ə:[tone:55],e:[tone:55]}'
   - rule_id: Saanich-Northern-Straits-a3~i3
     source: index_diachronica.html:11582
-    input: '{a:[tone: 55],i:[tone: 55]}'
-    output: 'ə:[tone: 55]'
-    rule: '{a:[tone: 55],i:[tone: 55]} > ə:[tone: 55]'
+    input: '{a:[tone:55],i:[tone:55]}'
+    output: ə:[tone:55]
+    rule: '{a:[tone:55],i:[tone:55]} > ə:[tone:55]'
   - rule_id: Saanich-Northern-Straits-a1~i1
     source: index_diachronica.html:11583
-    input: '{a:[tone: 11],i:[tone: 11]}'
-    output: 'ə:[tone: 11]'
-    rule: '{a:[tone: 11],i:[tone: 11]} > ə:[tone: 11]'
+    input: '{a:[tone:11],i:[tone:11]}'
+    output: ə:[tone:11]
+    rule: '{a:[tone:11],i:[tone:11]} > ə:[tone:11]'
   - rule_id: Saanich-Northern-Straits-i3~e3
     source: index_diachronica.html:11584
-    input: '{i:[tone: 55],e:[tone: 55]}'
-    output: '{ə:[tone: 55],i:[tone: 55]}'
-    rule: '{i:[tone: 55],e:[tone: 55]} > {ə:[tone: 55],i:[tone: 55]}'
+    input: '{i:[tone:55],e:[tone:55]}'
+    output: '{ə:[tone:55],i:[tone:55]}'
+    rule: '{i:[tone:55],e:[tone:55]} > {ə:[tone:55],i:[tone:55]}'
   - rule_id: Saanich-Northern-Straits-i3~ə1
     source: index_diachronica.html:11585
-    input: '{i:[tone: 55],ə:[tone: 11]}'
-    output: 'ə:[tone: 11]'
-    rule: '{i:[tone: 55],ə:[tone: 11]} > ə:[tone: 11]'
+    input: '{i:[tone:55],ə:[tone:11]}'
+    output: ə:[tone:11]
+    rule: '{i:[tone:55],ə:[tone:11]} > ə:[tone:11]'
   - rule_id: Saanich-Northern-Straits-i1~ə1
     source: index_diachronica.html:11586
-    input: '{i:[tone: 11],ə:[tone: 11]}'
-    output: '{ə:[tone: 11],i:[tone: 11]}'
-    rule: '{i:[tone: 11],ə:[tone: 11]} > {ə:[tone: 11],i:[tone: 11]}'
+    input: '{i:[tone:11],ə:[tone:11]}'
+    output: '{ə:[tone:11],i:[tone:11]}'
+    rule: '{i:[tone:11],ə:[tone:11]} > {ə:[tone:11],i:[tone:11]}'
 - section: Proto-Central Salish to Pentlatch
   index: 35.1.12
   rules:
@@ -43568,51 +43568,51 @@ sections:
     source: index_diachronica.html:11641
     input: ʔ
     output: ∅
-    env: 'V:[tone: 55]_O'
-    rule: 'ʔ > ∅ / V:[tone: 55]_O'
+    env: V:[tone:55]_O
+    rule: ʔ > ∅ / V:[tone:55]_O
   - rule_id: Pentlatch-ʔ_2
     source: index_diachronica.html:11642
     input: ʔ
     output: ∅
-    env: 'V:[tone: 55, +son,-syl]_{V,#}'
-    rule: 'ʔ > ∅ / V:[tone: 55, +son,-syl]_{V,#}'
+    env: V:[tone:55, +son,-syl]_{V,#}
+    rule: ʔ > ∅ / V:[tone:55, +son,-syl]_{V,#}
   - rule_id: Pentlatch-i1
     source: index_diachronica.html:11643
-    input: 'i:[tone: 11]'
-    output: 'ə:[tone: 11]'
-    rule: 'i:[tone: 11] > ə:[tone: 11]'
+    input: i:[tone:11]
+    output: ə:[tone:11]
+    rule: i:[tone:11] > ə:[tone:11]
   - rule_id: Pentlatch-a3~ə3
     source: index_diachronica.html:11644
-    input: '{a:[tone: 55],ə:[tone: 55]}'
-    output: 'ə:[tone: 55]'
-    rule: '{a:[tone: 55],ə:[tone: 55]} > ə:[tone: 55]'
+    input: '{a:[tone:55],ə:[tone:55]}'
+    output: ə:[tone:55]
+    rule: '{a:[tone:55],ə:[tone:55]} > ə:[tone:55]'
   - rule_id: Pentlatch-a1~i1
     source: index_diachronica.html:11645
-    input: '{a:[tone: 11],i:[tone: 11]}'
-    output: '{i:[tone: 11],ə:[tone: 11]}'
-    rule: '{a:[tone: 11],i:[tone: 11]} > {i:[tone: 11],ə:[tone: 11]}'
+    input: '{a:[tone:11],i:[tone:11]}'
+    output: '{i:[tone:11],ə:[tone:11]}'
+    rule: '{a:[tone:11],i:[tone:11]} > {i:[tone:11],ə:[tone:11]}'
   - rule_id: Pentlatch-i3~e3
     source: index_diachronica.html:11646
-    input: '{i:[tone: 55],e:[tone: 55]}'
-    output: '{ə:[tone: 55],i:[tone: 55]}'
-    rule: '{i:[tone: 55],e:[tone: 55]} > {ə:[tone: 55],i:[tone: 55]}'
+    input: '{i:[tone:55],e:[tone:55]}'
+    output: '{ə:[tone:55],i:[tone:55]}'
+    rule: '{i:[tone:55],e:[tone:55]} > {ə:[tone:55],i:[tone:55]}'
   - rule_id: Pentlatch-i3~ə1
     source: index_diachronica.html:11647
-    input: '{i:[tone: 55],ə:[tone: 11]}'
-    output: 'i:[tone: 55]'
-    rule: '{i:[tone: 55],ə:[tone: 11]} > i:[tone: 55]'
+    input: '{i:[tone:55],ə:[tone:11]}'
+    output: i:[tone:55]
+    rule: '{i:[tone:55],ə:[tone:11]} > i:[tone:55]'
   - rule_id: Pentlatch-i1~ə1
     source: index_diachronica.html:11648
     alternatives:
-    - input: 'i:[tone: 11]'
-      output: 'i:[tone: 11]'
-      rule: 'i:[tone: 11] > i:[tone: 11]'
-    - input: 'ə:[tone: 11]'
+    - input: i:[tone:11]
+      output: i:[tone:11]
+      rule: i:[tone:11] > i:[tone:11]
+    - input: ə:[tone:11]
       output: ∅
-      rule: 'ə:[tone: 11] > ∅'
-    - input: 'i:[tone: 11]'
+      rule: ə:[tone:11] > ∅
+    - input: i:[tone:11]
       output: ∅
-      rule: 'i:[tone: 11] > ∅'
+      rule: i:[tone:11] > ∅
 - section: Proto-Central Salish to Sechelt
   index: 35.1.13
   rules:
@@ -43636,65 +43636,65 @@ sections:
     source: index_diachronica.html:11656
     input: ʔ
     output: ∅
-    env: 'V_V:[tone: 55]'
-    rule: 'ʔ > ∅ / V_V:[tone: 55]'
+    env: V_V:[tone:55]
+    rule: ʔ > ∅ / V_V:[tone:55]
   - rule_id: Sechelt-ʔ_3
     source: index_diachronica.html:11657
     input: ʔ
     output: ∅
-    env: 'V:[tone: 11]_#'
-    rule: 'ʔ > ∅ / V:[tone: 11]_#'
+    env: V:[tone:11]_#
+    rule: ʔ > ∅ / V:[tone:11]_#
   - rule_id: Sechelt-i1
     source: index_diachronica.html:11658
     alternatives:
-    - input: 'i:[tone: 11]'
-      output: 'i:[tone: 11]'
-      rule: 'i:[tone: 11] > i:[tone: 11]'
-    - input: 'i:[tone: 11]'
-      output: 'ə:[tone: 11]j'
-      rule: 'i:[tone: 11] > ə:[tone: 11]j'
+    - input: i:[tone:11]
+      output: i:[tone:11]
+      rule: i:[tone:11] > i:[tone:11]
+    - input: i:[tone:11]
+      output: ə:[tone:11]j
+      rule: i:[tone:11] > ə:[tone:11]j
   - rule_id: Sechelt-u3~ə3
     source: index_diachronica.html:11659
-    input: '{u:[tone: 55],ə:[tone: 55]}'
-    output: 'u:[tone: 55]'
-    rule: '{u:[tone: 55],ə:[tone: 55]} > u:[tone: 55]'
+    input: '{u:[tone:55],ə:[tone:55]}'
+    output: u:[tone:55]
+    rule: '{u:[tone:55],ə:[tone:55]} > u:[tone:55]'
   - rule_id: Sechelt-a3~ə3
     source: index_diachronica.html:11660
-    input: '{a:[tone: 55],ə:[tone: 55]}'
-    output: 'ə:[tone: 55]'
-    rule: '{a:[tone: 55],ə:[tone: 55]} > ə:[tone: 55]'
+    input: '{a:[tone:55],ə:[tone:55]}'
+    output: ə:[tone:55]
+    rule: '{a:[tone:55],ə:[tone:55]} > ə:[tone:55]'
   - rule_id: Sechelt-a3~i3
     source: index_diachronica.html:11661
-    input: '{a:[tone: 55],i:[tone: 55]}'
-    output: 'i:[tone: 55]'
-    rule: '{a:[tone: 55],i:[tone: 55]} > i:[tone: 55]'
+    input: '{a:[tone:55],i:[tone:55]}'
+    output: i:[tone:55]
+    rule: '{a:[tone:55],i:[tone:55]} > i:[tone:55]'
   - rule_id: Sechelt-a1~i1
     source: index_diachronica.html:11662
-    input: '{a:[tone: 11],i:[tone: 11]}'
-    output: '{i:[tone: 11],ə:[tone: 11]}'
-    rule: '{a:[tone: 11],i:[tone: 11]} > {i:[tone: 11],ə:[tone: 11]}'
+    input: '{a:[tone:11],i:[tone:11]}'
+    output: '{i:[tone:11],ə:[tone:11]}'
+    rule: '{a:[tone:11],i:[tone:11]} > {i:[tone:11],ə:[tone:11]}'
   - rule_id: Sechelt-i3~e3
     source: index_diachronica.html:11663
-    input: '{i:[tone: 55],e:[tone: 55]}'
-    output: '{ə:[tone: 55],i:[tone: 55]}'
-    rule: '{i:[tone: 55],e:[tone: 55]} > {ə:[tone: 55],i:[tone: 55]}'
+    input: '{i:[tone:55],e:[tone:55]}'
+    output: '{ə:[tone:55],i:[tone:55]}'
+    rule: '{i:[tone:55],e:[tone:55]} > {ə:[tone:55],i:[tone:55]}'
   - rule_id: Sechelt-i3~ə1
     source: index_diachronica.html:11664
-    input: '{i:[tone: 55],ə:[tone: 11]}'
-    output: 'i:[tone: 55]'
-    rule: '{i:[tone: 55],ə:[tone: 11]} > i:[tone: 55]'
+    input: '{i:[tone:55],ə:[tone:11]}'
+    output: i:[tone:55]
+    rule: '{i:[tone:55],ə:[tone:11]} > i:[tone:55]'
   - rule_id: Sechelt-i1~ə1
     source: index_diachronica.html:11665
     alternatives:
-    - input: 'i:[tone: 11]'
-      output: 'i:[tone: 11]'
-      rule: 'i:[tone: 11] > i:[tone: 11]'
-    - input: 'ə:[tone: 11]'
+    - input: i:[tone:11]
+      output: i:[tone:11]
+      rule: i:[tone:11] > i:[tone:11]
+    - input: ə:[tone:11]
       output: ∅
-      rule: 'ə:[tone: 11] > ∅'
-    - input: 'i:[tone: 11]'
+      rule: ə:[tone:11] > ∅
+    - input: i:[tone:11]
       output: ∅
-      rule: 'i:[tone: 11] > ∅'
+      rule: i:[tone:11] > ∅
 - section: Proto-Central Salish to Twana
   index: 35.1.15
   rules:
@@ -43728,61 +43728,61 @@ sections:
     source: index_diachronica.html:11690
     input: ʔ:[+son,-syl]
     output: ʔ{[+son,-syl],b}
-    env: 'V:[tone: 55]_V'
-    rule: 'ʔ:[+son,-syl] > ʔ{[+son,-syl],b} / V:[tone: 55]_V'
+    env: V:[tone:55]_V
+    rule: ʔ:[+son,-syl] > ʔ{[+son,-syl],b} / V:[tone:55]_V
   - rule_id: Twana-Rʔ
     source: index_diachronica.html:11691
     input: '[+son,-syl]ʔ'
     output: ʔ:[+son,-syl]
-    env: 'V:[tone: 55]_#'
-    rule: '[+son,-syl]ʔ > ʔ:[+son,-syl] / V:[tone: 55]_#'
+    env: V:[tone:55]_#
+    rule: '[+son,-syl]ʔ > ʔ:[+son,-syl] / V:[tone:55]_#'
   - rule_id: Twana-ʔ
     source: index_diachronica.html:11692
     input: ʔ
     output: ∅
-    env: 'V:[tone: 11, +son,-syl]_#'
-    rule: 'ʔ > ∅ / V:[tone: 11, +son,-syl]_#'
+    env: V:[tone:11, +son,-syl]_#
+    rule: ʔ > ∅ / V:[tone:11, +son,-syl]_#
   - rule_id: Twana-ʔ_2
     source: index_diachronica.html:11693
     input: ʔ
     output: ∅
-    env: 'V:[tone: 55, +son,-syl]_C'
-    rule: 'ʔ > ∅ / V:[tone: 55, +son,-syl]_C'
+    env: V:[tone:55, +son,-syl]_C
+    rule: ʔ > ∅ / V:[tone:55, +son,-syl]_C
   - rule_id: Twana-u3-u1
     source: index_diachronica.html:11694
-    input: 'u:[tone: 55] u:[tone: 11]'
-    output: 'o:[tone: 55] ə:[tone: 11]'
-    rule: 'u:[tone: 55] u:[tone: 11] > o:[tone: 55] ə:[tone: 11]'
+    input: u:[tone:55] u:[tone:11]
+    output: o:[tone:55] ə:[tone:11]
+    rule: u:[tone:55] u:[tone:11] > o:[tone:55] ə:[tone:11]
   - rule_id: Twana-a3~ə3
     source: index_diachronica.html:11695
-    input: '{a:[tone: 55],ə:[tone: 55]}'
-    output: '{ə:[tone: 55],a:[tone: 55]}'
-    rule: '{a:[tone: 55],ə:[tone: 55]} > {ə:[tone: 55],a:[tone: 55]}'
+    input: '{a:[tone:55],ə:[tone:55]}'
+    output: '{ə:[tone:55],a:[tone:55]}'
+    rule: '{a:[tone:55],ə:[tone:55]} > {ə:[tone:55],a:[tone:55]}'
   - rule_id: Twana-a3~i3
     source: index_diachronica.html:11696
-    input: '{a:[tone: 55],i:[tone: 55]}'
-    output: 'a:[tone: 55]'
-    rule: '{a:[tone: 55],i:[tone: 55]} > a:[tone: 55]'
+    input: '{a:[tone:55],i:[tone:55]}'
+    output: a:[tone:55]
+    rule: '{a:[tone:55],i:[tone:55]} > a:[tone:55]'
   - rule_id: Twana-a1~i1
     source: index_diachronica.html:11697
-    input: '{a:[tone: 11],i:[tone: 11]}'
-    output: '{i:[tone: 11],ə:[tone: 11]}'
-    rule: '{a:[tone: 11],i:[tone: 11]} > {i:[tone: 11],ə:[tone: 11]}'
+    input: '{a:[tone:11],i:[tone:11]}'
+    output: '{i:[tone:11],ə:[tone:11]}'
+    rule: '{a:[tone:11],i:[tone:11]} > {i:[tone:11],ə:[tone:11]}'
   - rule_id: Twana-i3~e3
     source: index_diachronica.html:11698
-    input: '{i:[tone: 55],e:[tone: 55]}'
-    output: '{i:[tone: 55],ə:[tone: 55]}'
-    rule: '{i:[tone: 55],e:[tone: 55]} > {i:[tone: 55],ə:[tone: 55]}'
+    input: '{i:[tone:55],e:[tone:55]}'
+    output: '{i:[tone:55],ə:[tone:55]}'
+    rule: '{i:[tone:55],e:[tone:55]} > {i:[tone:55],ə:[tone:55]}'
   - rule_id: Twana-i3~ə1
     source: index_diachronica.html:11699
-    input: '{i:[tone: 55],ə:[tone: 11]}'
-    output: '{i:[tone: 55],i:[tone: 11]}'
-    rule: '{i:[tone: 55],ə:[tone: 11]} > {i:[tone: 55],i:[tone: 11]}'
+    input: '{i:[tone:55],ə:[tone:11]}'
+    output: '{i:[tone:55],i:[tone:11]}'
+    rule: '{i:[tone:55],ə:[tone:11]} > {i:[tone:55],i:[tone:11]}'
   - rule_id: Twana-i1~ə1
     source: index_diachronica.html:11700
-    input: '{i:[tone: 11],ə:[tone: 11]}'
-    output: 'i:[tone: 11]'
-    rule: '{i:[tone: 11],ə:[tone: 11]} > i:[tone: 11]'
+    input: '{i:[tone:11],ə:[tone:11]}'
+    output: i:[tone:11]
+    rule: '{i:[tone:11],ə:[tone:11]} > i:[tone:11]'
 - section: Proto-Interior Salish to Columbian and Okanagan Nasal-to-Vowel Shifts
   index: 35.2.1
   rules:
@@ -45938,8 +45938,8 @@ sections:
   - rule_id: Cherokee-wV,jV
     source: index_diachronica.html:12350
     input: '{wV,jV}'
-    output: 'V:[+long, tone: 21]'
-    rule: '{wV,jV} > V:[+long, tone: 21]'
+    output: V:[+long, tone:21]
+    rule: '{wV,jV} > V:[+long, tone:21]'
   - rule_id: Cherokee-V
     source: index_diachronica.html:12351
     input: V
@@ -45949,9 +45949,9 @@ sections:
   - rule_id: Cherokee-Vʔ
     source: index_diachronica.html:12352
     input: Vʔ
-    output: 'V:[+long, tone: 21]'
+    output: V:[+long, tone:21]
     env: _C
-    rule: 'Vʔ > V:[+long, tone: 21] / _C'
+    rule: Vʔ > V:[+long, tone:21] / _C
   - rule_id: Cherokee-Vh,Vʔ
     source: index_diachronica.html:12353
     input: '{Vh,Vʔ}'
@@ -45966,14 +45966,14 @@ sections:
   - rule_id: Cherokee-V+nas
     source: index_diachronica.html:12355
     input: V:[+nas]
-    output: 'a:[+long, tone: 45]'
-    rule: 'V:[+nas] > a:[+long, tone: 45]'
+    output: a:[+long, tone:45]
+    rule: V:[+nas] > a:[+long, tone:45]
   - rule_id: Cherokee-∅
     source: index_diachronica.html:12356
     input: ∅
-    output: 'V:[+long, tone: 45]'
+    output: V:[+long, tone:45]
     env: C_#
-    rule: '∅ > V:[+long, tone: 45] / C_#'
+    rule: ∅ > V:[+long, tone:45] / C_#
   - rule_id: Cherokee-iji
     source: index_diachronica.html:12357
     input: iji
@@ -46765,9 +46765,9 @@ sections:
   - rule_id: Onondaga-V_3
     source: index_diachronica.html:12522
     input: V
-    output: 'V:[tone: 55]'
+    output: V:[tone:55]
     env: _$V:[+stress]
-    rule: 'V > V:[tone: 55] / _$V:[+stress]'
+    rule: V > V:[tone:55] / _$V:[+stress]
   - rule_id: Onondaga-aː-oː-õː
     source: index_diachronica.html:12523
     input: '{a,a:[+long]} {o,o:[+long]} {õ,õ:[+long]}'
@@ -46880,21 +46880,21 @@ sections:
   - rule_id: Proto-Mohawk-Oneida-”V
     source: index_diachronica.html:12546
     input: V:[+stress]
-    output: 'V:[+stress, +long, tone: 51]'
+    output: V:[+stress, +long, tone:51]
     env: _{ʔ,h:[+son,-syl]}
-    rule: 'V:[+stress] > V:[+stress, +long, tone: 51] / _{ʔ,h:[+son,-syl]}'
+    rule: V:[+stress] > V:[+stress, +long, tone:51] / _{ʔ,h:[+son,-syl]}
   - rule_id: Proto-Mohawk-Oneida-ʔ
     source: index_diachronica.html:12547
     input: ʔ
     output: ∅
-    env: 'V:[+stress, +long, tone: 51]_C'
-    rule: 'ʔ > ∅ / V:[+stress, +long, tone: 51]_C'
+    env: V:[+stress, +long, tone:51]_C
+    rule: ʔ > ∅ / V:[+stress, +long, tone:51]_C
   - rule_id: Proto-Mohawk-Oneida-h
     source: index_diachronica.html:12548
     input: h
     output: ∅
-    env: 'V:[+stress, +long, tone: 51]_[+son,-syl]'
-    rule: 'h > ∅ / V:[+stress, +long, tone: 51]_[+son,-syl]'
+    env: V:[+stress, +long, tone:51]_[+son,-syl]
+    rule: h > ∅ / V:[+stress, +long, tone:51]_[+son,-syl]
   - rule_id: Proto-Mohawk-Oneida-h_2
     source: index_diachronica.html:12549
     input: h
@@ -51100,16 +51100,16 @@ sections:
     rule: ʔv ʔm ʔɡ ʔr ʔh > p b k t {s,f}
   - rule_id: Move-V+-low-tone
     source: index_diachronica.html:13626
-    input: 'V:[tone: 11]'
+    input: V:[tone:11]
     output: ∅
-    env: 'C_hV:[tone: 55]'
-    rule: 'V:[tone: 11] > ∅ / C_hV:[tone: 55]'
+    env: C_hV:[tone:55]
+    rule: V:[tone:11] > ∅ / C_hV:[tone:55]
   - rule_id: Move-V+-low-tone_2
     source: index_diachronica.html:13627
-    input: 'V:[tone: 11]'
+    input: V:[tone:11]
     output: ∅
-    env: 'C_CV:[tone: 55] if both vowels are the same'
-    rule: 'V:[tone: 11] > ∅ / C_CV:[tone: 55] if both vowels are the same'
+    env: C_CV:[tone:55] if both vowels are the same
+    rule: V:[tone:11] > ∅ / C_CV:[tone:55] if both vowels are the same
 - section: Proto-Gorokan to Siane
   index: 41.5.1.9
   rules:
