@@ -9107,7 +9107,6 @@ section_index,section_name,rule_id,alt_idx,step_idx,source,ok,rule,failure_class
 46.2,California Vowel Shift (English),California-Vowel-Shift-English-u,1,,index_diachronica.html:14306,OK,u > ʉ,,,,,
 46.2,California Vowel Shift (English),California-Vowel-Shift-English-u,2,,index_diachronica.html:14306,OK,u > ɯ,,,,,
 46.2,California Vowel Shift (English),California-Vowel-Shift-English-oʊ̯,,,index_diachronica.html:14307,OK,oʊ̯ > eʊ̯,,,,,
-46.3,Belgian and Netherlandish Dutch Monophthongization,Belgian-and-Netherlandish-Dutch-Monophthongization_2-ɛi-œy-ɔu,,,index_diachronica.html:14312,OK,ɛi œy ɔu > ɛ:[+long] œ:[+long] ɔ:[+long],,,,,
 46.4,Polder Dutch Vowel Shift,Polder-Dutch-Vowel-Shift_2-ɛi-œy-ʌu,,,index_diachronica.html:14317,OK,ɛi œy ʌu > ai ay au,,,,,
 46.4,Polder Dutch Vowel Shift,Polder-Dutch-Vowel-Shift_2-eː-øː-oː,,,index_diachronica.html:14318,OK,e:[+long] ø:[+long] o:[+long] > ɛi œy ɔu,,,,,
 46.5,Old English-to-Scots Vowel Shifts,Scots-Vowel-Shifts-ai,,0,index_diachronica.html:14323,OK,ai > ɛi,,,,,

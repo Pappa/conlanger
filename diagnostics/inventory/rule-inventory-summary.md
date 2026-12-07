@@ -3,10 +3,10 @@
 - Source YAML: `diagnostics/compile/asca_rules.yml`
 - Probe words: `tests/fixtures/asca_probe_words.wsca`
 - Checker: `validate_asca` / asca **asca 0.10.3**
-- Rows: **9485** (one per compile-expanded validation target; optional outputs use `alt_idx`, multi-stage chains use `step_idx`)
+- Rows: **9484** (one per compile-expanded validation target; optional outputs use `alt_idx`, multi-stage chains use `step_idx`)
 
 ## Rules
-- OK: **9232** (97.3%)
+- OK: **9231** (97.3%)
 - Fail: **192** (2.0%)
 - Skipped: **61** (0.6%)
 
@@ -22,10 +22,10 @@ Fail: **1/143**
 
 ## Sections
 
-- All OK: **532 / 657** (81.0%)
-- Some OK: **124 / 657** (18.9%)
-- None OK: **1 / 657** (0.2%)
-- Sections skipped: **0 / 657** (0.0%)
+- All OK: **531 / 656** (80.9%)
+- Some OK: **124 / 656** (18.9%)
+- None OK: **1 / 656** (0.2%)
+- Sections skipped: **0 / 656** (0.0%)
 
 ## Failure classes
 
@@ -359,13 +359,6 @@ Fail: **1/143**
 | count | description |
 |------:|-------------|
 | — | _(none)_ |
-
-
-## Field isolation blame (error rows)
-
-| count | blame |
-|------:|-------|
-| 192 | `multi` |
 
 ## Notes
 

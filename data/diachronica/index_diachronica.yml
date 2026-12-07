@@ -68120,6 +68120,7 @@ sections:
     stages:
     - ɛi œy ɔu
     - ɛː œː ɔː
+  status: skipped
 - section: Polder Dutch Vowel Shift
   index: '46.4'
   citation: Pogostick Man, from Wikipedia contributors (2014), “Dutch Phonology”.

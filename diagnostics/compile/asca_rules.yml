@@ -53259,14 +53259,6 @@ sections:
     input: oʊ̯
     output: eʊ̯
     rule: oʊ̯ > eʊ̯
-- section: Belgian and Netherlandish Dutch Monophthongization
-  index: '46.3'
-  rules:
-  - rule_id: Belgian-and-Netherlandish-Dutch-Monophthongization_2-ɛi-œy-ɔu
-    source: index_diachronica.html:14312
-    input: ɛi œy ɔu
-    output: ɛ:[+long] œ:[+long] ɔ:[+long]
-    rule: ɛi œy ɔu > ɛ:[+long] œ:[+long] ɔ:[+long]
 - section: Polder Dutch Vowel Shift
   index: '46.4'
   rules:
