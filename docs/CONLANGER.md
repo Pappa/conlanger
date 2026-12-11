@@ -225,3 +225,8 @@ change rules to the lexicon. I'm hoping this will result in a set of proto-langu
 
 - Word list creation notebook: [03_01_word_list.ipynb](../notebooks/03_01_word_list.ipynb)
 - Lexicon generation notebook: [03_02_generate_lexicon.ipynb](../notebooks/03_02_generate_lexicon.ipynb)
+
+### Sound Change Rule generation
+
+- Create a training datset using sliding windows of Index Diachronica Data and generate synthetic samples using SMOTEN: [07_01_explore_sound_change_rule_data.ipynb](../notebooks/07_01_explore_sound_change_rule_data.ipynb)
+- Generate synthetic sound change rules using LightGBM: [07_02_next_in_sequency_with_lightgbm.ipynb](../notebooks/07_02_next_in_sequency_with_lightgbm.ipynb)
