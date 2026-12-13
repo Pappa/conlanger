@@ -6,7 +6,7 @@ Spike for item [0058](../items/0058-spike-structured-rules-migration.md). Parent
 
 **Verdict: go, with a staged plan.** A greenfield `StructuredRule` stack is feasible. The corpus is small and regular enough to model fully: 9,201 rule lines in 811 sections. About 70% of the non-skipped rules use only plain constructs (literals, sets, optional parts, class letters, boundaries). Another 14% add feature matrices, subscripts, stress marks or similar. The last 16% carry prose, comments, `sporadic` flags or structured `position`/`dialect` contexts. A `Segment` union of about 11 kinds covers every construct found, with no ASCA-specific fields. Nested sets, `(ː)` optional length and `a~b` variation all fit as first-class kinds.
 
-**Size and risk.** Expect roughly 2,500–3,500 new lines for parse, plus 1,500–2,500 for a native structured compile, plus equal test code. That is about the size of the legacy parse stack (about 2,900 lines including shared parse helpers and loaders) and a little smaller than the legacy compile package (4,962 lines). The cheap, safe parts are: validate (it reads compiled YAML only), and sharing the HTML and `config/` files. The expensive parts are the long tail of prose handling at parse, and 30+ ordered compile passes that must be re-expressed on objects instead of strings. A naive "split on `→`, `/`, `!`" reproduces the legacy `stages`/`env`/`exception` for only 69% of active rules, so the legacy passes matter for about 3 in 10 rules.
+**Size and risk.** Expect roughly 2,500–3,500 new lines for parse, plus about 300–500 for a **legacy-string renderer** (Option **A** in Q5; owner choice for the first side-by-side phase), plus equal test code. Legacy **compile**, **validate**, and inventory-from-disk stay on the existing path once rules are rendered back to string `stages` / `env` / `exception`. That defers a native structured compile (Option C, about 1,500–2,500 lines) until cutover or later. Parse is still about the size of the legacy parse stack (about 2,900 lines including shared helpers and loaders). The expensive part is the long tail of prose handling at parse, not re-implementing the 4,962-line compile package yet. A naive "split on `→`, `/`, `!`" reproduces the legacy `stages`/`env`/`exception` for only 69% of active rules, so the legacy passes matter for about 3 in 10 rules.
 
 **Parity.** Reaching **≥ 95% validate `ok` alignment** is realistic once the plain and matrix tiers (about 84% of rules) work and most prose handling is in place. It is a weak gate on its own, because the legacy stack already passes 97.3% of rows and a rule that silently drops its environment still validates. **Byte-identical `asca_rules.yml` is high effort and low value.** It needs the same RNG draws, the same pass order and bug-for-bug string quirks. Treat it as a diff report with a deviation ledger, measured only in the validate profile (seed 0, no sampling). Two blockers need an owner call before the work starts: where the legacy `ingest` code that `compile` and `config_loaders` still import must go (see Q7), and the exact meaning of "parity A" (see Open questions).
 
@@ -217,7 +217,25 @@ How the sketch covers the inventory:
 | 36–38 | `Context.position`, `Context.dialect`; `sporadic` on the rule |
 | 39–43 | `comment`, `citation`, `status` as today |
 
-Compact YAML. Fully tagged segments will be much larger than today's 1.78 MB file. Recommend a custom serializer: a `Literal_` with no extras writes as a bare string, and everything else as a mapping. The owner should confirm this trade between uniformity and readability/ML ergonomics.
+### What each `Segment` kind is for
+
+The sketch uses **`Literal_`** (underscore) for the segment class. Do not confuse it with Python's `typing.Literal`, which only fixes string values like `kind: "literal"`.
+
+- **`Literal_`**: concrete Index spelling — IPA letters, punctuation that belongs on the segment (`ʼ`), and **digraph or trigraph spellings written as one Index token** (see below). Modifiers ride on **`AtomMixin`**: `suffixes` (`ː`, `ʷ`, `ʲ`, …), `subscript`, `matrix`, `stressed`.
+- **`ClassRef`**: a class letter (`C`, `V`, …) with the same optional modifiers on the host.
+- **`MatrixOnly`**: a bare feature matrix with no segment host (`[+stress]` in env).
+- **`Null`**, **`Boundary`**, **`SyllableRef`**, **`Focus`**: `∅`, `#`/`$`/`%`, `U`, and `_`.
+- **`SetSeg`**, **`OptionalSeg`**, **`Variation`**, **`Gap`**: `{a,b}`, `(X)`, `a~b`, `…` / `(…V)`.
+
+A **`Seq`** is an ordered run of segments inside **one parallel slot** (one legacy **field token** after space-splitting outside groupers). Example: `VNC` is three `ClassRef`s; `dz` in `dz ʃ tʃ` is usually one `Literal_` with `text: "dz"`, not two letters, because Index spaces mark **parallel alignment**, not phoneme boundaries ([GLOSSARY](../../GLOSSARY.md) **Parallel tokens**, **Inter-segment whitespace**; spike [0040](./0040-inter-segment-whitespace-phoneme-boundaries.md)).
+
+### Digraphs and trigraphs (no separate segment kind)
+
+Index does not define a "multigraph" type. Affricates and similar (**`dz`**, **`tʃ`**, **`ts`**, **`ɡw`**, **`tsʷʲʼ`**, …) appear in the corpus as **opaque spellings** in inventory row **#7**. In this model they are normally a single **`Literal_`** whose `text` holds the full grapheme cluster, with length and secondary articulation in **`suffixes`** when Index writes them separately (for example `text: "t"` plus suffix `ʃ`, versus `text: "tʃ"` — the tokenizer should follow the HTML line and match legacy **field-token** boundaries for parity).
+
+There is **no** phoneme inventory or ASCA cardinal table in the YAML SoT. Ties such as `t͡ʃ` versus untied `tʃ` are an **applier compile** concern (ASCA trie/cardinals; see spike 0040), not a reason to add a `Digraph` segment kind. If the same surface spelling must sometimes mean two segments, that is a **`Seq` of two `Literal_`s**; record the choice in parse diagnostics when it is ambiguous.
+
+Compact YAML. Fully tagged segments will be much larger than today's 1.78 MB file. Recommend a custom serializer: a plain `Literal_` (no suffixes, subscript, or matrix) writes as a bare string, and everything else as a mapping. The owner should confirm this trade between uniformity and readability/ML ergonomics.
 
 Example (`Proto-Omotic-aː`, `a(ː) → e(ː) / _{ʕ,q}$`):
 
@@ -253,19 +271,20 @@ src/conlanger/structured/
   config/    loaders.py                     # own models; reads shared YAML
   parse/     html_source.py  overlays.py  lexer.py  grammar.py
              prose.py  section_policy.py  build.py
-  compile/   config.py  render_asca.py  cross_field.py  chains.py
-             alternatives.py  output.py
+  render/    legacy_strings.py             # StructuredRule → string stages/env/exception (Option A)
   io.py                                     # YAML read/write for structured docs
 ```
 
-Add a second import-linter contract in [`pyproject.toml`](../../pyproject.toml): `conlanger.structured` must not import `conlanger.ingest` or `conlanger.compile`, and the reverse. The existing contract (`conlanger.ingest` and `conlanger.compile` independent) stays until cutover.
+Phase 1 (Option **A**): no `structured/compile/` package yet — ASCA compile stays in `conlanger.compile`, invoked from a script after render. A later phase may add native compile (Option C) under `structured/compile/` or fold render into compile at cutover.
+
+Add a second import-linter contract in [`pyproject.toml`](../../pyproject.toml): `conlanger.structured` must not import `conlanger.ingest` or `conlanger.compile`, and the reverse. The existing contract (`conlanger.ingest` and `conlanger.compile` independent) stays until cutover. **Option A:** the **script** `compile_structured_rules` (outside those packages) may import both `structured` and `compile`; keep the adapter at that seam so `structured` stays isolated.
 
 ### Scripts (`[project.scripts]` in `pyproject.toml`; rule file requires scripts under `src/conlanger/scripts/`)
 
 | Command | Module | Role |
 | --- | --- | --- |
 | `create_structured_index` | `scripts/create_structured_index.py` | HTML + shared config → `data/diachronica/index_diachronica_structured.yml` |
-| `compile_structured_rules` | `scripts/compile_structured_rules.py` | structured YAML → `diagnostics/structured/compile/asca_rules.yml` |
+| `compile_structured_rules` | `scripts/compile_structured_rules.py` | structured YAML → render to legacy-shaped rules → existing compile → `diagnostics/structured/compile/asca_rules.yml` |
 | `validate_rules` (reused, new flags) | existing | `--compiled-in` and `--inventory-dir` already exist; point both at `diagnostics/structured/…` |
 | `compare_structured_parity` | `scripts/compare_structured_parity.py` | legacy vs structured: ids, `raw`, `source`, ok alignment, line equality |
 
@@ -347,11 +366,13 @@ For structured YAML there are three options.
 
 | Option | What | Cost (judgment) | Effect on rules |
 | --- | --- | --- | --- |
-| **A. Render back to legacy strings** | Write a structured→`stages`/`env`/`exception` string renderer, then feed legacy `DiachronicSeries` | 300–500 lines | Breaks "zero reuse of compile" in 0057; keeps the string compile; ties the new stack to `IndexContext` in `ingest`. Good as a **test oracle only**, to separate parse parity from compile parity. |
-| **B. Port every pass to objects** | Re-express each of the ~35 transforms on `Segment` | 3,000–5,000 lines | Highest fidelity of intent; slowest; high bug-compat risk. |
-| **C. Per-segment render + a few structural passes (recommended)** | Each `Segment` renders to an ASCA string with config; a small set of cross-field passes work on objects: subscript references, identity exceptions, parallel-null and optional-output alternatives, syllable-position projection, group mappings, chain expansion | 1,500–2,500 lines | Many legacy regex passes disappear because the structure already holds the facts (for example optional length, set membership, host+matrix). |
+| **A. Render back to legacy strings (chosen for phase 1)** | `structured.render.legacy_strings`: structured → string `stages` / `env` / `exception` (and `IndexContext`-shaped dicts where legacy YAML uses mappings), then existing `DiachronicSeries` + `compile_rules` | 300–500 lines in `structured/`; **zero** new lines in `compile/` | Relaxes strict "zero reuse of compile" in 0057 **for the side-by-side period** only. Isolates **parse** in `structured/`; compile/validate/inventory behaviour stays legacy. Renderer must match legacy field-token boundaries (including digraph literals; see Q2). |
+| **B. Port every pass to objects** | Re-express each of the ~35 transforms on `Segment` inside a new compile package | 3,000–5,000 lines | Highest fidelity of intent; slowest; high bug-compat risk. |
+| **C. Per-segment ASCA render + a few structural passes (later / cutover)** | Each `Segment` renders to ASCA text with config; a small set of cross-field passes on objects: subscript references, identity exceptions, parallel-null and optional-output alternatives, syllable-position projection, group mappings, chain expansion | 1,500–2,500 lines | Replaces legacy compile input once the parser is cut over; many regex passes disappear because structure holds the facts. Defer until Option A parity is proved or legacy compile is deleted. |
 
-Compile output keeps the **v4 `asca_rules.yml`** shape so `validate_rules` and inventory consumers need no change. The writer and shape helpers ([`compiled_rules_yaml.py`](../../src/conlanger/tools/compiled_rules_yaml.py), [`compiled_rule_shape.py`](../../src/conlanger/tools/compiled_rule_shape.py)) import legacy compile types, so the structured stack needs its own small writer (about 200–300 lines). Note `compiled_rules_yaml.py` imports `conlanger.tools.index_io` only for its side effect: it registers a global YAML string representer for multi-line strings. A new writer must register the same representer or multi-line comments will serialise differently.
+**Owner decision (2026-12-13):** start with **Option A** to minimise compile, validate, and inventory churn.
+
+Compile output keeps the **v4 `asca_rules.yml`** shape. Under Option A, use the **existing** writer path (`compile_rules` → [`compiled_rules_yaml.py`](../../src/conlanger/tools/compiled_rules_yaml.py)); validate and inventory need no code changes beyond neutral corrections loading and structured diagnostics paths. Option C would need a duplicate writer (about 200–300 lines) and the same multi-line YAML representer side effect as today.
 
 ### Validate (small change)
 
@@ -383,10 +404,10 @@ Recommendation: gate on **M2 plus M1 (≥ legacy − 1 point)**, and track **exa
 Suggested sequence, each step ending with a parity report:
 
 1. **Foundations:** HTML, config loaders, overlays, section/skip policy. Gate: `rule_id`, section `index`/`name`, `raw`, `source`, `status` equal for 100% of rules.
-2. **Tier 1 grammar** (about 70% of rules): spine split, env/exception split, literals, sets, optional, class letters, boundaries, `_`. Compile per-segment render for the same kinds.
-3. **Tier 2** (to about 84%): matrices, subscripts, stress, `~`, `…`, nested sets, identity exceptions.
-4. **Tier 3** (to about 100%): gloss strip, `sporadic`, stress and conditional prose, `position`, `dialect`, `else`.
-5. Wire validate, produce the parity report, burn down regressions.
+2. **Tier 1 grammar** (about 70% of rules): spine split, env/exception split, literals (incl. digraph/trigraph `Literal_.text`), sets, optional, class letters, boundaries, `_`. Extend **legacy-string renderer** for the same kinds.
+3. **Tier 2** (to about 84%): matrices, subscripts, stress, `~`, `…`, nested sets, identity exceptions — renderer coverage.
+4. **Tier 3** (to about 100%): gloss strip, `sporadic`, stress and conditional prose, `position`, `dialect`, `else` — renderer + structured `Context`.
+5. `compile_structured_rules` → legacy compile; validate unchanged flags; parity report; burn down regressions.
 
 Expected landing (judgment, not measured): M2 ≥ 95% is reachable at the end of step 4 with most, not all, prose handled. A shortcut exists — move unparsed prose into `comment` and leave `env` empty — and it validates, but it changes meaning. Each such fallback should be logged in a parse diagnostic so it counts against the quality number, not as a pass.
 
@@ -420,24 +441,28 @@ Each step ends in a passing `uv run check` (tests, per-file coverage, ruff, impo
 3. **Config models and loaders** over the shared `config/` files (Q4). Replace the `corrections` read in `validate_rules` with a neutral reader.
 4. **HTML source and overlays** (lxml, section tree, `skip_sections`, `skip_rules`, corrections, manual mappings, section mappings, series expansions). Add `compare_structured_parity` with the identity gate (100% for `rule_id`, section, `raw`, `source`, `status`).
 5. **Tokenizer and grammar** (Tier 1), then `create_structured_index`. Golden tests from the Q1 examples.
-6. **Per-segment ASCA render and `compile_structured_rules`** for Tier 1 kinds, v4 writer, and structured defaults for `validate_rules`. First end-to-end parity report (M1, M2, line equality).
-7. **Tier 2** parse and compile (matrices, subscripts, stress, `~`, `…`, nested sets, identity exceptions).
-8. **Tier 3** parse (gloss strip, `sporadic`, prose conditions, `position`, `dialect`, `else`) and compile (position templates, syllable-position projection).
+6. **Legacy-string renderer** (Tier 1) and **`compile_structured_rules`** (render → `compile_rules`), structured inventory defaults. First end-to-end parity report (M1, M2, line equality).
+7. **Tier 2** parse and renderer (matrices, subscripts, stress, `~`, `…`, nested sets, identity exceptions).
+8. **Tier 3** parse and renderer (gloss strip, `sporadic`, prose conditions, `position`, `dialect`, `else`; structured `Context` → legacy string or mapping shape).
 9. **Alternatives and chains:** optional outputs, parallel nulls, chain expansion, `alt_idx`/`step_idx`, `sample_*` modes. Compare in validate profile first.
 10. **Parity burn-down.** Fix regressions, record intentional deviations in the ledger. Check M2 ≥ 95% and M1 ≥ legacy − 1 point; record line equality.
 11. **Consumers.** Update the three direct readers of the legacy YAML or parser: notebooks `05_01_apply_sound_changes.ipynb` and `07_01_explore_sound_change_rule_data.ipynb` (both name `index_diachronica.yml`), and [`sample_asca_guess_fixtures.py`](../../src/conlanger/scripts/sample_asca_guess_fixtures.py) (calls `IndexDiachronicaParser`). Add any new notebook paths.
 12. **Decouple shared code from legacy packages.** Today `compile` still imports `ingest` at three sites: [`project_index_context.py`](../../src/conlanger/compile/project_index_context.py) line 10 (`IndexContext`), [`models/config.py`](../../src/conlanger/compile/models/config.py) line 7 (`section_index_prefixes`), [`tools/asca/series_mappings.py`](../../src/conlanger/compile/tools/asca/series_mappings.py) line 6 (`flatten_nested_sets`). [`utils/file_io.py`](../../src/conlanger/utils/file_io.py) line 9 and [`config_loaders.py`](../../src/conlanger/scripts/config_loaders.py) line 11 import `ingest.models.mappings`. Move or delete these first, or deleting `ingest` breaks `compile`.
 13. **Cut over the source of truth.** Rename `index_diachronica_structured.yml` → `index_diachronica.yml` (and the structured diagnostics path to `diagnostics/`), after one more clean parity run. Delete the legacy parser: `src/conlanger/ingest/` (1,978 lines), its tests (`tests/conlanger/ingest/`, `tests/conlanger/tools/ingest/`, about 2,700 lines), `create_index` and its test, the `IndexRule`/`IndexContext` models, and the parse-only parts of `utils/` (`parsing.py` split functions, `gloss.py`, `bracket_scanner.py`). Update [`pipeline_defaults.py`](../../src/conlanger/scripts/pipeline_defaults.py).
-14. **Decide the fate of legacy compile.** After step 13 nothing feeds it string `stages`. Recommended: delete `src/conlanger/compile/` and `tools/inventory_targets.py`, and move the generic validate code (`appliers/asca.py` validate path, inventory CSV/summary writers) to a neutral module so it no longer imports the deleted compile package.
+14. **Decide the fate of legacy compile.** Option A kept it through side-by-side. After step 13 nothing should need string `stages` from ingest. Either adopt Option C native compile, or keep rendering to strings and retain legacy compile longer. If deleting compile: move generic validate code (`appliers/asca.py` validate path, inventory CSV/summary writers) to a neutral module first.
 15. **Docs and glossary.** Fold the structured docs into the primary docs, update the glossary entry **Stages** and ADR-0011, remove the "replacement implementation" labels, and update `docs/SYSTEM.md`. Run `uv run check`; close item 0058's follow-ups.
 
 ---
+
+## Owner decisions (recorded)
+
+- **Compile for side-by-side (2026-12-13):** Option **A** — `structured.render.legacy_strings` plus existing `compile_rules` / `DiachronicSeries`; defer Option C native compile. See Q5.
 
 ## Open questions for the owner
 
 1. **"Parity A".** 0057 does not define it. Does it mean byte-identical compiled YAML, per-rule line equality, or the `ok` metrics (M1–M3)? This spike assumes it means the first, and recommends gating on M1 + M2.
 2. **Which `ok` metric gates cutover?** M1, M2, M3, or a combination (recommended: M2 plus M1 ≥ legacy − 1 point). See Q5.
-3. **Is legacy compile deleted at cutover?** 0057 says delete the legacy *parser*. The compile package has no input after that. Recommended: delete it in the same release (step 14).
+3. **Is legacy compile deleted at cutover?** 0057 says delete the legacy *parser*. Phase 1 uses **Option A** (renderer + legacy compile). At cutover, either keep that pair or replace compile with Option C. Recommended default if Option A stuck: legacy compile remains until a deliberate Option C or render-only maintenance plan exists (step 14).
 4. **Feature-name timing.** Apply `feature_mappings.yml` at compile (neutral YAML, recommended) or at parse (as legacy; faster parity, but keeps ASCA names in the index)?
 5. **Compact vs uniform YAML.** Bare strings for plain literals, or always-tagged objects (see Q2)?
 6. **Slot vocabulary.** Is `slots` acceptable, given 0057's "stage column" wording? It needs a glossary entry either way.

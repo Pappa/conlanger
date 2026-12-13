@@ -35,7 +35,7 @@ A parallel track adds **structured rules** (**`StructuredRule`** JSON/YAML, no s
 ## Not yet specified
 
 - **Structured stack — owner sign-off** before ADR 0019 and implementation (spike [0058](../spikes/0058-structured-rules-migration.md) **Open questions**): parity gate metrics (M1/M2 vs byte-identical), legacy compile fate at cutover, feature mappings at parse vs compile, compact vs tagged YAML literals, slot vocabulary, and `*` / `&` / `<…>` modelling.
-- Spike **proposes** (confirm or revise): package `conlanger.structured`; scripts `create_structured_index`, `compile_structured_rules`, `compare_structured_parity`; SoT `data/diachronica/index_diachronica_structured.yml`; diagnostics under `diagnostics/structured/`; docs `structured-rules-*.md` plus ADR 0019 (see spike Q3).
+- Spike **proposes** (confirm or revise): package `conlanger.structured`; scripts `create_structured_index`, `compile_structured_rules`, `compare_structured_parity`; SoT `data/diachronica/index_diachronica_structured.yml`; diagnostics under `diagnostics/structured/`; docs `structured-rules-*.md` plus ADR 0019 (see spike Q3). **Compile (recorded):** phase 1 = render structured rules to legacy strings, then existing `compile_rules` (spike Q5 Option A).
 
 - _(empty)_
 
