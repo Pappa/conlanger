@@ -5,9 +5,12 @@ Status: in-progress
 
 A **cleaned rule index** (applier-neutral YAML source of truth) derived from **Index Diachronica HTML**, where **index rules** **compile** to valid ASCA — with **historical fidelity** and a scalable correction workflow.
 
+A parallel track adds **structured rules** (**`StructuredRule`** JSON/YAML, no string **`stages`**) via an isolated greenfield parser; legacy string index remains until **≥ 95%** validate parity, then legacy parse is removed ([0057](0057-decision-structured-rules-side-by-side.md)).
+
 ## Notes
 
 - **Agent entry:** [GLOSSARY.md](../../GLOSSARY.md), [docs/SYSTEM.md](../../docs/SYSTEM.md), ADRs under `docs/adr/` (especially parse → compile → validate).
+- **Structured rules (side-by-side):** decision [0057](0057-decision-structured-rules-side-by-side.md); sizing spike [0058](0058-spike-structured-rules-migration.md). New docs only in dedicated files under `docs/`, labeled as replacement implementation.
 
 ## Decisions so far
 
@@ -27,8 +30,11 @@ A **cleaned rule index** (applier-neutral YAML source of truth) derived from **I
 - [Inventory ok semantics](0028-decision-inventory-ok-semantics.md): `FAILED` / `OK` / `SKIPPED`; validate all targets.
 - [Agent documentation](0029-decision-agent-documentation.md): GLOSSARY + SYSTEM + backlog closure checklist; plan indexes decisions.
 - [Pipeline vs validate compile mode](0053-decision-compile-sample-mode-and-yaml-fields.md): `sample_alternatives`; no default YAML; explicit `--compiler-config`; v4 fields.
+- [Structured rules side-by-side](0057-decision-structured-rules-side-by-side.md): greenfield **`StructuredRule`** model, `index_diachronica_structured.yml`, parity gate then delete legacy parser.
 
 ## Not yet specified
+
+- Package names, operator commands, and doc filenames for the structured-rules stack (spike [0058](0058-spike-structured-rules-migration.md)).
 
 - _(empty)_
 
@@ -59,6 +65,7 @@ A **cleaned rule index** (applier-neutral YAML source of truth) derived from **I
 | [0013-decision-section-mappings-feature-matrices.md](0013-decision-section-mappings-feature-matrices.md) | **section_mappings** feature matrices and YAML compile. | ready |
 | [0014-decision-composed-chain-path-inventory-policy.md](0014-decision-composed-chain-path-inventory-policy.md) | Composed chain path inventory policy. | ready |
 | [0053-decision-compile-sample-mode-and-yaml-fields.md](0053-decision-compile-sample-mode-and-yaml-fields.md) | Pipeline vs validate compile mode and v4 compiled-rule shape. | resolved |
+| [0057-decision-structured-rules-side-by-side.md](0057-decision-structured-rules-side-by-side.md) | Greenfield structured **StructuredRule** YAML; side-by-side parity then cutover. | resolved |
 
 ## Tasks
 
@@ -94,3 +101,4 @@ A **cleaned rule index** (applier-neutral YAML source of truth) derived from **I
 | [0042-spike-breve-vowel-notation.md](0042-spike-breve-vowel-notation.md) | Index breve vowel notation (`̆`) → ASCA representation. | resolved |
 | [0043-spike-field-isolation-compile-validation.md](0043-spike-field-isolation-compile-validation.md) | Field-isolation compile validation (go-with-limits). | resolved |
 | [0044-spike-asca-native-per-field-validation.md](0044-spike-asca-native-per-field-validation.md) | Native ASCA per-field validation fork effort sizing. | resolved |
+| [0058-spike-structured-rules-migration.md](0058-spike-structured-rules-migration.md) | Construct inventory, schema, isolation map, migration checklist for structured rules. | ready |
