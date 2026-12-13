@@ -10,7 +10,7 @@ A parallel track adds **structured rules** (**`StructuredRule`** JSON/YAML, no s
 ## Notes
 
 - **Agent entry:** [GLOSSARY.md](../../GLOSSARY.md), [docs/SYSTEM.md](../../docs/SYSTEM.md), ADRs under `docs/adr/` (especially parse → compile → validate).
-- **Structured rules (side-by-side):** decision [0057](0057-decision-structured-rules-side-by-side.md); sizing spike [0058](0058-spike-structured-rules-migration.md). New docs only in dedicated files under `docs/`, labeled as replacement implementation.
+- **Structured rules (side-by-side):** decision [0057](0057-decision-structured-rules-side-by-side.md); sizing spike [0058](0058-spike-structured-rules-migration.md) (**resolved** — [findings](../spikes/0058-structured-rules-migration.md), verdict go with staged plan). New docs only in dedicated files under `docs/`, labeled as replacement implementation until cutover.
 
 ## Decisions so far
 
@@ -34,7 +34,8 @@ A parallel track adds **structured rules** (**`StructuredRule`** JSON/YAML, no s
 
 ## Not yet specified
 
-- Package names, operator commands, and doc filenames for the structured-rules stack (spike [0058](0058-spike-structured-rules-migration.md)).
+- **Structured stack — owner sign-off** before ADR 0019 and implementation (spike [0058](../spikes/0058-structured-rules-migration.md) **Open questions**): parity gate metrics (M1/M2 vs byte-identical), legacy compile fate at cutover, feature mappings at parse vs compile, compact vs tagged YAML literals, slot vocabulary, and `*` / `&` / `<…>` modelling.
+- Spike **proposes** (confirm or revise): package `conlanger.structured`; scripts `create_structured_index`, `compile_structured_rules`, `compare_structured_parity`; SoT `data/diachronica/index_diachronica_structured.yml`; diagnostics under `diagnostics/structured/`; docs `structured-rules-*.md` plus ADR 0019 (see spike Q3).
 
 - _(empty)_
 
@@ -101,4 +102,4 @@ A parallel track adds **structured rules** (**`StructuredRule`** JSON/YAML, no s
 | [0042-spike-breve-vowel-notation.md](0042-spike-breve-vowel-notation.md) | Index breve vowel notation (`̆`) → ASCA representation. | resolved |
 | [0043-spike-field-isolation-compile-validation.md](0043-spike-field-isolation-compile-validation.md) | Field-isolation compile validation (go-with-limits). | resolved |
 | [0044-spike-asca-native-per-field-validation.md](0044-spike-asca-native-per-field-validation.md) | Native ASCA per-field validation fork effort sizing. | resolved |
-| [0058-spike-structured-rules-migration.md](0058-spike-structured-rules-migration.md) | Construct inventory, schema, isolation map, migration checklist for structured rules. | ready |
+| [0058-spike-structured-rules-migration.md](0058-spike-structured-rules-migration.md) | Construct inventory, schema, isolation map, migration checklist for structured rules. | resolved |

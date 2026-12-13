@@ -35,4 +35,4 @@ How should sound-change rules be represented, built, and migrated from today’s
 ## Comments
 
 - Shared understanding from epic-duck grilling, 2026-12-13.
-- Blocks implementation sizing via spike **[0058](0058-spike-structured-rules-migration.md)**.
+- Sizing spike **[0058](0058-spike-structured-rules-migration.md)** resolved 2026-12-13 ([findings](../spikes/0058-structured-rules-migration.md)); open owner questions listed there before ADR 0019.

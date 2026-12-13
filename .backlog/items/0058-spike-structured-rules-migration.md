@@ -1,5 +1,5 @@
 Type: spike
-Status: ready
+Status: resolved
 Plan: [0003-plan-cleaned-rule-index.md](0003-plan-cleaned-rule-index.md)
 Overview: Size greenfield structured rules: construct inventory, schema, isolation map, parity plan.
 Result: [0058-structured-rules-migration.md](../spikes/0058-structured-rules-migration.md)
@@ -19,3 +19,4 @@ Blocked by:
 
 - Findings file uses **TLDR** at top; link from this item when **`Status: resolved`**.
 - Do not implement production code in the spike; prototypes in spike branch or notes only.
+- Resolved 2026-12-13: findings in [0058-structured-rules-migration.md](../spikes/0058-structured-rules-migration.md) (go, staged plan; open questions listed there).
