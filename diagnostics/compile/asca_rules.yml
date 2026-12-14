@@ -16574,14 +16574,14 @@ sections:
     source: index_diachronica.html:5057
     input: V
     output: V:[+long]
-    env: <(..)_(..)>:[+stress][+lo]
-    rule: V > V:[+long] / <(..)_(..)>:[+stress][+lo]
+    env: <(..)_(..)>:[+stress, +lo]
+    rule: V > V:[+long] / <(..)_(..)>:[+stress, +lo]
   - rule_id: Hittite-e-o
     source: index_diachronica.html:5058
     input: e o
     output: e:[+long] o:[+long]
-    env: <(..)_(..)>:[+stress][+stress]
-    rule: e o > e:[+long] o:[+long] / <(..)_(..)>:[+stress][+stress]
+    env: <(..)_(..)>:[+stress, +stress]
+    rule: e o > e:[+long] o:[+long] / <(..)_(..)>:[+stress, +stress]
   - rule_id: Hittite-oː-æː
     source: index_diachronica.html:5059
     input: '{o,o:[+long]} æ:[+long]'
@@ -16715,8 +16715,8 @@ sections:
     source: index_diachronica.html:5085
     input: V
     output: V:[+long]
-    env: <(..)_(..)>:[+stress][+lo]
-    rule: V > V:[+long] / <(..)_(..)>:[+stress][+lo]
+    env: <(..)_(..)>:[+stress, +lo]
+    rule: V > V:[+long] / <(..)_(..)>:[+stress, +lo]
   - rule_id: Luwian-V_2
     source: index_diachronica.html:5086
     input: V
@@ -17105,8 +17105,8 @@ sections:
     source: index_diachronica.html:5165
     input: a e
     output: a:[+long] e:[+long]
-    env: <(..)_(..)>:[+stress][+hi]
-    rule: a e > a:[+long] e:[+long] / <(..)_(..)>:[+stress][+hi]
+    env: <(..)_(..)>:[+stress, +hi]
+    rule: a e > a:[+long] e:[+long] / <(..)_(..)>:[+stress, +hi]
   - rule_id: Palaic-æː
     source: index_diachronica.html:5166
     input: æ:[+long]

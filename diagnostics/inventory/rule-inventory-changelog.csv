@@ -69,3 +69,6 @@ section_index,rule_id,alt_idx,step_idx,source,ok,timestamp
 17.12.1.1.2,Catalan-uː,,,index_diachronica.html:7356,OK,2026-11-22T17:22:15Z
 10.4.1,"Marshallese-ç,s-x",,,index_diachronica.html:3770,OK,2026-11-25T17:46:13Z
 12.2,"Proto-Circassian-qʲʷː-qʲʷ-ɢʲʷ,ʁʲʷ-χʲʷ",,,index_diachronica.html:4265,OK,2026-11-25T18:39:06Z
+17.2.1,Hittite-V,,,index_diachronica.html:5057,FAILED,2026-12-14T18:17:41Z
+17.2.2,Luwian-V,,,index_diachronica.html:5085,FAILED,2026-12-14T18:17:41Z
+17.2.5,Palaic-a-e,,,index_diachronica.html:5165,FAILED,2026-12-14T18:17:41Z

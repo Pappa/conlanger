@@ -6,8 +6,8 @@
 - Rows: **9484** (one per compile-expanded validation target; optional outputs use `alt_idx`, multi-stage chains use `step_idx`)
 
 ## Rules
-- OK: **9231** (97.3%)
-- Fail: **192** (2.0%)
+- OK: **9228** (97.3%)
+- Fail: **195** (2.1%)
 - Skipped: **61** (0.6%)
 
 
@@ -31,7 +31,7 @@ Fail: **1/143**
 
 | count | failure_class |
 |------:|---------------|
-| 36 | `syntax_other` |
+| 39 | `syntax_other` |
 | 29 | `expected_underscore` |
 | 26 | `expected_ipa` |
 | 20 | `unknown_character` |
@@ -68,7 +68,7 @@ Fail: **1/143**
 
 | count | description |
 |------:|-------------|
-| 24 | `A syllable can only have parameters stress and tone` |
+| 27 | `A syllable can only have parameters stress and tone` |
 | 1 | `Only a segment, matrix, group, or reference can be negated` |
 | 1 | `Feature 'b' has no modifier` |
 | 1 | `Feature 's' has no modifier` |
