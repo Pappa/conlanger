@@ -34433,7 +34433,9 @@ sections:
     stages:
     - '{u,o}'
     - u
-    env: _%V:[+stress] in East Catalan
+    env:
+      context: _%V:[+stress]
+      dialect: East Catalan
   - rule_id: Catalan-u,oː_2
     source: index_diachronica.html:7361
     raw: '{u,o(ː)} → o / _%”V else'

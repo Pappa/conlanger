@@ -11,8 +11,6 @@ section_index,rule_id,error_token,rule
 17.12.1.1.10,Spanish-/ʝ/-ʝ~dʒ,ʝ,"ʝ {[ʝ,dʒ]} > dʒ] | ^ @ Rule 1, Line 1"
 20.2.1,ÇHoan-ⁿQʰ-Q͡ɢ,͡,"N Q:[+spread,+voice] Q͡ɢ > {C:[-front:[+spread],+back:[+spread],-hi:[+spread],-lo]:[+spread],[+click]:[+spread]} {C:[-front,+back,-hi,-lo],[+click]} | ^ @ Rule 1, Line 1"
 20.2.3,"Southeastern-!Xun-ⁿQʰ-ǀʰ͜q,ǀʰ͜ɢ-Q͡q",͡,"N Q:[+spread,+voice] {ǀ:[+spread,+voice]͡q,ǀ:[+spread,+voice]͡ɢ} Q͡q > ⁿ{C:[-front,+back,-hi,-lo],[+click]}(ʰ) ⁿǀ:[+spread,+voice] {C:[-front,+back,-hi,-lo],[+click]}[+voice] | ^ @ Rule 1, Line 1"
-35.1.2,Chilliwack-Halkomelem-V3ʔ,ː,"V:[tone:55]ʔ > {V:[tone:55],Vː:[tone:55]} / _# | ^ @ Rule 1, Line 1"
-35.1.9,Saanich-Northern-Straits-V3h,ː,"V:[tone:55]h > {V:[tone:55],Vː:[tone:55]} / _C | ^ @ Rule 1, Line 1"
 36.1.1,Old-Mandarin-Cʲ,̣,"C:[+cor,+dist] > C {a,F̣}_ | ^ @ Rule 1, Line 1"
 36.1.1.1,Modern-Pekingese-kʰ-h,͡,"{k,kʰ} h > {ɕ͡,ɕ͡ʰ} ɕ / _j | ^ @ Rule 1, Line 1"
 37.1.2.1,Cayuga-V1”V2-”V1ːV2,ː,"V=1 V:[+stress]=2 1:[+stress] ː2 > 1:[+stress] 2 1:[+stress] [-long]2 | ^ @ Rule 1, Line 1"

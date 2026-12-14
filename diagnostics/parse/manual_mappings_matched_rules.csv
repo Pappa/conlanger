@@ -85,7 +85,7 @@ section_index,section_name,rule_id,source,from_text,to_text
 7.7,Proto-Algonquian to Southern East Cree,Southern-East-Cree-ʃ,index_diachronica.html:1824, (/|!) in ([\w ]+) dialects, \1 dialectal ; in \2 dialects
 7.8,Proto-Algonquian to Plains Cree,Plains-Cree-e,index_diachronica.html:1834,(dialects|regions|varieties)( (or|and) (dialects|regions|varieties))*,dialects
 7.8,Proto-Algonquian to Plains Cree,Plains-Cree-e,index_diachronica.html:1834,in(?: the)?( some| most| all| many)?( [a-zA-Z]+)?( and [a-zA-Z]+)* dialects,in\1\2\3 dialects
-7.9,Proto-Algonquian to Swampy Cree,Swampy-Cree-ʃ,index_diachronica.html:1868, in ((West|East) Swampy Cree), in \1 dialects
+7.9,Proto-Algonquian to Swampy Cree,Swampy-Cree-ʃ,index_diachronica.html:1868, in ((East|Eastern|West) (Catalan|Ionic|Swampy Cree)), in \1 dialects
 7.9,Proto-Algonquian to Swampy Cree,Swampy-Cree-ʃ,index_diachronica.html:1868,(dialects|regions|varieties)( (or|and) (dialects|regions|varieties))*,dialects
 7.9,Proto-Algonquian to Swampy Cree,Swampy-Cree-ʃ,index_diachronica.html:1868, (/|!) in ([\w ]+) dialects, \1 dialectal ; in \2 dialects
 7.9,Proto-Algonquian to Swampy Cree,Swampy-Cree-ʃ,index_diachronica.html:1868, (remains , ; (remains 
@@ -529,6 +529,8 @@ section_index,section_name,rule_id,source,from_text,to_text
 17.12.1.1.2,Latin to Catalan,"Catalan-i,eː-e",index_diachronica.html:7353, / stressed, / [+stress]
 17.12.1.1.2,Latin to Catalan,Catalan-uː,index_diachronica.html:7356, / stressed, / [+stress]
 17.12.1.1.2,Latin to Catalan,"Catalan-u,oː-o",index_diachronica.html:7359, / stressed, / [+stress]
+17.12.1.1.2,Latin to Catalan,"Catalan-u,oː",index_diachronica.html:7360, in ((East|Eastern|West) (Catalan|Ionic|Swampy Cree)), in \1 dialects
+17.12.1.1.2,Latin to Catalan,"Catalan-u,oː",index_diachronica.html:7360,(dialects|regions|varieties)( (or|and) (dialects|regions|varieties))*,dialects
 17.12.1.1.2,Latin to Catalan,"Catalan-u,oː",index_diachronica.html:7360,\([ː:]\),
 17.12.1.1.2,Latin to Catalan,"Catalan-u,oː_2",index_diachronica.html:7361,\([ː:]\),
 17.12.1.1.2,Latin to Catalan,Catalan-ae-au,index_diachronica.html:7365, / stressed, / [+stress]

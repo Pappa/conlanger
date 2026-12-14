@@ -31,7 +31,6 @@ section_index,rule_id,error_token,rule
 17.12.1.1.10,"Spanish-/b/-b,",,"b [b], β {[b,β]} > b {[b,β]} | ^ @ Rule 1, Line 1"
 17.12.1.1.10,"Spanish-s̪,s",,"{s̪,s} > s [s̪] | ^ @ Rule 1, Line 1"
 17.12.1.1.10,"Spanish-s̪,s_4",],"{s̪,s} > θ [θ] | ^ @ Rule 1, Line 1"
-17.13,"Proto-Tocharian-p-ts,kʷ-m-n-l-r-y",:,"p {ts,k,kʷ} m n l r y > pj sʲ ʂ mj ɲ lj rj wj / _{V:[+front],V::[+front],y} | ^ @ Rule 1, Line 1"
 30.2,"Proto-Potou-Akanic-V+nasʋ̃,l̃",l,"V:[+nas](ʋ̃,l̃) > V:[-nas](m,n) / #{L,G}[+voice]_ | ^ @ Rule 1, Line 1"
 32.1.1,Papabuco-Chatino-ẽ_3,,"ẽ > i / <(..)_(..)>:[+long -stress] | ^^^^^^ @ Rule 1, Line 1"
 32.1.1,Papabuco-Chatino-ẽ_4,,"ẽ > e // <(..)_(..)>:[+long -stress] | ^^^^^^ @ Rule 1, Line 1"

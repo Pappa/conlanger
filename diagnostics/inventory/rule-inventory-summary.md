@@ -6,8 +6,8 @@
 - Rows: **9484** (one per compile-expanded validation target; optional outputs use `alt_idx`, multi-stage chains use `step_idx`)
 
 ## Rules
-- OK: **9228** (97.3%)
-- Fail: **195** (2.1%)
+- OK: **9235** (97.4%)
+- Fail: **188** (2.0%)
 - Skipped: **61** (0.6%)
 
 
@@ -22,8 +22,8 @@ Fail: **1/143**
 
 ## Sections
 
-- All OK: **531 / 656** (80.9%)
-- Some OK: **124 / 656** (18.9%)
+- All OK: **534 / 656** (81.4%)
+- Some OK: **121 / 656** (18.4%)
 - None OK: **1 / 656** (0.2%)
 - Sections skipped: **0 / 656** (0.0%)
 
@@ -31,12 +31,12 @@ Fail: **1/143**
 
 | count | failure_class |
 |------:|---------------|
-| 39 | `syntax_other` |
-| 29 | `expected_underscore` |
-| 26 | `expected_ipa` |
-| 20 | `unknown_character` |
+| 38 | `syntax_other` |
+| 28 | `expected_underscore` |
+| 25 | `expected_ipa` |
+| 18 | `unknown_character` |
 | 13 | `missing_slash_output_env` |
-| 13 | `nested_brackets` |
+| 11 | `nested_brackets` |
 | 10 | `expected_number` |
 | 9 | `unknown_feature` |
 | 8 | `empty_io_panic` |
@@ -59,7 +59,7 @@ Fail: **1/143**
 
 | count | error_token |
 |------:|-------------|
-| 4 | `:` |
+| 3 | `:` |
 | 2 | `,` |
 | 1 | `End Of Line` |
 | 1 | `]` |
@@ -88,7 +88,7 @@ Fail: **1/143**
 
 | count | error_token |
 |------:|-------------|
-| 6 | `ː` |
+| 4 | `ː` |
 | 3 | `₂` |
 | 3 | `͡` |
 | 2 | `ʝ` |
@@ -131,7 +131,7 @@ Fail: **1/143**
 | count | error_token |
 |------:|-------------|
 | 9 | `,` |
-| 5 | `}:` |
+| 4 | `}:` |
 | 2 | `:` |
 | 1 | `ʲ` |
 ### expected_underscore (description)
@@ -149,7 +149,7 @@ Fail: **1/143**
 
 | count | description |
 |------:|-------------|
-| 13 | `Cannot have nested brackets of the same type` |
+| 11 | `Cannot have nested brackets of the same type` |
 
 ### unknown_feature (error_token)
 
@@ -208,9 +208,9 @@ Fail: **1/143**
 |------:|-------------|
 | 7 | `(` |
 | 3 | `*` |
-| 3 | `{` |
-| 3 | `…` |
 | 3 | `ʷ` |
+| 3 | `…` |
+| 2 | `{` |
 | 2 | `_` |
 | 2 | `ʲ` |
 | 1 | `,` |

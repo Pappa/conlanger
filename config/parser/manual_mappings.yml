@@ -44,12 +44,11 @@
 #region dialect text cleanup
 - targets:
     - " in (Mentasta Ahtna)"
-    - " in ((West|East) Swampy Cree)"
+    - " in ((East|Eastern|West) (Catalan|Ionic|Swampy Cree))"
     - " in (Nelemwa)"
     - " (Pije and Fwai)"
     - " in (Ware Sekani)"
     - " in (Queensland( and New South Wales)?)"
-    # - " \\(in (Languedoc)\\)"|varieties
   to: " in \\1 dialects"
   use_regex: True
 
