@@ -31,6 +31,7 @@ def asca_version(asca_bin: str) -> str:
         )
         if proc.stdout.strip():
             return proc.stdout.strip()
+
     except (OSError, subprocess.TimeoutExpired):
         pass
     return "0.10.x"
