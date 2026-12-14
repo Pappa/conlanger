@@ -25,54 +25,40 @@ from conlanger.compile.tools.field_tokens import (
 from conlanger.utils.bracket_scanner import is_brace_wrapped
 
 _LENGTH = "\u02d0"
-_OPTIONAL_LENGTH = rf"(?:{re.escape(_LENGTH)}|\+long)"
 _CLASS_OR_TEMPLATE = r"[A-Z]\d*"
 _MATRIX = r"[A-Z]:\[[^\]]+\]"
-_INDEX_BRACKET_MATRIX = rf"(?:{IPA_SEGMENT})\[[^\]]+\]"
 _SET = r"\{[^{}]*\}"
 
-_SEGMENT_OPT_LEN_COMMA_RE = re.compile(
-    rf"^({IPA_SEGMENT})\(({_OPTIONAL_LENGTH}),([^)]+)\)(.*)$"
-)
-_SEGMENT_OPT_LEN_RE = re.compile(rf"^({IPA_SEGMENT})\(({_OPTIONAL_LENGTH})\)(.*)$")
+_SEGMENT_OPT_LEN_COMMA_RE = re.compile(rf"^({IPA_SEGMENT})\(({_LENGTH}),([^)]+)\)(.*)$")
+_SEGMENT_OPT_LEN_RE = re.compile(rf"^({IPA_SEGMENT})\(({_LENGTH})\)(.*)$")
 _CLASS_OPT_LEN_COMMA_RE = re.compile(
-    rf"^({_CLASS_OR_TEMPLATE})\(({_OPTIONAL_LENGTH}),([^)]+)\)(.*)$"
+    rf"^({_CLASS_OR_TEMPLATE})\(({_LENGTH}),([^)]+)\)(.*)$"
 )
-_CLASS_OPT_LEN_RE = re.compile(rf"^({_CLASS_OR_TEMPLATE})\(({_OPTIONAL_LENGTH})\)(.*)$")
-_MATRIX_OPT_LEN_RE = re.compile(rf"^({_MATRIX})\(({_OPTIONAL_LENGTH})\)(.*)$")
-_SET_SUFFIX_OPT_LEN_RE = re.compile(rf"^({_SET})\(({_OPTIONAL_LENGTH})\)$")
+_CLASS_OPT_LEN_RE = re.compile(rf"^({_CLASS_OR_TEMPLATE})\(({_LENGTH})\)(.*)$")
+_MATRIX_OPT_LEN_RE = re.compile(rf"^({_MATRIX})\(({_LENGTH})\)(.*)$")
+_SET_SUFFIX_OPT_LEN_RE = re.compile(rf"^({_SET})\(({_LENGTH})\)$")
 
 _SEGMENT_OPT_LEN_COMMA_INLINE_RE = re.compile(
-    rf"({IPA_SEGMENT})\(({_OPTIONAL_LENGTH}),([^)]+)\)"
+    rf"({IPA_SEGMENT})\(({_LENGTH}),([^)]+)\)"
 )
 _CLASS_OPT_LEN_COMMA_INLINE_RE = re.compile(
-    rf"({_CLASS_OR_TEMPLATE})\(({_OPTIONAL_LENGTH}),([^)]+)\)"
+    rf"({_CLASS_OR_TEMPLATE})\(({_LENGTH}),([^)]+)\)"
 )
-_SET_SUFFIX_OPT_LEN_INLINE_RE = re.compile(rf"({_SET})\(({_OPTIONAL_LENGTH})\)")
-_MATRIX_OPT_LEN_INLINE_RE = re.compile(rf"({_MATRIX})\(({_OPTIONAL_LENGTH})\)")
+_SET_SUFFIX_OPT_LEN_INLINE_RE = re.compile(rf"({_SET})\(({_LENGTH})\)")
+_MATRIX_OPT_LEN_INLINE_RE = re.compile(rf"({_MATRIX})\(({_LENGTH})\)")
 _CLASS_OPT_LEN_INLINE_RE = re.compile(
-    rf"(?<!\()({_CLASS_OR_TEMPLATE})\(({_OPTIONAL_LENGTH})\)([^\s{{)]*)"
+    rf"(?<!\()({_CLASS_OR_TEMPLATE})\(({_LENGTH})\)([^\s{{)]*)"
 )
 _SEGMENT_OPT_LEN_INLINE_RE = re.compile(
-    rf"(?<!\()({IPA_SEGMENT})\(({_OPTIONAL_LENGTH})\)([^\s{{)]*)"
+    rf"(?<!\()({IPA_SEGMENT})\(({_LENGTH})\)([^\s{{)]*)"
 )
 
 
 def _add_long_feature(segment: str) -> str:
-    if ":[+long]" in segment or "[+long]" in segment:
-        matrix_match = re.fullmatch(rf"({IPA_SEGMENT})\[([^\]]+)\](.*)", segment)
-        if matrix_match is not None:
-            host, inner, tail = matrix_match.groups()
-            return f"{host}:[{inner}]{tail}"
-        return segment
     matrix_match = re.fullmatch(r"([A-Z]:\[[^\]]+\])(.*)", segment)
     if matrix_match:
         features, tail = matrix_match.groups()
         return f"{features[:-1]}, +long]{tail}"
-    bracket_match = re.fullmatch(rf"({IPA_SEGMENT})\[([^\]]+)\](.*)", segment)
-    if bracket_match is not None:
-        host, inner, tail = bracket_match.groups()
-        return f"{host}:[{inner}]{tail}"
     return f"{segment}:[+long]"
 
 
@@ -237,7 +223,7 @@ def _expand_sets_in_text(text: str) -> str:
 
 def expand_optional_length_in_text(text: str) -> str:
     """Expand parenthesized optional-length notation in a compile-field string."""
-    if not text or (f"({_LENGTH}" not in text and "(+long)" not in text):
+    if not text or f"({_LENGTH}" not in text:
         return text
     text = _expand_sets_in_text(text)
     parts = split_outside_groupers(text)

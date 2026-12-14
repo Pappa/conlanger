@@ -15,7 +15,6 @@ from conlanger.ingest.models.mappings import (
     normalize_feature_matrices_in_field,
     normalize_ipa_in_field,
 )
-from conlanger.ingest.utils.length_marks import normalize_index_length_marks
 from conlanger.ingest.utils.series import expand_collectives_in_field
 
 
@@ -41,15 +40,6 @@ def apply_feature_mappings(
     for ctx in rule.contexts:
         if ctx.context:
             ctx.context = normalize_feature_matrices_in_field(ctx.context, mappings)
-    return rule
-
-
-def apply_index_length_marks(rule: IndexRule) -> IndexRule:
-    """Rewrite suffix ``ː`` and optional ``(ː)`` to ``+long`` on index fields."""
-    rule.stages = [normalize_index_length_marks(stage) for stage in rule.stages]
-    for ctx in rule.contexts:
-        if ctx.context:
-            ctx.context = normalize_index_length_marks(ctx.context)
     return rule
 
 

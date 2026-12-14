@@ -20,7 +20,6 @@ from conlanger.compile.tools.field_tokens import (
     ("text", "expected"),
     [
         ("e(ː)", "{e,e:[+long]}"),
-        ("e(+long)", "{e,e:[+long]}"),
         ("V3(ː)", "{V3,V3:[+long]}"),
         ("V3(ː)ʔ", "{V3ʔ,V3:[+long]ʔ}"),
         ("V:[+front](ː)", "{V:[+front],V:[+front, +long]}"),

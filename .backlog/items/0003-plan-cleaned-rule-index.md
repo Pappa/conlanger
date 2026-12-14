@@ -85,7 +85,7 @@ A parallel track adds **structured rules** (**`StructuredRule`** JSON/YAML, no s
 | [0054-task-compile-rules-sample-mode-v4-schema.md](0054-task-compile-rules-sample-mode-v4-schema.md) | Pipeline vs validate compile output; v4 structured `asca_rules.yml`. | resolved |
 | [0056-task-env-stress-phrase-input-matrix.md](0056-task-env-stress-phrase-input-matrix.md) | Pass D3: env stress prose → comment + input `[±stress]`. | resolved |
 | [0060-task-split-feature-mappings-parse-compile.md](0060-task-split-feature-mappings-parse-compile.md) | Split feature mappings: parse vs compile paths; blocks structured parser work. | resolved |
-| [0061-task-length-mark-plus-long-feature.md](0061-task-length-mark-plus-long-feature.md) | Length `ː` → `+long` on legacy path before structured parser (after **0060**). | resolved |
+| [0061-task-length-mark-plus-long-feature.md](0061-task-length-mark-plus-long-feature.md) | Length `ː` → `+long` on legacy path before structured parser (after **0060**). | ready |
 
 ## Spikes
 

@@ -8,7 +8,7 @@ _POSTFIX_MATRIX_RE = re.compile(r"^(?P<host>.+?)(?P<mtx>\[[^\]]+\])$")
 _COLON_MATRIX_RE = re.compile(r"^(?P<host>.+?):\[(?P<inner>[^\]]+)\](?P<rest>.*)$")
 _LENGTH_MARK = "\u02d0"
 _TRAILING_LENGTH_SEGMENT_RE = re.compile(
-    rf"^(?P<body>[a-zA-Z\u00C0-\u024F\u0250-\u02AF\u0370-\u03FF]+)(?:{re.escape(_LENGTH_MARK)}|\[+long\])$"
+    rf"^(?P<body>[a-zA-Z\u00C0-\u024F\u0250-\u02AF\u0370-\u03FF]+){re.escape(_LENGTH_MARK)}$"
 )
 
 

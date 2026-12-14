@@ -243,8 +243,8 @@ Example (`Proto-Omotic-aː`, `a(ː) → e(ː) / _{ʕ,q}$`):
 - rule_id: Proto-Omotic-aː
   raw: "a(ː) → e(ː) / _{ʕ,q}$"
   stages:
-    - slots: [[{kind: literal, value: a, modifiers: [{feature: long, polarity: +, optional: true}]}]]
-    - slots: [[{kind: literal, value: e, modifiers: [{feature: long, polarity: +, optional: true}]}]]
+    - slots: [[{kind: literal, text: a, suffixes: [{text: ː, optional: true}]}]]
+    - slots: [[{kind: literal, text: e, suffixes: [{text: ː, optional: true}]}]]
   env:
     patterns:
       - - {kind: focus}
