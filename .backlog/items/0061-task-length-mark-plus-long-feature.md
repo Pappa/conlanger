@@ -34,3 +34,4 @@ Migrate the legacy index path (parse, YAML SoT, legacy-string renderer inputs) s
 ## Comments
 
 - Opened 2026-12-14 from decision **0059** (Q2b): before structured parser rewrite.
+- **Reopened 2026-12-14** after reverting failed implementation **`e8e506d1`** (revert **`6c5ff79f`**). Owner feedback: mapping optional length `(ː)` → `(+long)` in applier-neutral YAML is not acceptable neutral rule syntax (the attempt also treated this like a feature modifier rather than length). Revisit strategy before structured parse — options under consideration: expand optional length to explicit alternation sets `{segment, segment[+long]}` at parse (may conflict with nested-set policy), or omit optional length markers from cleaned YAML if they do not affect rule application (needs verification). The reverted commit regressed validate inventory sharply (hundreds of new errors vs pre-migration baseline); acceptance criterion on inventory OK rate was not met.
