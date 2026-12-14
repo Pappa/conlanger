@@ -62,3 +62,4 @@ Do **not** require legacy compile deletion (row 3) or byte-identical `asca_rules
 - Opened 2026-12-14 from [0058](../spikes/0058-structured-rules-migration.md) **Open questions** and plan **0003** **Not yet specified**.
 - ADR filename in criteria is provisional (`0019-structured-rules-typed-stages.md`); use the next free `docs/adr/` number if 0019 is taken when writing the ADR. _(Resolved as `0019-structured-rules-typed-stages.md`.)_
 - Owner resolution completed 2026-12-14 (Q5 compact YAML, Q2 inventory + per-rule compile gates, tasks **0060** / **0061**).
+- **0061** length migration marked **`wontfix`** 2026-12-14; structured parser gate is **0060** only (ADR-0019 updated).

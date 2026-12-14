@@ -22,7 +22,7 @@ Custom dump/load code is required; size targets remain near legacy YAML order of
 ## Feature mappings and prerequisites
 
 - Split **`config/parser/feature_mappings.yml`** (parse-time Index normalization) and **`config/compile/asca/feature_mappings.yml`** (ASCA targets) — task **0060**; **no structured package work until resolved**.
-- Migrate length **`ː`** → **`+long`** (and optional length) on the legacy path before structured parse — task **0061**; **blocked by 0060**; **hard dependency** for structured parser work.
+- Length **`ː`** → **`+long`** on the legacy path — task **0061** **`wontfix`** (2026-12-14): keep IPA **`ː`** / **`(ː)`** in legacy opaque **stages**; structured typed YAML may model length via **`modifiers`** / **`features`** without a legacy-string migration gate.
 
 Structured parse stores **Index** feature names; compile applies compile-time mappings.
 

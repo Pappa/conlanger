@@ -31,11 +31,11 @@ A parallel track adds **structured rules** (**`StructuredRule`** JSON/YAML, no s
 - [Agent documentation](0029-decision-agent-documentation.md): GLOSSARY + SYSTEM + backlog closure checklist; plan indexes decisions.
 - [Pipeline vs validate compile mode](0053-decision-compile-sample-mode-and-yaml-fields.md): `sample_alternatives`; no default YAML; explicit `--compiler-config`; v4 fields.
 - [Structured rules side-by-side](0057-decision-structured-rules-side-by-side.md): greenfield **`StructuredRule`** model, `index_diachronica_structured.yml`, parity gate then delete legacy parser.
-- [Structured rules phase-1 gates](0059-decision-structured-rules-phase1-gates.md): compact typed YAML, parity gates (inventory CSVs + per-rule `asca_rules.yml`), tasks **0060** / **0061** before structured parse; ADR [0019](../../docs/adr/0019-structured-rules-typed-stages.md).
+- [Structured rules phase-1 gates](0059-decision-structured-rules-phase1-gates.md): compact typed YAML, parity gates (inventory CSVs + per-rule `asca_rules.yml`), task **0060** before structured parse; ADR [0019](../../docs/adr/0019-structured-rules-typed-stages.md). (**0061** length migration: `wontfix`.)
 
 ## Not yet specified
 
-- **Structured stack implementation** (after **0060**, **0061**): `conlanger.structured` per spike [0058](../spikes/0058-structured-rules-migration.md) Q7 checklist step 2+.
+- **Structured stack implementation** (after **0060**): `conlanger.structured` per spike [0058](../spikes/0058-structured-rules-migration.md) Q7 checklist step 2+.
 - **Post-parity compiler:** Option C native structured compile, retiring legacy `compile_rules`, and related refactors (phase 1 stops at Option A parity per **0059**).
 
 ## Out of scope
@@ -85,7 +85,7 @@ A parallel track adds **structured rules** (**`StructuredRule`** JSON/YAML, no s
 | [0054-task-compile-rules-sample-mode-v4-schema.md](0054-task-compile-rules-sample-mode-v4-schema.md) | Pipeline vs validate compile output; v4 structured `asca_rules.yml`. | resolved |
 | [0056-task-env-stress-phrase-input-matrix.md](0056-task-env-stress-phrase-input-matrix.md) | Pass D3: env stress prose → comment + input `[±stress]`. | resolved |
 | [0060-task-split-feature-mappings-parse-compile.md](0060-task-split-feature-mappings-parse-compile.md) | Split feature mappings: parse vs compile paths; blocks structured parser work. | resolved |
-| [0061-task-length-mark-plus-long-feature.md](0061-task-length-mark-plus-long-feature.md) | Length `ː` → `+long` on legacy path before structured parser (after **0060**). | ready |
+| [0061-task-length-mark-plus-long-feature.md](0061-task-length-mark-plus-long-feature.md) | Length `ː` → `+long` on legacy path before structured parser (after **0060**). | wontfix |
 
 ## Spikes
 

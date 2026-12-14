@@ -457,7 +457,7 @@ Each step ends in a passing `uv run check` (tests, per-file coverage, ruff, impo
 ## Owner decisions (recorded)
 
 - **Compile for side-by-side (2026-12-13):** Option **A** — `structured.render.legacy_strings` plus existing `compile_rules` / `DiachronicSeries`; defer Option C native compile. See Q5.
-- **Phase-1 gates (2026-12-14):** Decision [0059](../items/0059-decision-structured-rules-phase1-gates.md); ADR [0019](../../docs/adr/0019-structured-rules-typed-stages.md). Prerequisites [0060](../items/0060-task-split-feature-mappings-parse-compile.md), [0061](../items/0061-task-length-mark-plus-long-feature.md) before `conlanger.structured` parser work.
+- **Phase-1 gates (2026-12-14):** Decision [0059](../items/0059-decision-structured-rules-phase1-gates.md); ADR [0019](../../docs/adr/0019-structured-rules-typed-stages.md). Prerequisite [0060](../items/0060-task-split-feature-mappings-parse-compile.md) before `conlanger.structured` parser work. [0061](../items/0061-task-length-mark-plus-long-feature.md) (`wontfix` 2026-12-14) — not a gate.
 
 ## Open questions for the owner
 
@@ -465,7 +465,7 @@ Each step ends in a passing `uv run check` (tests, per-file coverage, ruff, impo
 
 8. **Docs and tooling drift found while reading.** [`coding-standards.md`](../../docs/agents/coding-standards.md) and [`sound-change-applier.md`](../../docs/system/sound-change-applier.md) say `compile` must not import `ingest`, yet the three imports above exist and `uv run lint-imports` reports the contract "KEPT (1 ignored import)". I did not find out why the linter does not flag them. Also, [`index-diachronica-parser.md`](../../docs/system/index-diachronica-parser.md) names `ingest/utils/index_context_project.py`, which does not exist. Worth a separate fix, because the cutover plan (step 12) depends on the true dependency list.
 
-**Owner decisions (0059 addenda):** Parity gates = ≥95% row match in each inventory CSV plus ≥95% per-rule byte identity in `asca_rules.yml`, with deviation ledger; compact YAML (`value` / `modifiers` / `features`, token shorthand in env); prerequisites **0060** (feature mapping split) and **0061** (`+long`) before structured parser; ML feature ids → plan **0005**.
+**Owner decisions (0059 addenda):** Parity gates = ≥95% row match in each inventory CSV plus ≥95% per-rule byte identity in `asca_rules.yml`, with deviation ledger; compact YAML (`value` / `modifiers` / `features`, token shorthand in env); prerequisite **0060** (feature mapping split) before structured parser; **0061** (`+long` legacy migration) `wontfix`; ML feature ids → plan **0005**.
 
 ## Sources
 
