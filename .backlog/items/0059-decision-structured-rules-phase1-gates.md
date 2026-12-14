@@ -1,5 +1,5 @@
 Type: epic-duck:decision
-Status: ready
+Status: resolved
 Plan: [0003-plan-cleaned-rule-index.md](0003-plan-cleaned-rule-index.md)
 Overview: Close spike 0058 open questions: parity gates, schema edges, cutover policy, then ADR 0019.
 Blocked by:
@@ -27,9 +27,23 @@ Resolve each item below. Spike **recommendations** are defaults when you want a 
 
 ## Answer
 
-_(Pending owner resolution.)_
+1. **Parity reporting:** Side-by-side runs produce full validate-inventory diffs and per-rule `asca_rules.yml` comparisons. The **95%** thresholds below are **cutover gates**; any gap or intentional diff is recorded in a **deviation ledger** and requires **owner approval** before cutover (no silent waive).
 
-When resolved, this section will state the chosen option for each row **1–8** in one short paragraph or bullet per row.
+2. **Cutover gates:** **≥95%** row agreement in **each** of `rule-inventory-success.csv`, `rule-inventory-error.csv`, and `rule-inventory-skipped.csv` (matched `rule_id`, legacy vs structured). **Additionally**, **≥95%** of rules must have **byte-identical** compiled entries in `asca_rules.yml` (per-rule, validate profile). Length / `+long` migration may shift baselines until task **0061** is done.
+
+3. **Legacy compile (phase 1):** Work is limited to **parity with the legacy parser** and keeping parse → render → compile → validate working (**Option A**). Native structured compile (Option C), deleting legacy compile, and other compiler refactors go to plan **0003** **Not yet specified** — not phase 1.
+
+4. **Feature mappings:** Split into parse-time `config/parser/feature_mappings.yml` and compile-time `config/compile/asca/feature_mappings.yml`. Task **[0060](0060-task-split-feature-mappings-parse-compile.md)** is a **hard dependency** before structured parser implementation (owner splits YAML).
+
+5. **YAML serialization:** **Compact** form — plain **`literal`** (only **`value`**, no other atom fields) or **`null`** as bare string / YAML null in a slot; **omit `slots`** when a stage has a single slot (e.g. `stages: ["t", null]`). Tagged objects otherwise. Atom fields: **`value`**, **`modifiers`** (not `suffixes`), **`features`** (not `matrix`). Env tokens: **`_`**, **`#`**, **`$`**, **`%`** etc. instead of verbose boundary/focus kinds where they match Index meaning.
+
+6. **Vocabulary:** Use **`slots`** per stage; glossary **Condensed rule** (ASCA) and **Slot** (structured index) added ([GLOSSARY.md](../../GLOSSARY.md)).
+
+7. **Rare notations:** Explicit segment or rule flags for `*`, `&`, `<…>` where feasible; **comment** / prose fallback otherwise; document in structured parse docs.
+
+8. **Layout:** Accept spike Q3 package, scripts, and `diagnostics/structured/` paths unless friction forces a small rename follow-up.
+
+**Deferred:** Numeric ML feature ids → plan **0005** **Not yet specified** (not epic **0003**). **Length `ː` → `+long`:** task **[0061](0061-task-length-mark-plus-long-feature.md)** before structured parser (**0061** blocked by **0060**).
 
 ## Resolution criteria
 
@@ -46,4 +60,5 @@ Do **not** require legacy compile deletion (row 3) or byte-identical `asca_rules
 ## Comments
 
 - Opened 2026-12-14 from [0058](../spikes/0058-structured-rules-migration.md) **Open questions** and plan **0003** **Not yet specified**.
-- ADR filename in criteria is provisional (`0019-structured-rules-typed-stages.md`); use the next free `docs/adr/` number if 0019 is taken when writing the ADR.
+- ADR filename in criteria is provisional (`0019-structured-rules-typed-stages.md`); use the next free `docs/adr/` number if 0019 is taken when writing the ADR. _(Resolved as `0019-structured-rules-typed-stages.md`.)_
+- Owner resolution completed 2026-12-14 (Q5 compact YAML, Q2 inventory + per-rule compile gates, tasks **0060** / **0061**).

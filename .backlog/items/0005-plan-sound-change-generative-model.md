@@ -17,6 +17,7 @@ Design and implement a model that proposes **plausible ordered sequences of soun
 ## Not yet specified
 
 - Model family and training data strategy.
+- Numeric ML feature ids on structured rule YAML (explicitly **out of scope** for plan **0003**; decide here if generative training needs a separate feature-id layer).
 
 ## Out of scope
 

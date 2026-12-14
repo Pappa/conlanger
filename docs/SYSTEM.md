@@ -16,6 +16,8 @@ Sound-change rule index processing — parse → compile → validate:
 
 Corpus rules in YAML use an ordered **`stages`** list on each rule ([ADR-0011](./adr/0011-index-rule-stages.md)), not legacy `input`/`output` keys. Compile-time `input`/`output` exist only on the applier compile model after **stages** expansion.
 
+A parallel **structured** rule index (`index_diachronica_structured.yml`, package `conlanger.structured`) is in development — typed segments, compact YAML, same parse → compile → validate seam via legacy-string render ([ADR-0019](./adr/0019-structured-rules-typed-stages.md)).
+
 ## Pipeline stages (legacy)
 
 | Stage | Current implementation | Target artifacts |

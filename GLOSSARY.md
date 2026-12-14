@@ -73,8 +73,16 @@ _Avoid_: “IR” as an abbreviation in glossary or user-facing docs; treating c
 One top-level unit in a **compile field** after splitting on spaces outside `{…}`, `(…)`, and `[…]`. Each field token is either a **singleton** (one opaque string — IPA, matrix, class letter, …) or an **ordered set** (brace members as an ordered list, not a Python `set`). A whole-field `{a,b}` is one field token whose payload is an ordered set; `c ɲ` is two singleton field tokens. Parallel alignment zips field tokens by index between input and output at rule level.
 _Avoid_: “column” for this unit (conflicts with inventory/spreadsheet sense); treating every space-separated substring as a field token when it is only part of a grouper-delimited atom; using Python `set` for brace members
 
+**Condensed rule**:
+ASCA terminology for a sound-change rule whose input or output **compile field** lists several **parallel tokens** (multiple aligned columns). In the structured rule index (**`StructuredRule`**), a **stage** of a condensed rule has multiple **slots**; a single-column rule omits the `slots` wrapper in compact YAML.
+_Avoid_: calling every multi-token field a condensed rule when tokens are inside one brace set; confusing condensed rules with **optional outputs**
+
+**Slot**:
+One aligned column in a **stage** of a **`StructuredRule`** — an ordered sequence of typed segments (Index literals, class letters, sets, etc.). Zip slots by index across stages for condensed rules. In legacy YAML, the same alignment is expressed as **parallel tokens** in opaque **stages** strings.
+_Avoid_: using “slot” for a **positional slot** subscript on a class letter without context; conflating slots with **field tokens** after ASCA space-splitting at compile
+
 **Parallel tokens**:
-Index notation where one **compile field** lists several **field tokens** separated by spaces outside groupers, each aligned with the corresponding field token on the other side of the change (e.g. `c ɲ > ∅ n`; `{r,h} > {∅,h}` is one field token per side, each an ordered set). Project tickets sometimes call this “condensed”; that word is not a glossary term here.
+Index notation where one **compile field** lists several **field tokens** separated by spaces outside groupers, each aligned with the corresponding field token on the other side of the change (e.g. `c ɲ > ∅ n`; `{r,h} > {∅,h}` is one field token per side, each an ordered set). Same alignment pattern as a **condensed rule** / multiple **slots** in structured YAML.
 _Avoid_: conflating parallel tokens with comma-separated set members inside `{…}`; calling brace sets “parallel” when only one field token is present; treating parallel Index spaces as inter-segment phoneme boundaries
 
 **Inter-segment whitespace**:

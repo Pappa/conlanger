@@ -457,20 +457,15 @@ Each step ends in a passing `uv run check` (tests, per-file coverage, ruff, impo
 ## Owner decisions (recorded)
 
 - **Compile for side-by-side (2026-12-13):** Option **A** — `structured.render.legacy_strings` plus existing `compile_rules` / `DiachronicSeries`; defer Option C native compile. See Q5.
+- **Phase-1 gates (2026-12-14):** Decision [0059](../items/0059-decision-structured-rules-phase1-gates.md); ADR [0019](../../docs/adr/0019-structured-rules-typed-stages.md). Prerequisites [0060](../items/0060-task-split-feature-mappings-parse-compile.md), [0061](../items/0061-task-length-mark-plus-long-feature.md) before `conlanger.structured` parser work.
 
 ## Open questions for the owner
 
-**Tracked in decision [0059](../items/0059-decision-structured-rules-phase1-gates.md)** (resolve there; then write ADR 0019). Summaries:
+**Resolved in decision [0059](../items/0059-decision-structured-rules-phase1-gates.md)** and [ADR 0019](../../docs/adr/0019-structured-rules-typed-stages.md). Remaining hygiene (not blocking structured work):
 
-1. **"Parity A".** 0057 does not define it. Does it mean byte-identical compiled YAML, per-rule line equality, or the `ok` metrics (M1–M3)? This spike assumes it means the first, and recommends gating on M1 + M2.
-2. **Which `ok` metric gates cutover?** M1, M2, M3, or a combination (recommended: M2 plus M1 ≥ legacy − 1 point). See Q5.
-3. **Is legacy compile deleted at cutover?** 0057 says delete the legacy *parser*. Phase 1 uses **Option A** (renderer + legacy compile). At cutover, either keep that pair or replace compile with Option C. Recommended default if Option A stuck: legacy compile remains until a deliberate Option C or render-only maintenance plan exists (step 14).
-4. **Feature-name timing.** Apply `feature_mappings.yml` at compile (neutral YAML, recommended) or at parse (as legacy; faster parity, but keeps ASCA names in the index)?
-5. **Compact vs uniform YAML.** Bare strings for plain literals, or always-tagged objects (see Q2)?
-6. **Slot vocabulary.** Is `slots` acceptable, given 0057's "stage column" wording? It needs a glossary entry either way.
-7. **`*` handling.** The star is both a reconstruction marker (`t*ʰ`, section 10 mapping strips `*C`) and an ASCA null in legacy compile (`_NULL_TOKENS` in [`parallel.py`](../../src/conlanger/compile/tools/asca/parallel.py)). Do we model "reconstructed" explicitly (not yet in the sketch)? Also unmodelled: `&` metathesis (2 rules) and `<…>` angle-bracket orthography (2 rules).
 8. **Docs and tooling drift found while reading.** [`coding-standards.md`](../../docs/agents/coding-standards.md) and [`sound-change-applier.md`](../../docs/system/sound-change-applier.md) say `compile` must not import `ingest`, yet the three imports above exist and `uv run lint-imports` reports the contract "KEPT (1 ignored import)". I did not find out why the linter does not flag them. Also, [`index-diachronica-parser.md`](../../docs/system/index-diachronica-parser.md) names `ingest/utils/index_context_project.py`, which does not exist. Worth a separate fix, because the cutover plan (step 12) depends on the true dependency list.
-9. **Does structured YAML need numeric ML ids later?** Out of scope per 0057; the schema leaves room (`Feature.name`, `ClassRef.letter`) but nothing is reserved.
+
+**Owner decisions (0059 addenda):** Parity gates = ≥95% row match in each inventory CSV plus ≥95% per-rule byte identity in `asca_rules.yml`, with deviation ledger; compact YAML (`value` / `modifiers` / `features`, token shorthand in env); prerequisites **0060** (feature mapping split) and **0061** (`+long`) before structured parser; ML feature ids → plan **0005**.
 
 ## Sources
 
