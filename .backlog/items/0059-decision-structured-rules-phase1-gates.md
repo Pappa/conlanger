@@ -29,7 +29,7 @@ Resolve each item below. Spike **recommendations** are defaults when you want a 
 
 1. **Parity reporting:** Side-by-side runs produce full validate-inventory diffs and per-rule `asca_rules.yml` comparisons. The **95%** thresholds below are **cutover gates**; any gap or intentional diff is recorded in a **deviation ledger** and requires **owner approval** before cutover (no silent waive).
 
-2. **Cutover gates:** **≥95%** row agreement in **each** of `rule-inventory-success.csv`, `rule-inventory-error.csv`, and `rule-inventory-skipped.csv` (matched `rule_id`, legacy vs structured). **Additionally**, **≥95%** of rules must have **byte-identical** compiled entries in `asca_rules.yml` (per-rule, validate profile). Length / `+long` migration may shift baselines until task **0061** is done.
+2. **Cutover gates:** **≥95%** row agreement in **each** of `rule-inventory-success.csv`, `rule-inventory-error.csv`, and `rule-inventory-skipped.csv` (matched `rule_id`, legacy vs structured). **Additionally**, **≥95%** of rules must have **byte-identical** compiled entries in `asca_rules.yml` (per-rule, validate profile). Legacy IPA length (`ː`, `(ː)`) remains in opaque **stages** / rendered strings; there is **no** legacy `+long` migration gate — task **[0061](0061-task-length-mark-plus-long-feature.md)** is **`wontfix`** (see ADR [0019](../../docs/adr/0019-structured-rules-typed-stages.md)).
 
 3. **Legacy compile (phase 1):** Work is limited to **parity with the legacy parser** and keeping parse → render → compile → validate working (**Option A**). Native structured compile (Option C), deleting legacy compile, and other compiler refactors go to plan **0003** **Not yet specified** — not phase 1.
 
@@ -43,7 +43,7 @@ Resolve each item below. Spike **recommendations** are defaults when you want a 
 
 8. **Layout:** Accept spike Q3 package, scripts, and `diagnostics/structured/` paths unless friction forces a small rename follow-up.
 
-**Deferred:** Numeric ML feature ids → plan **0005** **Not yet specified** (not epic **0003**). **Length `ː` → `+long`:** task **[0061](0061-task-length-mark-plus-long-feature.md)** before structured parser (**0061** blocked by **0060**).
+**Deferred:** Numeric ML feature ids → plan **0005** **Not yet specified** (not epic **0003**). **Length `ː` → `+long` on the legacy path:** task **[0061](0061-task-length-mark-plus-long-feature.md)** **`wontfix`** — structured parse may use **`modifiers`** / **`features`** for length without that migration; **hard dependency** before `conlanger.structured` parser work remains **[0060](0060-task-split-feature-mappings-parse-compile.md)** only.
 
 ## Resolution criteria
 
