@@ -34,8 +34,7 @@ A parallel track adds **structured rules** (**`StructuredRule`** JSON/YAML, no s
 
 ## Not yet specified
 
-- **Structured stack — owner sign-off** before ADR 0019 and implementation (spike [0058](../spikes/0058-structured-rules-migration.md) **Open questions**): parity gate metrics (M1/M2 vs byte-identical), legacy compile fate at cutover, feature mappings at parse vs compile, compact vs tagged YAML literals, slot vocabulary, and `*` / `&` / `<…>` modelling.
-- Spike **proposes** (confirm or revise): package `conlanger.structured`; scripts `create_structured_index`, `compile_structured_rules`, `compare_structured_parity`; SoT `data/diachronica/index_diachronica_structured.yml`; diagnostics under `diagnostics/structured/`; docs `structured-rules-*.md` plus ADR 0019 (see spike Q3). **Compile (recorded):** phase 1 = render structured rules to legacy strings, then existing `compile_rules` (spike Q5 Option A).
+- **Structured stack — owner sign-off:** decision [0059](0059-decision-structured-rules-phase1-gates.md) (parity gates, schema edges, Q3 confirm) → ADR 0019 when resolved. Spike [0058](../spikes/0058-structured-rules-migration.md). **Compile (recorded):** phase 1 = legacy-string renderer + existing `compile_rules` (Option A).
 
 - _(empty)_
 
@@ -67,6 +66,7 @@ A parallel track adds **structured rules** (**`StructuredRule`** JSON/YAML, no s
 | [0014-decision-composed-chain-path-inventory-policy.md](0014-decision-composed-chain-path-inventory-policy.md) | Composed chain path inventory policy. | ready |
 | [0053-decision-compile-sample-mode-and-yaml-fields.md](0053-decision-compile-sample-mode-and-yaml-fields.md) | Pipeline vs validate compile mode and v4 compiled-rule shape. | resolved |
 | [0057-decision-structured-rules-side-by-side.md](0057-decision-structured-rules-side-by-side.md) | Greenfield structured **StructuredRule** YAML; side-by-side parity then cutover. | resolved |
+| [0059-decision-structured-rules-phase1-gates.md](0059-decision-structured-rules-phase1-gates.md) | Parity gates, schema/YAML policy, rare notations; unblocks ADR 0019 and implementation. | ready |
 
 ## Tasks
 

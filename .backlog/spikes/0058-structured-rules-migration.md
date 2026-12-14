@@ -436,7 +436,7 @@ Recommendation: define parity as a **per-entry diff report** (equal / different 
 
 Each step ends in a passing `uv run check` (tests, per-file coverage, ruff, import-linter) and a short parity note in the plan.
 
-1. **Resolve decisions** (Open questions 1–5). Write ADR `0019`.
+1. **Resolve** decision [0059](../items/0059-decision-structured-rules-phase1-gates.md). Write ADR `0019` from its Answer.
 2. **Create the empty package** `conlanger/structured/` with models from Q2, and add the second import-linter contract. Add dedicated docs skeletons and the one-row links in `SYSTEM.md` and `CONTEXT.md`.
 3. **Config models and loaders** over the shared `config/` files (Q4). Replace the `corrections` read in `validate_rules` with a neutral reader.
 4. **HTML source and overlays** (lxml, section tree, `skip_sections`, `skip_rules`, corrections, manual mappings, section mappings, series expansions). Add `compare_structured_parity` with the identity gate (100% for `rule_id`, section, `raw`, `source`, `status`).
@@ -459,6 +459,8 @@ Each step ends in a passing `uv run check` (tests, per-file coverage, ruff, impo
 - **Compile for side-by-side (2026-12-13):** Option **A** — `structured.render.legacy_strings` plus existing `compile_rules` / `DiachronicSeries`; defer Option C native compile. See Q5.
 
 ## Open questions for the owner
+
+**Tracked in decision [0059](../items/0059-decision-structured-rules-phase1-gates.md)** (resolve there; then write ADR 0019). Summaries:
 
 1. **"Parity A".** 0057 does not define it. Does it mean byte-identical compiled YAML, per-rule line equality, or the `ok` metrics (M1–M3)? This spike assumes it means the first, and recommends gating on M1 + M2.
 2. **Which `ok` metric gates cutover?** M1, M2, M3, or a combination (recommended: M2 plus M1 ≥ legacy − 1 point). See Q5.

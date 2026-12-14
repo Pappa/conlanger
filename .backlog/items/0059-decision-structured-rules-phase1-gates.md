@@ -1,0 +1,49 @@
+Type: epic-duck:decision
+Status: ready
+Plan: [0003-plan-cleaned-rule-index.md](0003-plan-cleaned-rule-index.md)
+Overview: Close spike 0058 open questions: parity gates, schema edges, cutover policy, then ADR 0019.
+Blocked by:
+
+## Question
+
+Before implementation of the side-by-side **StructuredRule** stack ([0057](0057-decision-structured-rules-side-by-side.md), sized in [0058](../spikes/0058-structured-rules-migration.md)), what exact policies apply for parity measurement, YAML shape, rare notations, and compile at cutover?
+
+**Already recorded (not in scope for this ticket):** side-by-side compile uses **Option A** — `structured.render.legacy_strings` then existing `compile_rules` ([0058](../spikes/0058-structured-rules-migration.md) Owner decisions).
+
+Resolve each item below. Spike **recommendations** are defaults when you want a fast path.
+
+| # | Decide | Options (short) | Spike recommendation |
+| --- | --- | --- | --- |
+| 1 | Meaning of **“parity A”** in 0057 when comparing pipelines | (a) byte-identical `asca_rules.yml`; (b) per-entry `rule` column equality; (c) inventory **ok** metrics only | Treat “parity A” as (a) for diff reports; **do not** gate cutover on byte identity |
+| 2 | **Cutover gate** on validate inventory | M1 absolute ≥95%; M2 regression ≥95%; M3 row agreement; combined | **M2 ≥95%** and **M1 ≥ legacy − 1 point** (legacy ≈97.3% OK) |
+| 3 | **Legacy `conlanger.compile`** after parser cutover | Keep with Option A renderer; replace with Option C native compile; delete after neutral validate extraction | If Option A remains: **keep** legacy compile until a deliberate replacement plan |
+| 4 | When to apply `config/parser/feature_mappings.yml` | At **parse** (legacy parity); at **compile** (applier-neutral YAML) | **Compile** |
+| 5 | **YAML serialization** for plain literals | Bare string when a segment is a plain `Literal_`; always tagged objects | **Bare string** when plain; tagged when modifiers or non-literal kinds |
+| 6 | Name for parallel items inside a **stage** | `slots` (spike); other term aligned with glossary | **`slots`** + glossary entry |
+| 7 | Model **`*`**, **`&`**, **`<…>`** (144 / 2 / 2 rules) | Explicit segment or rule flags; prose/comment fallback; legacy-only at render | Explicit kinds or flags where feasible; document fallback for true prose |
+| 8 | Confirm **Q3 proposals** (package `conlanger.structured`, script names, paths under `diagnostics/structured/`, doc filenames) | Accept as-is; revise listed renames | Accept unless implementation friction appears |
+
+**Deferred (confirm only):** numeric ML feature ids on structured YAML remain **out of scope** ([0057](0057-decision-structured-rules-side-by-side.md)). **Docs/lint drift** (`compile` imports `ingest`, missing parser doc path) → separate hygiene **task**, not blocking this decision.
+
+## Answer
+
+_(Pending owner resolution.)_
+
+When resolved, this section will state the chosen option for each row **1–8** in one short paragraph or bullet per row.
+
+## Resolution criteria
+
+This decision is **`resolved`** when all of the following are true:
+
+1. Rows **1–8** in the Question table have an explicit choice recorded in **Answer** (not “TBD”).
+2. **ADR** [0019](../../docs/adr/0019-structured-rules-typed-stages.md) exists and matches the Answer (typed **`stages`** / **`Segment`** model, parity gates, Option A compile seam, YAML serialization rule, and any notation policy from row 7).
+3. [0058](../spikes/0058-structured-rules-migration.md) **Open questions** are closed or pointed at this decision; **Owner decisions** lists anything new beyond Option A.
+4. Plan [0003](0003-plan-cleaned-rule-index.md) **Not yet specified** no longer blocks implementation on these items.
+5. Spike Q7 checklist step 1 (“Resolve decisions…”) can be marked done in plan notes or a follow-up task.
+
+Do **not** require legacy compile deletion (row 3) or byte-identical `asca_rules.yml` (row 1) unless the owner explicitly chooses those options in **Answer**.
+
+## Comments
+
+- Opened 2026-12-14 from [0058](../spikes/0058-structured-rules-migration.md) **Open questions** and plan **0003** **Not yet specified**.
+- ADR filename in criteria is provisional (`0019-structured-rules-typed-stages.md`); use the next free `docs/adr/` number if 0019 is taken when writing the ADR.

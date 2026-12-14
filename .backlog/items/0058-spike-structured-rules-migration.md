@@ -20,3 +20,4 @@ Blocked by:
 - Findings file uses **TLDR** at top; link from this item when **`Status: resolved`**.
 - Do not implement production code in the spike; prototypes in spike branch or notes only.
 - Resolved 2026-12-13: findings in [0058-structured-rules-migration.md](../spikes/0058-structured-rules-migration.md) (go, staged plan; open questions listed there).
+- Open questions → decision [0059](0059-decision-structured-rules-phase1-gates.md); ADR 0019 after 0059 is resolved.
