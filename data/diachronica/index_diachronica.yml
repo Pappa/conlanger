@@ -115,8 +115,8 @@ sections:
     source: index_diachronica.html:961
     raw: a(ː) → e(ː) / _{ʕ,q}$
     stages:
-    - a(ː)
-    - e(ː)
+    - a
+    - e
     env: _{ʕ,q}$
   - rule_id: Proto-Omotic-q-ʕ
     source: index_diachronica.html:962
@@ -138,7 +138,7 @@ sections:
     - w
     - ∅
     env: '#C_V'
-    exception: _i(ː)
+    exception: _i
   - rule_id: Proto-Omotic-ʃ
     source: index_diachronica.html:965
     raw: ʃ → s₂ / {i,j}_
@@ -244,8 +244,8 @@ sections:
     source: index_diachronica.html:983
     raw: 'e(ː) → i(ː) / #C[+sibilant]_{d,n,r}'
     stages:
-    - e(ː)
-    - i(ː)
+    - e
+    - i
     env: '#C[+strident]_{d,n,r}'
   - rule_id: North-Omotic-Cw
     source: index_diachronica.html:984
@@ -2148,7 +2148,7 @@ sections:
     source: index_diachronica.html:1354
     raw: j(ː) → ∅ / V_E
     stages:
-    - j(ː)
+    - j
     - ∅
     env: V_E
   - rule_id: Cypriot-Arabic-uː-iː
@@ -2228,7 +2228,7 @@ sections:
     stages:
     - a
     - e
-    env: _(C)(C)i(ː)
+    env: _(C)(C)i
   - rule_id: Cypriot-Arabic-aː
     source: index_diachronica.html:1367
     raw: aː → a / ! _#
@@ -2390,8 +2390,8 @@ sections:
     source: index_diachronica.html:1393
     raw: a(ː) → ɑ(ː) / near emphatics
     stages:
-    - a(ː)
-    - ɑ(ː)
+    - a
+    - ɑ
     env:
       position:
         near: '[+emphatic]'
@@ -2399,21 +2399,21 @@ sections:
     source: index_diachronica.html:1394
     raw: a(ː) → ɑ(ː) / if ɑ(ː) is elsewhere in the word
     stages:
-    - a(ː)
-    - ɑ(ː)
+    - a
+    - ɑ
     env:
       position:
-        near: ɑ(ː)
-    comment: if ɑ(ː) is elsewhere in the word
+        near: ɑ
+    comment: if ɑ is elsewhere in the word
   - rule_id: Egyptian-Arabic-aː_3
     source: index_diachronica.html:1395
     raw: a(ː) → æ(ː) / else (sometimes it seems more like ɛ(ː) to me)
     stages:
-    - a(ː)
-    - '{æ(ː),ɛ(ː)}'
+    - a
+    - '{æ,ɛ}'
     exception:
       position:
-        near: ɑ(ː)
+        near: ɑ
   - rule_id: Egyptian-Arabic-q
     source: index_diachronica.html:1396
     raw: q → ʔ / except in several words, two of which are al-Qâhira and musîqâ
@@ -2943,7 +2943,7 @@ sections:
     source: index_diachronica.html:1507
     raw: V(ː) → Vː / in accented or stressed monosyllables
     stages:
-    - V(ː)
+    - V
     - Vː
     env: '#U[+stress]#'
     comment: in accented or stressed monosyllables
@@ -3051,7 +3051,7 @@ sections:
     source: index_diachronica.html:1530
     raw: — {o,u}(ː) → iː / _$%oː
     stages:
-    - '{o,u}(ː)'
+    - '{o,u}'
     - iː
     env: _$%oː
   - rule_id: Biblical-Hebrew-—-oː
@@ -3212,7 +3212,7 @@ sections:
     source: index_diachronica.html:1555
     raw: '{e(ː),ɛ} → ɛ'
     stages:
-    - '{e(ː),ɛ}'
+    - '{e,ɛ}'
     - ɛ
   - rule_id: Modern-Israeli-Hebrew-Vː
     source: index_diachronica.html:1556
@@ -3393,7 +3393,7 @@ sections:
     - w
     - ∅
     env: _#
-    exception: k(ː)_
+    exception: k_
   - rule_id: Kennebec-River-Abenaki-j
     source: index_diachronica.html:1605
     raw: j → ∅ / _# ! P_
@@ -3548,7 +3548,7 @@ sections:
     - w
     - ∅
     env: _#
-    exception: k(ː)_
+    exception: k_
   - rule_id: St.-Francis-Abenaki-j
     source: index_diachronica.html:1631
     raw: j → ∅ / _# ! p_
@@ -3669,15 +3669,15 @@ sections:
     source: index_diachronica.html:1653
     raw: o(ː) → i(ː)
     stages:
-    - o(ː)
-    - i(ː)
+    - o
+    - i
   - rule_id: Proto-Arapaho-Atsina-W
     source: index_diachronica.html:1654
     raw: W → ∅ / C_i(ː)
     stages:
     - W
     - ∅
-    env: C_i(ː)
+    env: C_i
   - rule_id: Proto-Arapaho-Atsina-e
     source: index_diachronica.html:1655
     raw: 'e → i / #_'
@@ -3771,8 +3771,8 @@ sections:
     source: index_diachronica.html:1668
     raw: a(ː) → o(ː)
     stages:
-    - a(ː)
-    - o(ː)
+    - a
+    - o
 - section: Proto-Arapaho-Atsina to Arapaho
   index: 7.3.1
   citation: Whimemsz, from Goddard, Ives (1974), “An Outline of the Historical Phonology
@@ -3796,9 +3796,9 @@ sections:
     source: index_diachronica.html:1677
     raw: i(ː) → u(ː) / o(ː)(C[-dental])(C[-dental])_
     stages:
-    - i(ː)
-    - u(ː)
-    env: o(ː)(C[-dental])(C[-dental])_
+    - i
+    - u
+    env: o(C[-dental])(C[-dental])_
   - rule_id: Arapaho-∅
     source: index_diachronica.html:1678
     raw: ∅ → ʔ / CV[-long]_#
@@ -3826,7 +3826,7 @@ sections:
     stages:
     - ʃ m
     - x b
-    env: o(ː)_e(ː)
+    env: o_e
   - rule_id: Arapaho-ʃ-k-m
     source: index_diachronica.html:1682
     raw: ʃ k m → s tʃ b / _{E,j}
@@ -3866,8 +3866,8 @@ sections:
     source: index_diachronica.html:1687
     raw: o(ː) → e(ː) / Cj_ (sporadic)
     stages:
-    - o(ː)
-    - e(ː)
+    - o
+    - e
     env: Cj_
     comment: (sporadic)
     sporadic: true
@@ -3924,28 +3924,28 @@ sections:
     stages:
     - i
     - u
-    env: o(ː)_
+    env: o_
   - rule_id: Gros-Ventre-ʃ-θ-m
     source: index_diachronica.html:1701
     raw: ʃ θ m → θ t w / _o(ː)
     stages:
     - ʃ θ m
     - θ t w
-    env: _o(ː)
+    env: _o
   - rule_id: Gros-Ventre-ʃ-θ-m-k
     source: index_diachronica.html:1702
     raw: ʃ θ m k → θ t b tʃ / _e(ː)
     stages:
     - ʃ θ m k
     - θ t b tʃ
-    env: _e(ː)
+    env: _e
   - rule_id: Gros-Ventre-ʃ-θ,t-m-k
     source: index_diachronica.html:1703
     raw: ʃ {θ,t} m k → s ts tʲ bʲ / _{i(ː),j,#}
     stages:
     - ʃ {θ,t} m k
     - s ts tʲ bʲ
-    env: _{i(ː),j,#}
+    env: _{i,j,#}
   - rule_id: Gros-Ventre-V-longN
     source: index_diachronica.html:1704
     raw: (V[-long])N → ∅ / _#
@@ -4099,28 +4099,28 @@ sections:
     stages:
     - x
     - sː
-    env: e(ː)_s
+    env: e_s
   - rule_id: Blackfoot-∅_2
     source: index_diachronica.html:1730
     raw: ∅ → s / {i(ː),#e}_t
     stages:
     - ∅
     - s
-    env: '{i(ː),#e}_t'
+    env: '{i,#e}_t'
   - rule_id: Blackfoot-t
     source: index_diachronica.html:1731
     raw: t → ts / _{i,e(ː),a}
     stages:
     - t
     - ts
-    env: _{i,e(ː),a}
+    env: _{i,e,a}
   - rule_id: Blackfoot-∅_3
     source: index_diachronica.html:1732
     raw: ∅ → s / k_i(ː)
     stages:
     - ∅
     - s
-    env: k_i(ː)
+    env: k_i
   - rule_id: Blackfoot-sːː
     source: index_diachronica.html:1733
     raw: sːː → sː
@@ -4215,7 +4215,7 @@ sections:
     source: index_diachronica.html:1746
     raw: i(ː)wi → iː / medially
     stages:
-    - i(ː)wi
+    - iwi
     - iː
     env:
       position:
@@ -4224,7 +4224,7 @@ sections:
     source: index_diachronica.html:1747
     raw: i(ː)wi → i / _#
     stages:
-    - i(ː)wi
+    - iwi
     - i
     env: _#
   - rule_id: Blackfoot-j_2
@@ -4973,8 +4973,8 @@ sections:
     source: index_diachronica.html:1877
     raw: e(ː) → i(ː)
     stages:
-    - e(ː)
-    - i(ː)
+    - e
+    - i
   - rule_id: Woods-Cree-ja
     source: index_diachronica.html:1878
     raw: ja → aː / C_
@@ -5292,7 +5292,7 @@ sections:
     stages:
     - x
     - χʷ
-    env: o(ː)_{V,#}
+    env: o_{V,#}
   - rule_id: Munsee-Delaware-ə_5
     source: index_diachronica.html:1927
     raw: ə → a / _x “[i]n a nonrounding environment”
@@ -5460,8 +5460,8 @@ sections:
     source: index_diachronica.html:1952
     raw: wi(ː) → o(ː) / C_w
     stages:
-    - wi(ː)
-    - o(ː)
+    - wi
+    - o
     env: C_w
   - rule_id: Menominee-ʃ-tʃ
     source: index_diachronica.html:1953
@@ -5505,8 +5505,8 @@ sections:
     source: index_diachronica.html:1957
     raw: e(ː) i → æ(ː) e
     stages:
-    - e(ː) i
-    - æ(ː) e
+    - e i
+    - æ e
   - rule_id: Menominee-iː-oː-oʔ
     source: index_diachronica.html:1958
     raw: iː oː oʔ → eː uː uʔ “[blocked when iː or a C+G sequence follows anywhere
@@ -5515,7 +5515,7 @@ sections:
     - iː oː oʔ
     - eː uː uʔ
     comment: “[blocked when iː or a C+G sequence follows anywhere in the word, but
-      does apply if æ(ː) intervenes before any following iː or C+G]”
+      does apply if æ intervenes before any following iː or C+G]”
   - rule_id: Menominee-wiː,jiː,weː,jeː,wæː,jæː-wi,ji,we,je,wæ,jæ
     source: index_diachronica.html:1959
     raw: '{wiː,jiː,weː,jeː,wæː,jæː} {wi,ji,we,je,wæ,jæ} → iː i / C_'
@@ -5757,7 +5757,7 @@ sections:
     stages:
     - k
     - χ
-    env: _(w)a(ː)
+    env: _(w)a
     exception: '#_'
   - rule_id: Mi’kmaq-k_2
     source: index_diachronica.html:1998
@@ -5765,7 +5765,7 @@ sections:
     stages:
     - k
     - χ
-    env: a(ː)_
+    env: a_
   - rule_id: Mi’kmaq-eːk
     source: index_diachronica.html:1999
     raw: eːk → oχ / _w
@@ -5777,7 +5777,7 @@ sections:
     source: index_diachronica.html:2000
     raw: o(ː) waː eː iː → u o e i
     stages:
-    - o(ː) waː eː iː
+    - o waː eː iː
     - u o e i
   - rule_id: Mi’kmaq-aː
     source: index_diachronica.html:2001
@@ -6046,7 +6046,7 @@ sections:
     stages:
     - j
     - ∅
-    env: C_i(ː)
+    env: C_i
   - rule_id: Shawnee-je
     source: index_diachronica.html:2052
     raw: je → i / C_
@@ -8104,7 +8104,7 @@ sections:
     source: index_diachronica.html:2485
     raw: ə(ː) ɛ → ɨ ɛə / _K
     stages:
-    - ə(ː) ɛ
+    - ə ɛ
     - ɨ ɛə
     env: _K
   - rule_id: Saigon-Vietnamese-ɛ
@@ -10379,8 +10379,8 @@ sections:
     source: index_diachronica.html:2969
     raw: ɟ(ː) → d(ː)
     stages:
-    - ɟ(ː)
-    - d(ː)
+    - ɟ
+    - d
   - rule_id: Proto-North-Sarawak-bː-dː-dzː-ɡː
     source: index_diachronica.html:2970
     raw: bː dː dzː ɡː → bʱ dʱ dzʱ ɡʱ (Whimemsz says these become “voiced stops with
@@ -15131,7 +15131,7 @@ sections:
     raw: tɬː dɮ → tɬ(ː) tɬː
     stages:
     - tɬː dɮ
-    - tɬ(ː) tɬː
+    - tɬ tɬː
   - rule_id: Akhvakh-kː-ɢ
     source: index_diachronica.html:3896
     raw: kː ɢ → xʲ {qːʼ,ɣ}
@@ -15176,8 +15176,8 @@ sections:
     source: index_diachronica.html:3905
     raw: tɬ tɬ(ː) tɬ(ː)(ʼ) dʒ → ɬ tɬ(ː) tɬ(ː)(ʼ) tɬː
     stages:
-    - tɬ tɬ(ː) tɬ(ː)(ʼ) dʒ
-    - ɬ tɬ(ː) tɬ(ː)(ʼ) tɬː
+    - tɬ tɬ tɬ(ʼ) dʒ
+    - ɬ tɬ tɬ(ʼ) tɬː
   - rule_id: Andi-q-ɢ
     source: index_diachronica.html:3906
     raw: q ɢ → x {qːʼ,ɣ}
@@ -15197,31 +15197,31 @@ sections:
     raw: ts tsː tsʼ tsːʼ dz → sh ts tʃʼ ts(ː)ʼ tsʼ
     stages:
     - ts tsː tsʼ tsːʼ dz
-    - sh ts tʃʼ ts(ː)ʼ tsʼ
+    - sh ts tʃʼ tsʼ tsʼ
   - rule_id: Avar-stː
     source: index_diachronica.html:3912
     raw: st(ː) → ts
     stages:
-    - st(ː)
+    - st
     - ts
   - rule_id: Avar-tʃ-tʃː-tʃːʼ-dʒ
     source: index_diachronica.html:3913
     raw: tʃ tʃː tʃːʼ dʒ → ts(?) tʃ tʃ(ː)ʼ tsʼ
     stages:
     - tʃ tʃː tʃːʼ dʒ
-    - ts(?) tʃ tʃ(ː)ʼ tsʼ
+    - ts(?) tʃ tʃʼ tsʼ
   - rule_id: Avar-tɬ-tɬʼ-tɬː-tɬːʼ
     source: index_diachronica.html:3914
     raw: tɬ tɬʼ tɬː tɬːʼ → ɬ tʼ tɬ tɬ(ː)ʼ
     stages:
     - tɬ tɬʼ tɬː tɬːʼ
-    - ɬ tʼ tɬ tɬ(ː)ʼ
+    - ɬ tʼ tɬ tɬʼ
   - rule_id: Avar-q-qːʼ-ɢ
     source: index_diachronica.html:3915
     raw: q qːʼ ɢ → x {q(ː)ʼ,ɡh} qʼ (not sure if that last 〈gh〉 should be ɣ)
     stages:
     - q qːʼ ɢ
-    - x {q(ː)ʼ,ɡh} qʼ
+    - x {qʼ,ɡh} qʼ
     comment: (not sure if that last 〈gh〉 should be ɣ)
   - rule_id: Avar-s-sː-ɬː-x-xː
     source: index_diachronica.html:3916
@@ -15304,7 +15304,7 @@ sections:
     source: index_diachronica.html:3935
     raw: '{tʃ(ː),dʒ} → tʃʼ'
     stages:
-    - '{tʃ(ː),dʒ}'
+    - '{tʃ,dʒ}'
     - tʃʼ
   - rule_id: Khinalug-tɬ-tɬː-tɬʼ-tɬːʼ-dɮ
     source: index_diachronica.html:3936
@@ -15328,7 +15328,7 @@ sections:
     source: index_diachronica.html:3939
     raw: sː ɬ(ː) xː → h xʲ x
     stages:
-    - sː ɬ(ː) xː
+    - sː ɬ xː
     - h xʲ x
   - rule_id: Khinalug-r
     source: index_diachronica.html:3940
@@ -15369,12 +15369,12 @@ sections:
     raw: tʃ tʃː dʒ → {ts,tʃ} {tsʼ,tʃʼ} tʃ(ː)ʼ
     stages:
     - tʃ tʃː dʒ
-    - '{ts,tʃ} {tsʼ,tʃʼ} tʃ(ː)ʼ'
+    - '{ts,tʃ} {tsʼ,tʃʼ} tʃʼ'
   - rule_id: Lak-tɬ-tɬː-tɬːʼ-dɮ
     source: index_diachronica.html:3949
     raw: tɬ tɬː tɬ(ː)ʼ dɮ → xʲ xː kʼ {kː,l}
     stages:
-    - tɬ tɬː tɬ(ː)ʼ dɮ
+    - tɬ tɬː tɬʼ dɮ
     - xʲ xː kʼ {kː,l}
   - rule_id: Lak-ɡ
     source: index_diachronica.html:3950
@@ -15461,7 +15461,7 @@ sections:
     source: index_diachronica.html:3969
     raw: ɬ(ː) xː → xʲ x
     stages:
-    - ɬ(ː) xː
+    - ɬ xː
     - xʲ x
   - rule_id: Agul-m
     source: index_diachronica.html:3970
@@ -15500,14 +15500,14 @@ sections:
     source: index_diachronica.html:3978
     raw: tʃ(ː) dʒ → ʃ tʃ
     stages:
-    - tʃ(ː) dʒ
+    - tʃ dʒ
     - ʃ tʃ
   - rule_id: Archi-tɬ-tɬː-tɬʼ-tɬːʼ-dɮ
     source: index_diachronica.html:3979
     raw: tɬ tɬː tɬʼ tɬːʼ dɮ → ɬ ɬ(ː) kʼ tɬʼ tɬː
     stages:
     - tɬ tɬː tɬʼ tɬːʼ dɮ
-    - ɬ ɬ(ː) kʼ tɬʼ tɬː
+    - ɬ ɬ kʼ tɬʼ tɬː
   - rule_id: Archi-kː-ɡ
     source: index_diachronica.html:3980
     raw: kː ɡ → x {kː,ɡ}
@@ -15526,7 +15526,7 @@ sections:
     raw: q qːʼ → x q(ː)ʼ
     stages:
     - q qːʼ
-    - x q(ː)ʼ
+    - x qʼ
   - rule_id: Archi-sː-xː
     source: index_diachronica.html:3983
     raw: sː xː → {sː,h} x
@@ -15634,7 +15634,7 @@ sections:
     source: index_diachronica.html:4005
     raw: sː ɬ(ː) xː → {ħ,xʲ} {sː,h} x
     stages:
-    - sː ɬ(ː) xː
+    - sː ɬ xː
     - '{ħ,xʲ} {sː,h} x'
   - rule_id: Rutul-m
     source: index_diachronica.html:4006
@@ -15743,7 +15743,7 @@ sections:
     source: index_diachronica.html:4028
     raw: '{ɬ(ː),xː} → x'
     stages:
-    - '{ɬ(ː),xː}'
+    - '{ɬ,xː}'
     - x
 - section: Proto-Northeast Caucasian to Nakh
   index: '11.6'
@@ -15783,7 +15783,7 @@ sections:
     source: index_diachronica.html:4037
     raw: tɬ(ː) tɬʼ tɬːʼ → x qʼ ʕ
     stages:
-    - tɬ(ː) tɬʼ tɬːʼ
+    - tɬ tɬʼ tɬːʼ
     - x qʼ ʕ
   - rule_id: Nakh-kː-qːʼ
     source: index_diachronica.html:4038
@@ -16004,7 +16004,7 @@ sections:
     source: index_diachronica.html:4121
     raw: ɕ(ː) ʑ → ʃ ʒ (the change of singleton *ɕ to ʃ is marked as dubious)
     stages:
-    - ɕ(ː) ʑ
+    - ɕ ʑ
     - ʃ ʒ
     comment: (the change of singleton *ɕ to ʃ is marked as dubious)
   - rule_id: Proto-Abazgi-tʃʷʼ-tʃʷː-dʒʷ
@@ -16073,13 +16073,13 @@ sections:
     source: index_diachronica.html:4132
     raw: tɬʷ(ː) tɬʼ dɮʷ → tsʷ tsʼ(ʷ) l
     stages:
-    - tɬʷ(ː) tɬʼ dɮʷ
+    - tɬʷ tɬʼ dɮʷ
     - tsʷ tsʼ(ʷ) l
   - rule_id: Proto-Abazgi-ɬʷː
     source: index_diachronica.html:4133
     raw: ɬʷ(ː) → ʃ
     stages:
-    - ɬʷ(ː)
+    - ɬʷ
     - ʃ
   - rule_id: Proto-Abazgi-tɬʷʲ-tɬʷʲː-tɬʷʲʼ-dɮʷʲ
     source: index_diachronica.html:4134
@@ -16499,8 +16499,8 @@ sections:
     source: index_diachronica.html:4230
     raw: pʲ(ː) pʲʼ bʲ → t(ː) tʼ d
     stages:
-    - pʲ(ː) pʲʼ bʲ
-    - t(ː) tʼ d
+    - pʲ pʲʼ bʲ
+    - t tʼ d
   - rule_id: Proto-Circassian-pʷ-pʷʲ-pʷʲʼ-bʷ-bʷʲ
     source: index_diachronica.html:4231
     raw: pʷ pʷʲ pʷʲʼ bʷ bʷʲ → p tʷ tʷʼ b d
@@ -16511,8 +16511,8 @@ sections:
     source: index_diachronica.html:4232
     raw: pˤ(ː) pˤ bˤ → p(ː) pʼ b
     stages:
-    - pˤ(ː) pˤ bˤ
-    - p(ː) pʼ b
+    - pˤ pˤ bˤ
+    - p pʼ b
   - rule_id: Proto-Circassian-mˤ
     source: index_diachronica.html:4233
     raw: mˤ → m
@@ -16536,8 +16536,8 @@ sections:
     source: index_diachronica.html:4236
     raw: tʷ(ː) tʷʼ dʷ → t(ː) tʼ d
     stages:
-    - tʷ(ː) tʷʼ dʷ
-    - t(ː) tʼ d
+    - tʷ tʷʼ dʷ
+    - t tʼ d
   - rule_id: Proto-Circassian-tʷʲ-tʷʲʼ
     source: index_diachronica.html:4237
     raw: tʷʲ tʷʲʼ → ts tsʼ
@@ -16598,26 +16598,26 @@ sections:
     source: index_diachronica.html:4246
     raw: ɕ(ː) ʑ → ʃ(ː) ʒ
     stages:
-    - ɕ(ː) ʑ
-    - ʃ(ː) ʒ
+    - ɕ ʑ
+    - ʃ ʒ
   - rule_id: Proto-Circassian-tʃʷː-tʃʷʼ-dʒʷ
     source: index_diachronica.html:4247
     raw: tʃʷ(ː) tʃʷʼ dʒʷ → tɕ(ː) tɕʼ dʑ~ʑ
     stages:
-    - tʃʷ(ː) tʃʷʼ dʒʷ
-    - tɕ(ː) tɕʼ dʑ~ʑ
+    - tʃʷ tʃʷʼ dʒʷ
+    - tɕ tɕʼ dʑ~ʑ
   - rule_id: Proto-Circassian-ʃʷː-ʒʷ
     source: index_diachronica.html:4248
     raw: ʃʷ(ː) ʒʷ → ʃ(ː) ʒ
     stages:
-    - ʃʷ(ː) ʒʷ
-    - ʃ(ː) ʒ
+    - ʃʷ ʒʷ
+    - ʃ ʒ
   - rule_id: Proto-Circassian-tcʷː-tɕʷʼ
     source: index_diachronica.html:4249
     raw: tcʷ(ː) tɕʷʼ → tʃ(ː) tʃʼ
     stages:
-    - tcʷ(ː) tɕʷʼ
-    - tʃ(ː) tʃʼ
+    - tcʷ tɕʷʼ
+    - tʃ tʃʼ
   - rule_id: Proto-Circassian-ɕʷ-ɕʷ-ʑʷ
     source: index_diachronica.html:4250
     raw: ɕʷ ɕʷ ʑʷ → sʲ ʃː zʲ
@@ -16628,8 +16628,8 @@ sections:
     source: index_diachronica.html:4251
     raw: ɬ(ː) tɬ(ː) tɬʼ dɮ → ɕ(ː) tɕ(ː) tɕʼ tħ
     stages:
-    - ɬ(ː) tɬ(ː) tɬʼ dɮ
-    - ɕ(ː) tɕ(ː) tɕʼ tħ
+    - ɬ tɬ tɬʼ dɮ
+    - ɕ tɕ tɕʼ tħ
   - rule_id: Proto-Circassian-tɬʲ-tɬʲʼ-dɮʲ
     source: index_diachronica.html:4252
     raw: tɬʲ tɬʲʼ dɮʲ → tɕ tɬʼ ɣ
@@ -16640,8 +16640,8 @@ sections:
     source: index_diachronica.html:4253
     raw: tɬʷ(ː) tɬʷʼ dɮʷ → tʃ(ː) tʃʼ ħ
     stages:
-    - tɬʷ(ː) tɬʷʼ dɮʷ
-    - tʃ(ː) tʃʼ ħ
+    - tɬʷ tɬʷʼ dɮʷ
+    - tʃ tʃʼ ħ
   - rule_id: Proto-Circassian-ɬʷ-ɬʷː
     source: index_diachronica.html:4254
     raw: ɬʷ ɬʷː → x(ʷ) ɕː
@@ -16826,7 +16826,7 @@ sections:
     source: index_diachronica.html:4301
     raw: tsʲ(ː) → tɕ
     stages:
-    - tsʲ(ː)
+    - tsʲ
     - tɕ
   - rule_id: Abadzekh-Adyghe-tsʷ
     source: index_diachronica.html:4302
@@ -16888,8 +16888,8 @@ sections:
     source: index_diachronica.html:4314
     raw: kʲ(ː) kʲʼ ɡʲ → tʃ(ː) tʃʼ dʑ
     stages:
-    - kʲ(ː) kʲʼ ɡʲ
-    - tʃ(ː) tʃʼ dʑ
+    - kʲ kʲʼ ɡʲ
+    - tʃ tʃʼ dʑ
   - rule_id: Bzhedug-Adyghe-tsʷː
     source: index_diachronica.html:4315
     raw: tsʷː → tsʲʷː
@@ -16931,7 +16931,7 @@ sections:
     source: index_diachronica.html:4324
     raw: tsʲ(ː) tsʷ tʃ tɕ → tɕ tʃʷ ʃ ʂ
     stages:
-    - tsʲ(ː) tsʷ tʃ tɕ
+    - tsʲ tsʷ tʃ tɕ
     - tɕ tʃʷ ʃ ʂ
   - rule_id: Shapsug-Adyghe-pː-tː-tsː-tsʷː-ʃː-tsː-tcː-kʲː-kʷː-qː~qχ-qʷː~qχʷ
     source: index_diachronica.html:4325
@@ -16975,13 +16975,13 @@ sections:
     source: index_diachronica.html:4334
     raw: tsʲ(ː) tsʷ → tɕ tsʲʷ
     stages:
-    - tsʲ(ː) tsʷ
+    - tsʲ tsʷ
     - tɕ tsʲʷ
   - rule_id: Temirgoy-Adyghe-kʲː-kʲʼ-kʷː-ɡʲ
     source: index_diachronica.html:4335
     raw: kʲ(ː) kʲʼ kʷː ɡʲ → tʃ tʃʼ kʷ dʑ
     stages:
-    - kʲ(ː) kʲʼ kʷː ɡʲ
+    - kʲ kʲʼ kʷː ɡʲ
     - tʃ tʃʼ kʷ dʑ
   - rule_id: Temirgoy-Adyghe-q-qʷ
     source: index_diachronica.html:4336
@@ -17044,7 +17044,7 @@ sections:
     source: index_diachronica.html:4360
     raw: tsʲ(ː) tsʷ {tʃ,tɕ} → ɕ f ʃ
     stages:
-    - tsʲ(ː) tsʷ {tʃ,tɕ}
+    - tsʲ tsʷ {tʃ,tɕ}
     - ɕ f ʃ
   - rule_id: Kabardian-kʲ
     source: index_diachronica.html:4361
@@ -17106,8 +17106,8 @@ sections:
     source: index_diachronica.html:4373
     raw: pʲ(ː) bʲ → t(ː) d
     stages:
-    - pʲ(ː) bʲ
-    - t(ː) d
+    - pʲ bʲ
+    - t d
   - rule_id: Ubykh-pʲʼ
     source: index_diachronica.html:4374
     raw: pʲʼ → tʷʼ
@@ -17203,13 +17203,13 @@ sections:
     source: index_diachronica.html:4389
     raw: ʃʷ(ː) ʒʷ tʃʷ(ʼ) dʒ → ʃ ʒ tʃ(ʼ) dʒ
     stages:
-    - ʃʷ(ː) ʒʷ tʃʷ(ʼ) dʒ
+    - ʃʷ ʒʷ tʃʷ(ʼ) dʒ
     - ʃ ʒ tʃ(ʼ) dʒ
   - rule_id: Ubykh-tɕʷː-tɕʷʼ
     source: index_diachronica.html:4390
     raw: tɕʷ(ː) tɕʷʼ → tɕ tɕʼ
     stages:
-    - tɕʷ(ː) tɕʷʼ
+    - tɕʷ tɕʷʼ
     - tɕ tɕʼ
   - rule_id: Ubykh-ɕʷ-ɕʷː-ʑʷ
     source: index_diachronica.html:4391
@@ -17227,7 +17227,7 @@ sections:
     source: index_diachronica.html:4393
     raw: ɬ(ː) → sʲ
     stages:
-    - ɬ(ː)
+    - ɬ
     - sʲ
   - rule_id: Ubykh-tɬʲ-tɬʲʼ-dɮʲ
     source: index_diachronica.html:4394
@@ -17263,7 +17263,7 @@ sections:
     source: index_diachronica.html:4399
     raw: tɬʷ(ː) tɬʷʼ dɮʷ → tsʷ ts(ʷ)ʼ w
     stages:
-    - tɬʷ(ː) tɬʷʼ dɮʷ
+    - tɬʷ tɬʷʼ dɮʷ
     - tsʷ ts(ʷ)ʼ w
   - rule_id: Ubykh-ɬʷ-ɬʷː
     source: index_diachronica.html:4400
@@ -17610,14 +17610,14 @@ sections:
     raw: n nː rn → {n̲,r} n̲(ː) ɳ / V_V
     stages:
     - n nː rn
-    - '{n,r} n(ː) ɳ'
+    - '{n,r} n ɳ'
     env: V_V
   - rule_id: Proto-Dravidian-nː
     source: index_diachronica.html:4510
     raw: nː → n̲(ː)
     stages:
     - nː
-    - n(ː)
+    - n
   - rule_id: Proto-Dravidian-nr̀
     source: index_diachronica.html:4511
     raw: nr̀ → n̲r̲
@@ -17629,7 +17629,7 @@ sections:
     raw: l lː → {l,ɭ} ɭ(ː) / V_V
     stages:
     - l lː
-    - '{l,ɭ} ɭ(ː)'
+    - '{l,ɭ} ɭ'
     env: V_V
   - rule_id: Proto-Dravidian-l
     source: index_diachronica.html:4513
@@ -17679,7 +17679,7 @@ sections:
     raw: mp → p(ː) / V_V
     stages:
     - mp
-    - p(ː)
+    - p
     env: V_V
   - rule_id: Achaemanid-Elamite-c
     source: index_diachronica.html:4524
@@ -17881,8 +17881,8 @@ sections:
     source: index_diachronica.html:4557
     raw: i(ː) e(ː) → u(ː) o(ː) / {m,v,p}_C̣
     stages:
-    - i(ː) e(ː)
-    - u(ː) o(ː)
+    - i e
+    - u o
     env: '{m,v,p}_C̣'
   - rule_id: Colloquial-Tamil-j
     source: index_diachronica.html:4558
@@ -17960,8 +17960,8 @@ sections:
     source: index_diachronica.html:4569
     raw: — i(ː) e(ː) → u(ː) o(ː) / _ɭ
     stages:
-    - i(ː) e(ː)
-    - u(ː) o(ː)
+    - i e
+    - u o
     env: _ɭ
   - rule_id: Colloquial-Tamil-—-eCə-oCə
     source: index_diachronica.html:4570
@@ -20163,7 +20163,7 @@ sections:
     raw: l r → l(ː) r(ː)
     stages:
     - l r
-    - l(ː) r(ː)
+    - l r
   - rule_id: Gheg-Albanian-m̩,n̩-l̩-r̩
     source: index_diachronica.html:4986
     raw: '{m̩,n̩} l̩ r̩ → e uj {ri,ir}'
@@ -20593,8 +20593,8 @@ sections:
     source: index_diachronica.html:5059
     raw: o(ː) æː → a(ː) eː
     stages:
-    - o(ː) æː
-    - a(ː) eː
+    - o æː
+    - a eː
   - rule_id: Hittite-e
     source: index_diachronica.html:5060
     raw: e → i / _{m,ŋ} when posttonic in U[+closed] or when pretonic
@@ -20702,14 +20702,14 @@ sections:
     stages:
     - '{kʲ,k}'
     - j
-    env: _e(ː)
+    env: _e
   - rule_id: Luwian-ḱ,k_2
     source: index_diachronica.html:5079
     raw: '{ḱ,k} → ∅ / _i(ː)'
     stages:
     - '{kʲ,k}'
     - ∅
-    env: _i(ː)
+    env: _i
   - rule_id: Luwian-k
     source: index_diachronica.html:5080
     raw: k → ∅ / V_V
@@ -20767,8 +20767,8 @@ sections:
     source: index_diachronica.html:5087
     raw: o(ː) → a(ː)
     stages:
-    - o(ː)
-    - a(ː)
+    - o
+    - a
   - rule_id: Luwian-d,l
     source: index_diachronica.html:5088
     raw: '{d,l} → r “in Hieroglyphic Luwian, occasionally”'
@@ -20881,14 +20881,14 @@ sections:
     stages:
     - '{ɡʲ,ɡ}'
     - j
-    env: _e(ː)
+    env: _e
   - rule_id: Lycian-ɡ́,ɡ_2
     source: index_diachronica.html:5107
     raw: '{ɡ́,ɡ} → ∅ / _i(ː)'
     stages:
     - '{ɡʲ,ɡ}'
     - ∅
-    env: _i(ː)
+    env: _i
   - rule_id: Lycian-ɡ
     source: index_diachronica.html:5108
     raw: ɡ → ∅ / V_V
@@ -21160,8 +21160,8 @@ sections:
     source: index_diachronica.html:5150
     raw: o(ː) eː æː → a(ː) iː aː
     stages:
-    - o(ː) eː æː
-    - a(ː) iː aː
+    - o eː æː
+    - a iː aː
   - rule_id: Lydian-Vː
     source: index_diachronica.html:5151
     raw: Vː → V[-long]
@@ -21225,8 +21225,8 @@ sections:
     source: index_diachronica.html:5164
     raw: o(ː) → a(ː)
     stages:
-    - o(ː)
-    - a(ː)
+    - o
+    - a
   - rule_id: Palaic-a-e
     source: index_diachronica.html:5165
     raw: a e → aː eː / in ”U[+closed]
@@ -23312,7 +23312,7 @@ sections:
     - ɡʷ
     - b
     env: '#_V'
-    exception: _u(ː)
+    exception: _u
   - rule_id: Old-Irish-ɡʷ_2
     source: index_diachronica.html:5518
     raw: 'ɡʷ → b / #_N'
@@ -23435,7 +23435,7 @@ sections:
     stages:
     - i u
     - e o
-    env: _C(…C){a(ː),e(ː),o(ː)}
+    env: _C(…C){a,e,o}
   - rule_id: Old-Irish-—-e-o
     source: index_diachronica.html:5536
     raw: — e o → i u / _C(…C){H,j}
@@ -23794,7 +23794,7 @@ sections:
     stages:
     - '{a,o}'
     - e
-    env: _(C…)i(ː)
+    env: _(C…)i
   - rule_id: Middle-Welsh-a,e,o
     source: index_diachronica.html:5594
     raw: '{a,e,o} → ei / _(C…)j'
@@ -24560,7 +24560,7 @@ sections:
     source: index_diachronica.html:5730
     raw: '{æːj,e(ː)j} → ej'
     stages:
-    - '{æːj,e(ː)j}'
+    - '{æːj,ej}'
     - ej
   - rule_id: Kentish-Middle-English-ɑɣ
     source: index_diachronica.html:5731
@@ -24597,14 +24597,14 @@ sections:
     source: index_diachronica.html:5736
     raw: '{o(ː)ht,ɑːht} → ow'
     stages:
-    - '{o(ː)ht,ɑːht}'
+    - '{oht,ɑːht}'
     - ow
   - rule_id: Kentish-Middle-English-ɑː-yː
     source: index_diachronica.html:5737
     raw: ɑː y(ː) → ɔː e(ː)
     stages:
-    - ɑː y(ː)
-    - ɔː e(ː)
+    - ɑː y
+    - ɔː e
   - rule_id: Kentish-Middle-English-ɑ-e-o
     source: index_diachronica.html:5738
     raw: 'ɑ e o → ɑː ɛː oː / in U[+open] ! in #U with the following U containing /iː/
@@ -24683,7 +24683,7 @@ sections:
     source: index_diachronica.html:5752
     raw: '{æːj,e(ː)j} → ej'
     stages:
-    - '{æːj,e(ː)j}'
+    - '{æːj,ej}'
     - ej
   - rule_id: Midlands-Middle-English-ɑɣ
     source: index_diachronica.html:5753
@@ -24720,14 +24720,14 @@ sections:
     source: index_diachronica.html:5758
     raw: '{ɑːht,o(ː)ht} → ow'
     stages:
-    - '{ɑːht,o(ː)ht}'
+    - '{ɑːht,oht}'
     - ow
   - rule_id: Midlands-Middle-English-ɑː-yː
     source: index_diachronica.html:5759
     raw: ɑː y(ː) → ɔː i(ː)
     stages:
-    - ɑː y(ː)
-    - ɔː i(ː)
+    - ɑː y
+    - ɔː i
   - rule_id: Midlands-Middle-English-ɑ-e-o
     source: index_diachronica.html:5760
     raw: 'ɑ e o → ɑː ɛː oː / in U[+open] ! in #U with the following U containing /iː/
@@ -25334,7 +25334,7 @@ sections:
     source: index_diachronica.html:5860
     raw: '{æːj,e(ː)j} → ej'
     stages:
-    - '{æːj,e(ː)j}'
+    - '{æːj,ej}'
     - ej
   - rule_id: Northern-Middle-English-ɑɣ
     source: index_diachronica.html:5861
@@ -25371,7 +25371,7 @@ sections:
     source: index_diachronica.html:5866
     raw: '{ɑːht,o(ː)ht} → ow'
     stages:
-    - '{ɑːht,o(ː)ht}'
+    - '{ɑːht,oht}'
     - ow
   - rule_id: Northern-Middle-English-ɑ-e-o
     source: index_diachronica.html:5868
@@ -25384,8 +25384,8 @@ sections:
     source: index_diachronica.html:5869
     raw: y(ː) → i(ː)
     stages:
-    - y(ː)
-    - i(ː)
+    - y
+    - i
   - rule_id: Northern-Middle-English-Vː_2
     source: index_diachronica.html:5870
     raw: 'Vː → V[-long] / in #U before a U with /iː/'
@@ -26136,7 +26136,7 @@ sections:
     source: index_diachronica.html:5990
     raw: '{æːj,e(ː)j} → ej'
     stages:
-    - '{æːj,e(ː)j}'
+    - '{æːj,ej}'
     - ej
   - rule_id: Southern-Middle-English-ɑɣ
     source: index_diachronica.html:5991
@@ -26173,7 +26173,7 @@ sections:
     source: index_diachronica.html:5996
     raw: '{ɑːht,o(ː)ht} → ow'
     stages:
-    - '{ɑːht,o(ː)ht}'
+    - '{ɑːht,oht}'
     - ow
   - rule_id: Southern-Middle-English-ɑː
     source: index_diachronica.html:5997
@@ -26192,8 +26192,8 @@ sections:
     source: index_diachronica.html:5999
     raw: y(ː) → i(ː)
     stages:
-    - y(ː)
-    - i(ː)
+    - y
+    - i
   - rule_id: Southern-Middle-English-Vː_2
     source: index_diachronica.html:6000
     raw: 'Vː → V[-long] / in #U before a U with /iː/'
@@ -26415,7 +26415,7 @@ sections:
     stages:
     - ai u
     - ei ʏ
-    env: _(C…){i(ː),j} (short only
+    env: _(C…){i,j} (short only
     comment: in the case of [ʏ] at least this was not yet phonemic)
   - rule_id: Old-Low-Franconian-a_2
     source: index_diachronica.html:6046
@@ -26424,7 +26424,7 @@ sections:
     stages:
     - a
     - ɛ
-    env: _(C…){i(ː),j}
+    env: _(C…){i,j}
     comment: “Germanic umlaut”; (conjectured based on date from thearticle)
   - rule_id: Old-Low-Franconian-uː
     source: index_diachronica.html:6047
@@ -26736,15 +26736,15 @@ sections:
     source: index_diachronica.html:6105
     raw: e(ː) i → ø(ː) y / _C[+ affricate]
     stages:
-    - e(ː) i
-    - ø(ː) y
+    - e i
+    - ø y
     env: _A
   - rule_id: Standard-German-eː-i_2
     source: index_diachronica.html:6106
     raw: e(ː) i → ø(ː) y / _{P,l,ʃ} (sporadic?)
     stages:
-    - e(ː) i
-    - ø(ː) y
+    - e i
+    - ø y
     env: _{P,l,ʃ}
     comment: (sporadic?)
     sporadic: true
@@ -26752,8 +26752,8 @@ sections:
     source: index_diachronica.html:6107
     raw: e(ː) i → ø(ː) y / {P,l,ʃ}_ (sporadic?)
     stages:
-    - e(ː) i
-    - ø(ː) y
+    - e i
+    - ø y
     env: '{P,l,ʃ}_'
     comment: (sporadic?)
     sporadic: true
@@ -26761,8 +26761,8 @@ sections:
     source: index_diachronica.html:6108
     raw: y(ː) yə ø(ː) øy → i(ː) iə e(ː) ei (intermittent)
     stages:
-    - y(ː) yə ø(ː) øy
-    - i(ː) iə e(ː) ei
+    - y yə ø øy
+    - i iə e ei
     comment: (intermittent)
   - rule_id: Standard-German-uː-yː-iː
     source: index_diachronica.html:6109
@@ -26961,7 +26961,7 @@ sections:
     stages:
     - a u o
     - e y ø
-    env: _(C…){i(ː),j}
+    env: _(C…){i,j}
 - section: West Germanic to Old Low German
   index: 17.7.2.5
   citation: Pogostick Man, from Wikipedia contributors (2014), “Old Saxon phonology”.
@@ -27148,8 +27148,8 @@ sections:
     source: index_diachronica.html:6172
     raw: (w)u(ː) i(ː) → (w)o(ː) e(ː) / _(C)(C)a ! CC = NC or one C = {ʀ,j}
     stages:
-    - (w)u(ː) i(ː)
-    - (w)o(ː) e(ː)
+    - (w)u i
+    - (w)o e
     env: _(C)(C)a
     exception: CC = NC or one C = {ʀ,j}
   - rule_id: Proto-Norse-iu
@@ -27359,8 +27359,8 @@ sections:
     source: index_diachronica.html:6206
     raw: 'a(ː) ae → o(ː) ɒø / #(C)(C)(C)_(C)(C)(C)u'
     stages:
-    - a(ː) ae
-    - o(ː) ɒø
+    - a ae
+    - o ɒø
     env: '#(C)(C)(C)_(C)(C)(C)u'
   - rule_id: Old-Norse-a_5
     source: index_diachronica.html:6207
@@ -27753,7 +27753,7 @@ sections:
     source: index_diachronica.html:6262
     raw: l(ː)ʀ n(ː)ʀ → lː nː / ”Vː_ (or all V_ ?)
     stages:
-    - l(ː)ʀ n(ː)ʀ
+    - lʀ nʀ
     - lː nː
     env: V:[+stress]ː_
     comment: (or all V_ ?)
@@ -27761,7 +27761,7 @@ sections:
     source: index_diachronica.html:6263
     raw: '{l(ː),n}{r,ʀ} → ∅ / V{ː,V}_'
     stages:
-    - '{l(ː),n}{r,ʀ}'
+    - '{l,n}{r,ʀ}'
     - ∅
     env: V{ː,V}_
   - rule_id: Old-Norse-nː-lː-rː-sː
@@ -27830,7 +27830,7 @@ sections:
     source: index_diachronica.html:6273
     raw: ðl(ː) ðn(ː) → lː nː
     stages:
-    - ðl(ː) ðn(ː)
+    - ðl ðn
     - lː nː
   - rule_id: Old-Norse-ʏ-ɪ
     source: index_diachronica.html:6274
@@ -28024,7 +28024,7 @@ sections:
     source: index_diachronica.html:6302
     raw: '{t(ː),ɡː}k → kː'
     stages:
-    - '{t(ː),ɡː}k'
+    - '{t,ɡː}k'
     - kː
   - rule_id: Old-Norse-ts
     source: index_diachronica.html:6303
@@ -28200,14 +28200,14 @@ sections:
     source: index_diachronica.html:6328
     raw: eː{Bː,i(ː)} → joː / _C[+ alveolar]#
     stages:
-    - eː{Bː,i(ː)}
+    - eː{Bː,i}
     - joː
     env: _C[+ alveolar]#
   - rule_id: Old-Norse-eːBː,iː_2
     source: index_diachronica.html:6329
     raw: eː{Bː,i(ː)} → juː
     stages:
-    - eː{Bː,i(ː)}
+    - eː{Bː,i}
     - juː
   - rule_id: Old-Norse-∅_2
     source: index_diachronica.html:6330
@@ -28215,13 +28215,13 @@ sections:
     stages:
     - ∅
     - j
-    env: '{y,e}(ː)_a'
+    env: '{y,e}_a'
   - rule_id: Old-Norse-Nː-k-kː-Nːɡ-ɡː-ɣ
     source: index_diachronica.html:6331
     raw: N(ː) k k(ː) N(ː)ɡ ɡ(ː) ɣ → ɲc(ː) c(ː) ɲɟ(ː) ɟ(ː) ʝ / _{i,j}
     stages:
-    - N(ː) k k(ː) N(ː)ɡ ɡ(ː) ɣ
-    - ɲc(ː) c(ː) ɲɟ(ː) ɟ(ː) ʝ
+    - N k k Nɡ ɡ ɣ
+    - ɲc c ɲɟ ɟ ʝ
     env: _{i,j}
   - rule_id: Old-Norse-j_2
     source: index_diachronica.html:6332
@@ -28241,8 +28241,8 @@ sections:
     source: index_diachronica.html:6334
     raw: N(ː) k k(ː) N(ː)ɡ ɡ(ː) ɣ → ɲc(ː) c(ː) ɲɟ(ː) ɟ(ː) ɟ / _{i,j}
     stages:
-    - N(ː) k k(ː) N(ː)ɡ ɡ(ː) ɣ
-    - ɲc(ː) c(ː) ɲɟ(ː) ɟ(ː) ɟ
+    - N k k Nɡ ɡ ɣ
+    - ɲc c ɲɟ ɟ ɟ
     env: _{i,j}
   - rule_id: Old-Norse-f-θ
     source: index_diachronica.html:6335
@@ -28417,7 +28417,7 @@ sections:
     source: index_diachronica.html:6363
     raw: '{l(ː),rl} → ɬ / v_#'
     stages:
-    - '{l(ː),rl}'
+    - '{l,rl}'
     - ɬ
     env: v_#
   - rule_id: Early-Icelandic-N
@@ -28431,7 +28431,7 @@ sections:
     source: index_diachronica.html:6365
     raw: '{l(ː),rl} C → ɬ C[- voice] / _{S[- voice],s}'
     stages:
-    - '{l(ː),rl} C'
+    - '{l,rl} C'
     - ɬ C[- voice]
     env: _{S[- voice],s}
   - rule_id: Early-Icelandic-r
@@ -28445,7 +28445,7 @@ sections:
     source: index_diachronica.html:6367
     raw: '{l(ː),rl} C → ɬ C[- voice] / S_ ! Sː_'
     stages:
-    - '{l(ː),rl} C'
+    - '{l,rl} C'
     - ɬ C[- voice]
     env: S_
     exception: Sː_
@@ -28453,7 +28453,7 @@ sections:
     source: index_diachronica.html:6368
     raw: '{l(ː),rl} rː → dɬ r̥ / _#'
     stages:
-    - '{l(ː),rl} rː'
+    - '{l,rl} rː'
     - dɬ r̥
     env: _#
   - rule_id: Early-Icelandic-S-voiceː-S+-voiceː
@@ -28690,8 +28690,8 @@ sections:
     source: index_diachronica.html:6407
     raw: p(ː) t(ː) k(ː) → b(ː) d(ː) ɡ(ː) / {V,R}_{V,R}
     stages:
-    - p(ː) t(ː) k(ː)
-    - b(ː) d(ː) ɡ(ː)
+    - p t k
+    - b d ɡ
     env: '{V,R}_{V,R}'
   - rule_id: Orkney-Norn-t,dj
     source: index_diachronica.html:6408
@@ -28909,7 +28909,7 @@ sections:
     stages:
     - u
     - ø
-    env: _l(ː)
+    env: _l
   - rule_id: Orkney-Norn-u_2
     source: index_diachronica.html:6439
     raw: u → ʌ / _C{ː,CC}
@@ -28950,7 +28950,7 @@ sections:
     raw: oː → u(ː)
     stages:
     - oː
-    - u(ː)
+    - u
   - rule_id: Orkney-Norn-joː
     source: index_diachronica.html:6445
     raw: joː → {u,o,ø} (looks like being in the ultima or the penult may have had
@@ -28966,14 +28966,14 @@ sections:
     stages:
     - ɒ
     - ɔ
-    env: _C(ː)C
+    env: _CC
   - rule_id: Orkney-Norn-ɒ_2
     source: index_diachronica.html:6447
     raw: ɒ → ʌ / _r(ː)
     stages:
     - ɒ
     - ʌ
-    env: _r(ː)
+    env: _r
   - rule_id: Orkney-Norn-ɒ_3
     source: index_diachronica.html:6448
     raw: ɒ → {ɛ,e} / _CːV (V can be a syllabic consonant)
@@ -29079,7 +29079,7 @@ sections:
     raw: e iː → ɛ i(ː)
     stages:
     - e iː
-    - ɛ i(ː)
+    - ɛ i
   - rule_id: Orkney-Norn-ey
     source: index_diachronica.html:6464
     raw: ey → eː / _F
@@ -29197,7 +29197,7 @@ sections:
     source: index_diachronica.html:6483
     raw: ɡ(ː) → dʒ / _iV
     stages:
-    - ɡ(ː)
+    - ɡ
     - dʒ
     env: _iV
   - rule_id: Shetland-Norn-k-ɡ
@@ -29392,7 +29392,7 @@ sections:
     source: index_diachronica.html:6513
     raw: '{u,o}(ː) a aː {ɒ,œ,y} e i(ː) → {o,ɔ}(i) æ(i) {ɔ,ɒ}(i) {o,ɔ}(i) {æ,e} / _{Ḱ,Cʲ}'
     stages:
-    - '{u,o}(ː) a aː {ɒ,œ,y} e i(ː)'
+    - '{u,o} a aː {ɒ,œ,y} e i'
     - '{o,ɔ}(i) æ(i) {ɔ,ɒ}(i) {o,ɔ}(i) {æ,e}'
     env: _{Ḱ,Cʲ}
   - rule_id: Shetland-Norn-u
@@ -29492,7 +29492,7 @@ sections:
     stages:
     - y
     - ə
-    env: _r(ː)
+    env: _r
   - rule_id: Shetland-Norn-yː
     source: index_diachronica.html:6528
     raw: yː → ø / _O[+ dental/alveolar]
@@ -29835,8 +29835,8 @@ sections:
     source: index_diachronica.html:6595
     raw: u(ː)(j) → y(ː)(j)
     stages:
-    - u(ː)(j)
-    - y(ː)(j)
+    - u(j)
+    - y(j)
   - rule_id: Attic-Greek-æː
     source: index_diachronica.html:6596
     raw: æː → ɛː (includes diphthongs)
@@ -30094,7 +30094,7 @@ sections:
     source: index_diachronica.html:6639
     raw: '{eː,ej} ɛː ɑ(ː)j {oj,ɔːj} → iː eː ɛː {y,ø}'
     stages:
-    - '{eː,ej} ɛː ɑ(ː)j {oj,ɔːj}'
+    - '{eː,ej} ɛː ɑj {oj,ɔːj}'
     - iː eː ɛː {y,ø}
   - rule_id: Boeotian-Greek-oː
     source: index_diachronica.html:6640
@@ -30400,7 +30400,7 @@ sections:
       did not occur”)
     stages:
     - Vns
-    - V(ː)s
+    - Vs
     comment: “[i]n a few Doric dialects the lengthening did not occur”; (Tucker says
       that)
   - rule_id: Doric-Greek-n
@@ -30699,8 +30699,8 @@ sections:
     source: index_diachronica.html:6748
     raw: u(ː)(j) → y(ː)(j)
     stages:
-    - u(ː)(j)
-    - y(ː)(j)
+    - u(j)
+    - y(j)
   - rule_id: Ionic-Greek-oː
     source: index_diachronica.html:6749
     raw: oː → uː (?)
@@ -30985,29 +30985,29 @@ sections:
     source: index_diachronica.html:6801
     raw: e(ː) → a(ː) / _h₂
     stages:
-    - e(ː)
-    - a(ː)
+    - e
+    - a
     env: _h₂
   - rule_id: Hittite_2-eː_2
     source: index_diachronica.html:6802
     raw: e(ː) → a(ː) / h₂_
     stages:
-    - e(ː)
-    - a(ː)
+    - e
+    - a
     env: h₂_
   - rule_id: Hittite_2-eː_3
     source: index_diachronica.html:6803
     raw: e(ː) → o(ː) / _h₃
     stages:
-    - e(ː)
-    - o(ː)
+    - e
+    - o
     env: _h₃
   - rule_id: Hittite_2-eː_4
     source: index_diachronica.html:6804
     raw: e(ː) → o(ː) / h₃_
     stages:
-    - e(ː)
-    - o(ː)
+    - e
+    - o
     env: h₃_
   - rule_id: Hittite_2-h3
     source: index_diachronica.html:6805
@@ -31028,8 +31028,8 @@ sections:
     source: index_diachronica.html:6807
     raw: o(ː) → a(ː)
     stages:
-    - o(ː)
-    - a(ː)
+    - o
+    - a
   - rule_id: Hittite_2-uː,eu,au
     source: index_diachronica.html:6808
     raw: '{uː,eu,au} → u'
@@ -31069,8 +31069,8 @@ sections:
     source: index_diachronica.html:6814
     raw: — e(ː) → a(ː) / _R “sometimes??”
     stages:
-    - e(ː)
-    - a(ː)
+    - e
+    - a
     env: _R
     comment: “sometimes??”
     sporadic: true
@@ -31078,8 +31078,8 @@ sections:
     source: index_diachronica.html:6815
     raw: — e(ː) → a(ː) / “when unstressed?”
     stages:
-    - e(ː)
-    - a(ː)
+    - e
+    - a
     comment: “when unstressed?”
 - section: Proto-Indo-European to Proto-Indo-Iranian
   index: '17.10'
@@ -32029,7 +32029,7 @@ sections:
     stages:
     - k ɡ x
     - tʃ ʒ ʃ
-    env: _{e(ː)(i),i(ː)}
+    env: _{e(i),i}
   - rule_id: Proto-Slavic-a,o,ə
     source: index_diachronica.html:6987
     raw: '{a,o,ə} → e / j_'
@@ -32066,7 +32066,7 @@ sections:
     source: index_diachronica.html:6992
     raw: e(ː)i → i
     stages:
-    - e(ː)i
+    - ei
     - i
   - rule_id: Proto-Slavic-ai,oi
     source: index_diachronica.html:6993
@@ -32092,7 +32092,7 @@ sections:
     source: index_diachronica.html:6996
     raw: '{a(ː)u,o(ː)u} e(ː)u → u ju'
     stages:
-    - '{a(ː)u,o(ː)u} e(ː)u'
+    - '{au,ou} eu'
     - u ju
   - rule_id: Proto-Slavic-e
     source: index_diachronica.html:6997
@@ -32144,7 +32144,7 @@ sections:
     source: index_diachronica.html:7004
     raw: '{e(ː),i(ː)} {a(ː),o(ː),u(ː)} → ẽ õ / _N$'
     stages:
-    - '{e(ː),i(ː)} {a(ː),o(ː),u(ː)}'
+    - '{e,i} {a,o,u}'
     - ẽ õ
     env: _N$
   - rule_id: Proto-Slavic-oi-o
@@ -32319,7 +32319,7 @@ sections:
     raw: ъl → ɔ(ː)ɫ / P_
     stages:
     - ɤl
-    - ɔ(ː)ɫ
+    - ɔɫ
     env: P_
   - rule_id: Polish-ъl_2
     source: index_diachronica.html:7032
@@ -32361,7 +32361,7 @@ sections:
     raw: ьl → ɔ(ː)ɫ
     stages:
     - ɪl
-    - ɔ(ː)ɫ
+    - ɔɫ
   - rule_id: Polish-ь
     source: index_diachronica.html:7038
     raw: ь → aː / r_C[+dental -palatalized]
@@ -32374,8 +32374,8 @@ sections:
     raw: ьr → i(ː)ʐ → {ɛ(ː)r,ɛ(ː)ʐ} → {ɛr,ɛʐ}
     stages:
     - ɪr
-    - i(ː)ʐ
-    - '{ɛ(ː)r,ɛ(ː)ʐ}'
+    - iʐ
+    - '{ɛr,ɛʐ}'
     - '{ɛr,ɛʐ}'
   - rule_id: Polish-ɛ̃,ɔ̃
     source: index_diachronica.html:7040
@@ -32408,7 +32408,7 @@ sections:
     source: index_diachronica.html:7044
     raw: '{ɛ(ː)jɛ,ьjɛ,ɔjɛ,ujɛ,ɨjɛ} → ɛː'
     stages:
-    - '{ɛ(ː)jɛ,ɪjɛ,ɔjɛ,ujɛ,ɨjɛ}'
+    - '{ɛjɛ,ɪjɛ,ɔjɛ,ujɛ,ɨjɛ}'
     - ɛː
   - rule_id: Polish-ɔjɔ̃,ɔ̃jɔ̃,ьjɔ̃
     source: index_diachronica.html:7045
@@ -34431,14 +34431,14 @@ sections:
     source: index_diachronica.html:7360
     raw: '{u,o(ː)} → u / _%”V in East Catalan'
     stages:
-    - '{u,o(ː)}'
+    - '{u,o}'
     - u
     env: _%V:[+stress] in East Catalan
   - rule_id: Catalan-u,oː_2
     source: index_diachronica.html:7361
     raw: '{u,o(ː)} → o / _%”V else'
     stages:
-    - '{u,o(ː)}'
+    - '{u,o}'
     - o
     env: _%V:[+stress] else
   - rule_id: Catalan-u_2
@@ -34787,14 +34787,14 @@ sections:
     source: index_diachronica.html:7411
     raw: '{i,e(ː),ae} → ∅ / _(C)#'
     stages:
-    - '{i,e(ː),ae}'
+    - '{i,e,ae}'
     - ∅
     env: _(C)#
   - rule_id: Catalan-uː,oː
     source: index_diachronica.html:7412
     raw: '{u(ː),o(ː)} → ∅ / _#'
     stages:
-    - '{u(ː),o(ː)}'
+    - '{u,o}'
     - ∅
     env: _#
   - rule_id: Catalan-V_6
@@ -35217,7 +35217,7 @@ sections:
     source: index_diachronica.html:7477
     raw: — {e(ː),i,ae,oe} → e
     stages:
-    - '{e(ː),i,ae,oe}'
+    - '{e,i,ae,oe}'
     - e
   - rule_id: French-—-iː
     source: index_diachronica.html:7478
@@ -35229,7 +35229,7 @@ sections:
     source: index_diachronica.html:7479
     raw: — {o(ː),u} → o
     stages:
-    - '{o(ː),u}'
+    - '{o,u}'
     - o
   - rule_id: French-—-aː_3
     source: index_diachronica.html:7481
@@ -35241,7 +35241,7 @@ sections:
     source: index_diachronica.html:7482
     raw: — {e(ː),i,ae,oe} → e
     stages:
-    - '{e(ː),i,ae,oe}'
+    - '{e,i,ae,oe}'
     - e
   - rule_id: French-—-iː-oː_2
     source: index_diachronica.html:7483
@@ -35253,7 +35253,7 @@ sections:
     source: index_diachronica.html:7484
     raw: — u(ː) → o / except _V (?)
     stages:
-    - u(ː)
+    - u
     - o
     exception: _V
     comment: (?)
@@ -36250,7 +36250,7 @@ sections:
     source: index_diachronica.html:7635
     raw: iː {i,e(ː)} → i e / _%”V
     stages:
-    - iː {i,e(ː)}
+    - iː {i,e}
     - i e
     env: _%V:[+stress]
   - rule_id: Portuguese-iː
@@ -36264,7 +36264,7 @@ sections:
     source: index_diachronica.html:7637
     raw: '{i(ː),e(ː),ae} → e / _#'
     stages:
-    - '{i(ː),e(ː),ae}'
+    - '{i,e,ae}'
     - e
     env: _#
   - rule_id: Portuguese-uː
@@ -36291,14 +36291,14 @@ sections:
     source: index_diachronica.html:7641
     raw: '{u,o(ː)} → o / _%”V'
     stages:
-    - '{u,o(ː)}'
+    - '{u,o}'
     - o
     env: _%V:[+stress]
   - rule_id: Portuguese-uː,oː
     source: index_diachronica.html:7642
     raw: '{u(ː),o(ː)} → o → u / _#'
     stages:
-    - '{u(ː),o(ː)}'
+    - '{u,o}'
     - o
     - u
     env: _#
@@ -38040,7 +38040,7 @@ sections:
     source: index_diachronica.html:7900
     raw: '{tʃ(ː),kʷ}j → ts'
     stages:
-    - '{tʃ(ː),kʷ}j'
+    - '{tʃ,kʷ}j'
     - ts
   - rule_id: Old-Provençal-dVɡ-ndVɡ
     source: index_diachronica.html:7901
@@ -38796,7 +38796,7 @@ sections:
     source: index_diachronica.html:8018
     raw: — iː o(ː) u(ː) → i o u
     stages:
-    - iː o(ː) u(ː)
+    - iː o u
     - i o u
   - rule_id: Romanian-—-aː_2
     source: index_diachronica.html:8020
@@ -38808,7 +38808,7 @@ sections:
     source: index_diachronica.html:8021
     raw: — {e(ː),i,ae,oe} → e
     stages:
-    - '{e(ː),i,ae,oe}'
+    - '{e,i,ae,oe}'
     - e
   - rule_id: Romanian-—-iː
     source: index_diachronica.html:8022
@@ -38820,7 +38820,7 @@ sections:
     source: index_diachronica.html:8023
     raw: — {o(ː),u} → o
     stages:
-    - '{o(ː),u}'
+    - '{o,u}'
     - o
   - rule_id: Romanian-—-aː_3
     source: index_diachronica.html:8025
@@ -38832,7 +38832,7 @@ sections:
     source: index_diachronica.html:8026
     raw: — {e(ː),i,ae,oe} → e / _#
     stages:
-    - '{e(ː),i,ae,oe}'
+    - '{e,i,ae,oe}'
     - e
     env: _#
   - rule_id: Romanian-—-iː_2
@@ -38845,7 +38845,7 @@ sections:
     source: index_diachronica.html:8028
     raw: — {o(ː),uː} → o
     stages:
-    - '{o(ː),uː}'
+    - '{o,uː}'
     - o
   - rule_id: Romanian-—-u
     source: index_diachronica.html:8029
@@ -40248,7 +40248,7 @@ sections:
     stages:
     - Kʷ
     - ɕ
-    env: _e(ː)
+    env: _e
   - rule_id: Proto-Tocharian-Kʷy
     source: index_diachronica.html:8256
     raw: Kʷy → ɕ
@@ -40261,14 +40261,14 @@ sections:
     stages:
     - p {ts,k(ʷ)} m n l r y
     - pj sʲ ʂ mj ɲ lj rj wj
-    env: _{E(:),y}
+    env: _{E,y}
   - rule_id: Proto-Tocharian-t,dʱ
     source: index_diachronica.html:8258
     raw: '{t,dʱ} → tʲ / _E(ː)'
     stages:
     - '{t,dʱ}'
     - tʲ
-    env: _E(ː)
+    env: _E
   - rule_id: Proto-Tocharian-t,dʱ_2
     source: index_diachronica.html:8259
     raw: '{t,dʱ} → ts / _y'
@@ -50361,7 +50361,7 @@ sections:
     source: index_diachronica.html:10751
     raw: i(ː)b ik → iw ij / _a
     stages:
-    - i(ː)b ik
+    - ib ik
     - iw ij
     env: _a
   - rule_id: Bardi-V0
@@ -51599,7 +51599,7 @@ sections:
     stages:
     - ∅:[+stress]
     - h
-    env: V(ː)_
+    env: V_
     comment: (only sometimes, “particularly before consonants”); when stressed
     sporadic: true
   status: skipped
@@ -51613,8 +51613,8 @@ sections:
     source: index_diachronica.html:11076
     raw: ɨ(ː) ə(ː) → i(ː) e(ː)
     stages:
-    - ɨ(ː) ə(ː)
-    - i(ː) e(ː)
+    - ɨ ə
+    - i e
   - rule_id: Tulamni-Vʔ
     source: index_diachronica.html:11077
     raw: Vʔ → Vː / stressed
@@ -51693,8 +51693,8 @@ sections:
     source: index_diachronica.html:11104
     raw: ɨ(ː) ə(ː) → i(ː) e(ː)
     stages:
-    - ɨ(ː) ə(ː)
-    - i(ː) e(ː)
+    - ɨ ə
+    - i e
   - rule_id: Northern-Yokuts-ŋ
     source: index_diachronica.html:11105
     raw: ŋ → n
@@ -51818,8 +51818,8 @@ sections:
     source: index_diachronica.html:11146
     raw: ɨ(ː) → i(ː)
     stages:
-    - ɨ(ː)
-    - i(ː)
+    - ɨ
+    - i
   - rule_id: Palewyami-u,a
     source: index_diachronica.html:11147
     raw: '{u,a} → e / _CVC#, when stressed (short only)'
@@ -53041,7 +53041,7 @@ sections:
     raw: V3ʔ → V3(ː)ʔ / _#
     stages:
     - V[tone:55]ʔ
-    - V[tone:55](ː)ʔ
+    - V[tone:55]ʔ
     env: _#
   - rule_id: Comox-ʔ
     source: index_diachronica.html:11400
@@ -53136,7 +53136,7 @@ sections:
     raw: V3ʔ → V3(ː) / _#
     stages:
     - V[tone:55]ʔ
-    - V[tone:55](ː)
+    - V[tone:55]
     env: _#
   - rule_id: Chilliwack-Halkomelem-ʔ
     source: index_diachronica.html:11418
@@ -54026,7 +54026,7 @@ sections:
     raw: V3h → V3(ː) / _C
     stages:
     - V[tone:55]h
-    - V[tone:55](ː)
+    - V[tone:55]
     env: _C
   - rule_id: Saanich-Northern-Straits-ʔR
     source: index_diachronica.html:11577
@@ -58172,8 +58172,8 @@ sections:
     source: index_diachronica.html:12354
     raw: a(ː)wẽ(ː) → a(ː)ma(ː)
     stages:
-    - a(ː)wẽ(ː)
-    - a(ː)ma(ː)
+    - awẽ
+    - ama
   - rule_id: Cherokee-V+nas
     source: index_diachronica.html:12355
     raw: V[+nas] → aː[+high rising tone]
@@ -58274,8 +58274,8 @@ sections:
     source: index_diachronica.html:12369
     raw: ẽ(ː) õ(ː) → o(ː) ʌ̃(ː)
     stages:
-    - ẽ(ː) õ(ː)
-    - o(ː) ʌ̃(ː)
+    - ẽ õ
+    - o ʌ̃
   - rule_id: Cherokee-r
     source: index_diachronica.html:12370
     raw: r → l
@@ -58298,14 +58298,14 @@ sections:
     source: index_diachronica.html:12378
     raw: o(ː) u(ː) → a(ː) o(ː)
     stages:
-    - o(ː) u(ː)
-    - a(ː) o(ː)
+    - o u
+    - a o
   - rule_id: Proto-Northern-Iroquoian-ijiː
     source: index_diachronica.html:12379
     raw: iji(ː) → hi(ː) / {k,s}_ “(possibly after all non-glottal obstruents)”
     stages:
-    - iji(ː)
-    - hi(ː)
+    - iji
+    - hi
     env: '{k,s}_'
     comment: “(possibly after all non-glottal obstruents)”
   - rule_id: Proto-Northern-Iroquoian-i
@@ -58321,7 +58321,7 @@ sections:
     raw: '∅ → i(ː) / #_(C)(C)CVC(C)(C)#'
     stages:
     - ∅
-    - i(ː)
+    - i
     env: '#_(C)(C)CVC(C)(C)#'
   - rule_id: Proto-Northern-Iroquoian-V
     source: index_diachronica.html:12382
@@ -58483,14 +58483,14 @@ sections:
     stages:
     - r
     - w
-    env: '{o(ː),õ(ː)}_{a(ː),e(ː),ẽ(ː),i(ː)}'
+    env: '{o,õ}_{a,e,ẽ,i}'
   - rule_id: Cayuga-r_3
     source: index_diachronica.html:12409
     raw: r → j / {e(ː),ẽ(ː),i(ː)}_{a(ː),o(ː),õ(ː)}
     stages:
     - r
     - j
-    env: '{e(ː),ẽ(ː),i(ː)}_{a(ː),o(ː),õ(ː)}'
+    env: '{e,ẽ,i}_{a,o,õ}'
   - rule_id: Cayuga-r_4
     source: index_diachronica.html:12410
     raw: r → ∅ / VH_
@@ -58529,16 +58529,16 @@ sections:
     source: index_diachronica.html:12415
     raw: e(ː) → ẽ / _ẽ(ː)
     stages:
-    - e(ː)
+    - e
     - ẽ
-    env: _ẽ(ː)
+    env: _ẽ
   - rule_id: Cayuga-oː
     source: index_diachronica.html:12416
     raw: o(ː) → õ / _õ(ː)
     stages:
-    - o(ː)
+    - o
     - õ
-    env: _õ(ː)
+    env: _õ
   - rule_id: Cayuga-”V0V0
     source: index_diachronica.html:12417
     raw: ”V₀V₀ → V₀ː[-accent]
@@ -58922,14 +58922,14 @@ sections:
     stages:
     - ∅
     - w
-    env: '{o(ː),õ(ː)}_V'
+    env: '{o,õ}_V'
   - rule_id: Wyandot-∅_2
     source: index_diachronica.html:12487
     raw: ∅ → j / {e(ː),ẽ(ː),i(ː)}_V
     stages:
     - ∅
     - j
-    env: '{e(ː),ẽ(ː),i(ː)}_V'
+    env: '{e,ẽ,i}_V'
   - rule_id: Wyandot-x
     source: index_diachronica.html:12488
     raw: x → ∅ / _{i,j}
@@ -58982,8 +58982,8 @@ sections:
     source: index_diachronica.html:12495
     raw: ẽ(ː) õ(ː) o(ː) → ɛ̃(ː) ɔ̃(ː) u(ː)
     stages:
-    - ẽ(ː) õ(ː) o(ː)
-    - ɛ̃(ː) ɔ̃(ː) u(ː)
+    - ẽ õ o
+    - ɛ̃ ɔ̃ u
   - rule_id: Wyandot-n_2
     source: index_diachronica.html:12496
     raw: n → ⁿd / _{V[-nas],r}
@@ -59002,8 +59002,8 @@ sections:
     source: index_diachronica.html:12498
     raw: ɛ̃(ː) → ã(ː) / w_
     stages:
-    - ɛ̃(ː)
-    - ã(ː)
+    - ɛ̃
+    - ã
     env: w_
 - section: Proto-Northern Iroquoian to Onondaga
   index: 37.1.2.3
@@ -59053,7 +59053,7 @@ sections:
     source: index_diachronica.html:12508
     raw: ”V(ː)(C)(C)Vː → V[-long](C)”(C)CV[-long] / _#
     stages:
-    - V:[+stress](ː)(C)(C)Vː
+    - V:[+stress](C)(C)Vː
     - V[-long](C):[+stress]((C)CV[-long]
     env: _#
   - rule_id: Onondaga-ara
@@ -59158,8 +59158,8 @@ sections:
     source: index_diachronica.html:12523
     raw: a(ː) o(ː) õ(ː) → æ(ː) e(ː) ẽ(ː) / r_
     stages:
-    - a(ː) o(ː) õ(ː)
-    - æ(ː) e(ː) ẽ(ː)
+    - a o õ
+    - æ e ẽ
     env: r_
   - rule_id: Onondaga-Vr
     source: index_diachronica.html:12524
@@ -59181,14 +59181,14 @@ sections:
     stages:
     - r
     - j
-    env: '{e(ː),ẽ(ː),i(ː)}_V'
+    env: '{e,ẽ,i}_V'
   - rule_id: Onondaga-r_2
     source: index_diachronica.html:12527
     raw: r → w / {o(ː),õ(ː)}_V
     stages:
     - r
     - w
-    env: '{o(ː),õ(ː)}_V'
+    env: '{o,õ}_V'
   - rule_id: Onondaga-r_3
     source: index_diachronica.html:12528
     raw: r → ∅
@@ -59220,8 +59220,8 @@ sections:
     source: index_diachronica.html:12532
     raw: õ(ː) → ũ(ː)
     stages:
-    - õ(ː)
-    - ũ(ː)
+    - õ
+    - ũ
   - rule_id: Onondaga-ts_3
     source: index_diachronica.html:12534
     raw: ts → tʃ / _{(h)i,(h)j}
@@ -59252,8 +59252,8 @@ sections:
     source: index_diachronica.html:12541
     raw: ẽ(ː) õ(ː) → ʌ̃(ː) ũ(ː)
     stages:
-    - ẽ(ː) õ(ː)
-    - ʌ̃(ː) ũ(ː)
+    - ẽ õ
+    - ʌ̃ ũ
   - rule_id: Proto-Mohawk-Oneida-ts
     source: index_diachronica.html:12542
     raw: ts → hs / V_{t,k(ʷ)}
@@ -59774,14 +59774,14 @@ sections:
     stages:
     - a
     - æ
-    env: _ra(ː)
+    env: _ra
   - rule_id: Seneca-a_2
     source: index_diachronica.html:12636
     raw: a → e / _ro(ː)
     stages:
     - a
     - e
-    env: _ro(ː)
+    env: _ro
   - rule_id: Seneca-ã
     source: index_diachronica.html:12637
     raw: ã → ẽ / _rõː
@@ -59793,8 +59793,8 @@ sections:
     source: index_diachronica.html:12638
     raw: a(ː) → æ(ː) / r_
     stages:
-    - a(ː)
-    - æ(ː)
+    - a
+    - æ
     env: r_
   - rule_id: Seneca-h
     source: index_diachronica.html:12639
@@ -59865,7 +59865,7 @@ sections:
     stages:
     - r
     - j
-    env: C[-glottal](h)_{o(ː),õ(ː)}
+    env: C[-glottal](h)_{o,õ}
   - rule_id: Seneca-r_4
     source: index_diachronica.html:12649
     raw: r → h / s_
@@ -59879,14 +59879,14 @@ sections:
     stages:
     - r
     - j
-    env: i(ː)_V
+    env: i_V
   - rule_id: Seneca-r_6
     source: index_diachronica.html:12651
     raw: r → w / {o(ː),õ(ː)}_V
     stages:
     - r
     - w
-    env: '{o(ː),õ(ː)}_V'
+    env: '{o,õ}_V'
   - rule_id: Seneca-r_7
     source: index_diachronica.html:12652
     raw: r → ∅
@@ -59917,8 +59917,8 @@ sections:
     source: index_diachronica.html:12656
     raw: a(ː) → ẽ(ː) / adjacent to a nasal vowel
     stages:
-    - a(ː)
-    - ẽ(ː)
+    - a
+    - ẽ
     env:
       position:
         adjacent_to: V[+nasal]
@@ -59926,9 +59926,9 @@ sections:
     source: index_diachronica.html:12657
     raw: ẽ(ː) → e(ː) / _{e(ː),o(ː)
     stages:
-    - ẽ(ː)
-    - e(ː)
-    env: _{e(ː),o(ː)}
+    - ẽ
+    - e
+    env: _{e,o}
   - rule_id: Seneca-ʔ
     source: index_diachronica.html:12658
     raw: ʔ → ∅ / _nk(ʷ)
@@ -60002,29 +60002,29 @@ sections:
     source: index_diachronica.html:12668
     raw: a(ː) æ(ː) → õ(ː) ẽ(ː) / n_
     stages:
-    - a(ː) æ(ː)
-    - õ(ː) ẽ(ː)
+    - a æ
+    - õ ẽ
     env: n_
   - rule_id: Seneca-aː_3
     source: index_diachronica.html:12669
     raw: a(ː) → õ(ː) / V[+nas]H_
     stages:
-    - a(ː)
-    - õ(ː)
+    - a
+    - õ
     env: V[+nas]H_
   - rule_id: Seneca-aː_4
     source: index_diachronica.html:12670
     raw: a(ː) → õ(ː) / V[+nas]({ʔ,s})w_
     stages:
-    - a(ː)
-    - õ(ː)
+    - a
+    - õ
     env: V[+nas]({ʔ,s})w_
   - rule_id: Seneca-ẽː-õː
     source: index_diachronica.html:12671
     raw: ẽ(ː) õ(ː) → ɛ̃(ː) ɔ̃(ː)
     stages:
-    - ẽ(ː) õ(ː)
-    - ɛ̃(ː) ɔ̃(ː)
+    - ẽ õ
+    - ɛ̃ ɔ̃
   - rule_id: Seneca-∅
     source: index_diachronica.html:12672
     raw: ∅ → h / k_n
@@ -60120,8 +60120,8 @@ sections:
     source: index_diachronica.html:12689
     raw: '{ẽ(ː),õ(ː)} → ə̃(ː)'
     stages:
-    - '{ẽ(ː),õ(ː)}'
-    - ə̃(ː)
+    - '{ẽ,õ}'
+    - ə̃
   - rule_id: Tuscarora-ts_2
     source: index_diachronica.html:12690
     raw: ts → θ
@@ -60219,26 +60219,26 @@ sections:
     stages:
     - ∅
     - j
-    env: k_e(ː)
+    env: k_e
   - rule_id: Tuscarora-eː
     source: index_diachronica.html:12706
     raw: e(ː) → ɛ(ː)
     stages:
-    - e(ː)
-    - ɛ(ː)
+    - e
+    - ɛ
   - rule_id: Tuscarora-ə̃ː
     source: index_diachronica.html:12707
     raw: ə̃(ː) → ɨ̃(ː) / ! “when both short and stressed”
     stages:
-    - ə̃(ː)
-    - ɨ̃(ː)
+    - ə̃
+    - ɨ̃
     exception: '[-long, +stress]'
   - rule_id: Tuscarora-aː-oː
     source: index_diachronica.html:12708
     raw: a(ː) o(ː) → ɔ(ː) u(ː) / ! “when both short and unstressed”
     stages:
-    - a(ː) o(ː)
-    - ɔ(ː) u(ː)
+    - a o
+    - ɔ u
     exception: '[-long, -stress]'
   - rule_id: Tuscarora-t-kʷ
     source: index_diachronica.html:12709
@@ -60300,8 +60300,8 @@ sections:
     source: index_diachronica.html:12724
     raw: ə̃(ː) a(ː) o(ː) → ɨ̃(ː) ɔ(ː) u(ː) (“in all positions”)
     stages:
-    - ə̃(ː) a(ː) o(ː)
-    - ɨ̃(ː) ɔ(ː) u(ː)
+    - ə̃ a o
+    - ɨ̃ ɔ u
     comment: (“in all positions”)
 - section: Proto-Siouan-Iroquoian to Proto-Siouan
   index: '37.2'
@@ -62579,7 +62579,7 @@ sections:
     raw: uo ɨ̯u → u(ː) u / _C%
     stages:
     - uo ɨ̯u
-    - u(ː) u
+    - u u
     env: _C%
   - rule_id: Lungchow-ɨ̯u
     source: index_diachronica.html:13147
@@ -65161,8 +65161,8 @@ sections:
     source: index_diachronica.html:13767
     raw: ɤ(ː?) ɑː æː → ɑ(ː?) oː eː / stressed
     stages:
-    - ɤ(ː) ɑː æː
-    - ɑ(ː) oː eː
+    - ɤ ɑː æː
+    - ɑ oː eː
     env: '[+stress]'
   - rule_id: Pre-Finnic-a
     source: index_diachronica.html:13768
@@ -65426,8 +65426,8 @@ sections:
     source: index_diachronica.html:13807
     raw: ðʲ sʲ tsʲ(ː) lʲ → ð s ts(ː) l
     stages:
-    - ðʲ sʲ tsʲ(ː) lʲ
-    - ð s ts(ː) l
+    - ðʲ sʲ tsʲ lʲ
+    - ð s ts l
   - rule_id: Proto-Finnic-nʲ
     source: index_diachronica.html:13808
     raw: 'nʲ → ni / #(C)i_V'
@@ -65661,7 +65661,7 @@ sections:
     source: index_diachronica.html:13843
     raw: (t(ː))sn kx(tx) rn ln → sː xː rː lː
     stages:
-    - (t(ː))sn kx(tx) rn ln
+    - (t)sn kx(tx) rn ln
     - sː xː rː lː
   - rule_id: Proto-Finnish-p,t,kp,t,kn-p,t,kp,t,km
     source: index_diachronica.html:13844
@@ -65693,7 +65693,7 @@ sections:
     source: index_diachronica.html:13848
     raw: '{z,x(ː)} → h'
     stages:
-    - '{z,x(ː)}'
+    - '{z,x}'
     - h
   - rule_id: Proto-Finnish-e_2
     source: index_diachronica.html:13849
@@ -65974,10 +65974,10 @@ sections:
     raw: θ(ː) ð → ts d (this latter does have some highly sporadic exceptions; additionally,
       in some dialects these may become {t(ː),h~t} and {r,∅}, respectively)
     stages:
-    - θ(ː) ð
+    - θ ð
     - ts d
-    comment: additionally, in some dialects these may become {t(ː),h~t} and {r,∅},
-      respectively); (this latter does have some highly sporadic exceptions
+    comment: additionally, in some dialects these may become {t,h~t} and {r,∅}, respectively);
+      (this latter does have some highly sporadic exceptions
     sporadic: true
   status: skipped
 - section: Standard Finnish to Modern Standard Finnish
@@ -66194,8 +66194,8 @@ sections:
     source: index_diachronica.html:13926
     raw: eː øː oː ɤ(ː) → iːe yːø uːo ɨ(ː)
     stages:
-    - eː øː oː ɤ(ː)
-    - iːe yːø uːo ɨ(ː)
+    - eː øː oː ɤ
+    - iːe yːø uːo ɨ
   - rule_id: Livonian-ɦ
     source: index_diachronica.html:13927
     raw: ɦ → ʔ
@@ -66274,8 +66274,8 @@ sections:
     source: index_diachronica.html:13938
     raw: ɔ(ː) → o(ː)
     stages:
-    - ɔ(ː)
-    - o(ː)
+    - ɔ
+    - o
 - section: Uto-Aztecan
   index: '43'
   citation: 'The Wikipedia provides the following reconstruction for the phonology
@@ -66857,7 +66857,7 @@ sections:
     raw: ś → {s(ː),ʃ} / _#
     stages:
     - ɕ
-    - '{s(ː),ʃ}'
+    - '{s,ʃ}'
     env: _#
   - rule_id: Aquitanian-ś_2
     source: index_diachronica.html:14091
@@ -66880,14 +66880,14 @@ sections:
     stages:
     - S[+tense]
     - S[- voice]ː
-    comment: (specifically, the source lists t[+ fortis] k[+ fortis] → t(ː) k(ː),
-      both of the tokens with optional length suffixes and *aTa → 〈atta〉, so I’m extrapolating)
+    comment: (specifically, the source lists t[+ fortis] k[+ fortis] → t k, both of
+      the tokens with optional length suffixes and *aTa → 〈atta〉, so I’m extrapolating)
   - rule_id: Aquitanian-n+-fortis
     source: index_diachronica.html:14095
     raw: n[+ fortis] → n(ː) / V_V
     stages:
     - n[+tense]
-    - n(ː)
+    - n
     env: V_V
   - rule_id: Aquitanian-n-fortis-n+-fortis
     source: index_diachronica.html:14096
@@ -68311,8 +68311,8 @@ sections:
     source: index_diachronica.html:14356
     raw: u(ː) → y(ː)
     stages:
-    - u(ː)
-    - y(ː)
+    - u
+    - y
   - rule_id: Greek-Vowel-Shift-oː
     source: index_diachronica.html:14357
     raw: oː → uː
@@ -68341,8 +68341,8 @@ sections:
     source: index_diachronica.html:14361
     raw: y(ː) ɔː → i(ː) ɔ
     stages:
-    - y(ː) ɔː
-    - i(ː) ɔ
+    - y ɔː
+    - i ɔ
   - rule_id: Greek-Vowel-Shift-ɛu-au
     source: index_diachronica.html:14362
     raw: ɛu au → ɛv av

@@ -403,3 +403,14 @@
 # - from: " (“"
 #   to: " ; (“"
 #   reason: comment
+
+#region optional length segment
+- from: "\\([ː:]\\)"
+  to: ""
+  use_regex: True
+  reason: |
+    optional length segment
+    is it actually needed for correct rule application?
+
+#endregion
+
