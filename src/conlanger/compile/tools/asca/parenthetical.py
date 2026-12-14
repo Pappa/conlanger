@@ -65,8 +65,16 @@ def _split_modifier_inners(inner: str) -> list[str]:
     ]
 
 
+_OPTIONAL_LENGTH_INNER = frozenset({"\u02d0", "+long"})
+
+
 def _is_single_phonological_modifier(text: str) -> bool:
     if not text or text == "?":
+        return False
+    if (
+        text in _OPTIONAL_LENGTH_INNER
+        or text.split(",", 1)[0] in _OPTIONAL_LENGTH_INNER
+    ):
         return False
     if re.search(r"\s", text):
         return False

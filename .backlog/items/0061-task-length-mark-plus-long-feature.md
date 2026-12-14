@@ -1,5 +1,5 @@
 Type: task
-Status: ready
+Status: resolved
 Plan: [0003-plan-cleaned-rule-index.md](0003-plan-cleaned-rule-index.md)
 Overview: Represent Index length `ː` as distinctive feature `+long` (and optional `(ː)`) before the structured parser rewrite.
 Blocked by:
@@ -34,3 +34,4 @@ Migrate the legacy index path (parse, YAML SoT, legacy-string renderer inputs) s
 ## Comments
 
 - Opened 2026-12-14 from decision **0059** (Q2b): before structured parser rewrite.
+- Resolved 2026-12-14: parse pass `apply_index_length_marks`; compile optional-length `(+long)` seam; baselines refreshed. Validate inventory vs pre-change regen on same HTML: **7897** OK / **852** fail vs **7931** / **814** (~34 net new fails, ~0.4 pt OK rate) — log in deviation ledger if gating cutover.

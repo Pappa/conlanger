@@ -58,6 +58,7 @@ from conlanger.ingest.models.mappings import (
 )
 from conlanger.ingest.utils.corpus_apply import (
     apply_feature_mappings,
+    apply_index_length_marks,
     apply_ipa_mappings,
     apply_series_expansions,
 )
@@ -203,6 +204,7 @@ class IndexDiachronicaParser:
         rule = apply_syllable_position_editorial_strip(rule)
         rule = apply_feature_mappings(rule, self._feature_mappings)
         rule = apply_ipa_mappings(rule, self._ipa_mappings)
+        rule = apply_index_length_marks(rule)
         rule = apply_index_context_position_extraction(rule)
         rule = rule.apply_dialects_to_env_fields()
 

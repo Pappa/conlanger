@@ -44,6 +44,7 @@ def test_parse_rule_string_near_emphatics_maps_position_features(fx_rule):
     parser = IndexDiachronicaParser(parser_config=load_parser_config())
     parser.update_current_section(_FX_SECTION_INDEX, _FX_SECTION_NAME)
     rules = parser.parse_rule_string("Egyptian-Arabic-aː", fx_rule.source, raw)
+    assert rules[0].stages == ["a(+long)", "ɑ(+long)"]
     assert rules[0].env == IndexContext(position={"near": "[+emphatic]"})
 
 
