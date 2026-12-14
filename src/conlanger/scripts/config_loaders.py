@@ -273,9 +273,11 @@ def load_compiler_config(path: Path | None = None) -> CompilerConfig:
     raw = _load_yaml_dict(compiler_yaml)
     global_map, sections = _load_compiler_series(raw)
     group_path = config_root / "group_mappings.yml"
+    feature_path = config_root / "feature_mappings.yml"
 
     payload: dict[str, Any] = {
         "group_mappings": _load_group_mappings(group_path),
+        "feature_mappings": _load_feature_mappings(feature_path),
         "series_mappings_global": global_map,
         "series_mappings_sections": sections,
     }

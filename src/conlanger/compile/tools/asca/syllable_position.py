@@ -275,9 +275,10 @@ def apply_syllable_position_compiled_overrides(
 ) -> tuple[str | None, str | None]:
     """Override compiled env/exception when raw fields are mechanical syllable markers."""
     if env_is_projected_position_in_compile_string(env_raw):
-        compiled_env = env_raw
+        # Keep ``compiled_env`` from pre-subscript (compile feature mappings, etc.).
+        # ``env_raw`` is the classified ``position.in`` projection with Index matrix names.
         compiled_exception = project_position_in_compiled_field(compiled_exception)
-        return compiled_env, compiled_exception
+        return compiled_env if compiled_env is not None else env_raw, compiled_exception
 
     override_env = compile_syllable_position_env(env_raw)
     override_exception = compile_syllable_position_exception(exception_raw)

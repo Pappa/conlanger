@@ -7,7 +7,7 @@ DiachronicSeries compile → validate_asca per index rule.
 from __future__ import annotations
 
 import pytest
-from fixtures.minimal_mappings import minimal_feature_mappings
+from fixtures.minimal_mappings import minimal_parser_feature_mappings
 from lxml import html
 
 from conlanger.ingest.models.mappings import ParserConfig
@@ -66,7 +66,7 @@ def _parse_section(
     root = html.document_fromstring(
         _INDEX_HTML.format(section_id=section_id, section_body=section_body)
     )
-    config = ParserConfig(feature_mappings=minimal_feature_mappings())
+    config = ParserConfig(feature_mappings=minimal_parser_feature_mappings())
     doc = IndexDiachronicaParser(config).parse(doc=root, source_file=source_file)
     assert len(doc["sections"]) == 1
     return doc["sections"][0]

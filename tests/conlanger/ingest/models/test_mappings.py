@@ -36,8 +36,10 @@ from tests.fixtures.minimal_mappings import (
         pytest.param("C[+ sibilant]", "C[+strident]", id="rename-sibilant"),
         pytest.param("u[+short]", "u[-long]", id="rename-invert-short-u"),
         pytest.param("V[-short]", "V[+long]", id="rename-invert-short-v"),
-        pytest.param("S[- glottalized]", "S[+place]", id="rename-polarity-glottalized"),
-        pytest.param("V[+glottalized]", "V[-place]", id="rename-polarity-plus"),
+        pytest.param("S[- glottalized]", "S[-glottal]", id="parse-rename-glottalized"),
+        pytest.param(
+            "V[+glottalized]", "V[+glottal]", id="parse-rename-glottalized-plus"
+        ),
         pytest.param(
             "_CV[+close-mid](C)#",
             "_CV[-hi,-lo,+tense](C)#",

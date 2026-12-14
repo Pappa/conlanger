@@ -2,7 +2,7 @@ Type: task
 Status: ready
 Plan: [0003-plan-cleaned-rule-index.md](0003-plan-cleaned-rule-index.md)
 Overview: Represent Index length `ː` as distinctive feature `+long` (and optional `(ː)`) before the structured parser rewrite.
-Blocked by: 0060
+Blocked by:
 
 ## Problem Statement
 

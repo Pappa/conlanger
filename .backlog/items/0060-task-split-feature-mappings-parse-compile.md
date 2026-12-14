@@ -1,5 +1,5 @@
 Type: task
-Status: ready
+Status: resolved
 Plan: [0003-plan-cleaned-rule-index.md](0003-plan-cleaned-rule-index.md)
 Overview: Split feature mapping config into parse-time Index normalization and compile-time ASCA targets; wire loaders and call sites.
 Blocked by:

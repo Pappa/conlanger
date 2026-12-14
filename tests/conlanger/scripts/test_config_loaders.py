@@ -61,8 +61,22 @@ def test_load_group_mappings_from_yaml(tmp_path: Path):
         "S:\n  mapping: P\n  comment: plosive\n",
         encoding="utf-8",
     )
+    (tmp_path / "feature_mappings.yml").write_text("{}\n", encoding="utf-8")
     config = load_compiler_config(compiler_path)
     assert config.group_mappings == {"S": "P"}
+
+
+def test_load_compiler_config_reads_feature_mappings(tmp_path: Path):
+    compiler_path = tmp_path / "compiler_config.yml"
+    compiler_path.write_text("series_mappings:\n  global: {}\n", encoding="utf-8")
+    (tmp_path / "group_mappings.yml").write_text("{}\n", encoding="utf-8")
+    (tmp_path / "feature_mappings.yml").write_text(
+        "closed:\n  mapping_kind: rename\n  asca_target: hi\n  confidence: high\n",
+        encoding="utf-8",
+    )
+    config = load_compiler_config(compiler_path)
+    assert "closed" in config.feature_mappings
+    assert config.feature_mappings["closed"].asca_target == "hi"
 
 
 def test_load_parser_config_high_only_override(tmp_path: Path):
@@ -414,6 +428,8 @@ def test_load_default_asca_compiler_profile():
     assert config.sample_sporadic is False
     assert config.sample_dialect is False
     assert config.seed == 0
+    assert "dental" in config.feature_mappings
+    assert "voiced" not in config.feature_mappings
 
 
 def test_apply_compiler_config_cli_overrides_win_over_yaml(tmp_path: Path):

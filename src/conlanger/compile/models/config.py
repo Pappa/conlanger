@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
+from conlanger.ingest.models.mappings import FeatureMapping
 from conlanger.ingest.utils.series import section_index_prefixes
 
 
@@ -23,6 +24,7 @@ class CompilerConfig(BaseModel):
     model_config = ConfigDict(frozen=True)
 
     group_mappings: dict[str, str] = Field(default_factory=dict)
+    feature_mappings: dict[str, FeatureMapping] = Field(default_factory=dict)
     series_mappings_global: dict[str, str] = Field(default_factory=dict)
     series_mappings_sections: dict[str, dict[str, str]] = Field(default_factory=dict)
     sample_sporadic: bool = True

@@ -70,6 +70,7 @@ Per-field transforms run on `input`, `output`, `env`, and `exception` separately
 
 | Step | Status | Order | Rationale | What breaks if reordered |
 | --- | --- | ---: | --- | --- |
+| Compile feature matrix mappings | implemented | 1½ | `normalize_feature_matrices_in_field` with `config/compile/asca/feature_mappings.yml` (`CompilerConfig.feature_mappings`): bundles, ASCA target renames, polarity inverts not applied at parse. | **Before `%`/`$` symbol pass and group mappings** — bundles must expand inside `[...]` before class-letter expansion. |
 | Index `%` / stem `$` → ASCA `$` | implemented | 1 | `normalize_symbols_for_asca` on each field before group mappings; stem `$` preserved; `%ː` held for length pass. | **Before pre-subscript group mappings** — U→`%` must see boundary `%` already projected to `$`. |
 | Drop mixed parallel null columns | implemented | 0 | Index parallel-column `∅`/`*` beside other segments → omit null tokens before join (`c ɲ > ∅ n` → `c ɲ > n`). Pure `x > ∅` unchanged. | Must run on separate `input`/`output` fields **before** compile — ASCA deletion/insertion rules require bare null sides. |
 | Expand parallel output null branches | implemented | 0b | `∅` inside output correspondence sets (`{r,h} > {∅,h}`, `{m,ɲ} n > {ɲ,∅} {ŋ,∅}`) → `SoundChangeRule.alternatives` with per-branch compiled rules; inventory `alt_idx`. Uneven multi-column branch counts out of scope. | Runs via `_build_parallel_null_set_alternatives` after optional-output detection (ticket 66). |
