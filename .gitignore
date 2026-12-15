@@ -1,3 +1,6 @@
+# Ephemeral pytest smoke outputs (see test_compile_structured_rules)
+tests/tmp/
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[cod]

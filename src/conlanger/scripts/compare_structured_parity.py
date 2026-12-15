@@ -6,7 +6,12 @@ import argparse
 import sys
 from pathlib import Path
 
+from conlanger.scripts.pipeline_defaults import DEFAULT_INVENTORY_DIR
 from conlanger.structured.config.loaders import load_parser_config
+from conlanger.structured.parity.inventory import (
+    format_inventory_parity_summary,
+    summarize_inventory_parity,
+)
 from conlanger.structured.parse.html_source import (
     parse_html_tree,
     write_structured_parse_diagnostics,
@@ -19,6 +24,7 @@ from conlanger.structured.parse.identity import (
 from conlanger.structured.paths import (
     DEFAULT_HTML,
     DEFAULT_LEGACY_YAML,
+    DEFAULT_STRUCTURED_INVENTORY_DIR,
     DEFAULT_STRUCTURED_PARSE_DIR,
     ROOT,
 )
@@ -34,7 +40,7 @@ def main() -> int:
 Gates:
   identity — ``rule_id``, section ``index``/``section``, ``raw``, ``source``, and
     ``status`` must match between legacy YAML and structured HTML parse (task 0065).
-  inventory — (planned) row agreement in rule-inventory CSVs vs legacy (0071).
+  inventory — row-key agreement in rule-inventory CSV splits vs legacy (summary only).
   compiled — (planned) per-rule ``asca_rules.yml`` byte identity in validate profile.
 """
     )
@@ -57,18 +63,48 @@ Gates:
         help="structured parse diagnostics output directory",
     )
     ap.add_argument(
+        "--legacy-inventory-dir",
+        type=Path,
+        default=DEFAULT_INVENTORY_DIR,
+        help="legacy validate inventory directory",
+    )
+    ap.add_argument(
+        "--structured-inventory-dir",
+        type=Path,
+        default=DEFAULT_STRUCTURED_INVENTORY_DIR,
+        help="structured validate inventory directory",
+    )
+    ap.add_argument(
         "--gate",
-        choices=("identity", "all"),
+        choices=("identity", "inventory", "all"),
         default="identity",
-        help="parity gate to run (only identity is implemented)",
+        help="parity gate to run",
     )
     args = ap.parse_args()
 
-    if args.gate != "identity":
-        print(
-            "ERROR: only the identity gate is implemented (inventory/compiled: 0071+)"
+    run_identity = args.gate in {"identity", "all"}
+    run_inventory = args.gate in {"inventory", "all"}
+
+    if not run_identity:
+        if not args.legacy_inventory_dir.is_dir():
+            print(
+                f"ERROR: legacy inventory dir not found at {args.legacy_inventory_dir}",
+                file=sys.stderr,
+            )
+            return 1
+        if not args.structured_inventory_dir.is_dir():
+            print(
+                "ERROR: structured inventory dir not found at "
+                f"{args.structured_inventory_dir}",
+                file=sys.stderr,
+            )
+            return 1
+        summary = summarize_inventory_parity(
+            args.legacy_inventory_dir,
+            args.structured_inventory_dir,
         )
-        return 2
+        print(format_inventory_parity_summary(summary))
+        return 0
 
     if not args.html.is_file():
         print(f"ERROR: HTML not found at {args.html}", file=sys.stderr)
@@ -112,6 +148,26 @@ Gates:
         if len(mismatches) > 20:
             print(f"  ... and {len(mismatches) - 20} more")
         return 1
+
+    if run_inventory:
+        if not args.legacy_inventory_dir.is_dir():
+            print(
+                f"ERROR: legacy inventory dir not found at {args.legacy_inventory_dir}",
+                file=sys.stderr,
+            )
+            return 1
+        if not args.structured_inventory_dir.is_dir():
+            print(
+                "ERROR: structured inventory dir not found at "
+                f"{args.structured_inventory_dir}",
+                file=sys.stderr,
+            )
+            return 1
+        summary = summarize_inventory_parity(
+            args.legacy_inventory_dir,
+            args.structured_inventory_dir,
+        )
+        print(format_inventory_parity_summary(summary))
     return 0
 
 

@@ -13,7 +13,7 @@ Sound-change rule index processing — parse → compile → validate:
 | Index Diachronica parse | [index-diachronica-parser.md](./system/index-diachronica-parser.md) | `uv run create_index` |
 | Applier compile | [sound-change-applier.md](./system/sound-change-applier.md) · [compile-rules.md](./system/compile-rules.md) | `uv run compile_rules` → `diagnostics/compile/asca_rules.yml` |
 | Validate | [validate.md](./system/validate.md) | `uv run validate_rules` (reads compiled YAML only) |
-| Structured rules (side-by-side) | [structured-rules-overview.md](./system/structured-rules-overview.md) *(replacement implementation, in development)* | planned: `create_structured_index` · `compile_structured_rules` |
+| Structured rules (side-by-side) | [structured-rules-overview.md](./system/structured-rules-overview.md) *(replacement implementation, in development)* | `create_structured_index` · `compile_structured_rules` |
 
 Corpus rules in YAML use an ordered **`stages`** list on each rule ([ADR-0011](./adr/0011-index-rule-stages.md)), not legacy `input`/`output` keys. Compile-time `input`/`output` exist only on the applier compile model after **stages** expansion.
 

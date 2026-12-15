@@ -2,13 +2,27 @@
 
 **Replacement implementation (in development).** Phase 1 uses **Option A** only ([0059](../../.backlog/items/0059-decision-structured-rules-phase1-gates.md)): **`structured.render.legacy_strings`** produces legacy-shaped `stages` / `env` / `exception`, then existing `compile_rules` logic runs unchanged.
 
-## Planned script
+## Script
 
-`uv run compile_structured_rules` — structured YAML → render → `diagnostics/structured/compile/asca_rules.yml` (same v4 schema as [asca-rules-yaml-schema.md](./asca-rules-yaml-schema.md)).
+```bash
+uv run compile_structured_rules
+```
 
-## Validation
+Reads `data/diachronica/index_diachronica_structured.yml` by default, writes `diagnostics/structured/compile/asca_rules.yml` (same v4 schema as [asca-rules-yaml-schema.md](./asca-rules-yaml-schema.md)).
 
-`uv run validate_rules` with `--compiled-in` and `--inventory-dir` pointed at `diagnostics/structured/` (task 0067).
+Flags mirror `compile_rules` where applicable: `--yaml-in`, `--compiled-out`, `--compiler-config`, `--sample-sporadic`, `--sample-dialect`, `--sample-alternatives`, `--seed`, `--limit`.
+
+## Validation defaults
+
+Point validate at structured outputs so the legacy inventory changelog is not appended:
+
+```bash
+uv run validate_rules \
+  --compiled-in diagnostics/structured/compile/asca_rules.yml \
+  --inventory-dir diagnostics/structured/inventory/
+```
+
+Use the **validate profile** from `config/compile/asca/compiler_config.yml` (`seed: 0`, `sample_*: false`) when comparing parity.
 
 ## Import seam
 

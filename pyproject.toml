@@ -25,6 +25,7 @@ per_file_coverage_gate = "conlanger.scripts.per_file_coverage_gate:main"
 check = "conlanger.scripts.check:main"
 compare_structured_parity = "conlanger.scripts.compare_structured_parity:main"
 create_structured_index = "conlanger.scripts.create_structured_index:main"
+compile_structured_rules = "conlanger.scripts.compile_structured_rules:main"
 
 [tool.setuptools.dynamic]
 version = { attr = "conlanger.__VERSION__" }

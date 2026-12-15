@@ -10,3 +10,6 @@ DEFAULT_STRUCTURED_YAML = (
     ROOT / "data" / "diachronica" / "index_diachronica_structured.yml"
 )
 DEFAULT_STRUCTURED_PARSE_DIR = ROOT / "diagnostics" / "structured" / "parse"
+DEFAULT_STRUCTURED_COMPILE_DIR = ROOT / "diagnostics" / "structured" / "compile"
+DEFAULT_STRUCTURED_COMPILED_YAML = DEFAULT_STRUCTURED_COMPILE_DIR / "asca_rules.yml"
+DEFAULT_STRUCTURED_INVENTORY_DIR = ROOT / "diagnostics" / "structured" / "inventory"
