@@ -5,6 +5,7 @@ from __future__ import annotations
 from collections.abc import Iterator
 
 import pytest
+from lxml import html
 
 from conlanger.structured.config.loaders import load_parser_config
 from conlanger.structured.config.models import ParserConfig
@@ -46,6 +47,48 @@ def render_golden_slice_parse_result():
 def _structured_rules(document: StructuredIndex) -> Iterator[StructuredRule]:
     for section in document.sections:
         yield from section.rules or []
+
+
+def test_parse_html_tree_handles_inline_section_variants() -> None:
+    """Cover parse branches without loading the full Index Diachronica HTML tree."""
+    fragment = """
+    <html><body>
+      <section id="no-heading"></section>
+      <section id="bad-heading"><h2>Introduction</h2></section>
+      <section id="main">
+        <h2>9.9 Sample section</h2>
+        <p class="schg" id="skip-me">a > b</p>
+        <p class="schg" id="corrected">unused raw</p>
+        <p class="schg" id="prose-only">"Editorial note in quotes."</p>
+        <p class="schg" id="bad-surface">({</p>
+        <p></p>
+        <p>Citation line</p>
+        <p>Extra comment</p>
+      </section>
+    </body></html>
+    """
+    config = ParserConfig(
+        skip_sections=[{"id": "9.9", "reason": "section skipped"}],
+        skip_rules=[{"id": "skip-me", "reason": "rule skipped"}],
+        corrections={"corrected": "p → q"},
+    )
+    result = parse_html_tree(
+        html.fromstring(fragment), config, source_file="fixture.html"
+    )
+    sections = {sec.index: sec for sec in result.document.sections}
+    assert "9.9" in sections
+    section = sections["9.9"]
+    assert section.status == "skipped"
+    assert section.citation == "Citation line"
+    assert section.comments == ["Extra comment"]
+    rules = {rule.rule_id: rule for rule in section.rules or []}
+    assert rules["skip-me"].status == "skipped"
+    assert rules["skip-me"].comment == "rule skipped"
+    assert rules["corrected"].raw == "unused raw"
+    assert result.matched_correction_ids == {"corrected"}
+    assert rules["prose-only"].comment == '"Editorial note in quotes."'
+    assert not rules["prose-only"].stages
+    assert any(row.rule_id == "bad-surface" for row in result.unparsed_rules)
 
 
 def test_write_structured_parse_diagnostics_emits_manual_mapping_csv(tmp_path) -> None:

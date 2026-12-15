@@ -92,30 +92,25 @@ def test_inventory_targets_correlated_chain_branches_as_alternatives():
 
 
 def test_inventory_targets_late_chain_stage_alternatives_use_steps():
-    from conlanger.scripts.pipeline_defaults import DEFAULT_YAML
-    from conlanger.tools.index_io import read_cleaned_index
-
-    doc = read_cleaned_index(DEFAULT_YAML)
-    for sec in doc["sections"]:
-        for rule in sec.get("rules") or []:
-            if rule.get("rule_id") != "Attic-Greek-oj":
-                continue
-            section = {"index": sec["index"], "section": sec["section"]}
-            targets = resolve_inventory_targets(
-                section, rule, "Attic-Greek-oj", compiler_config=_FAN_OUT
-            )
-            fields = inventory_targets_to_compiled_fields(targets)
-            assert len(fields["alternatives"]) == 2
-            for branch_idx in (0, 1):
-                branch = fields["alternatives"][branch_idx]
-                expected = [
-                    target_to_compiled_object(t)["rule"]
-                    for t in targets
-                    if t.alt_idx == branch_idx
-                ]
-                assert [step["rule"] for step in branch["steps"]] == expected
-            return
-    pytest.fail("Attic-Greek-oj not found")
+    """Attic-Greek-oj: 3-stage chain with branched last stage → alternatives of steps."""
+    section = {"index": "17.8.2", "section": "Proto-Indo-European to Attic Greek"}
+    rule = {
+        "stages": ["oj", "øj", "{yj,yː}"],
+        "source": "index_diachronica.html:6604",
+    }
+    targets = resolve_inventory_targets(
+        section, rule, "Attic-Greek-oj", compiler_config=_FAN_OUT
+    )
+    fields = inventory_targets_to_compiled_fields(targets)
+    assert len(fields["alternatives"]) == 2
+    for branch_idx in (0, 1):
+        branch = fields["alternatives"][branch_idx]
+        expected = [
+            target_to_compiled_object(t)["rule"]
+            for t in targets
+            if t.alt_idx == branch_idx
+        ]
+        assert [step["rule"] for step in branch["steps"]] == expected
 
 
 def test_compiled_rule_validation_specs_v2_targets_fallback():
