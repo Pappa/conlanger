@@ -1,5 +1,5 @@
 Type: task
-Status: ready
+Status: resolved
 Plan: [0003-plan-cleaned-rule-index.md](0003-plan-cleaned-rule-index.md)
 Overview: Tier-1 structured parse (lexer/grammar) and `create_structured_index` for ~70% construct band.
 Blocked by: 0065

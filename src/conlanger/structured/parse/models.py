@@ -42,6 +42,12 @@ class IdentityMismatch(FrozenStrictModel):
     structured: Any
 
 
+class Tier1UnparsedRule(FrozenStrictModel):
+    rule_id: str
+    section_index: str
+    reason: str
+
+
 class HtmlParseResult(StrictModel):
     document: StructuredIndex
     manual_mapping_matches: list[StructuredManualMappingMatch] = Field(
@@ -49,6 +55,8 @@ class HtmlParseResult(StrictModel):
     )
     matched_manual_froms: set[str] = Field(default_factory=set)
     matched_correction_ids: set[str] = Field(default_factory=set)
+    tier1_unparsed: list[Tier1UnparsedRule] = Field(default_factory=list)
+    tier1_parsed_count: int = 0
     config: ParserConfig = Field(repr=False, exclude=True)
 
     @property

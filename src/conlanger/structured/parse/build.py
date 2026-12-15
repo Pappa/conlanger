@@ -1,0 +1,146 @@
+"""Assemble ``StructuredRule`` rows from HTML identity passes and Tier-1 grammar."""
+
+from __future__ import annotations
+
+import re
+
+from conlanger.structured.models.contexts import Context
+from conlanger.structured.models.rule import StructuredRule
+from conlanger.structured.models.segments import (
+    ClassSegment,
+    LiteralSegment,
+    OptionalSegment,
+    Segment,
+    SetSegment,
+    Stage,
+)
+from conlanger.structured.parse.grammar import (
+    Tier1ParseError,
+    parse_tier1_working_line_chain_aware,
+)
+from conlanger.utils.models import StrictModel
+
+_TIER1_BLOCKERS: tuple[re.Pattern[str], ...] = (
+    re.compile(r"\[[^\]]*\]"),
+    re.compile(r"~"),
+    re.compile(r"…|\.\.\."),
+    re.compile(r"[\u201c\u201d]"),
+    re.compile(r"="),
+    re.compile(r"&"),
+    re.compile(r"\{\{"),
+    re.compile(r"\belse\b", re.IGNORECASE),
+    re.compile(
+        r"\b(?:if|when|unless|medially|medial|near|adjacent|penult|sporadic)\b",
+        re.IGNORECASE,
+    ),
+)
+
+
+class Tier1BuildResult(StrictModel):
+    rule: StructuredRule
+    parsed: bool
+    skip_reason: str | None = None
+
+
+def is_tier1_eligible(working_line: str) -> tuple[bool, str | None]:
+    for pattern in _TIER1_BLOCKERS:
+        if pattern.search(working_line):
+            return False, f"blocked:{pattern.pattern}"
+    if _nested_brace_check(working_line):
+        return False, "unbalanced_braces"
+    return True, None
+
+
+def _nested_brace_check(text: str) -> bool:
+    depth = 0
+    for char in text:
+        if char == "{":
+            depth += 1
+        elif char == "}":
+            depth -= 1
+        if depth < 0:
+            return True
+    return depth != 0
+
+
+def normalize_ipa_text(text: str, mappings: dict[str, str]) -> str:
+    if not text or not mappings:
+        return text
+    for source in sorted(mappings.keys(), key=len, reverse=True):
+        text = text.replace(source, mappings[source])
+    return text
+
+
+def _apply_ipa_to_segment(segment: Segment, mappings: dict[str, str]) -> Segment:
+    if isinstance(segment, LiteralSegment):
+        segment.value = normalize_ipa_text(segment.value, mappings)
+        for modifier in segment.modifiers:
+            modifier.value = normalize_ipa_text(modifier.value, mappings)
+        return segment
+    if isinstance(segment, ClassSegment):
+        segment.value = normalize_ipa_text(segment.value, mappings)
+        return segment
+    if isinstance(segment, SetSegment):
+        for member in segment.members:
+            for index, inner in enumerate(member):
+                member[index] = _apply_ipa_to_segment(inner, mappings)
+    elif isinstance(segment, OptionalSegment):
+        for index, inner in enumerate(segment.items):
+            segment.items[index] = _apply_ipa_to_segment(inner, mappings)
+    return segment
+
+
+def apply_ipa_mappings_to_stages(stages: list[Stage], mappings: dict[str, str]) -> None:
+    if not mappings:
+        return
+    for stage in stages:
+        for slot in stage.slots:
+            for index, segment in enumerate(slot):
+                slot[index] = _apply_ipa_to_segment(segment, mappings)
+
+
+def apply_ipa_mappings_to_context(
+    context: Context | None, mappings: dict[str, str]
+) -> None:
+    if context is None or not mappings:
+        return
+    for pattern in context.patterns:
+        for index, segment in enumerate(pattern):
+            pattern[index] = _apply_ipa_to_segment(segment, mappings)
+
+
+def build_tier1_rule(
+    *,
+    rule_id: str,
+    source: str,
+    raw: str,
+    working_line: str,
+    ipa_mappings: dict[str, str],
+) -> Tier1BuildResult:
+    eligible, reason = is_tier1_eligible(working_line)
+    if not eligible:
+        return Tier1BuildResult(
+            rule=StructuredRule(rule_id=rule_id, source=source, raw=raw),
+            parsed=False,
+            skip_reason=reason,
+        )
+    try:
+        parsed = parse_tier1_working_line_chain_aware(working_line)
+    except Tier1ParseError as exc:
+        return Tier1BuildResult(
+            rule=StructuredRule(rule_id=rule_id, source=source, raw=raw),
+            parsed=False,
+            skip_reason=f"parse_error:{exc}",
+        )
+    rule = StructuredRule(
+        rule_id=rule_id,
+        source=source,
+        raw=raw,
+        stages=parsed.stages,
+        env=parsed.env,
+        exception=parsed.exception,
+    )
+    apply_ipa_mappings_to_stages(rule.stages, ipa_mappings)
+    apply_ipa_mappings_to_context(rule.env, ipa_mappings)
+    apply_ipa_mappings_to_context(rule.exception, ipa_mappings)
+    return Tier1BuildResult(rule=rule, parsed=True)

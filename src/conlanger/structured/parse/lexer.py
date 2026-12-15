@@ -1,0 +1,82 @@
+"""Token helpers for Tier-1 structured rule surface parsing."""
+
+from __future__ import annotations
+
+from enum import Enum, auto
+
+# Uppercase ASCII class letters (Index inventory; spike 0058 Q1 #18).
+_CLASS_LETTERS = frozenset("BCDEFKLNOPRSTUV")
+
+
+class CharKind(Enum):
+    BOUNDARY = auto()
+    FOCUS = auto()
+    NULL = auto()
+    SET_OPEN = auto()
+    OPT_OPEN = auto()
+    CLASS = auto()
+    LITERAL = auto()
+    END = auto()
+
+
+def is_class_letter(char: str) -> bool:
+    return len(char) == 1 and char in _CLASS_LETTERS
+
+
+def char_kind(text: str, index: int) -> CharKind:
+    if index >= len(text):
+        return CharKind.END
+    char = text[index]
+    if char in "#$%":
+        return CharKind.BOUNDARY
+    if char == "_":
+        return CharKind.FOCUS
+    if char in "∅Ø":
+        return CharKind.NULL
+    if char == "{":
+        return CharKind.SET_OPEN
+    if char == "(":
+        return CharKind.OPT_OPEN
+    if is_class_letter(char):
+        return CharKind.CLASS
+    return CharKind.LITERAL
+
+
+_MODIFIER_CHARS = frozenset("ːʷʲˤʰʼ'’")
+
+# IPA / index spelling continuation inside a literal grapheme cluster.
+_SUBSCRIPT_CHARS = "₀₁₂₃₄₅₆₇₈₉ₓₐₑₕᵢⱼₖₗₘₙₒₚᵣₛₜᵤᵥ"
+
+_LITERAL_CONTINUE = (
+    "abcdefghijklmnopqrstuvwxyzæøœɑɛɪɔʊəɨʉɯɤɐɒʌɜɞɶʃʒθðŋɲɬɣʁħʕʔɡɟɢɴ0123456789₊₋͡"
+)
+
+
+def consumes_literal_grapheme(text: str, start: int) -> int:
+    """Return end index (exclusive) for one literal ``value`` at ``start``."""
+    index = start
+    length = len(text)
+    while index < length:
+        kind = char_kind(text, index)
+        if kind not in {CharKind.LITERAL, CharKind.CLASS}:
+            break
+        if kind == CharKind.CLASS:
+            break
+        index += 1
+        while index < length and text[index] in _MODIFIER_CHARS:
+            index += 1
+        while index < length and text[index] in _SUBSCRIPT_CHARS:
+            index += 1
+        if index < length and text[index] in _LITERAL_CONTINUE:
+            continue
+        if index < length and char_kind(text, index) == CharKind.LITERAL:
+            peek = text[index]
+            if peek.isalpha() or peek in "ʃʒθðŋɲɬɣʁħʕʔɡɟɢɴæøœ":
+                continue
+        break
+    return index
+
+
+def is_modifier_only_optional(inner: str) -> bool:
+    stripped = inner.strip()
+    return bool(stripped) and all(ch in _MODIFIER_CHARS for ch in stripped)

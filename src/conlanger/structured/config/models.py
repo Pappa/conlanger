@@ -95,6 +95,20 @@ class ParserConfig(_Strict):
             return {str(key): tuple(value) for key, value in values.items()}
         raise ValueError("series_expansions must be a dict of series expansion objects")
 
+    def resolved_ipa_mappings(self) -> dict[str, str]:
+        """Return IPA char → target map, optionally filtered by confidence."""
+        if not self.ipa_mappings_confidence:
+            return {
+                row.index_feature: row.ipa_target
+                for row in self.ipa_mappings
+                if row.ipa_target
+            }
+        return {
+            row.index_feature: row.ipa_target
+            for row in self.ipa_mappings
+            if row.confidence in self.ipa_mappings_confidence and row.ipa_target
+        }
+
     def resolved_section_mappings(self, section_index: str) -> dict[str, str]:
         """Merge section rows via longest-prefix ancestry; child overrides parent."""
         parts = [part for part in section_index.split(".") if part]

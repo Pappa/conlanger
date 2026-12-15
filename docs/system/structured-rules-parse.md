@@ -1,10 +1,10 @@
 # Structured rules parse
 
-**Replacement implementation (in development).** Planned HTML → `index_diachronica_structured.yml` pipeline; package layout per spike [0058](../../.backlog/spikes/0058-structured-rules-migration.md) Q3.
+**Replacement implementation (in development).** HTML → `index_diachronica_structured.yml` via `create_structured_index`; Tier-1 typed `stages` (task **0066**); later tiers extend the same lexer.
 
-## Planned location
+## Package layout
 
-`src/conlanger/structured/parse/` — lexer, grammar, prose handling, section policy, and `create_structured_index` orchestration (tasks 0065+).
+`src/conlanger/structured/parse/` — `html_source.py`, `overlays.py`, `section_policy.py` (0065), `lexer.py`, `grammar.py`, `build.py` (Tier-1), plus prose handling in later tasks.
 
 ## Config inputs (read-only, shared paths)
 
