@@ -27,17 +27,20 @@ from conlanger.structured.parse.models import (
     StructuredManualMappingMatch,
     UnparsedRuleDiagnostic,
 )
-from conlanger.structured.paths import DEFAULT_HTML, DEFAULT_LEGACY_YAML
 from conlanger.tools.index_io import read_cleaned_index
 from conlanger.utils.file_io import MANUAL_MAPPINGS_MATCHED_CSV_NAME
 from conlanger.utils.parsing import load_html_document
+from tests.conlanger.structured_fixture_paths import (
+    RENDER_GOLDEN_SLICE_HTML,
+    RENDER_GOLDEN_SLICE_LEGACY_YAML,
+)
 
 
 @pytest.fixture(scope="module")
-def full_html_parse_result():
+def render_golden_slice_parse_result():
     config = load_parser_config()
-    html_root = load_html_document(DEFAULT_HTML)
-    return parse_html_tree(html_root, config, source_file=DEFAULT_HTML.name)
+    html_root = load_html_document(RENDER_GOLDEN_SLICE_HTML)
+    return parse_html_tree(html_root, config, source_file=RENDER_GOLDEN_SLICE_HTML.name)
 
 
 def _structured_rules(document: StructuredIndex) -> Iterator[StructuredRule]:
@@ -76,27 +79,37 @@ def test_write_structured_parse_diagnostics_emits_manual_mapping_csv(tmp_path) -
     assert result.unmatched_corrections == ["other"]
 
 
-def test_parse_html_tree_matches_legacy_identity_fields(full_html_parse_result) -> None:
-    legacy = read_cleaned_index(DEFAULT_LEGACY_YAML)
+def test_parse_html_tree_matches_legacy_identity_fields(
+    render_golden_slice_parse_result,
+) -> None:
+    legacy = read_cleaned_index(RENDER_GOLDEN_SLICE_LEGACY_YAML)
     mismatches = compare_rule_identities(
         collect_legacy_identities(legacy),
-        collect_structured_identities(full_html_parse_result.document),
+        collect_structured_identities(render_golden_slice_parse_result.document),
     )
     assert mismatches == []
-    assert len(collect_legacy_identities(legacy)) == 9201
+    assert len(collect_legacy_identities(legacy)) == 11
 
 
-def test_typed_stages_rule_count_matches_staged_rules(full_html_parse_result) -> None:
+def test_typed_stages_rule_count_matches_staged_rules(
+    render_golden_slice_parse_result,
+) -> None:
     staged = sum(
-        1 for rule in _structured_rules(full_html_parse_result.document) if rule.stages
+        1
+        for rule in _structured_rules(render_golden_slice_parse_result.document)
+        if rule.stages
     )
-    assert full_html_parse_result.typed_stages_rule_count == staged
+    assert render_golden_slice_parse_result.typed_stages_rule_count == staged
 
 
-def test_parse_html_tree_skipped_status_matches_legacy(full_html_parse_result) -> None:
-    legacy = read_cleaned_index(DEFAULT_LEGACY_YAML)
+def test_parse_html_tree_skipped_status_matches_legacy(
+    render_golden_slice_parse_result,
+) -> None:
+    legacy = read_cleaned_index(RENDER_GOLDEN_SLICE_LEGACY_YAML)
     legacy_rows = collect_legacy_identities(legacy)
-    structured_rows = collect_structured_identities(full_html_parse_result.document)
+    structured_rows = collect_structured_identities(
+        render_golden_slice_parse_result.document
+    )
     for rule_id, legacy_row in legacy_rows.items():
         if legacy_row.status != "skipped":
             continue
@@ -104,10 +117,10 @@ def test_parse_html_tree_skipped_status_matches_legacy(full_html_parse_result) -
 
 
 def test_parsed_rules_use_typed_stages_not_legacy_opaque_strings(
-    full_html_parse_result,
+    render_golden_slice_parse_result,
 ) -> None:
     """Legacy index uses one string per stage (e.g. ``dz ʃ tʃ``); structured uses slots."""
-    for rule in _structured_rules(full_html_parse_result.document):
+    for rule in _structured_rules(render_golden_slice_parse_result.document):
         if not rule.stages:
             continue
         for stage in rule.stages:

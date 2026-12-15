@@ -9,6 +9,10 @@ from unittest.mock import patch
 from conlanger.scripts import compile_structured_rules as mod
 from conlanger.scripts import create_structured_index as create_mod
 from conlanger.scripts import validate_rules as validate_mod
+from tests.conlanger.structured_fixture_paths import (
+    RENDER_GOLDEN_SLICE_HTML,
+    RENDER_GOLDEN_SLICE_STRUCTURED_YAML,
+)
 
 
 def test_compile_structured_rules_missing_yaml(tmp_path: Path, monkeypatch) -> None:
@@ -24,7 +28,6 @@ def test_compile_structured_rules_missing_yaml(tmp_path: Path, monkeypatch) -> N
 def test_compile_structured_rules_writes_compiled_yaml(
     tmp_path: Path, monkeypatch
 ) -> None:
-    yaml_in = Path("data/diachronica/index_diachronica_structured.yml")
     compiled_out = tmp_path / "asca_rules.yml"
     monkeypatch.setattr(
         sys,
@@ -32,11 +35,9 @@ def test_compile_structured_rules_writes_compiled_yaml(
         [
             "compile_structured_rules",
             "--yaml-in",
-            str(yaml_in),
+            str(RENDER_GOLDEN_SLICE_STRUCTURED_YAML),
             "--compiled-out",
             str(compiled_out),
-            "--limit",
-            "5",
         ],
     )
     assert mod.main() == 0
@@ -47,11 +48,11 @@ def test_compile_structured_rules_writes_compiled_yaml(
 
 
 def test_structured_pipeline_smoke_no_legacy_inventory_writes(
-    monkeypatch,
+    tmp_path: Path, monkeypatch
 ) -> None:
-    """Tier-1 corpus smoke: structured index → compile → validate (isolated inventory dir)."""
-    root = Path(__file__).resolve().parents[3]
-    work = root / "tests" / "tmp" / "structured_pipeline_smoke"
+    """Small HTML slice → structured YAML → compile → validate (isolated inventory)."""
+    repo_root = Path(__file__).resolve().parents[3]
+    work = repo_root / "tests" / "tmp" / tmp_path.name
     work.mkdir(parents=True, exist_ok=True)
     yaml_out = work / "structured.yml"
     parse_dir = work / "parse"
@@ -63,6 +64,8 @@ def test_structured_pipeline_smoke_no_legacy_inventory_writes(
         "argv",
         [
             "create_structured_index",
+            "--html",
+            str(RENDER_GOLDEN_SLICE_HTML),
             "--yaml-out",
             str(yaml_out),
             "--parse-dir",

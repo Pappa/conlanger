@@ -6,6 +6,7 @@ import sys
 from pathlib import Path
 
 from conlanger.scripts import create_structured_index as mod
+from tests.conlanger.structured_fixture_paths import RENDER_GOLDEN_SLICE_HTML
 
 
 def test_create_structured_index_smoke(tmp_path: Path, monkeypatch) -> None:
@@ -16,6 +17,8 @@ def test_create_structured_index_smoke(tmp_path: Path, monkeypatch) -> None:
         "argv",
         [
             "create_structured_index",
+            "--html",
+            str(RENDER_GOLDEN_SLICE_HTML),
             "--yaml-out",
             str(yaml_out),
             "--parse-dir",

@@ -1,0 +1,153 @@
+name: Index Diachronica
+sections:
+- section: Proto-Afro-Asiatic to Proto-Omotic
+  index: '6.1'
+  citation: 'Mecislau, from Ehret, Christopher (1995), Reconstructing Proto-Afroasiatic
+    (Proto-Afrasian): Vowels, Tone, Consonants, and Vocabulary (Voices from Asia)'
+  rules:
+  - rule_id: Proto-Omotic-dz-ʃ-tʃ
+    source: index_diachronica.html:956
+    raw: dz ʃ tʃ → ʒ s₁ s₂
+    stages:
+    - slots:
+      - - dz
+      - - ʃ
+      - - tʃ
+    - slots:
+      - - ʒ
+      - - s
+        - ₁
+      - - s
+        - ₂
+  - rule_id: Proto-Omotic-dʒ
+    source: index_diachronica.html:957
+    raw: dʒ → tʃ → ʃ
+    stages:
+    - dʒ
+    - tʃ
+    - ʃ
+  - rule_id: Proto-Omotic-t
+    source: index_diachronica.html:958
+    raw: t → ∅ / _s#
+    stages:
+    - t
+    - null
+    env:
+      patterns:
+      - - _
+        - s
+        - '#'
+  - rule_id: Proto-Omotic-ɬ
+    source: index_diachronica.html:959
+    raw: ɬ → l
+    stages:
+    - ɬ
+    - l
+  - rule_id: Proto-Omotic-f
+    source: index_diachronica.html:960
+    raw: f → p
+    stages:
+    - f
+    - p
+  - rule_id: Proto-Omotic-aː
+    source: index_diachronica.html:961
+    raw: a(ː) → e(ː) / _{ʕ,q}$
+    stages:
+    - a
+    - e
+    env:
+      patterns:
+      - - _
+        - kind: set
+          members:
+          - - ʕ
+          - - q
+        - $
+  - rule_id: Proto-Omotic-a
+    source: index_diachronica.html:963
+    raw: 'a → o / #Cw_{(d)l,s₃}'
+    stages:
+    - a
+    - o
+    env:
+      patterns:
+      - - '#'
+        - kind: class
+          value: C
+        - w
+        - _
+        - kind: set
+          members:
+          - - kind: optional
+              items:
+              - d
+            - l
+          - - s
+            - ₃
+  - rule_id: Proto-Omotic-w
+    source: index_diachronica.html:964
+    raw: 'w → ∅ / #C_V, except _i(ː)'
+    stages:
+    - w
+    - null
+    env:
+      patterns:
+      - - '#'
+        - kind: class
+          value: C
+        - _
+        - kind: class
+          value: V
+    exception:
+      patterns:
+      - - _
+        - i
+  - rule_id: Proto-Omotic-ʃ
+    source: index_diachronica.html:965
+    raw: ʃ → s₂ / {i,j}_
+    stages:
+    - ʃ
+    - - s
+      - ₂
+    env:
+      patterns:
+      - - kind: set
+          members:
+          - - i
+          - - j
+        - _
+- section: North Omotic to Kafa
+  index: 6.1.1.3
+  citation: 'Mecislau, from Ehret, Christopher (1995), Reconstructing Proto-Afroasiatic
+    (Proto-Afrasian): Vowels, Tone, Consonants, and Vocabulary (Voices from Asia)'
+  rules:
+  - rule_id: Kafa-s
+    source: index_diachronica.html:1026
+    raw: s → ʃ / !V_
+    stages:
+    - s
+    - ʃ
+    exception:
+      patterns:
+      - - kind: class
+          value: V
+        - _
+- section: Classical Arabic to Cypriot Arabic
+  index: 6.2.2.1.6
+  citation: Pogostick Man, from Borg, Alexander (1985), Cypriot Arabic
+  comments:
+  - 'NB: Changes may not be in chronological order.'
+  - '{θ,ð} {f,v} {x,ɣ} voicing neutralized “in contact with other fricatives”'
+  - Epenthesis in medial CCC clusters, often so that the syllable break is between
+    the second and third consonants
+  rules:
+  - rule_id: Cypriot-Arabic-w
+    source: index_diachronica.html:1352
+    raw: w → v / _%
+    stages:
+    - w
+    - v
+    env:
+      patterns:
+      - - _
+        - '%'

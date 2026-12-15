@@ -1,0 +1,23 @@
+rules:
+- rule_id: Cypriot-Arabic-w
+  raw: w → v / _%
+- rule_id: Kafa-s
+  raw: s → ʃ / !V_
+- rule_id: Proto-Omotic-a
+  raw: 'a → o / #Cw_{(d)l,s₃}'
+- rule_id: Proto-Omotic-aː
+  raw: a(ː) → e(ː) / _{ʕ,q}$
+- rule_id: Proto-Omotic-dz-ʃ-tʃ
+  raw: dz ʃ tʃ → ʒ s₁ s₂
+- rule_id: Proto-Omotic-dʒ
+  raw: dʒ → tʃ → ʃ
+- rule_id: Proto-Omotic-f
+  raw: f → p
+- rule_id: Proto-Omotic-t
+  raw: t → ∅ / _s#
+- rule_id: Proto-Omotic-w
+  raw: 'w → ∅ / #C_V, except _i(ː)'
+- rule_id: Proto-Omotic-ɬ
+  raw: ɬ → l
+- rule_id: Proto-Omotic-ʃ
+  raw: ʃ → s₂ / {i,j}_

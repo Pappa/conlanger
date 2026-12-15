@@ -2,10 +2,7 @@
 
 from __future__ import annotations
 
-from pathlib import Path
-
 import pytest
-import yaml
 
 from conlanger.structured.config.loaders import load_parser_config
 from conlanger.structured.models.segments import (
@@ -24,22 +21,18 @@ from conlanger.structured.parse.build import (
     build_structured_rule_from_surface,
 )
 
-_LEGACY_YAML = Path("data/diachronica/index_diachronica.yml")
+
+def _legacy_raw(rule_id: str, raw_by_rule_id: dict[str, str]) -> str:
+    try:
+        return raw_by_rule_id[rule_id]
+    except KeyError as exc:
+        msg = f"rule_id not found in golden rules fixture: {rule_id}"
+        raise KeyError(msg) from exc
 
 
-def _legacy_raw(rule_id: str) -> str:
-    doc = yaml.safe_load(_LEGACY_YAML.read_text(encoding="utf-8"))
-    for section in doc["sections"]:
-        for rule in section.get("rules") or []:
-            if rule["rule_id"] == rule_id:
-                return rule["raw"]
-    msg = f"rule_id not found in legacy yaml: {rule_id}"
-    raise KeyError(msg)
-
-
-def _parse(rule_id: str) -> StructuredRuleBuildResult:
+def _parse(rule_id: str, raw_by_rule_id: dict[str, str]) -> StructuredRuleBuildResult:
     config = load_parser_config()
-    raw = _legacy_raw(rule_id)
+    raw = _legacy_raw(rule_id, raw_by_rule_id)
     working = raw
     if rule_id in config.corrections:
         working = config.corrections[rule_id]
@@ -68,14 +61,18 @@ GOLDEN_RULE_IDS = (
 
 
 @pytest.mark.parametrize("rule_id", GOLDEN_RULE_IDS)
-def test_golden_rule_ids_parse_to_typed_stages(rule_id: str) -> None:
-    result = _parse(rule_id)
+def test_golden_rule_ids_parse_to_typed_stages(
+    rule_id: str, surface_parse_golden_raw_by_rule_id: dict[str, str]
+) -> None:
+    result = _parse(rule_id, surface_parse_golden_raw_by_rule_id)
     assert result.parsed, result.skip_reason
     assert result.rule.stages
 
 
-def test_proto_omotic_t_structure() -> None:
-    result = _parse("Proto-Omotic-t")
+def test_proto_omotic_t_structure(
+    surface_parse_golden_raw_by_rule_id: dict[str, str],
+) -> None:
+    result = _parse("Proto-Omotic-t", surface_parse_golden_raw_by_rule_id)
     rule = result.rule
     assert rule.stages == [
         Stage(slots=[[LiteralSegment(value="t")]]),
@@ -88,8 +85,10 @@ def test_proto_omotic_t_structure() -> None:
     assert env_seq[2] == BoundarySegment(mark="word")
 
 
-def test_proto_omotic_a_set_env() -> None:
-    result = _parse("Proto-Omotic-a")
+def test_proto_omotic_a_set_env(
+    surface_parse_golden_raw_by_rule_id: dict[str, str],
+) -> None:
+    result = _parse("Proto-Omotic-a", surface_parse_golden_raw_by_rule_id)
     rule = result.rule
     assert rule.stages[1].slots[0][0] == LiteralSegment(value="o")
     env_seq = rule.env.patterns[0]  # type: ignore[union-attr]
@@ -103,8 +102,10 @@ def test_proto_omotic_a_set_env() -> None:
     assert member_set.members[1][0] == LiteralSegment(value="s₃")
 
 
-def test_kafa_s_exception() -> None:
-    result = _parse("Kafa-s")
+def test_kafa_s_exception(
+    surface_parse_golden_raw_by_rule_id: dict[str, str],
+) -> None:
+    result = _parse("Kafa-s", surface_parse_golden_raw_by_rule_id)
     rule = result.rule
     assert rule.env is None
     assert rule.exception is not None
@@ -113,16 +114,20 @@ def test_kafa_s_exception() -> None:
     assert isinstance(exc[1], FocusSegment)
 
 
-def test_cypriot_arabic_syllable_boundary() -> None:
-    result = _parse("Cypriot-Arabic-w")
+def test_cypriot_arabic_syllable_boundary(
+    surface_parse_golden_raw_by_rule_id: dict[str, str],
+) -> None:
+    result = _parse("Cypriot-Arabic-w", surface_parse_golden_raw_by_rule_id)
     rule = result.rule
     env_seq = rule.env.patterns[0]  # type: ignore[union-attr]
     assert env_seq[0] == FocusSegment()
     assert env_seq[1] == BoundarySegment(mark="syllable")
 
 
-def test_proto_omotic_optional_length_modifier() -> None:
-    result = _parse("Proto-Omotic-aː")
+def test_proto_omotic_optional_length_modifier(
+    surface_parse_golden_raw_by_rule_id: dict[str, str],
+) -> None:
+    result = _parse("Proto-Omotic-aː", surface_parse_golden_raw_by_rule_id)
     rule = result.rule
     first = rule.stages[0].slots[0][0]
     assert isinstance(first, LiteralSegment)

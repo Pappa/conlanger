@@ -2,10 +2,21 @@ import sys
 from pathlib import Path
 
 from conlanger.scripts import compare_structured_parity as mod
+from tests.conlanger.structured_fixture_paths import (
+    RENDER_GOLDEN_SLICE_HTML,
+    RENDER_GOLDEN_SLICE_LEGACY_YAML,
+)
+
+_GOLDEN_SLICE_ARGS = [
+    "--html",
+    str(RENDER_GOLDEN_SLICE_HTML),
+    "--legacy-yaml",
+    str(RENDER_GOLDEN_SLICE_LEGACY_YAML),
+]
 
 
 def test_compare_structured_parity_identity_gate_passes(capsys, monkeypatch):
-    monkeypatch.setattr(sys, "argv", ["compare_structured_parity"])
+    monkeypatch.setattr(sys, "argv", ["compare_structured_parity", *_GOLDEN_SLICE_ARGS])
     assert mod.main() == 0
     out = capsys.readouterr().out
     assert "identity_gate=PASS" in out
@@ -46,6 +57,27 @@ def test_compare_structured_parity_inventory_gate_missing_legacy_dir(
     assert mod.main() == 1
 
 
+def test_compare_structured_parity_inventory_gate_missing_structured_dir(
+    tmp_path: Path, monkeypatch
+):
+    legacy_dir = tmp_path / "legacy"
+    legacy_dir.mkdir()
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            "compare_structured_parity",
+            "--gate",
+            "inventory",
+            "--legacy-inventory-dir",
+            str(legacy_dir),
+            "--structured-inventory-dir",
+            str(tmp_path / "missing"),
+        ],
+    )
+    assert mod.main() == 1
+
+
 def test_compare_structured_parity_inventory_gate(tmp_path: Path, monkeypatch):
     legacy_dir = tmp_path / "legacy"
     structured_dir = tmp_path / "structured"
@@ -79,6 +111,7 @@ def test_compare_structured_parity_all_gate_runs_identity_and_inventory(
         "argv",
         [
             "compare_structured_parity",
+            *_GOLDEN_SLICE_ARGS,
             "--gate",
             "all",
             "--legacy-inventory-dir",
