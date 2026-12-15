@@ -2,17 +2,15 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
-
 from conlanger.compile.tools.asca.sets import (
     is_whole_field_set,
     split_braced_set_members,
 )
 from conlanger.compile.tools.asca.structures import split_outside_groupers
+from conlanger.utils.models import FrozenStrictModel
 
 
-@dataclass(frozen=True, slots=True)
-class OptionalLengthNode:
+class OptionalLengthNode(FrozenStrictModel):
     """Parenthesized optional length ``(ː)`` — expands before suffix length marks (ticket 104)."""
 
     segment: str

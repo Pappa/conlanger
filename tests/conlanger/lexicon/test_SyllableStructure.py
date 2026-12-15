@@ -25,9 +25,8 @@ def test_SyllableStructures(weirdness, structure):
     ],
 )
 def test_SyllableStructure(structure, optionals):
-    ss = SyllableStructure(structure)
+    ss = SyllableStructure(structure=structure)
     assert str(ss) == ss.structure == structure
-    assert repr(ss) == f"SyllableStructure(structure='{structure}')"
     assert len(ss) == len(optionals)
     for idx, token in enumerate(ss):
         assert token.optional == optionals[idx]

@@ -4,23 +4,20 @@ from __future__ import annotations
 
 from typing import Any
 
-from pydantic import ConfigDict, Field
+from pydantic import Field
 
 from conlanger.structured.config.models import ParserConfig
 from conlanger.structured.models.document import StructuredIndex
 from conlanger.structured.models.segments import StrictModel
+from conlanger.utils.models import FrozenStrictModel
 
 
-class _FrozenStrict(StrictModel):
-    model_config = ConfigDict(extra="forbid", frozen=True)
-
-
-class StructuredManualMappingHit(_FrozenStrict):
+class StructuredManualMappingHit(FrozenStrictModel):
     from_text: str
     to_text: str
 
 
-class StructuredManualMappingMatch(_FrozenStrict):
+class StructuredManualMappingMatch(FrozenStrictModel):
     section_index: str
     section_name: str
     rule_id: str
@@ -29,7 +26,7 @@ class StructuredManualMappingMatch(_FrozenStrict):
     to_text: str
 
 
-class RuleIdentity(_FrozenStrict):
+class RuleIdentity(FrozenStrictModel):
     rule_id: str
     section_index: str
     section_name: str
@@ -38,7 +35,7 @@ class RuleIdentity(_FrozenStrict):
     status: str | None
 
 
-class IdentityMismatch(_FrozenStrict):
+class IdentityMismatch(FrozenStrictModel):
     rule_id: str
     field: str
     legacy: Any

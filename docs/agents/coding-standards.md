@@ -15,6 +15,10 @@ Judgement and mechanical expectations for `/code-review` **Standards**. Not a su
 
 When the user asks for a substantial refactor, outline the structural proposal (modules, data flow, test plan) before rewriting wide swaths of code.
 
+## Domain models
+
+Use **Pydantic** (`StrictModel` / `FrozenStrictModel` from `conlanger.utils.models`) for structured in-memory data — not `dataclasses`. See [ADR-0020](../adr/0020-pydantic-domain-models.md).
+
 ## Mechanical gates
 
 Python style and coverage: [DEV.md](../DEV.md), `.cursor/rules/python-quality-gates.mdc`.

@@ -1,22 +1,20 @@
 import random
-from dataclasses import dataclass
 
 from conlanger.lexicon.syllables import SyllableStructure
+from conlanger.utils.models import StrictModel
 
 
-@dataclass
-class Phoneme:
+class Phoneme(StrictModel):
     token: str
     nucleus: bool = False
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.token
 
 
-@dataclass
-class Syllable:
+class Syllable(StrictModel):
     phonemes: list[Phoneme]
-    stressed = False
+    stressed: bool = False
 
     def __iter__(self):
         yield from self.phonemes
@@ -24,12 +22,11 @@ class Syllable:
     def __len__(self):
         return len(self.phonemes)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return "".join(list(map(str, self.phonemes)))
 
 
-@dataclass
-class Word:
+class Word(StrictModel):
     syllables: list[Syllable]
     meaning: str | None = None
     topic: str | None = None
@@ -38,7 +35,7 @@ class Word:
     adj: bool = False
     adv: bool = False
 
-    def __str__(self):
+    def __str__(self) -> str:
         return "".join(list(map(str, self.syllables)))
 
 
@@ -73,7 +70,7 @@ class Lexicon:
 
     def _parse_syllable_structure(self, structure: str) -> SyllableStructure:
         try:
-            return SyllableStructure(structure)
+            return SyllableStructure(structure=structure)
         except ValueError as e:
             raise ValueError("Invalid syllable structure") from e
 
@@ -83,16 +80,16 @@ class Lexicon:
             if not c.optional or (random.random() < self._probability):
                 phonemes.append(
                     Phoneme(
-                        random.choice(self._phonemes[c.type]),
+                        token=random.choice(self._phonemes[c.type]),
                         nucleus=not c.optional,
                     )
                 )
 
-        return Syllable(phonemes)
+        return Syllable(phonemes=phonemes)
 
     def create_word(self, **args) -> Word:
         return Word(
-            [
+            syllables=[
                 self.create_syllable()
                 for _ in range(random.randint(1, self._max_syllables))
             ],

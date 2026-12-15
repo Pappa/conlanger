@@ -1,4 +1,4 @@
-"""Index→ASCA mapping dataclasses and in-memory apply/normalize helpers."""
+"""Index→ASCA mapping models and in-memory apply/normalize helpers."""
 
 from __future__ import annotations
 

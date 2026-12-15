@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass
 
 from conlanger.compile.tools.asca.group_mappings import (
     apply_asca_group_mappings_to_string,
@@ -15,6 +14,7 @@ from conlanger.compile.tools.asca.host_bracket_matrices import (
 )
 from conlanger.compile.tools.asca.structures import split_outside_groupers
 from conlanger.utils.bracket_scanner import is_brace_wrapped
+from conlanger.utils.models import FrozenStrictModel
 
 _IDENTITY_EXCEPTION_HOST_RE = re.compile(
     r"^\s*(?P<host>(?:\[[^\]]+\]|[A-Z](?::\[[^\]]+\])?))\s*=\s*(?P<rest>.+?)\s*$"
@@ -23,8 +23,7 @@ _CLASS_HOST_PREFIX_RE = re.compile(r"^(?P<host>[A-Z](?::\[[^\]]+\])?)(?P<suffix>
 _MATRIX_HOST_RE = re.compile(r"^\[[^\]]+\]$")
 
 
-@dataclass(frozen=True)
-class IdentityExceptionBinding:
+class IdentityExceptionBinding(FrozenStrictModel):
     """Deferred Family B input narrowing after bracket-matrix normalization."""
 
     host_raw: str

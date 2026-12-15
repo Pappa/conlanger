@@ -2,11 +2,10 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from conlanger.utils.models import FrozenStrictModel
 
 
-@dataclass(frozen=True, slots=True)
-class BracketScanner:
+class BracketScanner(FrozenStrictModel):
     """Match and measure one open/close delimiter pair (e.g. ``{`` / ``}``)."""
 
     open: str
@@ -75,9 +74,9 @@ class BracketScanner:
         return spans
 
 
-BRACES = BracketScanner("{", "}")
-PARENS = BracketScanner("(", ")")
-BRACKETS = BracketScanner("[", "]")
+BRACES = BracketScanner(open="{", close="}")
+PARENS = BracketScanner(open="(", close=")")
+BRACKETS = BracketScanner(open="[", close="]")
 
 INDEX_GROUPERS: tuple[BracketScanner, ...] = (BRACES, PARENS, BRACKETS)
 

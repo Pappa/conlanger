@@ -12,13 +12,12 @@ from __future__ import annotations
 
 import re
 from collections import Counter
-from dataclasses import dataclass
 from enum import StrEnum
 from pathlib import Path
 from typing import Any
 
 import pandas as pd
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, field_validator
 
 from conlanger.appliers.asca import (
     ASCARulePart,
@@ -37,6 +36,7 @@ from conlanger.tools.inventory_targets import (
     InventoryTarget,
     resolve_inventory_targets,
 )
+from conlanger.utils.models import FrozenStrictModel
 
 ERROR_CLASS_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     ("nested_brackets", re.compile(r"nested brackets", re.IGNORECASE)),
@@ -602,8 +602,43 @@ def classify_error(error: str) -> str:
     return "other"
 
 
-@dataclass(frozen=True)
-class ValidationRow:
+_VALIDATION_ROW_POSITIONAL = (
+    "section_index",
+    "section_name",
+    "rule_id",
+    "source",
+    "ok",
+    "failure_class",
+    "error_token",
+    "suggested",
+    "expected",
+    "description",
+)
+
+_FIELD_ISOLATION_ROW_POSITIONAL = (
+    "section_index",
+    "section_name",
+    "rule_id",
+    "source",
+    "rule",
+    "whole_ok",
+    "input_ok",
+    "output_ok",
+    "env_ok",
+    "exception_ok",
+    "input_class",
+    "output_class",
+    "env_class",
+    "exception_class",
+    "input_description",
+    "output_description",
+    "env_description",
+    "exception_description",
+    "blame",
+)
+
+
+class ValidationRow(FrozenStrictModel):
     section_index: str
     section_name: str
     rule_id: str
@@ -617,6 +652,25 @@ class ValidationRow:
     description: str = ""
     alt_idx: int | None = None
     step_idx: int | None = None
+
+    def __init__(self, *args: Any, **kwargs: Any) -> None:
+        if args:
+            if len(args) > len(_VALIDATION_ROW_POSITIONAL):
+                msg = f"at most {len(_VALIDATION_ROW_POSITIONAL)} positional fields, got {len(args)}"
+                raise TypeError(msg)
+            for name, value in zip(_VALIDATION_ROW_POSITIONAL, args, strict=False):
+                kwargs.setdefault(name, value)
+        super().__init__(**kwargs)
+
+    @field_validator("ok", mode="before")
+    @classmethod
+    def _coerce_ok(cls, value: object) -> InventoryOk:
+        return _coerce_ok_value(value)
+
+    @field_validator("rule_id", mode="before")
+    @classmethod
+    def _coerce_rule_id(cls, value: object) -> str:
+        return "" if value is None else str(value)
 
     def as_csv_dict(self) -> dict[str, str | int | bool]:
         return {
@@ -636,8 +690,7 @@ class ValidationRow:
         }
 
 
-@dataclass(frozen=True)
-class FieldIsolationRow:
+class FieldIsolationRow(FrozenStrictModel):
     section_index: str
     section_name: str
     rule_id: str
@@ -659,6 +712,28 @@ class FieldIsolationRow:
     blame: str
     failure_class: str = ""
     alt_idx: int | None = None
+
+    def __init__(self, *args: Any, **kwargs: Any) -> None:
+        if args:
+            if len(args) > len(_FIELD_ISOLATION_ROW_POSITIONAL):
+                msg = (
+                    f"at most {len(_FIELD_ISOLATION_ROW_POSITIONAL)} positional fields, "
+                    f"got {len(args)}"
+                )
+                raise TypeError(msg)
+            for name, value in zip(_FIELD_ISOLATION_ROW_POSITIONAL, args, strict=False):
+                kwargs.setdefault(name, value)
+        super().__init__(**kwargs)
+
+    @field_validator("whole_ok", mode="before")
+    @classmethod
+    def _coerce_whole_ok(cls, value: object) -> InventoryOk:
+        return _coerce_ok_value(value)
+
+    @field_validator("rule_id", mode="before")
+    @classmethod
+    def _coerce_rule_id(cls, value: object) -> str:
+        return "" if value is None else str(value)
 
     def as_csv_dict(self) -> dict[str, str | int | bool]:
         def _field(value: bool | None) -> str | bool:
@@ -1493,8 +1568,7 @@ def write_ok_flip_changelog(
     return append_ok_flip_changelog(flips, path)
 
 
-@dataclass(frozen=True)
-class CorrectionsStats:
+class CorrectionsStats(FrozenStrictModel):
     """Per-rule rollup for matched Index Diachronica correction overlays."""
 
     total: int
@@ -1606,8 +1680,7 @@ def format_corrections_section(stats: CorrectionsStats | None) -> list[str]:
     return lines
 
 
-@dataclass(frozen=True)
-class SectionOutcomeStats:
+class SectionOutcomeStats(FrozenStrictModel):
     """Per-section outcome counts (mutually exclusive buckets)."""
 
     total: int

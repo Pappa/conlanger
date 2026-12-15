@@ -1,9 +1,12 @@
+from __future__ import annotations
+
 import re
-from dataclasses import dataclass, field
 
 import numpy as np
+from pydantic import Field, model_validator
 
 from conlanger.lexicon.phonology import SYLLABLE_STRUCTURE
+from conlanger.utils.models import StrictModel
 
 ALL_STRUCTURES = np.array(SYLLABLE_STRUCTURE)
 
@@ -27,27 +30,30 @@ class SyllableStructures:
         return np.random.choice(self._unique_structures, p=prob)
 
 
-@dataclass
-class SyllableToken:
+class SyllableToken(StrictModel):
     type: str
     optional: bool = False
     valid_types: str = "CVGN"
 
-    def __post_init__(self):
+    @model_validator(mode="after")
+    def check_type_in_valid_types(self) -> SyllableToken:
         if self.type not in self.valid_types:
-            raise ValueError(f"Invalid type: {self.type}")
+            msg = f"Invalid type: {self.type}"
+            raise ValueError(msg)
+        return self
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"({self.type})" if self.optional else self.type
 
 
-@dataclass
-class SyllableStructure:
+class SyllableStructure(StrictModel):
     structure: str
-    tokens: list[SyllableToken] = field(init=False, repr=False)
+    tokens: list[SyllableToken] = Field(default_factory=list, repr=False)
 
-    def __post_init__(self):
+    @model_validator(mode="after")
+    def build_tokens(self) -> SyllableStructure:
         self.tokens = self._parse_structure(self.structure)
+        return self
 
     def _parse_structure(self, structure: str) -> list[SyllableToken]:
         types = "".join(sorted([x for x in structure if x.isalpha()]))
@@ -57,7 +63,10 @@ class SyllableStructure:
             raise ValueError("Invalid syllable structure")
 
         return [
-            SyllableToken(type=re.search(rf"[{types}]", c)[0], optional=len(c) > 1)
+            SyllableToken(
+                type=re.search(rf"[{types}]", c).group(0),  # type: ignore[union-attr]
+                optional=len(c) > 1,
+            )
             for c in matches
         ]
 
