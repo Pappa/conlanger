@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import sys
+from collections.abc import Sequence
 from pathlib import Path
 
 from conlanger.scripts.pipeline_defaults import DEFAULT_INVENTORY_DIR
@@ -21,6 +22,7 @@ from conlanger.structured.parse.identity import (
     collect_structured_identities,
     compare_rule_identities,
 )
+from conlanger.structured.parse.models import IdentityMismatch
 from conlanger.structured.paths import (
     DEFAULT_HTML,
     DEFAULT_LEGACY_YAML,
@@ -30,6 +32,73 @@ from conlanger.structured.paths import (
 )
 from conlanger.tools.index_io import read_cleaned_index
 from conlanger.utils.parsing import load_html_document
+
+_IDENTITY_MISMATCH_PRINT_LIMIT = 20
+
+
+def identity_match_rate(
+    mismatches: Sequence[IdentityMismatch],
+    total_rules: int,
+) -> float:
+    mismatched_rule_ids = {m.rule_id for m in mismatches}
+    matched_count = total_rules - len(mismatched_rule_ids)
+    return (100.0 * matched_count / total_rules) if total_rules else 100.0
+
+
+def format_identity_gate_line(
+    *,
+    mismatches: Sequence[IdentityMismatch],
+    total_rules: int,
+    parse_dir: Path,
+) -> str:
+    rate = identity_match_rate(mismatches, total_rules)
+    identity_ok = not mismatches
+    rel_parse = (
+        parse_dir.relative_to(ROOT) if parse_dir.is_relative_to(ROOT) else parse_dir
+    )
+    return (
+        f"identity_gate={'PASS' if identity_ok else 'FAIL'} "
+        f"rules={total_rules} mismatches={len(mismatches)} match_rate={rate:.2f}% "
+        f"parse_dir={rel_parse}"
+    )
+
+
+def format_identity_mismatch_report(
+    mismatches: Sequence[IdentityMismatch],
+    *,
+    limit: int = _IDENTITY_MISMATCH_PRINT_LIMIT,
+) -> list[str]:
+    if not mismatches:
+        return []
+    lines = ["first_mismatches:"]
+    for row in mismatches[:limit]:
+        lines.append(
+            f"  {row.rule_id} {row.field}: legacy={row.legacy!r} structured={row.structured!r}"
+        )
+    if len(mismatches) > limit:
+        lines.append(f"  ... and {len(mismatches) - limit} more")
+    return lines
+
+
+def emit_identity_gate_result(
+    *,
+    mismatches: Sequence[IdentityMismatch],
+    total_rules: int,
+    parse_dir: Path,
+) -> int:
+    """Print identity gate summary and mismatch detail; return process exit code."""
+    print(
+        format_identity_gate_line(
+            mismatches=mismatches,
+            total_rules=total_rules,
+            parse_dir=parse_dir,
+        )
+    )
+    if mismatch_report := format_identity_mismatch_report(mismatches):
+        for line in mismatch_report:
+            print(line)
+        return 1
+    return 0
 
 
 def main() -> int:
@@ -124,29 +193,11 @@ Gates:
     mismatches = compare_rule_identities(legacy_rows, structured_rows)
 
     total = len(legacy_rows)
-    mismatched_rule_ids = {m.rule_id for m in mismatches}
-    matched_count = total - len(mismatched_rule_ids)
-    rate = (100.0 * matched_count / total) if total else 100.0
-    identity_ok = not mismatches
-
-    rel_parse = (
-        args.parse_dir.relative_to(ROOT)
-        if args.parse_dir.is_relative_to(ROOT)
-        else args.parse_dir
-    )
-    print(
-        f"identity_gate={'PASS' if identity_ok else 'FAIL'} "
-        f"rules={total} mismatches={len(mismatches)} match_rate={rate:.2f}% "
-        f"parse_dir={rel_parse}"
-    )
-    if mismatches:
-        print("first_mismatches:")
-        for row in mismatches[:20]:
-            print(
-                f"  {row.rule_id} {row.field}: legacy={row.legacy!r} structured={row.structured!r}"
-            )
-        if len(mismatches) > 20:
-            print(f"  ... and {len(mismatches) - 20} more")
+    if emit_identity_gate_result(
+        mismatches=mismatches,
+        total_rules=total,
+        parse_dir=args.parse_dir,
+    ):
         return 1
 
     if run_inventory:

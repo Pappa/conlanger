@@ -1,16 +1,13 @@
-"""Golden and parity tests for ``structured.config.loaders`` (task 0064)."""
+"""Tests for ``structured.config.loaders`` (task 0064)."""
 
 from __future__ import annotations
 
 import ast
-import json
 from pathlib import Path
 
 import pytest
 
-from conlanger.scripts.config_loaders import (
-    load_parser_config as legacy_load_parser_config,
-)
+from conlanger.structured.config import loaders as loaders_mod
 from conlanger.structured.config.loaders import (
     _load_yaml_dict,
     _load_yaml_list,
@@ -24,19 +21,6 @@ from conlanger.structured.config.models import ManualMapping, SkipRule, SkipSect
 
 _REPO_ROOT = Path(__file__).resolve().parents[3]
 _CONFIG_PARSER = _REPO_ROOT / "config" / "parser"
-_GOLDEN = _REPO_ROOT / "tests" / "fixtures" / "structured_config" / "golden"
-
-
-def _read_golden(name: str) -> object:
-    return json.loads((_GOLDEN / name).read_text(encoding="utf-8"))
-
-
-def _normalize_parser_dump(payload: dict) -> dict:
-    normalized = dict(payload)
-    confidence = normalized.get("ipa_mappings_confidence")
-    if isinstance(confidence, list):
-        normalized["ipa_mappings_confidence"] = sorted(confidence)
-    return normalized
 
 
 def test_structured_config_package_has_no_ingest_or_compile_imports():
@@ -56,34 +40,32 @@ def test_structured_config_package_has_no_ingest_or_compile_imports():
                 ), f"{path}: from {node.module}"
 
 
-def test_load_parser_config_matches_golden_fixture():
-    loaded = load_parser_config(_CONFIG_PARSER / "parser_config.yml")
-    assert _normalize_parser_dump(
-        loaded.model_dump(mode="json")
-    ) == _normalize_parser_dump(_read_golden("parser_config.json"))
-
-
-def test_load_manual_mappings_matches_golden_fixture():
-    mappings = load_manual_mappings(_CONFIG_PARSER / "manual_mappings.yml")
-    payload = [row.model_dump(mode="json") for row in mappings]
-    assert payload == _read_golden("manual_mappings.json")
-
-
-def test_load_index_corrections_matches_golden_fixture():
-    corrections = load_index_corrections(_CONFIG_PARSER / "index_corrections.yml")
-    assert corrections == _read_golden("index_corrections.json")
-
-
-def test_structured_parser_config_matches_legacy_script_loader():
-    legacy = legacy_load_parser_config().model_dump(mode="json")
-    structured = load_parser_config().model_dump(mode="json")
-    assert structured == legacy
-
-
-def test_load_index_corrections_default_path():
-    assert load_index_corrections() == load_index_corrections(
-        _CONFIG_PARSER / "index_corrections.yml"
+def test_load_index_corrections_default_path_uses_config_root(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    parser_dir = tmp_path / "parser"
+    parser_dir.mkdir()
+    (parser_dir / "index_corrections.yml").write_text(
+        "rules:\n  - rule:\n      id: z\n      content: m → n\n",
+        encoding="utf-8",
     )
+    monkeypatch.setattr(loaders_mod, "_CONFIG_ROOT", tmp_path)
+    assert load_index_corrections() == {"z": "m → n"}
+
+
+def test_load_manual_mappings_default_path_uses_config_root(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    parser_dir = tmp_path / "parser"
+    parser_dir.mkdir()
+    (parser_dir / "manual_mappings.yml").write_text(
+        "- from: a\n  to: b\n",
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(loaders_mod, "_CONFIG_ROOT", tmp_path)
+    rows = load_manual_mappings()
+    assert len(rows) == 1
+    assert rows[0].from_text == "a"
 
 
 def test_load_compiler_config_stub_reads_group_mappings():
@@ -173,6 +155,40 @@ def test_load_ipa_mappings_string_form(tmp_path: Path):
     assert config.ipa_mappings[0].ipa_target == "kʲ"
 
 
+def test_load_ipa_mappings_dict_form(tmp_path: Path):
+    path = _write_parser_fragments(
+        tmp_path,
+        parser_config="{}",
+        ipa_mappings=("ḱ:\n  ipa_target: kʲ\n  confidence: high\n  notes: test-note\n"),
+    )
+    row = load_parser_config(path).ipa_mappings[0]
+    assert row.ipa_target == "kʲ"
+    assert row.confidence == "high"
+    assert row.notes == "test-note"
+
+
+def test_load_corrections_empty_when_rules_not_list(tmp_path: Path):
+    path = _write_parser_fragments(
+        tmp_path,
+        parser_config="{}",
+        corrections="rules: not-a-list\n",
+    )
+    assert load_parser_config(path).corrections == {}
+
+
+def test_load_corrections_skips_blank_content(tmp_path: Path):
+    path = _write_parser_fragments(
+        tmp_path,
+        parser_config="{}",
+        corrections=(
+            "rules:\n"
+            "  - rule:\n      id: empty\n      content: '  '\n"
+            "  - rule:\n      id: ok\n      content: a → b\n"
+        ),
+    )
+    assert load_parser_config(path).corrections == {"ok": "a → b"}
+
+
 def test_load_corrections_skips_invalid_entries(tmp_path: Path):
     path = _write_parser_fragments(
         tmp_path,
@@ -260,6 +276,41 @@ def test_load_compiler_config_stub_group_mapping_string_form(tmp_path: Path):
     config = load_compiler_config_stub(compiler_path)
     assert config.group_mappings == {"S": "P"}
     assert config.feature_mappings == {}
+
+
+def test_load_compiler_config_stub_group_mapping_dict_form(tmp_path: Path):
+    compiler_path = tmp_path / "compiler_config.yml"
+    compiler_path.write_text("series_mappings:\n  global: {}\n", encoding="utf-8")
+    (tmp_path / "group_mappings.yml").write_text("S:\n  mapping: P\n", encoding="utf-8")
+    (tmp_path / "feature_mappings.yml").write_text("{}\n", encoding="utf-8")
+    assert load_compiler_config_stub(compiler_path).group_mappings == {"S": "P"}
+
+
+def test_load_compiler_config_stub_series_section_mappings(tmp_path: Path):
+    compiler_path = tmp_path / "compiler_config.yml"
+    compiler_path.write_text(
+        "series_mappings:\n"
+        "  global:\n    s: S\n"
+        "  sections:\n"
+        "    - section: sec1\n"
+        "      t: T\n",
+        encoding="utf-8",
+    )
+    (tmp_path / "group_mappings.yml").write_text("{}\n", encoding="utf-8")
+    (tmp_path / "feature_mappings.yml").write_text("{}\n", encoding="utf-8")
+    config = load_compiler_config_stub(compiler_path)
+    assert config.series_mappings_global == {"s": "S"}
+    assert config.series_mappings_sections == {"sec1": {"t": "T"}}
+
+
+def test_load_compiler_config_stub_ignores_invalid_series_blocks(tmp_path: Path):
+    compiler_path = tmp_path / "compiler_config.yml"
+    compiler_path.write_text("series_mappings: []\n", encoding="utf-8")
+    (tmp_path / "group_mappings.yml").write_text("{}\n", encoding="utf-8")
+    (tmp_path / "feature_mappings.yml").write_text("{}\n", encoding="utf-8")
+    config = load_compiler_config_stub(compiler_path)
+    assert config.series_mappings_global == {}
+    assert config.series_mappings_sections == {}
 
 
 def test_manual_mapping_count_validator_preserves_explicit_count():

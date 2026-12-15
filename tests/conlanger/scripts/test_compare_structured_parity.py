@@ -156,54 +156,69 @@ def test_compare_structured_parity_missing_legacy_yaml(tmp_path: Path, monkeypat
     assert mod.main() == 1
 
 
-def test_compare_structured_parity_reports_identity_failure(
-    capsys, monkeypatch, tmp_path: Path
-):
+def test_emit_identity_gate_result_failure(capsys, tmp_path: Path) -> None:
     from conlanger.structured.parse.models import IdentityMismatch
 
-    monkeypatch.setattr(
-        sys,
-        "argv",
-        [
-            "compare_structured_parity",
-            *_GOLDEN_SLICE_ARGS,
-            "--parse-dir",
-            str(tmp_path / "parse"),
-        ],
+    mismatches = [
+        IdentityMismatch(
+            rule_id="r1",
+            field="raw",
+            legacy="a",
+            structured="b",
+        )
+    ]
+    assert (
+        mod.emit_identity_gate_result(
+            mismatches=mismatches,
+            total_rules=1,
+            parse_dir=tmp_path / "parse",
+        )
+        == 1
     )
-    monkeypatch.setattr(
-        mod,
-        "compare_rule_identities",
-        lambda _legacy, _structured: [
-            IdentityMismatch(
-                rule_id="r1",
-                field="raw",
-                legacy="a",
-                structured="b",
-            )
-        ],
-    )
-    assert mod.main() == 1
     out = capsys.readouterr().out
     assert "identity_gate=FAIL" in out
     assert "first_mismatches" in out
 
 
-def test_compare_structured_parity_truncates_long_identity_mismatch_list(
-    capsys, monkeypatch, tmp_path: Path
-):
+def test_emit_identity_gate_result_pass(capsys, tmp_path: Path) -> None:
+    assert (
+        mod.emit_identity_gate_result(
+            mismatches=[],
+            total_rules=3,
+            parse_dir=tmp_path / "parse",
+        )
+        == 0
+    )
+    out = capsys.readouterr().out
+    assert "identity_gate=PASS" in out
+    assert "match_rate=100.00%" in out
+
+
+def test_format_identity_gate_line_reports_failure(tmp_path: Path) -> None:
     from conlanger.structured.parse.models import IdentityMismatch
 
-    monkeypatch.setattr(
-        sys,
-        "argv",
-        [
-            "compare_structured_parity",
-            *_GOLDEN_SLICE_ARGS,
-            "--parse-dir",
-            str(tmp_path / "parse"),
-        ],
+    mismatches = [
+        IdentityMismatch(
+            rule_id="r1",
+            field="raw",
+            legacy="a",
+            structured="b",
+        )
+    ]
+    line = mod.format_identity_gate_line(
+        mismatches=mismatches,
+        total_rules=1,
+        parse_dir=tmp_path / "parse",
     )
+    assert "identity_gate=FAIL" in line
+    report = "\n".join(mod.format_identity_mismatch_report(mismatches))
+    assert "first_mismatches" in report
+    assert "r1" in report
+
+
+def test_format_identity_mismatch_report_truncates_long_lists() -> None:
+    from conlanger.structured.parse.models import IdentityMismatch
+
     mismatches = [
         IdentityMismatch(
             rule_id=f"rule-{index}",
@@ -213,11 +228,5 @@ def test_compare_structured_parity_truncates_long_identity_mismatch_list(
         )
         for index in range(21)
     ]
-    monkeypatch.setattr(
-        mod,
-        "compare_rule_identities",
-        lambda _legacy, _structured: mismatches,
-    )
-    assert mod.main() == 1
-    out = capsys.readouterr().out
-    assert "... and 1 more" in out
+    report = "\n".join(mod.format_identity_mismatch_report(mismatches))
+    assert "... and 1 more" in report

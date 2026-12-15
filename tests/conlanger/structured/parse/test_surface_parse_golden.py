@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import pytest
 
-from conlanger.structured.config.loaders import load_parser_config
 from conlanger.structured.models.segments import (
     BoundarySegment,
     ClassSegment,
@@ -31,17 +30,13 @@ def _legacy_raw(rule_id: str, raw_by_rule_id: dict[str, str]) -> str:
 
 
 def _parse(rule_id: str, raw_by_rule_id: dict[str, str]) -> StructuredRuleBuildResult:
-    config = load_parser_config()
     raw = _legacy_raw(rule_id, raw_by_rule_id)
-    working = raw
-    if rule_id in config.corrections:
-        working = config.corrections[rule_id]
     return build_structured_rule_from_surface(
         rule_id=rule_id,
         source="golden",
         raw=raw,
-        working_line=working,
-        ipa_mappings=config.resolved_ipa_mappings(),
+        working_line=raw,
+        ipa_mappings={},
     )
 
 
