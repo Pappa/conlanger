@@ -18,5 +18,6 @@ For cleaned-index YAML shape and SoT policy, read ADRs [0011](docs/adr/0011-inde
 - [Index Diachronica parse](docs/system/index-diachronica-parser.md)
 - [Applier compile](docs/system/sound-change-applier.md)
 - [Validate](docs/system/validate.md) — inventory, correction loop, compile validation
+- [Structured rules overview](docs/system/structured-rules-overview.md) — replacement implementation (in development); [ADR-0019](docs/adr/0019-structured-rules-typed-stages.md)
 - [Architectural decisions](docs/adr/)
 - [Agent domain docs](docs/agents/domain.md)

@@ -1,5 +1,5 @@
 Type: task
-Status: ready
+Status: resolved
 Plan: [0003-plan-cleaned-rule-index.md](0003-plan-cleaned-rule-index.md)
 Overview: Scaffold `conlanger.structured` with ADR-0019 models, import-linter contract, and doc skeletons.
 Blocked by:

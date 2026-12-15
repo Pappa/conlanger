@@ -106,3 +106,20 @@ modules = [
 ignore_imports = [
     "conlanger.compile.tools.asca.series_mappings -> conlanger.ingest.utils.flatten_nested_sets",
 ]
+
+# ``conlanger.structured`` is isolated from legacy parse/compile (ADR-0019, spike 0058 Q3).
+[[tool.importlinter.contracts]]
+name = "Structured and ingest independence"
+type = "independence"
+modules = [
+    "conlanger.structured",
+    "conlanger.ingest",
+]
+
+[[tool.importlinter.contracts]]
+name = "Structured and compile independence"
+type = "independence"
+modules = [
+    "conlanger.structured",
+    "conlanger.compile",
+]
