@@ -10,7 +10,6 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from conlanger.appliers.asca import asca_supports_validate
-from conlanger.scripts.config_loaders import load_parser_config
 from conlanger.scripts.pipeline_defaults import (
     DEFAULT_COMPILED_YAML,
     DEFAULT_INVENTORY_DIR,
@@ -22,6 +21,7 @@ from conlanger.scripts.validation_cli import (
     fork_asca_command,
     validation_asca_command,
 )
+from conlanger.structured.config.loaders import load_index_corrections
 from conlanger.tools.compiled_rules_yaml import read_compiled_rules_yaml
 from conlanger.tools.index_inventory import (
     FIELD_ISOLATION_ERROR_CSV_NAME,
@@ -137,7 +137,7 @@ def main() -> int:
         return 1
 
     compiled_doc = read_compiled_rules_yaml(args.compiled_in)
-    parser_config = load_parser_config()
+    corrections = load_index_corrections()
     bundles: list[CompiledIndexRule] = iter_validated_compiled_rules(
         compiled_doc,
         probe_words=args.probe_words,
@@ -187,10 +187,7 @@ def main() -> int:
     )
     changelog_action = "reset" if args.reset_changelog else "appended"
 
-    correction_rule_ids = matched_correction_rule_ids(
-        rows,
-        parser_config.corrections,
-    )
+    correction_rule_ids = matched_correction_rule_ids(rows, corrections)
     summary = summarize_inventory(
         rows,
         source_yaml=str(args.compiled_in.relative_to(ROOT)),

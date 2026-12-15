@@ -1,5 +1,5 @@
 Type: task
-Status: ready
+Status: resolved
 Plan: [0003-plan-cleaned-rule-index.md](0003-plan-cleaned-rule-index.md)
 Overview: Structured loaders for shared `config/` files and neutral corrections read in `validate_rules`.
 Blocked by: 0063
