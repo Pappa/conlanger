@@ -1,10 +1,10 @@
 # Structured rules parse
 
-**Replacement implementation (in development).** HTML → `index_diachronica_structured.yml` via `create_structured_index`; Tier-1 typed `stages` (task **0066**); later tiers extend the same lexer.
+**Replacement implementation (in development).** HTML → `index_diachronica_structured.yml` via `create_structured_index`; typed `stages` from surface-syntax parse (task **0066**); extended constructs added incrementally in later tasks.
 
 ## Package layout
 
-`src/conlanger/structured/parse/` — `html_source.py`, `overlays.py`, `section_policy.py` (0065), `lexer.py`, `grammar.py`, `build.py` (Tier-1), plus prose handling in later tasks.
+`src/conlanger/structured/parse/` — `html_source.py`, `overlays.py`, `section_policy.py` (0065), `lexer.py`, `grammar.py`, `build.py`, plus prose handling in later tasks.
 
 ## Config inputs (read-only, shared paths)
 

@@ -1,4 +1,4 @@
-"""Golden Tier-1 parse cases from spike 0058 Q1 construct table."""
+"""Golden surface-parse cases from spike 0058 Q1 construct table."""
 
 from __future__ import annotations
 
@@ -19,7 +19,10 @@ from conlanger.structured.models.segments import (
     SetSegment,
     Stage,
 )
-from conlanger.structured.parse.build import Tier1BuildResult, build_tier1_rule
+from conlanger.structured.parse.build import (
+    StructuredRuleBuildResult,
+    build_structured_rule_from_surface,
+)
 
 _LEGACY_YAML = Path("data/diachronica/index_diachronica.yml")
 
@@ -34,13 +37,13 @@ def _legacy_raw(rule_id: str) -> str:
     raise KeyError(msg)
 
 
-def _parse(rule_id: str) -> Tier1BuildResult:
+def _parse(rule_id: str) -> StructuredRuleBuildResult:
     config = load_parser_config()
     raw = _legacy_raw(rule_id)
     working = raw
     if rule_id in config.corrections:
         working = config.corrections[rule_id]
-    return build_tier1_rule(
+    return build_structured_rule_from_surface(
         rule_id=rule_id,
         source="golden",
         raw=raw,
@@ -65,7 +68,7 @@ GOLDEN_RULE_IDS = (
 
 
 @pytest.mark.parametrize("rule_id", GOLDEN_RULE_IDS)
-def test_tier1_golden_rules_parse(rule_id: str) -> None:
+def test_golden_rule_ids_parse_to_typed_stages(rule_id: str) -> None:
     result = _parse(rule_id)
     assert result.parsed, result.skip_reason
     assert result.rule.stages

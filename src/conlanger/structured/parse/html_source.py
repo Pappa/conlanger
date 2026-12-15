@@ -9,11 +9,11 @@ from lxml import html
 from conlanger.structured.config.models import ParserConfig
 from conlanger.structured.models.document import StructuredIndex, StructuredSection
 from conlanger.structured.models.rule import StructuredRule
-from conlanger.structured.parse.build import build_tier1_rule
+from conlanger.structured.parse.build import build_structured_rule_from_surface
 from conlanger.structured.parse.models import (
     HtmlParseResult,
     StructuredManualMappingMatch,
-    Tier1UnparsedRule,
+    UnparsedRuleDiagnostic,
 )
 from conlanger.structured.parse.overlays import (
     apply_manual_mappings,
@@ -106,7 +106,7 @@ def parse_html_tree(
 
         working = apply_section_mappings(working, current_section_mappings)
         working = apply_series_expansions(working, config.series_expansions)
-        built = build_tier1_rule(
+        built = build_structured_rule_from_surface(
             rule_id=rule_id or "",
             source=source,
             raw=raw,
@@ -114,15 +114,15 @@ def parse_html_tree(
             ipa_mappings=config.resolved_ipa_mappings(),
         )
         if not built.parsed and rule_id:
-            result.tier1_unparsed.append(
-                Tier1UnparsedRule(
+            result.unparsed_rules.append(
+                UnparsedRuleDiagnostic(
                     rule_id=rule_id,
                     section_index=current_section_index,
                     reason=built.skip_reason or "unknown",
                 )
             )
         if built.parsed:
-            result.tier1_parsed_count += 1
+            result.typed_stages_rule_count += 1
         return built.rule
 
     update_section("", "")
@@ -176,8 +176,8 @@ def parse_html_tree(
     return result
 
 
-TIER1_UNPARSED_CSV_NAME = "tier1_unparsed_rules.csv"
-TIER1_UNPARSED_CSV_COLUMNS = ("rule_id", "section_index", "reason")
+UNPARSED_RULES_CSV_NAME = "unparsed_rules.csv"
+UNPARSED_RULES_CSV_COLUMNS = ("rule_id", "section_index", "reason")
 
 
 def write_structured_parse_diagnostics(
@@ -192,9 +192,9 @@ def write_structured_parse_diagnostics(
         rows,
         MANUAL_MAPPINGS_MATCHED_CSV_COLUMNS,
     )
-    unparsed_rows = [row.model_dump() for row in parse_result.tier1_unparsed]
+    unparsed_rows = [row.model_dump() for row in parse_result.unparsed_rules]
     write_csv_rows(
-        parse_dir / TIER1_UNPARSED_CSV_NAME,
+        parse_dir / UNPARSED_RULES_CSV_NAME,
         unparsed_rows,
-        TIER1_UNPARSED_CSV_COLUMNS,
+        UNPARSED_RULES_CSV_COLUMNS,
     )

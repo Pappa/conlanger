@@ -13,7 +13,7 @@ from conlanger.structured.models.document import StructuredIndex
 from conlanger.structured.models.rule import StructuredRule
 from conlanger.structured.models.segments import Stage
 from conlanger.structured.parse.html_source import (
-    TIER1_UNPARSED_CSV_NAME,
+    UNPARSED_RULES_CSV_NAME,
     parse_html_tree,
     write_structured_parse_diagnostics,
 )
@@ -25,7 +25,7 @@ from conlanger.structured.parse.identity import (
 from conlanger.structured.parse.models import (
     HtmlParseResult,
     StructuredManualMappingMatch,
-    Tier1UnparsedRule,
+    UnparsedRuleDiagnostic,
 )
 from conlanger.structured.paths import DEFAULT_HTML, DEFAULT_LEGACY_YAML
 from conlanger.tools.index_io import read_cleaned_index
@@ -64,13 +64,13 @@ def test_write_structured_parse_diagnostics_emits_manual_mapping_csv(tmp_path) -
             corrections={"other": "x → y"},
         ),
     )
-    result.tier1_unparsed.append(
-        Tier1UnparsedRule(rule_id="x", section_index="1", reason="blocked:test")
+    result.unparsed_rules.append(
+        UnparsedRuleDiagnostic(rule_id="x", section_index="1", reason="blocked:test")
     )
     write_structured_parse_diagnostics(result, tmp_path)
     csv_path = tmp_path / MANUAL_MAPPINGS_MATCHED_CSV_NAME
     assert csv_path.is_file()
-    assert (tmp_path / TIER1_UNPARSED_CSV_NAME).is_file()
+    assert (tmp_path / UNPARSED_RULES_CSV_NAME).is_file()
     assert "from_text" in csv_path.read_text(encoding="utf-8")
     assert result.unmatched_manual_mappings == []
     assert result.unmatched_corrections == ["other"]
@@ -86,11 +86,11 @@ def test_parse_html_tree_matches_legacy_identity_fields(full_html_parse_result) 
     assert len(collect_legacy_identities(legacy)) == 9201
 
 
-def test_tier1_parsed_count_matches_rules_with_stages(full_html_parse_result) -> None:
+def test_typed_stages_rule_count_matches_staged_rules(full_html_parse_result) -> None:
     staged = sum(
         1 for rule in _structured_rules(full_html_parse_result.document) if rule.stages
     )
-    assert full_html_parse_result.tier1_parsed_count == staged
+    assert full_html_parse_result.typed_stages_rule_count == staged
 
 
 def test_parse_html_tree_skipped_status_matches_legacy(full_html_parse_result) -> None:

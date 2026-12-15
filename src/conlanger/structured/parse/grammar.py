@@ -1,4 +1,4 @@
-"""Tier-1 recursive-descent parser for Index rule surface syntax."""
+"""Recursive-descent parser for Index rule surface syntax (typed stages)."""
 
 from __future__ import annotations
 
@@ -31,11 +31,11 @@ from conlanger.utils.parsing import (
 )
 
 
-class Tier1ParseError(Exception):
-    """Raised when Tier-1 grammar cannot parse a rule string."""
+class RuleSurfaceParseError(Exception):
+    """Raised when surface syntax cannot be parsed into typed segments."""
 
 
-class ParsedTier1Rule(FrozenStrictModel):
+class ParsedRuleSurface(FrozenStrictModel):
     stages: list[Stage]
     env: Context | None = None
     exception: Context | None = None
@@ -52,7 +52,7 @@ def _boundary_segment(char: str) -> BoundarySegment:
 def _parse_atom(text: str, index: int) -> tuple[Segment, int]:
     kind = char_kind(text, index)
     if kind == CharKind.END:
-        raise Tier1ParseError("unexpected end of input")
+        raise RuleSurfaceParseError("unexpected end of input")
     if kind == CharKind.BOUNDARY:
         seg = _boundary_segment(text[index])
         return seg, index + 1
@@ -66,7 +66,7 @@ def _parse_atom(text: str, index: int) -> tuple[Segment, int]:
     if kind == CharKind.SET_OPEN:
         close = BRACES.closing_index(text, index)
         if close is None:
-            raise Tier1ParseError("unclosed set")
+            raise RuleSurfaceParseError("unclosed set")
         inner = text[index + 1 : close]
         members = [
             _parse_seq(member)
@@ -78,22 +78,22 @@ def _parse_atom(text: str, index: int) -> tuple[Segment, int]:
     if kind == CharKind.OPT_OPEN:
         close = PARENS.closing_index(text, index)
         if close is None:
-            raise Tier1ParseError("unclosed optional group")
+            raise RuleSurfaceParseError("unclosed optional group")
         inner = text[index + 1 : close]
         if is_modifier_only_optional(inner):
-            raise Tier1ParseError("bare modifier optional needs a host literal")
+            raise RuleSurfaceParseError("bare modifier optional needs a host literal")
         items = _parse_seq(inner)
         return OptionalSegment(items=items), close + 1
     end = consumes_literal_grapheme(text, index)
     if end == index:
-        raise Tier1ParseError(f"cannot parse literal at {text[index:]!r}")
+        raise RuleSurfaceParseError(f"cannot parse literal at {text[index:]!r}")
     value = text[index:end]
     next_index = end
     modifiers: list[Modifier] = []
     while next_index < len(text) and text[next_index] == "(":
         pclose = PARENS.closing_index(text, next_index)
         if pclose is None:
-            raise Tier1ParseError("unclosed optional modifier")
+            raise RuleSurfaceParseError("unclosed optional modifier")
         inner = text[next_index + 1 : pclose]
         if is_modifier_only_optional(inner):
             modifiers.append(
@@ -122,7 +122,7 @@ def _parse_seq(text: str) -> Seq:
         segment, index = _parse_atom(trimmed, index)
         segments.append(segment)
     if not segments:
-        raise Tier1ParseError("empty sequence")
+        raise RuleSurfaceParseError("empty sequence")
     return segments
 
 
@@ -133,14 +133,14 @@ def _parse_stage_field(text: str) -> Seq:
 def _parse_stage(text: str) -> Stage:
     trimmed = text.strip()
     if not trimmed:
-        raise Tier1ParseError("empty stage")
+        raise RuleSurfaceParseError("empty stage")
     slots = [
         _parse_stage_field(slot)
         for slot in split_outside_brackets(trimmed, " ", strip_parts=True)
         if slot.strip()
     ]
     if not slots:
-        raise Tier1ParseError("stage has no slots")
+        raise RuleSurfaceParseError("stage has no slots")
     return Stage(slots=slots)
 
 
@@ -156,14 +156,14 @@ def split_semicolon_comment(text: str) -> tuple[str, str | None]:
     return head.rstrip(), tail.strip() or None
 
 
-def parse_tier1_working_line_chain_aware(working: str) -> ParsedTier1Rule:
-    """Parse with multi-arrow chain support on the post-input spine."""
+def parse_rule_surface(working: str) -> ParsedRuleSurface:
+    """Parse overlay-adjusted working text into stages and env/exception contexts."""
     working = _strip_leading_index_list_marker(working)
     working, _comment = split_semicolon_comment(working)
     split = split_input_output(working)
     if split is None:
         msg = "rule spine missing arrow"
-        raise Tier1ParseError(msg)
+        raise RuleSurfaceParseError(msg)
     left, post_arrow = split
     out, env_text, exception_text = split_post_arrow(post_arrow)
     spine_strings: list[str] = [left.strip()]
@@ -176,8 +176,8 @@ def parse_tier1_working_line_chain_aware(working: str) -> ParsedTier1Rule:
             spine_strings.append(out.strip())
     spine_strings = [part for part in spine_strings if part]
     if not spine_strings:
-        raise Tier1ParseError("empty spine")
+        raise RuleSurfaceParseError("empty spine")
     stages = [_parse_stage(part) for part in spine_strings]
     env = _context_from_field(env_text)
     exception = _context_from_field(exception_text)
-    return ParsedTier1Rule(stages=stages, env=env, exception=exception)
+    return ParsedRuleSurface(stages=stages, env=env, exception=exception)

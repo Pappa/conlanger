@@ -29,7 +29,7 @@ def main() -> int:
         "--parse-dir",
         type=Path,
         default=DEFAULT_STRUCTURED_PARSE_DIR,
-        help="writes tier1_unparsed_rules.csv and manual mapping diagnostics",
+        help="writes unparsed_rules.csv and manual mapping diagnostics",
     )
     args = ap.parse_args()
 
@@ -60,8 +60,8 @@ def main() -> int:
     )
     print(
         f"wrote {rel_yaml} rules={total_rules} "
-        f"tier1_parsed={parse_result.tier1_parsed_count} "
-        f"tier1_unparsed={len(parse_result.tier1_unparsed)}"
+        f"typed_stages={parse_result.typed_stages_rule_count} "
+        f"surface_unparsed={len(parse_result.unparsed_rules)}"
     )
     return 0
 

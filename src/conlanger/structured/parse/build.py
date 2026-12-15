@@ -1,4 +1,4 @@
-"""Assemble ``StructuredRule`` rows from HTML identity passes and Tier-1 grammar."""
+"""Assemble ``StructuredRule`` rows from HTML overlays and surface-syntax parse."""
 
 from __future__ import annotations
 
@@ -15,12 +15,12 @@ from conlanger.structured.models.segments import (
     Stage,
 )
 from conlanger.structured.parse.grammar import (
-    Tier1ParseError,
-    parse_tier1_working_line_chain_aware,
+    RuleSurfaceParseError,
+    parse_rule_surface,
 )
 from conlanger.utils.models import StrictModel
 
-_TIER1_BLOCKERS: tuple[re.Pattern[str], ...] = (
+_UNSUPPORTED_SURFACE_PATTERNS: tuple[re.Pattern[str], ...] = (
     re.compile(r"\[[^\]]*\]"),
     re.compile(r"~"),
     re.compile(r"…|\.\.\."),
@@ -36,14 +36,14 @@ _TIER1_BLOCKERS: tuple[re.Pattern[str], ...] = (
 )
 
 
-class Tier1BuildResult(StrictModel):
+class StructuredRuleBuildResult(StrictModel):
     rule: StructuredRule
     parsed: bool
     skip_reason: str | None = None
 
 
-def is_tier1_eligible(working_line: str) -> tuple[bool, str | None]:
-    for pattern in _TIER1_BLOCKERS:
+def is_surface_parseable(working_line: str) -> tuple[bool, str | None]:
+    for pattern in _UNSUPPORTED_SURFACE_PATTERNS:
         if pattern.search(working_line):
             return False, f"blocked:{pattern.pattern}"
     if _nested_brace_check(working_line):
@@ -109,25 +109,25 @@ def apply_ipa_mappings_to_context(
             pattern[index] = _apply_ipa_to_segment(segment, mappings)
 
 
-def build_tier1_rule(
+def build_structured_rule_from_surface(
     *,
     rule_id: str,
     source: str,
     raw: str,
     working_line: str,
     ipa_mappings: dict[str, str],
-) -> Tier1BuildResult:
-    eligible, reason = is_tier1_eligible(working_line)
-    if not eligible:
-        return Tier1BuildResult(
+) -> StructuredRuleBuildResult:
+    parseable, reason = is_surface_parseable(working_line)
+    if not parseable:
+        return StructuredRuleBuildResult(
             rule=StructuredRule(rule_id=rule_id, source=source, raw=raw),
             parsed=False,
             skip_reason=reason,
         )
     try:
-        parsed = parse_tier1_working_line_chain_aware(working_line)
-    except Tier1ParseError as exc:
-        return Tier1BuildResult(
+        parsed = parse_rule_surface(working_line)
+    except RuleSurfaceParseError as exc:
+        return StructuredRuleBuildResult(
             rule=StructuredRule(rule_id=rule_id, source=source, raw=raw),
             parsed=False,
             skip_reason=f"parse_error:{exc}",
@@ -143,4 +143,4 @@ def build_tier1_rule(
     apply_ipa_mappings_to_stages(rule.stages, ipa_mappings)
     apply_ipa_mappings_to_context(rule.env, ipa_mappings)
     apply_ipa_mappings_to_context(rule.exception, ipa_mappings)
-    return Tier1BuildResult(rule=rule, parsed=True)
+    return StructuredRuleBuildResult(rule=rule, parsed=True)

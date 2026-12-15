@@ -1,4 +1,4 @@
-"""Token helpers for Tier-1 structured rule surface parsing."""
+"""Token helpers for Index rule surface parsing."""
 
 from __future__ import annotations
 

@@ -5,14 +5,11 @@ from __future__ import annotations
 import pytest
 
 from conlanger.structured.models.segments import BoundarySegment, LiteralSegment
-from conlanger.structured.parse.grammar import (
-    Tier1ParseError,
-    parse_tier1_working_line_chain_aware,
-)
+from conlanger.structured.parse.grammar import RuleSurfaceParseError, parse_rule_surface
 
 
-def test_parse_tier1_parses_stem_and_word_boundaries_in_env() -> None:
-    parsed = parse_tier1_working_line_chain_aware("t → k / #$")
+def test_parse_rule_surface_stem_and_word_boundaries_in_env() -> None:
+    parsed = parse_rule_surface("t → k / #$")
     env = parsed.env
     assert env is not None
     seq = env.patterns[0]
@@ -29,13 +26,13 @@ def test_parse_tier1_parses_stem_and_word_boundaries_in_env() -> None:
         ("a( → b", "unclosed optional modifier"),
     ],
 )
-def test_parse_tier1_parse_errors(working: str, fragment: str) -> None:
-    with pytest.raises(Tier1ParseError, match=fragment):
-        parse_tier1_working_line_chain_aware(working)
+def test_parse_rule_surface_errors(working: str, fragment: str) -> None:
+    with pytest.raises(RuleSurfaceParseError, match=fragment):
+        parse_rule_surface(working)
 
 
-def test_parse_tier1_optional_modifier_on_literal() -> None:
-    parsed = parse_tier1_working_line_chain_aware("a(ː) → e(ː)")
+def test_parse_rule_surface_optional_modifier_on_literal() -> None:
+    parsed = parse_rule_surface("a(ː) → e(ː)")
     first = parsed.stages[0].slots[0][0]
     assert isinstance(first, LiteralSegment)
     assert first.modifiers[0].optional is True

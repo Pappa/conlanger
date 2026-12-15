@@ -24,7 +24,7 @@ def test_create_structured_index_smoke(tmp_path: Path, monkeypatch) -> None:
     )
     assert mod.main() == 0
     assert yaml_out.is_file()
-    assert (parse_dir / "tier1_unparsed_rules.csv").is_file()
+    assert (parse_dir / "unparsed_rules.csv").is_file()
 
 
 def test_create_structured_index_missing_html(tmp_path: Path, monkeypatch) -> None:
