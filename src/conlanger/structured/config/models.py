@@ -95,6 +95,19 @@ class ParserConfig(_Strict):
             return {str(key): tuple(value) for key, value in values.items()}
         raise ValueError("series_expansions must be a dict of series expansion objects")
 
+    def resolved_section_mappings(self, section_index: str) -> dict[str, str]:
+        """Merge section rows via longest-prefix ancestry; child overrides parent."""
+        parts = [part for part in section_index.split(".") if part]
+        prefixes = [".".join(parts[:index]) for index in range(1, len(parts) + 1)]
+        result: dict[str, str] = {}
+        if not section_index:
+            return result
+        for prefix in prefixes:
+            section_map = self.section_mappings_sections.get(prefix)
+            if section_map:
+                result.update(section_map)
+        return result
+
 
 class CompilerConfigStub(_Strict):
     """Compile-time YAML loaded for structured scripts; expanded in task 0067."""

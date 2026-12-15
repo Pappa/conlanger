@@ -1,0 +1,71 @@
+"""Pydantic models for structured HTML parse and parity checks."""
+
+from __future__ import annotations
+
+from typing import Any
+
+from pydantic import ConfigDict, Field
+
+from conlanger.structured.config.models import ParserConfig
+from conlanger.structured.models.document import StructuredIndex
+from conlanger.structured.models.segments import StrictModel
+
+
+class _FrozenStrict(StrictModel):
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+
+class StructuredManualMappingHit(_FrozenStrict):
+    from_text: str
+    to_text: str
+
+
+class StructuredManualMappingMatch(_FrozenStrict):
+    section_index: str
+    section_name: str
+    rule_id: str
+    source: str
+    from_text: str
+    to_text: str
+
+
+class RuleIdentity(_FrozenStrict):
+    rule_id: str
+    section_index: str
+    section_name: str
+    raw: str
+    source: str
+    status: str | None
+
+
+class IdentityMismatch(_FrozenStrict):
+    rule_id: str
+    field: str
+    legacy: Any
+    structured: Any
+
+
+class HtmlParseResult(StrictModel):
+    document: StructuredIndex
+    manual_mapping_matches: list[StructuredManualMappingMatch] = Field(
+        default_factory=list
+    )
+    matched_manual_froms: set[str] = Field(default_factory=set)
+    matched_correction_ids: set[str] = Field(default_factory=set)
+    config: ParserConfig = Field(repr=False, exclude=True)
+
+    @property
+    def unmatched_manual_mappings(self) -> list[str]:
+        return sorted(
+            row.from_text
+            for row in self.config.manual_mappings
+            if row.from_text not in self.matched_manual_froms
+        )
+
+    @property
+    def unmatched_corrections(self) -> list[str]:
+        return sorted(
+            rule_id
+            for rule_id in self.config.corrections
+            if rule_id not in self.matched_correction_ids
+        )

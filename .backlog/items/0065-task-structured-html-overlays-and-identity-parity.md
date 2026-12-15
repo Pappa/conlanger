@@ -1,5 +1,5 @@
 Type: task
-Status: ready
+Status: resolved
 Plan: [0003-plan-cleaned-rule-index.md](0003-plan-cleaned-rule-index.md)
 Overview: HTML source, overlays, skip policy, and `compare_structured_parity` identity gate at 100%.
 Blocked by: 0064

@@ -90,7 +90,7 @@ A parallel track adds **structured rules** (**`StructuredRule`** JSON/YAML, no s
 | [0061-task-length-mark-plus-long-feature.md](0061-task-length-mark-plus-long-feature.md) | Length `ː` → `+long` on legacy path before structured parser (after **0060**). | wontfix |
 | [0063-task-structured-package-scaffold.md](0063-task-structured-package-scaffold.md) | `conlanger.structured` package, ADR-0019 models, import-linter, doc skeletons. | resolved |
 | [0064-task-structured-config-loaders-and-validate-neutral-corrections.md](0064-task-structured-config-loaders-and-validate-neutral-corrections.md) | Structured config loaders; neutral corrections in `validate_rules`. | resolved |
-| [0065-task-structured-html-overlays-and-identity-parity.md](0065-task-structured-html-overlays-and-identity-parity.md) | HTML, overlays, `compare_structured_parity` identity gate 100%. | ready |
+| [0065-task-structured-html-overlays-and-identity-parity.md](0065-task-structured-html-overlays-and-identity-parity.md) | HTML, overlays, `compare_structured_parity` identity gate 100%. | resolved |
 | [0066-task-structured-tier1-parse.md](0066-task-structured-tier1-parse.md) | Tier-1 lexer/grammar; `create_structured_index`. | ready |
 | [0067-task-structured-tier1-render-and-compile-script.md](0067-task-structured-tier1-render-and-compile-script.md) | Tier-1 legacy renderer; `compile_structured_rules`; validate smoke. | ready |
 | [0068-task-structured-tier2-parse-and-render.md](0068-task-structured-tier2-parse-and-render.md) | Tier-2 matrices, subscripts, stress, variation, nested sets, bindings. | ready |
