@@ -4,7 +4,7 @@
 
 ## Package layout
 
-`src/conlanger/structured/parse/` — `html_source.py`, `overlays.py`, `section_policy.py` (0065), `lexer.py`, `grammar.py`, `build.py`, plus prose handling in later tasks.
+`src/conlanger/structured/parse/` — `html_source.py`, `overlays.py`, `section_policy.py` (0065), `lexer.py`, `grammar.py`, `build.py`, and `prose.py` (task **0069**). Tier 3 strips gloss and uncertainty (`sporadic`), records `position` (`medial`, `in`, `near`, `adjacent_to`, `penult`) and `dialect` on `Context`, and rewrites a bare `/ else` to the previous rule's environment as `exception`. Legacy-string render emits the string or `IndexContext` mapping shape `materialize_index_rule_env_exception` already accepts. An environment the grammar cannot parse is moved to `comment` and listed in `diagnostics/structured/parse/unparsed_rules.csv` with reason `env_fallback:…`.
 
 ## Config inputs (read-only, shared paths)
 

@@ -22,7 +22,6 @@ section_index,rule_id,error_token,rule
 17.13,Proto-Tocharian-Kʷ_2,,"Kʷ > ɕ / _e | ^ @ Rule 1, Line 1"
 17.13,Proto-Tocharian-Kʷy,,"Kʷy > ɕ | ^ @ Rule 1, Line 1"
 29.1.1,Proto-Athabaskan-Qʷ,,"Qʷ > Qʷ | ^ @ Rule 1, Line 1"
-29.1.1,Proto-Athabaskan-Qʷ,,"Qʷ > Q ? | ^ @ Rule 1, Line 1"
 29.1.2,Eyak-Kʷ,,"Kʷ > K | ^ @ Rule 1, Line 1"
 37.1.2.1,Cayuga-V1”V2-”V1ːV2,,"V=1 V=2 :[+stress] 1 :[+stress, +long]2 > 1 :[+stress]2 1 :[+stress, -long]2 | ^ @ Rule 1, Line 1"
 37.1.2.5,Seneca-V1”V2,,"V=1 V=2 :[+stress] > 1 :[+stress]2 | ^ @ Rule 1, Line 1"

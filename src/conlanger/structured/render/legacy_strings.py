@@ -244,10 +244,27 @@ def render_env_exception(
     if context_text:
         payload["context"] = context_text
     if context.position is not None:
-        payload["position"] = context.position
+        payload["position"] = _render_position(context.position, feature_mappings)
     if context.dialect is not None:
         payload["dialect"] = context.dialect
     return payload
+
+
+def _render_position(
+    position: dict[str, bool | list[Seq]],
+    feature_mappings: FeatureMappings | None,
+) -> dict[str, Any]:
+    rendered: dict[str, Any] = {}
+    for key, value in position.items():
+        if isinstance(value, bool):
+            rendered[key] = value
+            continue
+        texts = [
+            flatten_nested_sets(render_seq(sequence, feature_mappings=feature_mappings))
+            for sequence in value
+        ]
+        rendered[key] = texts[0] if len(texts) == 1 else texts
+    return rendered
 
 
 def render_legacy_rule_fields(

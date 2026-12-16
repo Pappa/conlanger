@@ -2,9 +2,7 @@
 
 from __future__ import annotations
 
-import re
-
-from conlanger.structured.models.contexts import Context
+from conlanger.structured.models.contexts import Context, DialectValue, PositionValue
 from conlanger.structured.models.rule import StructuredRule
 from conlanger.structured.models.segments import (
     ClassSegment,
@@ -20,29 +18,18 @@ from conlanger.structured.parse.grammar import (
     RuleSurfaceParseError,
     parse_rule_surface,
 )
+from conlanger.structured.parse.prose import prepare_prose
 from conlanger.utils.models import StrictModel
-
-_UNSUPPORTED_SURFACE_PATTERNS: tuple[re.Pattern[str], ...] = (
-    # Opening quote marks gloss prose. The stress mark ” (U+201D) is Tier 2.
-    re.compile("\u201c"),
-    re.compile(r"\belse\b", re.IGNORECASE),
-    re.compile(
-        r"\b(?:if|when|unless|medially|medial|near|adjacent|penult|sporadic)\b",
-        re.IGNORECASE,
-    ),
-)
 
 
 class StructuredRuleBuildResult(StrictModel):
     rule: StructuredRule
     parsed: bool
     skip_reason: str | None = None
+    env_fallback: str | None = None
 
 
 def is_surface_parseable(working_line: str) -> tuple[bool, str | None]:
-    for pattern in _UNSUPPORTED_SURFACE_PATTERNS:
-        if pattern.search(working_line):
-            return False, f"blocked:{pattern.pattern}"
     if _nested_brace_check(working_line):
         return False, "unbalanced_braces"
     return True, None
@@ -120,6 +107,34 @@ def apply_ipa_mappings_to_context(
         for equals in binding.equals:
             for index, segment in enumerate(equals):
                 equals[index] = _apply_ipa_to_segment(segment, mappings)
+    if context.position is None:
+        return
+    rewritten: dict[str, PositionValue] = {}
+    for key, value in context.position.items():
+        if isinstance(value, bool):
+            rewritten[key] = value
+            continue
+        rewritten[key] = [
+            [_apply_ipa_to_segment(segment, mappings) for segment in sequence]
+            for sequence in value
+        ]
+    context.position = rewritten
+
+
+def _with_prose(
+    context: Context | None,
+    position: dict[str, PositionValue] | None,
+    dialect: DialectValue | None,
+) -> Context | None:
+    if position is None and dialect is None:
+        return context
+    if context is None:
+        context = Context()
+    if position is not None:
+        context.position = position
+    if dialect is not None:
+        context.dialect = dialect
+    return context
 
 
 def build_structured_rule_from_surface(
@@ -130,15 +145,15 @@ def build_structured_rule_from_surface(
     working_line: str,
     ipa_mappings: dict[str, str],
 ) -> StructuredRuleBuildResult:
-    parseable, reason = is_surface_parseable(working_line)
-    if not parseable:
+    if _nested_brace_check(working_line):
         return StructuredRuleBuildResult(
             rule=StructuredRule(rule_id=rule_id, source=source, raw=raw),
             parsed=False,
-            skip_reason=reason,
+            skip_reason="unbalanced_braces",
         )
+    adjustment = prepare_prose(working_line)
     try:
-        parsed = parse_rule_surface(working_line)
+        parsed = parse_rule_surface(adjustment.working_line)
     except RuleSurfaceParseError as exc:
         return StructuredRuleBuildResult(
             rule=StructuredRule(rule_id=rule_id, source=source, raw=raw),
@@ -150,10 +165,20 @@ def build_structured_rule_from_surface(
         source=source,
         raw=raw,
         stages=parsed.stages,
-        env=parsed.env,
-        exception=parsed.exception,
+        env=_with_prose(parsed.env, adjustment.env_position, adjustment.env_dialect),
+        exception=_with_prose(
+            parsed.exception,
+            adjustment.exception_position,
+            adjustment.exception_dialect,
+        ),
+        comment=adjustment.comment,
+        sporadic=adjustment.sporadic,
     )
     apply_ipa_mappings_to_stages(rule.stages, ipa_mappings)
     apply_ipa_mappings_to_context(rule.env, ipa_mappings)
     apply_ipa_mappings_to_context(rule.exception, ipa_mappings)
-    return StructuredRuleBuildResult(rule=rule, parsed=True)
+    return StructuredRuleBuildResult(
+        rule=rule,
+        parsed=True,
+        env_fallback=adjustment.env_fallback,
+    )

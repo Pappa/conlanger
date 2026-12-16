@@ -184,10 +184,33 @@ def context_to_structure(context: Context) -> dict[str, Any]:
             for binding in context.bindings
         ]
     if context.position is not None:
-        data["position"] = context.position
+        data["position"] = _position_to_structure(context.position)
     if context.dialect is not None:
         data["dialect"] = context.dialect
     return data
+
+
+def _position_to_structure(position: dict[str, Any]) -> dict[str, Any]:
+    rendered: dict[str, Any] = {}
+    for key, value in position.items():
+        if isinstance(value, bool):
+            rendered[key] = value
+        else:
+            rendered[key] = [seq_to_structure(sequence) for sequence in value]
+    return rendered
+
+
+def _position_from_structure(position: dict[str, Any]) -> dict[str, Any]:
+    restored: dict[str, Any] = {}
+    for key, value in position.items():
+        if isinstance(value, bool):
+            restored[key] = value
+        elif isinstance(value, list):
+            restored[key] = [seq_from_structure(sequence) for sequence in value]
+        else:
+            msg = f"unsupported position value for {key}: {value!r}"
+            raise TypeError(msg)
+    return restored
 
 
 def context_from_structure(value: Any) -> Context:
@@ -203,9 +226,16 @@ def context_from_structure(value: Any) -> Context:
         }
         for item in bindings_raw
     ]
+    payload = {
+        key: item
+        for key, item in value.items()
+        if key not in {"patterns", "bindings", "position"}
+    }
+    if value.get("position") is not None:
+        payload["position"] = _position_from_structure(value["position"])
     return Context.model_validate(
         {
-            **{k: v for k, v in value.items() if k not in {"patterns", "bindings"}},
+            **payload,
             "patterns": patterns,
             "bindings": bindings,
         }

@@ -19,6 +19,15 @@ from conlanger.ingest.utils.prose_position_env import (
             id="final syllables",  # is this correct?
         ),
         pytest.param(
+            {"env": "not universal?"},
+            {
+                "env": "_",
+                "comment": "not universal?",
+                "sporadic": True,
+            },
+            id="not universal sets sporadic",
+        ),
+        pytest.param(
             {
                 "env": "final syllables",
                 "exception": "#U",

@@ -121,6 +121,14 @@ def parse_html_tree(
                     reason=built.skip_reason or "unknown",
                 )
             )
+        elif built.env_fallback and rule_id:
+            result.unparsed_rules.append(
+                UnparsedRuleDiagnostic(
+                    rule_id=rule_id,
+                    section_index=current_section_index,
+                    reason=f"env_fallback:{built.env_fallback}",
+                )
+            )
         if built.parsed:
             result.typed_stages_rule_count += 1
         return built.rule

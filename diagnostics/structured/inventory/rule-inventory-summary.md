@@ -3,81 +3,70 @@
 - Source YAML: `diagnostics/structured/compile/asca_rules.yml`
 - Probe words: `tests/fixtures/asca_probe_words.wsca`
 - Checker: `validate_asca` / asca **asca 0.10.3**
-- Rows: **8778** (one per compile-expanded validation target; optional outputs use `alt_idx`, multi-stage chains use `step_idx`)
+- Rows: **8802** (one per compile-expanded validation target; optional outputs use `alt_idx`, multi-stage chains use `step_idx`)
 
 ## Rules
-- OK: **7099** (80.9%)
-- Fail: **1618** (18.4%)
+- OK: **7897** (89.7%)
+- Fail: **844** (9.6%)
 - Skipped: **61** (0.7%)
 
 
 ## Corrections
 
-OK: **114/143**
-Fail: **29/143**
+OK: **126/143**
+Fail: **17/143**
 
 ### Failed corrections
 
-- `American-English-æ` — `format_error`
-- `Biblical-Hebrew-p-b-t-d-k-ɡ` — `format_error`
 - `Blackfoot-aː_2` — `unknown_grouping`
 - `Catalan-ɛj-ɔj` — `format_error`
-- `Chamorro-i-u_2` — `format_error`
 - `Cheyenne-W` — `unknown_grouping`
 - `Dacian-kʷ,kw-ɡʷ,ɡw` — `unknown_grouping`
-- `Moroccan-Arabic-C+labial,+velar` — `format_error`
-- `Munsee-Delaware-ʔ` — `format_error`
-- `Old-Irish-—-l,hl-l,hr-lp,s,n-rp,s-ln` — `format_error`
+- `Moroccan-Arabic-C+labial,+velar` — `unknown_feature`
 - `Old-Provençal-β_6` — `unknown_grouping`
 - `Old-Russian-kt-ɡd` — `unknown_grouping`
 - `Polish-C` — `unknown_grouping`
-- `Polish-—-ь,ъ_2` — `format_error`
-- `Proto-Boreafrasian-z` — `format_error`
-- `Proto-Erromango-r` — `format_error`
 - `Proto-Indo-Iranian-s` — `unknown_character`
 - `Proto-Mongolic-pʰ_3` — `unknown_grouping`
 - `Proto-Slavic-Kʷ-ḱ-ɡ́` — `prose_or_expected_arrow`
 - `Proto-Tungusic-U-long-+low-pitch-U+long-low-pitch` — `unknown_grouping`
-- `Sebirwa-NC_2` — `format_error`
 - `Seneca-r_3` — `unknown_feature`
 - `Shetland-Norn-a` — `unknown_feature`
 - `Shetland-Norn-yː` — `unknown_feature`
 - `Shetland-Norn-ɒ_2` — `unknown_feature`
-- `Southern-United-States-Shift-English-aɪ_3` — `format_error`
-- `Tanibili-r,l` — `format_error`
-- `Vowel-Shifts_2-N-glottalized` — `format_error`
 - `Zayse-Zergulla-x3` — `unknown_character`
 
 ## Sections
 
-- All OK: **240 / 656** (36.6%)
-- Some OK: **409 / 656** (62.3%)
-- None OK: **7 / 656** (1.1%)
+- All OK: **361 / 656** (55.0%)
+- Some OK: **292 / 656** (44.5%)
+- None OK: **3 / 656** (0.5%)
 - Sections skipped: **0 / 656** (0.0%)
 
 ## Failure classes
 
 | count | failure_class |
 |------:|---------------|
-| 797 | `format_error` |
-| 368 | `unknown_grouping` |
-| 192 | `unknown_character` |
-| 80 | `unknown_feature` |
-| 58 | `expected_underscore` |
-| 31 | `prose_or_expected_arrow` |
-| 20 | `expected_ipa` |
-| 19 | `syntax_other` |
+| 396 | `unknown_grouping` |
+| 190 | `unknown_character` |
+| 100 | `unknown_feature` |
+| 30 | `prose_or_expected_arrow` |
+| 30 | `expected_underscore` |
+| 24 | `expected_ipa` |
 | 15 | `missing_slash_output_env` |
+| 14 | `syntax_other` |
+| 8 | `empty_io_panic` |
+| 8 | `nested_brackets` |
 | 8 | `expected_number` |
-| 7 | `nested_brackets` |
-| 6 | `empty_io_panic` |
-| 5 | `stuff_after_word_bound` |
-| 3 | `panic_other` |
+| 5 | `format_error` |
+| 3 | `stuff_after_word_bound` |
+| 2 | `panic_other` |
 | 2 | `grouped_env_insertion` |
+| 2 | `runtime_delete_only_segment` |
 | 2 | `multiple_underlines_env` |
 | 1 | `incomplete_matrix` |
+| 1 | `runtime_other` |
 | 1 | `segments_before_word` |
-| 1 | `runtime_delete_only_segment` |
 | 1 | `invalid_ipa` |
 | 1 | `uneven_parallel_sets` |
 
@@ -88,15 +77,17 @@ Fail: **29/143**
 | count | error_token |
 |------:|-------------|
 | 2 | `,` |
+| 1 | `End Of Line` |
+| 1 | `]` |
 | 1 | `l` |
 ### syntax_other (description)
 
 | count | description |
 |------:|-------------|
-| 11 | `Output cannot be empty. Use `*` or '∅' to indicate deletion` |
-| 3 | `A syllable can only have parameters stress and tone` |
+| 6 | `A syllable can only have parameters stress and tone` |
 | 1 | `Only a segment, matrix, group, or reference can be negated` |
 | 1 | `Feature 'b' has no modifier` |
+| 1 | `Feature 's' has no modifier` |
 
 ### runtime_other (error_token)
 
@@ -107,21 +98,21 @@ Fail: **29/143**
 
 | count | description |
 |------:|-------------|
-| — | _(none)_ |
+| 1 | `Insertion rules must have a context` |
 
 ### unknown_character (error_token)
 
 | count | error_token |
 |------:|-------------|
-| 49 | `₂` |
+| 51 | `₂` |
 | 43 | `₁` |
-| 34 | `́` |
-| 14 | `₃` |
-| 13 | `Ḱ` |
-| 8 | `̣` |
-| 7 | `̊` |
-| 4 | `”` |
-| 4 | `ₙ` |
+| 29 | `́` |
+| 17 | `Ḱ` |
+| 16 | `₃` |
+| 9 | `̣` |
+| 5 | `ₙ` |
+| 3 | `”` |
+| 3 | `ː` |
 | 3 | `͡` |
 ### unknown_character (description)
 
@@ -133,14 +124,14 @@ Fail: **29/143**
 
 | count | error_token |
 |------:|-------------|
-| 100 | `E` |
-| 95 | `R` |
-| 39 | `B` |
-| 33 | `T` |
-| 29 | `U` |
-| 22 | `H` |
+| 109 | `R` |
+| 102 | `E` |
+| 40 | `B` |
+| 35 | `T` |
+| 31 | `U` |
+| 27 | `H` |
 | 21 | `D` |
-| 12 | `W` |
+| 13 | `W` |
 | 8 | `A` |
 | 7 | `Z` |
 ### unknown_grouping (description)
@@ -164,9 +155,9 @@ Fail: **29/143**
 
 | count | error_token |
 |------:|-------------|
-| 10 | `,` |
-| 3 | `//` |
+| 9 | `,` |
 | 3 | `}:` |
+| 2 | `//` |
 | 2 | `ʷ` |
 | 2 | `:` |
 | 1 | `∅` |
@@ -174,7 +165,7 @@ Fail: **29/143**
 
 | count | description |
 |------:|-------------|
-| 37 | `Expected '_', but received ''` |
+| 11 | `Expected '_', but received ''` |
 
 ### nested_brackets (error_token)
 
@@ -185,22 +176,22 @@ Fail: **29/143**
 
 | count | description |
 |------:|-------------|
-| 7 | `Cannot have nested brackets of the same type` |
+| 8 | `Cannot have nested brackets of the same type` |
 
 ### unknown_feature (error_token)
 
 | count | error_token | suggested |
 |------:|-------------|-----------|
-| 17 | `dental` | `ldental` |
-| 17 | `open` | `ten` |
+| 19 | `dental` | `ldental` |
+| 18 | `open` | `ten` |
 | 15 | `palatal` | `latrl` |
-| 8 | `closed` | `cons` |
-| 5 | `mid` | `man` |
+| 9 | `closed` | `cons` |
+| 8 | `emphatic` | `rhotic` |
+| 8 | `mid` | `man` |
+| 5 | `velar` | `delay` |
 | 5 | `alveolar` | `delay` |
-| 4 | `velar` | `delay` |
+| 4 | `glottal` | `lateral` |
 | 2 | `fricative` | `rhotic` |
-| 2 | `glottal` | `lateral` |
-| 1 | `alveolopalatal` | `consonantal` |
 
 ### expected_number (error_token)
 
@@ -225,7 +216,7 @@ Fail: **29/143**
 
 | count | description |
 |------:|-------------|
-| 16 | `Expected '>', '->' or '=>', but received 'ʷ'` |
+| 15 | `Expected '>', '->' or '=>', but received 'ʷ'` |
 | 7 | `Expected '>', '->' or '=>', but received '̩'` |
 | 5 | `Expected '>', '->' or '=>', but received ':'` |
 | 2 | `Expected '>', '->' or '=>', but received '*'` |
@@ -246,14 +237,14 @@ Fail: **29/143**
 
 | count | error_token |
 |------:|-------------|
-| 8 | `(` |
-| 2 | `ʲ` |
+| 9 | `(` |
+| 3 | `…` |
+| 3 | `ʷ` |
+| 2 | `*` |
 | 2 | `{` |
-| 2 | `ʷ` |
-| 2 | `…` |
+| 2 | `ʲ` |
 | 1 | `,` |
 | 1 | `_` |
-| 1 | `*` |
 | 1 | `@` |
 ### expected_ipa (description)
 
@@ -276,11 +267,12 @@ Fail: **29/143**
 
 | count | error_token |
 |------:|-------------|
-| 5 | `(` |
 | 3 | `ʷ` |
 | 3 | `ʲ` |
-| 1 | `:` |
+| 3 | `)` |
+| 2 | `(` |
 | 1 | `*` |
+| 1 | `:` |
 | 1 | `#` |
 | 1 | `_` |
 ### missing_slash_output_env (description)
@@ -331,7 +323,7 @@ Fail: **29/143**
 
 | count | description |
 |------:|-------------|
-| 5 | `Cannot have segments after the end of a word` |
+| 3 | `Cannot have segments after the end of a word` |
 
 ### diacritic_prereq (error_token)
 
@@ -354,7 +346,7 @@ Fail: **29/143**
 | count | description |
 |------:|-------------|
 | 5 | `The input of an insertion rule must only contain `*` or `∅`` |
-| 1 | `The output of a deletion rule must only contain `*` or `∅`` |
+| 3 | `The output of a deletion rule must only contain `*` or `∅`` |
 
 ### incomplete_matrix (error_token)
 

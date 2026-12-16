@@ -2,7 +2,6 @@ Type: task
 Status: ready
 Plan: [0003-plan-cleaned-rule-index.md](0003-plan-cleaned-rule-index.md)
 Overview: Multi-stage chains, optional outputs, parallel nulls, and compile fan-out render fidelity.
-Blocked by: 0069
 
 ## Problem Statement
 

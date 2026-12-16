@@ -20,10 +20,10 @@ def test_is_surface_parseable_accepts_feature_matrix() -> None:
     assert reason is None
 
 
-def test_is_surface_parseable_blocks_prose_conditional() -> None:
+def test_is_surface_parseable_accepts_prose_words() -> None:
     ok, reason = is_surface_parseable("t → k / if _#")
-    assert not ok
-    assert reason and reason.startswith("blocked:")
+    assert ok
+    assert reason is None
 
 
 def test_is_surface_parseable_accepts_plain_spine() -> None:

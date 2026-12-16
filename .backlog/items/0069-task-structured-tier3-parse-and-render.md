@@ -1,5 +1,5 @@
 Type: task
-Status: ready
+Status: resolved
 Plan: [0003-plan-cleaned-rule-index.md](0003-plan-cleaned-rule-index.md)
 Overview: Tier-3 prose, position, dialect, else, sporadic, and gloss handling (parse + render).
 
@@ -17,3 +17,17 @@ Add `structured/parse/prose.py` and extend `Context` population: `position` rela
 2. No regression on Tier-1/2 goldens; full corpus `create_structured_index` completes with diagnostics file listing unparsed or fallback rules.
 3. `compare_structured_parity` documents Tier-3 inventory delta vs legacy.
 4. `uv run check` passes.
+
+## Comments
+
+`compare_structured_parity --gate inventory` against `diagnostics/inventory`, after `create_structured_index`, `compile_structured_rules`, and `validate_rules` on the structured compile.
+
+| split | 0068 baseline | after 0069 |
+| --- | --- | --- |
+| `rule-inventory-success.csv` | 70.31% (6743/union, structured rows 7099) | 77.55% (7483/union, structured rows 7897) |
+| `rule-inventory-error.csv` | 11.00% | 21.13% |
+| `rule-inventory-skipped.csv` | 100.00% | 100.00% |
+
+Surface-unparsed rows fell from 855 to 21 (18 `env_fallback`, 2 `unbalanced_braces`, 1 `parse_error`). Typed stages: 9136. `uv run check` passed (2065 tests, coverage 95.27%).
+
+A grammar failure on the leftover string clears that string into `comment` and records `env_fallback`. Position and dialect already extracted from the same field stay on `Context`. `//` splits the environment so a `penult` tail can become a position, which is the relation the description names. Grammar-parseable leftovers such as `if _#` stay strings, matching the legacy field.
