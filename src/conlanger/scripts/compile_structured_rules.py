@@ -6,7 +6,10 @@ import argparse
 import sys
 from pathlib import Path
 
-from conlanger.scripts.config_loaders import compiler_config_for_compile
+from conlanger.scripts.config_loaders import (
+    apply_compiler_config_cli_overrides,
+    load_compiler_config,
+)
 from conlanger.scripts.pipeline_defaults import path_for_operator_message
 from conlanger.structured.config.loaders import load_parser_config
 from conlanger.structured.io import load_structured_index
@@ -39,7 +42,10 @@ def main() -> int:
         "--compiler-config",
         type=Path,
         default=None,
-        help="compiler YAML package (default: Pydantic defaults + compiler_config.yml)",
+        help=(
+            "compiler YAML package "
+            "(default: config/compile/asca/compiler_config.yml, validate profile)"
+        ),
     )
     ap.add_argument(
         "--sample-sporadic",
@@ -69,8 +75,8 @@ def main() -> int:
         structured, feature_mappings=feature_mappings
     )
 
-    compiler_config = compiler_config_for_compile(
-        args.compiler_config,
+    compiler_config = apply_compiler_config_cli_overrides(
+        load_compiler_config(args.compiler_config),
         sample_sporadic=args.sample_sporadic,
         sample_dialect=args.sample_dialect,
         sample_alternatives=args.sample_alternatives,

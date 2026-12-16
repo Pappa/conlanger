@@ -2,17 +2,149 @@
 
 from __future__ import annotations
 
+import csv
 import sys
 from pathlib import Path
 from unittest.mock import patch
 
+import pytest
+
 from conlanger.scripts import compile_structured_rules as mod
 from conlanger.scripts import create_structured_index as create_mod
 from conlanger.scripts import validate_rules as validate_mod
+from conlanger.tools.compiled_rule_shape import compiled_rule_validation_specs
+from conlanger.tools.compiled_rules_yaml import read_compiled_rules_yaml
 from tests.conlanger.structured_fixture_paths import (
+    COMPILE_FANOUT_GOLDEN_STRUCTURED_YAML,
     RENDER_GOLDEN_SLICE_HTML,
     RENDER_GOLDEN_SLICE_STRUCTURED_YAML,
 )
+
+_REPO_ROOT = Path(__file__).resolve().parents[3]
+_LEGACY_COMPILED_YAML = _REPO_ROOT / "diagnostics" / "compile" / "asca_rules.yml"
+_LEGACY_INVENTORY_DIR = _REPO_ROOT / "diagnostics" / "inventory"
+_INVENTORY_SPLITS = (
+    "rule-inventory-success.csv",
+    "rule-inventory-error.csv",
+    "rule-inventory-skipped.csv",
+)
+_FANOUT_KEYS = (
+    "input",
+    "output",
+    "env",
+    "exception",
+    "rule",
+    "steps",
+    "alternatives",
+    "compile_error",
+    "status",
+)
+# Chain, aligned parallel, mixed parallel null, unequal slots, nested set,
+# optional output, composed chain (alternatives of steps).
+_FANOUT_RULE_IDS = (
+    "Proto-Omotic-dʒ",
+    "Proto-Omotic-dz-ʃ-tʃ",
+    "Bench-x2-s3",
+    "Shark-Bay-ɣ-s-d",
+    "Egyptian-Arabic-s,zˤ,ʒʃ",
+    "Dizin-ʒ",
+    "Balinese-r",
+)
+
+
+def _fanout_fields(entry: dict) -> dict:
+    return {key: entry[key] for key in _FANOUT_KEYS if key in entry}
+
+
+def _compiled_rules_by_id(path: Path) -> dict[str, dict]:
+    document = read_compiled_rules_yaml(path)
+    return {
+        rule["rule_id"]: rule
+        for section in document["sections"]
+        for rule in section.get("rules") or []
+        if rule.get("rule_id")
+    }
+
+
+def _branch_index_key(value: object) -> str:
+    """Canonical inventory branch index: blank stays blank, ``1.0`` becomes ``1``."""
+    if value is None or value == "":
+        return ""
+    try:
+        return str(int(float(value)))  # type: ignore[arg-type]
+    except (TypeError, ValueError):
+        return str(value)
+
+
+def _fanout_index_pairs(entry: dict) -> list[tuple[str, str]]:
+    return sorted(
+        (_branch_index_key(step_idx), _branch_index_key(alt_idx))
+        for _line, step_idx, alt_idx in compiled_rule_validation_specs(entry)
+    )
+
+
+def _legacy_inventory_index_pairs(rule_id: str) -> list[tuple[str, str]]:
+    pairs: list[tuple[str, str]] = []
+    for name in _INVENTORY_SPLITS:
+        with (_LEGACY_INVENTORY_DIR / name).open(
+            encoding="utf-8", newline=""
+        ) as handle:
+            for row in csv.DictReader(handle):
+                if row["rule_id"] != rule_id:
+                    continue
+                pairs.append(
+                    (
+                        _branch_index_key(row["step_idx"]),
+                        _branch_index_key(row["alt_idx"]),
+                    )
+                )
+    return sorted(pairs)
+
+
+@pytest.fixture(scope="module")
+def fanout_compiled_by_id(tmp_path_factory: pytest.TempPathFactory) -> dict[str, dict]:
+    compiled_out = tmp_path_factory.mktemp("fanout") / "asca_rules.yml"
+    previous = sys.argv
+    sys.argv = [
+        "compile_structured_rules",
+        "--yaml-in",
+        str(COMPILE_FANOUT_GOLDEN_STRUCTURED_YAML),
+        "--compiled-out",
+        str(compiled_out),
+    ]
+    try:
+        assert mod.main() == 0
+    finally:
+        sys.argv = previous
+    return _compiled_rules_by_id(compiled_out)
+
+
+@pytest.fixture(scope="module")
+def legacy_compiled_by_id() -> dict[str, dict]:
+    return _compiled_rules_by_id(_LEGACY_COMPILED_YAML)
+
+
+@pytest.mark.parametrize("rule_id", _FANOUT_RULE_IDS)
+def test_default_compile_matches_legacy_fanout_shape(
+    rule_id: str,
+    fanout_compiled_by_id: dict[str, dict],
+    legacy_compiled_by_id: dict[str, dict],
+) -> None:
+    """Validate-profile default: v4 steps/alternatives match committed asca_rules.yml."""
+    assert _fanout_fields(fanout_compiled_by_id[rule_id]) == _fanout_fields(
+        legacy_compiled_by_id[rule_id]
+    )
+
+
+@pytest.mark.parametrize("rule_id", _FANOUT_RULE_IDS)
+def test_golden_inventory_indices_match_legacy_validate_run(
+    rule_id: str,
+    fanout_compiled_by_id: dict[str, dict],
+) -> None:
+    """Same (step_idx, alt_idx) rows as the committed legacy validate inventory."""
+    assert _fanout_index_pairs(fanout_compiled_by_id[rule_id]) == (
+        _legacy_inventory_index_pairs(rule_id)
+    )
 
 
 def test_compile_structured_rules_missing_yaml(tmp_path: Path, monkeypatch) -> None:

@@ -12,6 +12,8 @@ Reads `data/diachronica/index_diachronica_structured.yml` by default, writes `di
 
 Flags mirror `compile_rules` where applicable: `--yaml-in`, `--compiled-out`, `--compiler-config`, `--sample-sporadic`, `--sample-dialect`, `--sample-alternatives`, `--seed`, `--limit`.
 
+With no `--compiler-config`, this script loads `config/compile/asca/compiler_config.yml` (validate profile: `seed: 0`, `sample_*: false`). That fans out optional outputs and composed chains into v4 `alternatives` and `steps`, and applies series mappings. `compile_rules` still uses Pydantic defaults when the flag is omitted. Pass `--sample-alternatives` to override the file.
+
 ## Validation defaults
 
 Point validate at structured outputs so the legacy inventory changelog is not appended:
@@ -22,7 +24,7 @@ uv run validate_rules \
   --inventory-dir diagnostics/structured/inventory/
 ```
 
-Use the **validate profile** from `config/compile/asca/compiler_config.yml` (`seed: 0`, `sample_*: false`) when comparing parity.
+The compiled file from the default script already uses the validate profile, so inventory `step_idx` / `alt_idx` follow the same fan-out as `diagnostics/compile/asca_rules.yml`.
 
 ## Import seam
 

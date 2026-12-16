@@ -1,0 +1,129 @@
+name: Index Diachronica
+sections:
+- section: Proto-Afro-Asiatic to Proto-Omotic
+  index: '6.1'
+  rules:
+  - rule_id: Proto-Omotic-dz-ʃ-tʃ
+    source: index_diachronica.html:956
+    raw: dz ʃ tʃ → ʒ s₁ s₂
+    stages:
+    - slots:
+      - - dz
+      - - ʃ
+      - - tʃ
+    - slots:
+      - - ʒ
+      - - subscript:
+            kind: series
+            index: 1
+          kind: literal
+          value: s
+      - - subscript:
+            kind: series
+            index: 2
+          kind: literal
+          value: s
+  - rule_id: Proto-Omotic-dʒ
+    source: index_diachronica.html:957
+    raw: dʒ → tʃ → ʃ
+    stages:
+    - dʒ
+    - tʃ
+    - ʃ
+- section: North Omotic to Bench
+  index: 6.1.1.1
+  rules:
+  - rule_id: Bench-x2-s3
+    source: index_diachronica.html:995
+    raw: x₂ s₃ → ∅ ʃ / V_V
+    stages:
+    - slots:
+      - - subscript:
+            kind: series
+            index: 2
+          kind: literal
+          value: x
+      - - subscript:
+            kind: series
+            index: 3
+          kind: literal
+          value: s
+    - slots:
+      - - null
+      - - ʃ
+    env:
+      patterns:
+      - - kind: class
+          value: V
+        - _
+        - kind: class
+          value: V
+- section: North Omotic to Dizin
+  index: 6.1.1.2
+  rules:
+  - rule_id: Dizin-ʒ
+    source: index_diachronica.html:1012
+    raw: ʒ → {tʃ,ts}
+    stages:
+    - ʒ
+    - kind: set
+      members:
+      - - tʃ
+      - - ts
+- section: Classical Arabic to Egyptian Arabic
+  index: 6.2.2.1.7
+  rules:
+  - rule_id: Egyptian-Arabic-s,zˤ,ʒʃ
+    source: index_diachronica.html:1398
+    raw: '{{s,z}(ˤ),ʒ}ʃ → ʃː'
+    stages:
+    - - kind: set
+        members:
+        - - kind: set
+            members:
+            - - s
+            - - z
+            modifiers:
+            - value: ˤ
+              optional: true
+        - - ʒ
+      - ʃ
+    - ʃː
+- section: Proto-Bali-Sasak-Sumbawan to Balinese
+  index: 10.1.1.1
+  rules:
+  - rule_id: Balinese-r
+    source: index_diachronica.html:2545
+    raw: r → {r,h} → {∅,h}
+    stages:
+    - r
+    - kind: set
+      members:
+      - - r
+      - - h
+    - kind: set
+      members:
+      - - null
+      - - h
+- section: Proto-Oceanic to Shark Bay
+  index: 10.3.7
+  rules:
+  - rule_id: Shark-Bay-ɣ-s-d
+    source: index_diachronica.html:3408
+    raw: ɣ s d → ∅ {j dr} / _#
+    stages:
+    - slots:
+      - - ɣ
+      - - s
+      - - d
+    - slots:
+      - - null
+      - - kind: set
+          members:
+          - - j
+            - ' '
+            - dr
+    env:
+      patterns:
+      - - _
+        - '#'
