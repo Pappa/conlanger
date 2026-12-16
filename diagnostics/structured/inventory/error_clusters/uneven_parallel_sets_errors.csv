@@ -1,0 +1,2 @@
+section_index,rule_id,error_token,rule
+36.3.3.1,"Amdo-dialects-d,ɡ,s,l,r",,"{d,ɡ,s,l,r} > {h,r} / #_ | ^^^^^^^^^^^ ^^^^^ @ Rule 1, Line 1"
