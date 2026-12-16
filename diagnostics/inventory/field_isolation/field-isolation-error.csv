@@ -24,30 +24,31 @@ section_index,section_name,rule_id,alt_idx,source,rule,whole_ok,failure_class,in
 15.2.6,Proto-Eskimo to Nunivak Yup’ik,Nunivak-Yup’ik-i-a-u,,index_diachronica.html:4758,"i a u > ii aa uu / :{C_, <(..)_(..)>:[+lo -initial -final] such that <(..)_(..)>:[+lo]_}:",FAILED,unknown_feature,,,,,,,,,,,,,multi
 15.2.8,Proto-Eskimo to Unaaliq Yup’ik,Unaaliq-Yup’ik-C,,index_diachronica.html:4802,"C > C:[+long] / _V(..)V, after #%",FAILED,segments_before_word,,,,,,,,,,,,,multi
 15.2.8,Proto-Eskimo to Unaaliq Yup’ik,Unaaliq-Yup’ik-i-a-u,,index_diachronica.html:4815,"i a u > ii aa uu / :{C_, <(..)_(..)>:[+lo -initial -final] such that <(..)_(..)>:[+lo]_}:",FAILED,unknown_feature,,,,,,,,,,,,,multi
+17.2.1,Common Anatolian to Hittite,Hittite-V,,index_diachronica.html:5057,"V > V:[+long] / <(..)_(..)>:[+stress, +lo]",FAILED,syntax_other,,,,,,,,,,,,,multi
 17.2.1,Common Anatolian to Hittite,Hittite-e,,index_diachronica.html:5060,"e > i / :{_{m,ŋ} when posttonic, <(..)_(..)>:[+hi] or when pretonic}:",FAILED,syntax_other,,,,,,,,,,,,,multi
 17.2.1,Common Anatolian to Hittite,Hittite-e_2,,index_diachronica.html:5061,"e > a / :{_n, <(..)_(..)>:[+lo +posttonic]}:",FAILED,unknown_feature,,,,,,,,,,,,,multi
+17.2.2,Common Anatolian to Luwian,Luwian-V,,index_diachronica.html:5085,"V > V:[+long] / <(..)_(..)>:[+stress, +lo]",FAILED,syntax_other,,,,,,,,,,,,,multi
 17.2.2,Common Anatolian to Luwian,Luwian-D-R,,index_diachronica.html:5094,"P:[+voice] [+son,-syl] > P:[+voice, +long] [+son,-syl, +long] / :{e:[+stress]_, <(..)_(..)>:[+lo]}:",FAILED,syntax_other,,,,,,,,,,,,,multi
 17.2.3,Common Anatolian to Lycian,Lycian-e_2,,index_diachronica.html:5122,"e > a / _%[+u,a]",FAILED,syntax_other,,,,,,,,,,,,,multi
 17.2.3,Common Anatolian to Lycian,Lycian-a,,index_diachronica.html:5123,"a > e / _%[+e,i]",FAILED,syntax_other,,,,,,,,,,,,,multi
 17.2.4,Common Anatolian to Lydian,"Lydian-e,a,o",,index_diachronica.html:5146,"{e,a,o} > e:[+long] / :{_N, <(..)_(..)>:[+stress, +hi]}:",FAILED,syntax_other,,,,,,,,,,,,,multi
 17.2.4,Common Anatolian to Lydian,"Lydian-e,a,o_2",,index_diachronica.html:5147,"{e,a,o} > a:[+long] / :{_N, <(..)_(..)>:[+stress, +lo]}:",FAILED,syntax_other,,,,,,,,,,,,,multi
 17.2.5,Common Anatolian to Palaic,Palaic-V,,index_diachronica.html:5161,"V > V:[+long] / %:[+stress, +lo]",FAILED,syntax_other,,,,,,,,,,,,,multi
+17.2.5,Common Anatolian to Palaic,Palaic-a-e,,index_diachronica.html:5165,"a e > a:[+long] e:[+long] / <(..)_(..)>:[+stress, +hi]",FAILED,syntax_other,,,,,,,,,,,,,multi
 17.4.1,Proto-Indo-European to Avestan,Avestan_2-kʷ-ɡʷʱ,,index_diachronica.html:5447,"{k,kʷ} {ɡ(ʱ),ɡʷ(ʱ)} > tʃ dʒ / _V:[+front]",FAILED,expected_ipa,,,,,,,,,,,,,multi
 17.4.1,Proto-Indo-European to Avestan,Avestan_2-k-kʷ-ɡʷʱ,,index_diachronica.html:5448,"k kʷ {ɡ(ʱ),ɡʷ(ʱ)} > x k ɡ // _V:[+front]",FAILED,expected_ipa,,,,,,,,,,,,,multi
 17.4.1,Proto-Indo-European to Avestan,"Avestan_2-l̩,r̩",,index_diachronica.html:5454,"{l̩,r̩} > ər(ə(r))",FAILED,nested_brackets,,,,,,,,,,,,,multi
 17.6,Proto-Indo-European to Dacian,Dacian-e,,index_diachronica.html:5618,e:[+stress] > je / in open syllables,FAILED,expected_underscore,,,,,,,,,,,,,multi
 17.6,Proto-Indo-European to Dacian,Dacian-e_2,,index_diachronica.html:5619,e:[+stress] > ja / in closed syllables,FAILED,expected_underscore,,,,,,,,,,,,,multi
 17.7.3,Common Germanic to Proto-Norse,"Proto-Norse-æ,eːwa",,index_diachronica.html:6165,"{æ,e}:[+long](w(a)) > a:[+long]",FAILED,nested_brackets,,,,,,,,,,,,,multi
-17.7.3,Common Germanic to Proto-Norse,Proto-Norse-wuː-iː,,index_diachronica.html:6172,"{wu,wu:[+long],u,u:[+long]} {i,i:[+long]} > {wo,wo:[+long],o,o:[+long]} {e,e:[+long]} / _(C)(C)a // CC = NC or one C = {ʀ,j}",FAILED,expected_number,,,,,,,,,,,,,multi
+17.7.3,Common Germanic to Proto-Norse,Proto-Norse-wuː-iː,,index_diachronica.html:6172,"{wu,u} i > {wo,o} e / _(C)(C)a // CC = NC or one C = {ʀ,j}",FAILED,expected_number,,,,,,,,,,,,,multi
 17.10.1.1,Proto-Indo-Aryan to Central Middle Indo-Aryan,Central-Middle-Indo-Aryan-Cn,,index_diachronica.html:6888,Cn > CC / V_V // C = dʒ,FAILED,expected_number,,,,,,,,,,,,,multi
 17.10.1.2,Proto-Indo-Aryan to Eastern Middle Indo-Aryan,Eastern-Middle-Indo-Aryan-Cn,,index_diachronica.html:6911,Cn > CC / V_V // C = dʒ,FAILED,expected_number,,,,,,,,,,,,,multi
 17.10.1.3,Proto-Indo-Aryan to Northwestern Middle Indo-Aryan,Northwestern-Middle-Indo-Aryan-Cn,,index_diachronica.html:6933,Cn > CC / V_V // C = dʒ,FAILED,expected_number,,,,,,,,,,,,,multi
 17.10.1.4,Proto-Indo-Aryan to Western Middle Indo-Aryan,Western-Middle-Indo-Aryan-Cn,,index_diachronica.html:6954,Cn > CC / V_V // C = dʒ,FAILED,expected_number,,,,,,,,,,,,,multi
 17.10.1.5,Proto-Indo-Aryan to Vedic Sanskrit,"Vedic-Sanskrit-s,ʂ",,index_diachronica.html:6960,"{s,ʂ} > h / _#C:[- voice]",FAILED,stuff_after_word_bound,,,,,,,,,,,,,multi
 17.10.1.5,Proto-Indo-Aryan to Vedic Sanskrit,"Vedic-Sanskrit-s,ʂ_2",,index_diachronica.html:6961,"{s,ʂ} > r / _#C:[+ voice]",FAILED,stuff_after_word_bound,,,,,,,,,,,,,multi
-17.11,Proto-Indo-European to Proto-Slavic,Proto-Slavic-k-ɡ-x,,index_diachronica.html:6986,"k ɡ x > tʃ ʒ ʃ / _{{e(i,e:[+long](i}),i,i:[+long]}",FAILED,nested_brackets,,,,,,,,,,,,,multi
 17.11.1,Proto-Slavic to Polish,Polish-ьr,,index_diachronica.html:7039,,FAILED,format_error,,,,,,,,,,,,,multi
-17.12.1.1.2,Latin to Catalan,"Catalan-u,oː",,index_diachronica.html:7360,"{u,o,o:[+long]} > u / :{_$V:[+stress], V:[+front]ast Catalan}:",FAILED,expected_underscore,,,,,,,,,,,,,multi
 17.12.1.1.2,Latin to Catalan,Catalan-ɛj-ɔj,,index_diachronica.html:7447,,FAILED,format_error,,,,,,,,,,,,,multi
 17.12.1.1.3,Latin to French,French-—-V_2,,index_diachronica.html:7465,"V > V:[+stress] / _C*{i:[+stress],e:[+stress]}V",FAILED,missing_slash_output_env,,,,,,,,,,,,,multi
 17.12.1.1.3,Latin to French,French-è,,index_diachronica.html:7486,ɛ > iɛ / <(..)_(..)>:[+lo],FAILED,syntax_other,,,,,,,,,,,,,multi
@@ -94,7 +95,6 @@ section_index,section_name,rule_id,alt_idx,source,rule,whole_ok,failure_class,in
 17.12.1.1.10,Vulgar Latin to Spanish,Spanish-/ʝ/-ʝ~dʒ,1,index_diachronica.html:8204,"ʝ {[ʝ,dʒ]} > dʒ]",FAILED,unknown_character,,,,,,,,,,,,,multi
 17.12.1.1.10,Vulgar Latin to Spanish,"Spanish-s̪,s",,index_diachronica.html:8206,"{s̪,s} > s [s̪]",FAILED,syntax_other,,,,,,,,,,,,,multi
 17.12.1.1.10,Vulgar Latin to Spanish,"Spanish-s̪,s_4",,index_diachronica.html:8210,"{s̪,s} > θ [θ]",FAILED,syntax_other,,,,,,,,,,,,,multi
-17.13,Proto-Indo-European to Proto-Tocharian,"Proto-Tocharian-p-ts,kʷ-m-n-l-r-y",,index_diachronica.html:8257,"p {ts,k,kʷ} m n l r y > pj sʲ ʂ mj ɲ lj rj wj / _{V:[+front],V::[+front],y}",FAILED,syntax_other,,,,,,,,,,,,,multi
 17.13,Proto-Indo-European to Proto-Tocharian,Proto-Tocharian-Dʱ,,index_diachronica.html:8260,"{P:[+voice],Pʱ:[+voice]} > P:[-voice]",FAILED,expected_ipa,,,,,,,,,,,,,multi
 17.13,Proto-Indo-European to Proto-Tocharian,Proto-Tocharian-H,,index_diachronica.html:8264,"[-place] > ɛ / _[+son,-syl], when [+son,-syl] = syllabic",FAILED,expected_number,,,,,,,,,,,,,multi
 17.13.1,Proto-Tocharian to Tocharian A,Tocharian-A-Cʲj,,index_diachronica.html:8295,"C:[+cor,+dist]j > Cʲ:[+long]",FAILED,missing_slash_output_env,,,,,,,,,,,,,multi
@@ -133,12 +133,10 @@ section_index,section_name,rule_id,alt_idx,source,rule,whole_ok,failure_class,in
 32.1.3,Proto-Chatino to Yaitepec Chatino,Yaitepec-Chatino-lʲ_2,,index_diachronica.html:10855,"lʲ > lj // :{#_, <(..)_(..)>:[-long -stress]}:",FAILED,syntax_other,,,,,,,,,,,,,multi
 33.1.1,Proto-Utian to Proto-Costanoan (Ohlone),Proto-Costanoan-Ohlone-l,,index_diachronica.html:10923,l > ɾ // _$ or o_,FAILED,multiple_underlines_env,,,,,,,,,,,,,multi
 34.8,Proto-Quechumaran to Santiago,Santiago-ʃ,,index_diachronica.html:11332,ʃ > s // i_i or _P,FAILED,multiple_underlines_env,,,,,,,,,,,,,multi
-35.1.2,Proto-Central Salish to Chilliwack Halkomelem,Chilliwack-Halkomelem-V3ʔ,,index_diachronica.html:11417,"V:[tone: 55]ʔ > {V:[tone: 55],Vː:[tone: 55]} / _#",FAILED,unknown_character,,,,,,,,,,,,,multi
-35.1.2,Proto-Central Salish to Chilliwack Halkomelem,Chilliwack-Halkomelem-∅,,index_diachronica.html:11420,∅ > 0 / V:[+stress]=0:[tone: 55]_,FAILED,expected_underscore,,,,,,,,,,,,,multi
-35.1.6,Proto-Central Salish to Lushootseed,Lushootseed-Rʔ,,index_diachronica.html:11503,"[+son,-syl]ʔ > ʔ:[+son,-syl] / V:[tone: 55]C",FAILED,expected_underscore,,,,,,,,,,,,,multi
-35.1.7,Proto-Central Salish to Nooksack,Nooksack-∅,,index_diachronica.html:11520,∅ > 0 / V:[+stress]=0:[tone: 55]ʔ_,FAILED,expected_underscore,,,,,,,,,,,,,multi
-35.1.9,Proto-Central Salish to Saanich Northern Straits,Saanich-Northern-Straits-V3h,,index_diachronica.html:11576,"V:[tone: 55]h > {V:[tone: 55],Vː:[tone: 55]} / _C",FAILED,unknown_character,,,,,,,,,,,,,multi
-35.1.9,Proto-Central Salish to Saanich Northern Straits,Saanich-Northern-Straits-a3,,index_diachronica.html:11579,"a:[tone: 55] > e:[tone: 55] // {C:[-fr,+bk,-hi,-lo]ʷ,C:[-front,+back,+hi,-lo,+round],w}_, _{Cu,C:[-fr,+bk,-hi,-lo]ʷ,w}",FAILED,expected_ipa,,,,,,,,,,,,,multi
+35.1.2,Proto-Central Salish to Chilliwack Halkomelem,Chilliwack-Halkomelem-∅,,index_diachronica.html:11420,∅ > 0 / V:[+stress]=0:[tone:55]_,FAILED,expected_underscore,,,,,,,,,,,,,multi
+35.1.6,Proto-Central Salish to Lushootseed,Lushootseed-Rʔ,,index_diachronica.html:11503,"[+son,-syl]ʔ > ʔ:[+son,-syl] / V:[tone:55]C",FAILED,expected_underscore,,,,,,,,,,,,,multi
+35.1.7,Proto-Central Salish to Nooksack,Nooksack-∅,,index_diachronica.html:11520,∅ > 0 / V:[+stress]=0:[tone:55]ʔ_,FAILED,expected_underscore,,,,,,,,,,,,,multi
+35.1.9,Proto-Central Salish to Saanich Northern Straits,Saanich-Northern-Straits-a3,,index_diachronica.html:11579,"a:[tone:55] > e:[tone:55] // {C:[-fr,+bk,-hi,-lo]ʷ,C:[-front,+back,+hi,-lo,+round],w}_, _{Cu,C:[-fr,+bk,-hi,-lo]ʷ,w}",FAILED,expected_ipa,,,,,,,,,,,,,multi
 36.1.1,Late Middle Chinese to Old Mandarin,Old-Mandarin-Cʲ,,index_diachronica.html:11756,"C:[+cor,+dist] > C {a,F̣}_",FAILED,unknown_character,,,,,,,,,,,,,multi
 36.1.1,Late Middle Chinese to Old Mandarin,Old-Mandarin-V1,,index_diachronica.html:11759,"V1 > V2 / in syllables with ɦ, a nasal, or a liquid",FAILED,expected_underscore,,,,,,,,,,,,,multi
 36.1.1,Late Middle Chinese to Old Mandarin,Old-Mandarin-V3,,index_diachronica.html:11760,V3 > V4 / in syllables with ɦ,FAILED,expected_underscore,,,,,,,,,,,,,multi
@@ -155,11 +153,10 @@ section_index,section_name,rule_id,alt_idx,source,rule,whole_ok,failure_class,in
 36.3.2.2.2,Proto-rGyalrongic to lCog Rtse,lCog-Rtse-*w,,index_diachronica.html:12128,*w > ʔ / something to do either with back vowels or prefixes,FAILED,empty_io_panic,,,,,,,,,,,,,multi
 36.3.2.2.4,Proto-rGyalrongic to Suo Mo,Suo-Mo-ɡj,,index_diachronica.html:12154,cç ? > tsç?),FAILED,missing_slash_output_env,,,,,,,,,,,,,multi
 36.3.3.1,Old Tibetan to Amdo dialects,"Amdo-dialects-d,ɡ,s,l,r",,index_diachronica.html:12288,"{d,ɡ,s,l,r} > {h,r} / #_",FAILED,uneven_parallel_sets,,,,,,,,,,,,,multi
-37.1.1,Proto-Iroquoian to Cherokee,Cherokee-aːwẽː,,index_diachronica.html:12354,"{awẽ,awẽ:[+long],a:[+long]{wẽ,wẽ:[+long]}} > {ama,ama:[+long],a:[+long]{ma,ma:[+long]}}",FAILED,expected_ipa,,,,,,,,,,,,,multi
 37.1.2.1,Proto-Northern Iroquoian to Cayuga,Cayuga-”VCCCaCV,,index_diachronica.html:12394,"{V:[+stress](C)CaCV,VC:[+stress](C)CaCV} > {V:[+stress]((C)CaCV,VC:[+stress]((C)CaCV} / _#",FAILED,nested_brackets,,,,,,,,,,,,,multi
 37.1.2.1,Proto-Northern Iroquoian to Cayuga,Cayuga-V1”V2-”V1ːV2,,index_diachronica.html:12414,V=1 V:[+stress]=2 1:[+stress] ː2 > 1:[+stress] 2 1:[+stress] [-long]2,FAILED,unknown_character,,,,,,,,,,,,,multi
 37.1.2.1,Proto-Northern Iroquoian to Cayuga,Cayuga-”V0V0,,index_diachronica.html:12417,"V:[+stress]=0 0 > 0:[+long, -accent]",FAILED,unknown_feature,,,,,,,,,,,,,multi
-37.1.2.3,Proto-Northern Iroquoian to Onondaga,Onondaga-”VːCCVː,,index_diachronica.html:12508,"{V:[+stress](C)V:[+long],VC:[+stress](C)V:[+long],V:[+stress,+long](C)V:[+long],VC:[+stress,+long](C)V:[+long]} > V:[-long](C):[+stress]((C)CV:[-long] / _#",FAILED,nested_brackets,,,,,,,,,,,,,multi
+37.1.2.3,Proto-Northern Iroquoian to Onondaga,Onondaga-”VːCCVː,,index_diachronica.html:12508,"{V:[+stress](C)V:[+long],VC:[+stress](C)V:[+long]} > V:[-long](C):[+stress]((C)CV:[-long] / _#",FAILED,nested_brackets,,,,,,,,,,,,,multi
 37.1.2.3,Proto-Northern Iroquoian to Onondaga,Onondaga-”VCCCaCV,,index_diachronica.html:12512,"{V:[+stress](C)CaCV,VC:[+stress](C)CaCV} > {V:[+stress]((C)CaCV,VC:[+stress]((C)CaCV} / _#",FAILED,nested_brackets,,,,,,,,,,,,,multi
 37.2.5,Proto-Siouan to Proto-Crow-Hidatsa,Proto-Crow-Hidatsa-Lʲ,,index_diachronica.html:12880,"{L,Lʲ} > r",FAILED,expected_ipa,,,,,,,,,,,,,multi
 37.2.6.1,Proto-Dhegiha to Kansa,Kansa-r-Lʲ,,index_diachronica.html:12939,"r {L,Lʲ} > d j / #_",FAILED,expected_ipa,,,,,,,,,,,,,multi
@@ -176,7 +173,6 @@ section_index,section_name,rule_id,alt_idx,source,rule,whole_ok,failure_class,in
 41.5.2.3,Proto-Kainantu to Gadsup,Gadsup-YO+-voice-YO-voice,,index_diachronica.html:13669,YO:[+ voice] YO:[- voice] > Y t,FAILED,unknown_grouping,,,,,,,,,,,,,multi
 42.1,Proto-Uralic to Pre-Finnic,Pre-Finnic-ŋ,,index_diachronica.html:13762,"ŋ > k / :{_#,, latives}:",FAILED,expected_underscore,,,,,,,,,,,,,multi
 42.1,Proto-Uralic to Pre-Finnic,Pre-Finnic-ŋ_2,,index_diachronica.html:13763,ŋ > n / _# else,FAILED,stuff_after_word_bound,,,,,,,,,,,,,multi
-42.1.1.1,Proto-Finnic to Proto-Finnish,Proto-Finnish-tːsn-kxtx-rn-ln,,index_diachronica.html:13843,"(t(ː))sn {kx,kxtx} rn ln > s:[+long] x:[+long] r:[+long] l:[+long]",FAILED,nested_brackets,,,,,,,,,,,,,multi
 42.1.2,Proto-Finnic to Livonian,Livonian-∅,,index_diachronica.html:13915,"∅ > ʔ / :{CV_CV,V_CV}:",FAILED,grouped_env_insertion,,,,,,,,,,,,,multi
 42.1.2,Proto-Finnic to Livonian,Livonian-dj-lj-rj-ɡj,,index_diachronica.html:13919,dj lj rj ɡj > dʲ l:[+long]ʲ r:[+long]ʲ jɡ,FAILED,missing_slash_output_env,,,,,,,,,,,,,multi
 42.1.2,Proto-Finnic to Livonian,Livonian-y-ø,,index_diachronica.html:13930,y ø > i e / else,FAILED,expected_underscore,,,,,,,,,,,,,multi

@@ -360,6 +360,13 @@ Fail: **1/143**
 |------:|-------------|
 | — | _(none)_ |
 
+
+## Field isolation blame (error rows)
+
+| count | blame |
+|------:|-------|
+| 188 | `multi` |
+
 ## Notes
 
 - Inventory runs per index rule via `DiachronicSeries` + `validate_asca`.
