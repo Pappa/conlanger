@@ -33,7 +33,7 @@ Conlanger validates compiled rules with a **private fork** of [asca-rust](https:
 Install the fork into this repo’s `bin/` tree:
 
 ```bash
-cargo install --git https://github.com/Pappa/asca-rust --tag v0.10.3-dev-validate --root ./lib
+cargo install --git https://github.com/Pappa/asca-rust --tag v0.10.3-dev-validate-conlanger --root ./lib
 ```
 
 Verify:

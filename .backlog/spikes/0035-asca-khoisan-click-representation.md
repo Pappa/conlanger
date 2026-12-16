@@ -1,7 +1,7 @@
 # ASCA representation of Khoisan / Index click segments
 
 Spike for [138-spike-asca-khoisan-click-representation](../issues/138-spike-asca-khoisan-click-representation.md).  
-Primary sources: [ASCA 0.10.2 `doc/doc.md`](https://github.com/Girv98/asca-rust/blob/0.10.2/doc/doc.md) (IPA, aliases, feature shorthands), local **`asca 0.10.3`** fork (`lib/bin/asca`, tag `v0.10.3-dev-validate` per [DEV.md](../../../docs/DEV.md)), cluster invalid_ipa_errors.csv (**47** rules; **46** in §20.x, **1** in §17.7.2.1.4).
+Primary sources: [ASCA 0.10.2 `doc/doc.md`](https://github.com/Girv98/asca-rust/blob/0.10.2/doc/doc.md) (IPA, aliases, feature shorthands), local **`asca 0.10.3`** fork (`lib/bin/asca`, tag `v0.10.3-dev-validate-conlanger` per [DEV.md](../../../docs/DEV.md)), cluster invalid_ipa_errors.csv (**47** rules; **46** in §20.x, **1** in §17.7.2.1.4).
 
 ## Summary
 
@@ -37,7 +37,7 @@ Conlanger [`group_mappings.yml`](../../../config/compile/asca/group_mappings.yml
 
 ### Inventory segments (fork source)
 
-In `Pappa/asca-rust` (`v0.10.3-dev-validate`), clicks live in `cardinals.json` / `setup/features.tsv`: **no** bare `ǃ`/`ǀ`/`ǁ`/`ǂ`/`ʘ`; segments are **rear + click** (`kǃ`, `ɡǂ`, `ɴǃ`, `qǃ`, …) and **contour** orders (`ǃq`, …). Grammar: `doc/grammars/rule_peg.md` (`ClickChar` includes `ʘ` `ǀ` `ǃ` `ǁ` `‼` `ǂ`). Parser rejects unknown segments via `CARDINALS_MAP` (`UnknownIPA`).
+In `Pappa/asca-rust` (`v0.10.3-dev-validate-conlanger`), clicks live in `cardinals.json` / `setup/features.tsv`: **no** bare `ǃ`/`ǀ`/`ǁ`/`ǂ`/`ʘ`; segments are **rear + click** (`kǃ`, `ɡǂ`, `ɴǃ`, `qǃ`, …) and **contour** orders (`ǃq`, …). Grammar: `doc/grammars/rule_peg.md` (`ClickChar` includes `ʘ` `ǀ` `ǃ` `ǁ` `‼` `ǂ`). Parser rejects unknown segments via `CARDINALS_MAP` (`UnknownIPA`).
 
 **`‼` (U+203C)** is the IPA **lateral alveolar** click letter in ASCA’s inventory — distinct from **`ǁ`** (lateral click) and from Index ASCII **`!!`** (usually two alveolar clicks, not one `‼` glyph).
 
