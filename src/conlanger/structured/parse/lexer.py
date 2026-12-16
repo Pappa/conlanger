@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from enum import Enum, auto
 
+from conlanger.structured.models.segments import SUBSCRIPT_BY_MARK
+
 # Uppercase ASCII class letters (Index inventory; spike 0058 Q1 #18).
 _CLASS_LETTERS = frozenset("BCDEFKLNOPRSTUV")
 
@@ -45,7 +47,9 @@ def char_kind(text: str, index: int) -> CharKind:
 _MODIFIER_CHARS = frozenset("ːʷʲˤʰʼ'’")
 
 # IPA / index spelling continuation inside a literal grapheme cluster.
-_SUBSCRIPT_CHARS = "₀₁₂₃₄₅₆₇₈₉ₓₐₑₕᵢⱼₖₗₘₙₒₚᵣₛₜᵤᵥ"
+_SUBSCRIPT_CHARS = "₀₁₂₃₄₅₆₇₈₉ₓₙₐₑₕᵢⱼₖₗₘₙₒₚᵣₛₜᵤᵥ"
+# Subscripts the grammar classifies (series, slot, identity, collective, nth).
+_CLASSIFIED_SUBSCRIPTS = frozenset(SUBSCRIPT_BY_MARK)
 
 _LITERAL_CONTINUE = (
     "abcdefghijklmnopqrstuvwxyzæøœɑɛɪɔʊəɨʉɯɤɐɒʌɜɞɶʃʒθðŋɲɬɣʁħʕʔɡɟɢɴ0123456789₊₋͡"
@@ -62,11 +66,19 @@ def consumes_literal_grapheme(text: str, start: int) -> int:
             break
         if kind == CharKind.CLASS:
             break
+        if text[index] in _CLASSIFIED_SUBSCRIPTS:
+            break
         index += 1
         while index < length and text[index] in _MODIFIER_CHARS:
             index += 1
-        while index < length and text[index] in _SUBSCRIPT_CHARS:
+        while (
+            index < length
+            and text[index] in _SUBSCRIPT_CHARS
+            and text[index] not in _CLASSIFIED_SUBSCRIPTS
+        ):
             index += 1
+        if index < length and text[index] in _CLASSIFIED_SUBSCRIPTS:
+            break
         if index < length and text[index] in _LITERAL_CONTINUE:
             continue
         if index < length and char_kind(text, index) == CharKind.LITERAL:

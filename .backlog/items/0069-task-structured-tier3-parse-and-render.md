@@ -2,7 +2,6 @@ Type: task
 Status: ready
 Plan: [0003-plan-cleaned-rule-index.md](0003-plan-cleaned-rule-index.md)
 Overview: Tier-3 prose, position, dialect, else, sporadic, and gloss handling (parse + render).
-Blocked by: 0068
 
 ## Problem Statement
 

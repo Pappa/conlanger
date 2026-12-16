@@ -14,6 +14,7 @@ from conlanger.structured.models.segments import (
     OptionalSegment,
     SetSegment,
     Stage,
+    Subscript,
 )
 from conlanger.structured.parse.build import (
     StructuredRuleBuildResult,
@@ -94,7 +95,9 @@ def test_proto_omotic_a_set_env(
     member_set = env_seq[4]
     assert isinstance(member_set, SetSegment)
     assert isinstance(member_set.members[0][0], OptionalSegment)
-    assert member_set.members[1][0] == LiteralSegment(value="s₃")
+    assert member_set.members[1][0] == LiteralSegment(
+        value="s", subscript=Subscript(kind="series", index=3)
+    )
 
 
 def test_kafa_s_exception(

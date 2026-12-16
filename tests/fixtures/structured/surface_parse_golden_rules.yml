@@ -21,3 +21,27 @@ rules:
   raw: ɬ → l
 - rule_id: Proto-Omotic-ʃ
   raw: ʃ → s₂ / {i,j}_
+- rule_id: Proto-Omotic-VNC
+  raw: VNC → VːC[+voiced]
+- rule_id: Hiw-stress-v
+  raw: ”V → ə / _CV
+- rule_id: Saigon-Vietnamese-β,w
+  raw: '{β,w} → bj~vj~v'
+- rule_id: Egyptian-Arabic-s,zˤ,ʒʃ
+  raw: '{{s,z}(ˤ),ʒ}ʃ → ʃː'
+- rule_id: Proto-Kypchak-b…n
+  raw: b…n → m…n
+- rule_id: Kuskokwim-gap
+  raw: 'C → Cː / _V(…V)'
+- rule_id: Kennebec-River-Abenaki-w_2
+  raw: 'w → ∅ / C_ ! C = K'
+- rule_id: Egypto-Berber-CVʕ
+  raw: 'CVʕ → ħʔ / ! C = ɡw'
+- rule_id: Chamorro-V0V0
+  raw: V₀V₀ → V₀
+- rule_id: Proto-Chamic-C1C2
+  raw: C₁C₂ → C₂
+- rule_id: Comanche-s
+  raw: 's → ∅ / Vₙ_'
+- rule_id: Bench-sx
+  raw: sₓ → ʃ

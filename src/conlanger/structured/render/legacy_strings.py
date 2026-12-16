@@ -2,16 +2,21 @@
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from typing import Any
 
+from conlanger.structured.config.models import FeatureMapping
 from conlanger.structured.models.contexts import Context
 from conlanger.structured.models.document import StructuredIndex
 from conlanger.structured.models.rule import StructuredRule
 from conlanger.structured.models.segments import (
     BoundarySegment,
     ClassSegment,
+    Feature,
     FocusSegment,
+    GapSegment,
     LiteralSegment,
+    MatrixSegment,
     Modifier,
     NullSegment,
     OptionalSegment,
@@ -19,13 +24,20 @@ from conlanger.structured.models.segments import (
     Seq,
     SetSegment,
     Stage,
+    Subscript,
+    SyllableSegment,
+    VariationSegment,
+    subscript_mark,
 )
+from conlanger.structured.render.feature_names import project_feature_inner
+from conlanger.utils.flatten_nested_sets import flatten_nested_sets
 
 EnvExceptionValue = str | dict[str, Any] | None
+FeatureMappings = Mapping[str, FeatureMapping]
 
 
 class Tier1RenderError(TypeError):
-    """Structured segment kind is not supported by the Tier-1 legacy renderer."""
+    """Structured segment kind is not supported by the legacy-string renderer."""
 
 
 def _render_modifier(modifier: Modifier) -> str:
@@ -34,15 +46,86 @@ def _render_modifier(modifier: Modifier) -> str:
     return modifier.value
 
 
-def _render_literal(segment: LiteralSegment) -> str:
-    text = segment.value
-    for modifier in segment.modifiers:
-        text += _render_modifier(modifier)
+def _render_subscript(subscript: Subscript) -> str:
+    return subscript_mark(subscript.kind, subscript.index)
+
+
+def _matrix_inner(
+    features: list[Feature] | None,
+    matrix_text: str | None,
+    feature_mappings: FeatureMappings | None,
+) -> str:
+    inner = (
+        matrix_text
+        if matrix_text is not None
+        else _synthesize_matrix_inner(features or [])
+    )
+    if feature_mappings:
+        return project_feature_inner(inner, feature_mappings)
+    return inner
+
+
+def _render_stress_and_matrix(
+    segment: LiteralSegment | ClassSegment,
+    feature_mappings: FeatureMappings | None,
+) -> str:
+    has_matrix = bool(segment.features) or segment.matrix_text is not None
+    inner = _matrix_inner(segment.features, segment.matrix_text, feature_mappings)
+    if (
+        segment.stressed
+        and segment.matrix_colon
+        and has_matrix
+        and isinstance(segment, LiteralSegment)
+    ):
+        return f":[+stress,{inner}]"
+    text = ":[+stress]" if segment.stressed else ""
+    if has_matrix:
+        opener = ":[" if segment.matrix_colon else "["
+        text += f"{opener}{inner}]"
     return text
 
 
-def render_segment(segment: Segment) -> str:
-    """Render one Tier-1 segment to an Index field substring."""
+def _synthesize_matrix_inner(features: list[Feature]) -> str:
+    parts: list[str] = []
+    for feature in features:
+        if feature.value in {"+", "-", "+ ", "- "}:
+            parts.append(f"{feature.value}{feature.name}")
+        elif feature.name == "tone" and feature.value:
+            parts.append(f"tone:{feature.value}")
+        elif feature.value:
+            parts.append(f"{feature.value}{feature.name}")
+        else:
+            parts.append(feature.name)
+    return ",".join(parts)
+
+
+def _render_matrix(
+    features: list[Feature] | None,
+    matrix_text: str | None,
+    feature_mappings: FeatureMappings | None,
+) -> str:
+    return f"[{_matrix_inner(features, matrix_text, feature_mappings)}]"
+
+
+def _render_host(
+    segment: LiteralSegment | ClassSegment,
+    feature_mappings: FeatureMappings | None,
+) -> str:
+    text = segment.value
+    for modifier in segment.modifiers:
+        text += _render_modifier(modifier)
+    if segment.subscript is not None:
+        text += _render_subscript(segment.subscript)
+    text += _render_stress_and_matrix(segment, feature_mappings)
+    return text
+
+
+def render_segment(
+    segment: Segment,
+    *,
+    feature_mappings: FeatureMappings | None = None,
+) -> str:
+    """Render one segment to an Index field substring."""
     if isinstance(segment, NullSegment):
         return "∅"
     if isinstance(segment, FocusSegment):
@@ -53,45 +136,108 @@ def render_segment(segment: Segment) -> str:
         if segment.mark == "stem":
             return "$"
         return "%"
-    if isinstance(segment, ClassSegment):
-        text = segment.value
+    if isinstance(segment, (LiteralSegment, ClassSegment)):
+        return _render_host(segment, feature_mappings)
+    if isinstance(segment, MatrixSegment):
+        return _render_matrix(segment.features, segment.matrix_text, feature_mappings)
+    if isinstance(segment, SyllableSegment):
+        text = "U"
+        if segment.features:
+            text += _render_matrix(segment.features, None, feature_mappings)
+        return text
+    if isinstance(segment, OptionalSegment):
+        return f"({render_seq(segment.items, feature_mappings=feature_mappings)})"
+    if isinstance(segment, SetSegment):
+        members = [
+            render_seq(member, feature_mappings=feature_mappings)
+            for member in segment.members
+        ]
+        text = "{" + ",".join(members) + "}"
         for modifier in segment.modifiers:
             text += _render_modifier(modifier)
         return text
-    if isinstance(segment, LiteralSegment):
-        return _render_literal(segment)
-    if isinstance(segment, OptionalSegment):
-        return f"({render_seq(segment.items)})"
-    if isinstance(segment, SetSegment):
-        members = [render_seq(member) for member in segment.members]
-        return "{" + ",".join(members) + "}"
+    if isinstance(segment, VariationSegment):
+        return "~".join(
+            render_seq(alternative, feature_mappings=feature_mappings)
+            for alternative in segment.alternatives
+        )
+    if isinstance(segment, GapSegment):
+        if segment.repeat_of is None:
+            return "…"
+        return (
+            "(…"
+            + render_segment(segment.repeat_of, feature_mappings=feature_mappings)
+            + ")"
+        )
     raise Tier1RenderError(
-        f"segment kind {getattr(segment, 'kind', type(segment).__name__)} is not Tier-1"
+        f"segment kind {getattr(segment, 'kind', type(segment).__name__)} "
+        "is not supported"
     )
 
 
-def render_seq(sequence: Seq) -> str:
+def render_seq(
+    sequence: Seq,
+    *,
+    feature_mappings: FeatureMappings | None = None,
+) -> str:
     """Concatenate segments without separators (Index field convention)."""
-    return "".join(render_segment(segment) for segment in sequence)
+    return "".join(
+        render_segment(segment, feature_mappings=feature_mappings)
+        for segment in sequence
+    )
 
 
-def render_stage(stage: Stage) -> str:
+def render_stage(
+    stage: Stage,
+    *,
+    feature_mappings: FeatureMappings | None = None,
+) -> str:
     """Render one spine stage; parallel correspondence joins slots with spaces."""
-    return " ".join(render_seq(slot) for slot in stage.slots)
+    rendered = " ".join(
+        render_seq(slot, feature_mappings=feature_mappings) for slot in stage.slots
+    )
+    return flatten_nested_sets(rendered)
 
 
-def _render_context_patterns(context: Context) -> str:
-    parts = [render_seq(pattern) for pattern in context.patterns]
-    return " ".join(part for part in parts if part)
+def _render_bindings(
+    context: Context,
+    feature_mappings: FeatureMappings | None,
+) -> str:
+    parts: list[str] = []
+    for binding in context.bindings:
+        host = render_segment(binding.host, feature_mappings=feature_mappings)
+        equals = ",".join(
+            render_seq(item, feature_mappings=feature_mappings)
+            for item in binding.equals
+        )
+        parts.append(f"{host} = {equals}")
+    return ", ".join(parts)
 
 
-def render_env_exception(context: Context | None) -> EnvExceptionValue:
+def _render_context_patterns(
+    context: Context,
+    feature_mappings: FeatureMappings | None,
+) -> str:
+    parts = [
+        flatten_nested_sets(render_seq(pattern, feature_mappings=feature_mappings))
+        for pattern in context.patterns
+    ]
+    text = " ".join(part for part in parts if part)
+    if context.bindings:
+        binding_text = _render_bindings(context, feature_mappings)
+        text = f"{text} {binding_text}".strip() if text else binding_text
+    return text
+
+
+def render_env_exception(
+    context: Context | None,
+    *,
+    feature_mappings: FeatureMappings | None = None,
+) -> EnvExceptionValue:
     """Render structured env/exception to legacy YAML (string or IndexContext mapping)."""
     if context is None:
         return None
-    if context.bindings:
-        raise Tier1RenderError("context bindings are not Tier-1")
-    context_text = _render_context_patterns(context)
+    context_text = _render_context_patterns(context, feature_mappings)
     if context.position is None and context.dialect is None:
         return context_text or None
     payload: dict[str, Any] = {}
@@ -104,36 +250,55 @@ def render_env_exception(context: Context | None) -> EnvExceptionValue:
     return payload
 
 
-def render_legacy_rule_fields(rule: StructuredRule) -> dict[str, Any]:
+def render_legacy_rule_fields(
+    rule: StructuredRule,
+    *,
+    feature_mappings: FeatureMappings | None = None,
+) -> dict[str, Any]:
     """Render typed stages/env/exception fields for one rule."""
     if rule.status == "skipped":
         return {"stages": [], "env": None, "exception": None}
-    stages = [render_stage(stage) for stage in rule.stages]
+    stages = [
+        render_stage(stage, feature_mappings=feature_mappings) for stage in rule.stages
+    ]
     return {
         "stages": stages,
-        "env": render_env_exception(rule.env),
-        "exception": render_env_exception(rule.exception),
+        "env": render_env_exception(rule.env, feature_mappings=feature_mappings),
+        "exception": render_env_exception(
+            rule.exception, feature_mappings=feature_mappings
+        ),
     }
 
 
-def render_legacy_index_rule(rule: StructuredRule) -> dict[str, Any]:
+def render_legacy_index_rule(
+    rule: StructuredRule,
+    *,
+    feature_mappings: FeatureMappings | None = None,
+) -> dict[str, Any]:
     """Full legacy-shaped rule mapping for compile (preserves metadata fields)."""
     payload = rule.model_dump(mode="python", exclude_none=True)
-    rendered = render_legacy_rule_fields(rule)
+    rendered = render_legacy_rule_fields(rule, feature_mappings=feature_mappings)
     payload["stages"] = rendered["stages"]
     payload["env"] = rendered["env"]
     payload["exception"] = rendered["exception"]
     return payload
 
 
-def structured_index_to_legacy_document(document: StructuredIndex) -> dict[str, Any]:
+def structured_index_to_legacy_document(
+    document: StructuredIndex,
+    *,
+    feature_mappings: FeatureMappings | None = None,
+) -> dict[str, Any]:
     """Convert a structured index into a legacy index document for ``compile_rules``."""
     sections_out: list[dict[str, Any]] = []
     for section in document.sections:
         section_data = section.model_dump(mode="python", exclude_none=True)
         rules = section.rules
         if rules is not None:
-            section_data["rules"] = [render_legacy_index_rule(rule) for rule in rules]
+            section_data["rules"] = [
+                render_legacy_index_rule(rule, feature_mappings=feature_mappings)
+                for rule in rules
+            ]
         sections_out.append(section_data)
     return {
         "name": document.name,

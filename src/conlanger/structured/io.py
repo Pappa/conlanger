@@ -36,6 +36,8 @@ def _is_plain_literal(segment: Segment) -> bool:
         and not segment.modifiers
         and segment.subscript is None
         and segment.features is None
+        and segment.matrix_text is None
+        and not segment.matrix_colon
         and segment.stressed is None
     )
 
@@ -44,6 +46,8 @@ def _atom_dump(segment: LiteralSegment | ClassSegment) -> dict[str, Any]:
     data = segment.model_dump(mode="python", exclude_none=True)
     if not segment.modifiers:
         data.pop("modifiers", None)
+    if not segment.matrix_colon:
+        data.pop("matrix_colon", None)
     return data
 
 
@@ -64,15 +68,23 @@ def segment_to_structure(segment: Segment) -> Any:
     if isinstance(segment, (LiteralSegment, ClassSegment)):
         return _atom_dump(segment)
     if isinstance(segment, MatrixSegment):
-        return {
+        data: dict[str, Any] = {
             "kind": "matrix",
             "features": [f.model_dump(mode="python") for f in segment.features],
         }
+        if segment.matrix_text is not None:
+            data["matrix_text"] = segment.matrix_text
+        return data
     if isinstance(segment, SetSegment):
-        return {
+        data: dict[str, Any] = {
             "kind": "set",
             "members": [seq_to_structure(member) for member in segment.members],
         }
+        if segment.modifiers:
+            data["modifiers"] = [
+                modifier.model_dump(mode="python") for modifier in segment.modifiers
+            ]
+        return data
     if isinstance(segment, OptionalSegment):
         return {"kind": "optional", "items": seq_to_structure(segment.items)}
     if isinstance(segment, VariationSegment):
@@ -112,7 +124,8 @@ def segment_from_structure(value: Any) -> Segment:
         kind = value.get("kind")
         if kind == "set":
             return SetSegment(
-                members=[seq_from_structure(member) for member in value["members"]]
+                members=[seq_from_structure(member) for member in value["members"]],
+                modifiers=value.get("modifiers", []),
             )
         if kind == "optional":
             return OptionalSegment(items=seq_from_structure(value["items"]))

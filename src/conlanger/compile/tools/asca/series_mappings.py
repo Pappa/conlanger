@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from conlanger.compile.models.config import CompilerConfig
-from conlanger.ingest.utils.flatten_nested_sets import flatten_nested_sets
+from conlanger.utils.flatten_nested_sets import flatten_nested_sets
 
 
 def apply_compiler_series_mappings(

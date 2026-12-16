@@ -1,6 +1,6 @@
 # Structured rules parse
 
-**Replacement implementation (in development).** HTML → `index_diachronica_structured.yml` via `create_structured_index`; typed `stages` from surface-syntax parse (task **0066**); extended constructs added incrementally in later tasks.
+**Replacement implementation (in development).** HTML → `index_diachronica_structured.yml` via `create_structured_index`; typed `stages` from surface-syntax parse (task **0066**). Tier 2 (task **0068**) adds feature matrices, subscripts, the stress mark `”`, free variation `~`, gaps `…` / `(…X)`, nested sets, and identity bindings `Host = …`. Index feature names stay in the structured document; legacy-string render applies `feature_mappings.yml` at the compile seam. Prefix `”`, infix `”` before another segment, and `”` before `_` or `(` render as `:[+stress]`. A colon matrix on a stressed literal merges (`”a:[+long]` → `a:[+stress,+long]`). A lone `*` immediately before `”` and a segment is the Index spelling `*”V` and is not stored on the typed stage. Reconstruction `*`, `&`, and `<…>` otherwise stay in the literal spelling (`t*ʰ` is infix), which round-trips the legacy string without a separate flag.
 
 ## Package layout
 

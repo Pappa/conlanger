@@ -30,10 +30,44 @@ class Subscript(StrictModel):
     index: int | str | None = None
 
 
+# Digit marks are series on literals and slot on class letters.
+SUBSCRIPT_BY_MARK: dict[str, tuple[str, int | str]] = {
+    "₀": ("identity", 0),
+    "₁": ("digit", 1),
+    "₂": ("digit", 2),
+    "₃": ("digit", 3),
+    "₄": ("digit", 4),
+    "₅": ("digit", 5),
+    "₆": ("digit", 6),
+    "₇": ("digit", 7),
+    "₈": ("digit", 8),
+    "₉": ("digit", 9),
+    "ₓ": ("collective", "x"),
+    "ₙ": ("nth", "n"),
+}
+
+
+def subscript_mark(kind: str, index: int | str | None) -> str:
+    """Index character for a parsed subscript, or ``\"\"`` when it has no mark."""
+    if kind in {"identity", "collective", "nth"}:
+        for mark, (stored_kind, _) in SUBSCRIPT_BY_MARK.items():
+            if stored_kind == kind:
+                return mark
+    if isinstance(index, int):
+        for mark, (stored_kind, stored_index) in SUBSCRIPT_BY_MARK.items():
+            if stored_kind == "digit" and stored_index == index:
+                return mark
+    return ""
+
+
 class AtomFields(StrictModel):
     modifiers: list[Modifier] = Field(default_factory=list)
     subscript: Subscript | None = None
     features: list[Feature] | None = None
+    # Index bracket interior, kept so render can preserve spacing (``- long``).
+    matrix_text: str | None = None
+    # True when the matrix was written ``:[…]`` rather than ``[…]``.
+    matrix_colon: bool = False
     stressed: bool | None = None
 
 
@@ -50,6 +84,7 @@ class ClassSegment(AtomFields):
 class MatrixSegment(StrictModel):
     kind: Literal["matrix"] = "matrix"
     features: list[Feature]
+    matrix_text: str | None = None
 
 
 class NullSegment(StrictModel):
@@ -73,6 +108,7 @@ class FocusSegment(StrictModel):
 class SetSegment(StrictModel):
     kind: Literal["set"] = "set"
     members: list[Seq]
+    modifiers: list[Modifier] = Field(default_factory=list)
 
 
 class OptionalSegment(StrictModel):

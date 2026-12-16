@@ -1,5 +1,5 @@
 Type: task
-Status: ready
+Status: resolved
 Plan: [0003-plan-cleaned-rule-index.md](0003-plan-cleaned-rule-index.md)
 Overview: Tier-2 matrices, subscripts, stress, variation, gaps, nested sets, and identity bindings (parse + render).
 Blocked by: 0067
@@ -22,3 +22,17 @@ Extend lexer/grammar and `legacy_strings` for: feature matrices on hosts, bare m
 ## Notes
 
 - Reconstruction `*` / `&` / `<…>`: explicit flags where feasible; else comment fallback per ADR-0019 / 0059 row 7.
+
+## Comments
+
+`compare_structured_parity --gate inventory` against `diagnostics/inventory`. Ticket 0067 did not record a rate. The baseline is the structured YAML at `11f5f948` (the 0067 corpus) compiled and validated with the same profile:
+
+| split | 0067 baseline | after 0068 |
+| --- | --- | --- |
+| `rule-inventory-success.csv` | 62.24% (5926/union, structured rows 6212) | 70.31% (6743/union, structured rows 7099) |
+| `rule-inventory-error.csv` | 7.04% | 11.00% |
+| `rule-inventory-skipped.csv` | 100.00% | 100.00% |
+
+Surface-unparsed rows fell from 2067 to 855. Typed stages: 8284. `uv run check` passed (2030 tests, coverage 95.41%).
+
+Reconstruction `*`, `&`, and `<…>` stay in the literal spelling. `*` is infix in `t*ʰ`, so a separate flag would not round-trip; render concatenation matches the legacy string. A lone `*` immediately before `”` (`*”V`) is dropped on the typed stage, matching legacy stress normalization.

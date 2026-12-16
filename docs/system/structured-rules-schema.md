@@ -15,7 +15,7 @@
 
 Discriminated union on **`kind`**: `literal`, `class`, `matrix`, `null`, `boundary`, `syllable`, `focus`, `set`, `optional`, `gap`, `variation`.
 
-Atom fields (ADR-0019): **`value`**, **`modifiers`**, **`features`**, **`subscript`** — not legacy spike names `text` / `suffixes` / `matrix`.
+Atom fields (ADR-0019): **`value`**, **`modifiers`**, **`features`**, **`subscript`**, optional **`matrix_text`** (Index bracket interior, including spacing), **`stressed`**. Sets may carry **`modifiers`** such as `(ʷ)` on the whole set. Not legacy spike names `text` / `suffixes` / `matrix`.
 
 ## Compact YAML
 

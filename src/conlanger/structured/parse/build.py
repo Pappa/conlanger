@@ -8,11 +8,13 @@ from conlanger.structured.models.contexts import Context
 from conlanger.structured.models.rule import StructuredRule
 from conlanger.structured.models.segments import (
     ClassSegment,
+    GapSegment,
     LiteralSegment,
     OptionalSegment,
     Segment,
     SetSegment,
     Stage,
+    VariationSegment,
 )
 from conlanger.structured.parse.grammar import (
     RuleSurfaceParseError,
@@ -21,13 +23,8 @@ from conlanger.structured.parse.grammar import (
 from conlanger.utils.models import StrictModel
 
 _UNSUPPORTED_SURFACE_PATTERNS: tuple[re.Pattern[str], ...] = (
-    re.compile(r"\[[^\]]*\]"),
-    re.compile(r"~"),
-    re.compile(r"…|\.\.\."),
-    re.compile(r"[\u201c\u201d]"),
-    re.compile(r"="),
-    re.compile(r"&"),
-    re.compile(r"\{\{"),
+    # Opening quote marks gloss prose. The stress mark ” (U+201D) is Tier 2.
+    re.compile("\u201c"),
     re.compile(r"\belse\b", re.IGNORECASE),
     re.compile(
         r"\b(?:if|when|unless|medially|medial|near|adjacent|penult|sporadic)\b",
@@ -84,9 +81,20 @@ def _apply_ipa_to_segment(segment: Segment, mappings: dict[str, str]) -> Segment
         for member in segment.members:
             for index, inner in enumerate(member):
                 member[index] = _apply_ipa_to_segment(inner, mappings)
-    elif isinstance(segment, OptionalSegment):
+        for modifier in segment.modifiers:
+            modifier.value = normalize_ipa_text(modifier.value, mappings)
+        return segment
+    if isinstance(segment, OptionalSegment):
         for index, inner in enumerate(segment.items):
             segment.items[index] = _apply_ipa_to_segment(inner, mappings)
+        return segment
+    if isinstance(segment, VariationSegment):
+        for alternative in segment.alternatives:
+            for index, inner in enumerate(alternative):
+                alternative[index] = _apply_ipa_to_segment(inner, mappings)
+        return segment
+    if isinstance(segment, GapSegment) and segment.repeat_of is not None:
+        segment.repeat_of = _apply_ipa_to_segment(segment.repeat_of, mappings)
     return segment
 
 
@@ -107,6 +115,11 @@ def apply_ipa_mappings_to_context(
     for pattern in context.patterns:
         for index, segment in enumerate(pattern):
             pattern[index] = _apply_ipa_to_segment(segment, mappings)
+    for binding in context.bindings:
+        binding.host = _apply_ipa_to_segment(binding.host, mappings)
+        for equals in binding.equals:
+            for index, segment in enumerate(equals):
+                equals[index] = _apply_ipa_to_segment(segment, mappings)
 
 
 def build_structured_rule_from_surface(

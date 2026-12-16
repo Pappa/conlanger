@@ -93,7 +93,7 @@ A parallel track adds **structured rules** (**`StructuredRule`** JSON/YAML, no s
 | [0065-task-structured-html-overlays-and-identity-parity.md](0065-task-structured-html-overlays-and-identity-parity.md) | HTML, overlays, `compare_structured_parity` identity gate 100%. | resolved |
 | [0066-task-structured-tier1-parse.md](0066-task-structured-tier1-parse.md) | Tier-1 lexer/grammar; `create_structured_index`. | resolved |
 | [0067-task-structured-tier1-render-and-compile-script.md](0067-task-structured-tier1-render-and-compile-script.md) | Tier-1 legacy renderer; `compile_structured_rules`; validate smoke. | resolved |
-| [0068-task-structured-tier2-parse-and-render.md](0068-task-structured-tier2-parse-and-render.md) | Tier-2 matrices, subscripts, stress, variation, nested sets, bindings. | ready |
+| [0068-task-structured-tier2-parse-and-render.md](0068-task-structured-tier2-parse-and-render.md) | Tier-2 matrices, subscripts, stress, variation, nested sets, bindings. | resolved |
 | [0069-task-structured-tier3-parse-and-render.md](0069-task-structured-tier3-parse-and-render.md) | Tier-3 prose, position, dialect, else, sporadic, gloss. | ready |
 | [0070-task-structured-chains-alternatives-and-render.md](0070-task-structured-chains-alternatives-and-render.md) | Chains, alternatives, parallel nulls, compile fan-out. | ready |
 | [0071-task-structured-parity-burn-down-and-deviation-ledger.md](0071-task-structured-parity-burn-down-and-deviation-ledger.md) | 0059 parity gates; deviation ledger. | ready |
