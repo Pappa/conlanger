@@ -96,7 +96,7 @@ A parallel track adds **structured rules** (**`StructuredRule`** JSON/YAML, no s
 | [0068-task-structured-tier2-parse-and-render.md](0068-task-structured-tier2-parse-and-render.md) | Tier-2 matrices, subscripts, stress, variation, nested sets, bindings. | resolved |
 | [0069-task-structured-tier3-parse-and-render.md](0069-task-structured-tier3-parse-and-render.md) | Tier-3 prose, position, dialect, else, sporadic, gloss. | resolved |
 | [0070-task-structured-chains-alternatives-and-render.md](0070-task-structured-chains-alternatives-and-render.md) | Chains, alternatives, parallel nulls, compile fan-out. | resolved |
-| [0071-task-structured-parity-burn-down-and-deviation-ledger.md](0071-task-structured-parity-burn-down-and-deviation-ledger.md) | 0059 parity gates; deviation ledger. | ready |
+| [0071-task-structured-parity-burn-down-and-deviation-ledger.md](0071-task-structured-parity-burn-down-and-deviation-ledger.md) | 0059 parity gates; deviation ledger. | in-progress |
 | [0072-task-structured-consumer-updates.md](0072-task-structured-consumer-updates.md) | Notebooks and `sample_asca_guess_fixtures` on structured path. | ready |
 | [0073-task-neutral-extract-compile-ingest-shared-code.md](0073-task-neutral-extract-compile-ingest-shared-code.md) | Neutral shared modules; end `compile`→`ingest` imports. | ready |
 | [0074-task-structured-sot-cutover-and-delete-legacy-parse.md](0074-task-structured-sot-cutover-and-delete-legacy-parse.md) | Promote structured SoT; delete legacy ingest parser. | ready |

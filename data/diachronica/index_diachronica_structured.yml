@@ -4520,8 +4520,7 @@ sections:
     - ʕ
     - kind: set
       members:
-      - - ʕ
-        - ̞
+      - - ʕ̞
       - - ħ
     env:
       patterns:
@@ -4747,8 +4746,7 @@ sections:
       - - θ
     - slots:
       - - v
-      - - z
-        - ̪
+      - - z̪
     comment: (the article isn’t exactly clear on what this second phone is)
   - rule_id: Hassāniyya-Arabic-ʔ
     source: index_diachronica.html:1431
@@ -5043,8 +5041,7 @@ sections:
     raw: t → t͜s / plain t only, distinguishable from the sequence ts
     stages:
     - t
-    - - t
-      - ͜s
+    - t͜s
     comment: plain t only, distinguishable from the sequence ts
   - rule_id: Moroccan-Arabic-a,i
     source: index_diachronica.html:1468
@@ -6371,8 +6368,7 @@ sections:
       - - iː
     - slots:
       - - o
-      - - ɔ
-        - ̃
+      - - ɔ̃
       - - a
       - - i
 - section: Proto-Algonquian to St. Francis Abenaki
@@ -6435,8 +6431,7 @@ sections:
     raw: aː → ɔ̃
     stages:
     - aː
-    - - ɔ
-      - ̃
+    - ɔ̃
   - rule_id: St.-Francis-Abenaki-V-high-long
     source: index_diachronica.html:1626
     raw: 'V[- high - long] → ∅ / #C_OO'
@@ -10056,10 +10051,8 @@ sections:
       - - wa
       - - ja
     - slots:
-      - - uə
-        - ̯
-      - - iə
-        - ̯
+      - - uə̯
+      - - iə̯
     env:
       patterns:
       - - kind: class
@@ -14086,8 +14079,7 @@ sections:
       - - a
         - kind: set
           members:
-          - - ɡ
-            - ̌
+          - - ɢ
             - kind: optional
               items:
               - ɯ
@@ -14097,16 +14089,13 @@ sections:
           - - o
             - kind: set
               members:
-              - - ɡ
-                - ̌
+              - - ɢ
               - - b
-          - - aɡ
-            - ̌u
+          - - aɢu
       - - u
         - kind: set
           members:
-          - - ɡ
-            - ̌
+          - - ɢ
           - - b
     - slots:
       - - ɰa
@@ -14116,8 +14105,7 @@ sections:
     source: index_diachronica.html:2337
     raw: iɡ̌ → ɯː → iː (but original ɯː unaffected?)
     stages:
-    - - iɡ
-      - ̌
+    - iɢ
     - ɯː
     - iː
     comment: (but original ɯː unaffected?)
@@ -14295,11 +14283,9 @@ sections:
     stages:
     - kind: set
       members:
-      - - n
-        - ̥j
+      - - n̥j
       - - nj
-      - - ɲ
-        - ̊j
+      - - ɲ[-voice]j
       - - ɲj
     - slots:
       - - ɲ
@@ -14512,11 +14498,9 @@ sections:
     stages:
     - kind: set
       members:
-      - - n
-        - ̥j
+      - - n̥j
       - - nj
-      - - ɲ
-        - ̊j
+      - - ɲ[-voice]j
       - - ɲj
     - ɲ
     comment: based on other evidence in the paper I’m sticking this one as a palatal
@@ -18828,10 +18812,8 @@ sections:
       - - ai
       - - au
     - slots:
-      - - ai
-        - ̯
-      - - au
-        - ̯
+      - - ai̯
+      - - au̯
     env:
       patterns:
       - - _
@@ -18870,10 +18852,8 @@ sections:
       - - i
       - - u
     - slots:
-      - - əi
-        - ̯
-      - - əu
-        - ̯
+      - - əi̯
+      - - əu̯
     env:
       patterns:
       - - _
@@ -19004,10 +18984,8 @@ sections:
     source: index_diachronica.html:2995
     raw: iu̯ → ui̯
     stages:
-    - - iu
-      - ̯
-    - - ui
-      - ̯
+    - iu̯
+    - ui̯
   - rule_id: Kiput-s_2
     source: index_diachronica.html:2996
     raw: s → ∅ / _#
@@ -19091,10 +19069,8 @@ sections:
       - - i
       - - u
     - slots:
-      - - əi
-        - ̯
-      - - əu
-        - ̯
+      - - əi̯
+      - - əu̯
     env:
       patterns:
       - - _
@@ -19177,10 +19153,8 @@ sections:
           - - u
           - - ɔ
     - slots:
-      - - iə
-        - ̯
-      - - uə
-        - ̯
+      - - iə̯
+      - - uə̯
     env:
       patterns:
       - - _
@@ -19205,8 +19179,7 @@ sections:
       patterns:
       - - kind: class
           value: V
-        - ə
-        - ̯
+        - ə̯
         - _
         - '#'
   - rule_id: Kiput-ə_3
@@ -19641,8 +19614,7 @@ sections:
           - - t
       - - n
     - slots:
-      - - c
-        - ̚
+      - - c̚
       - - ɲ
     env:
       patterns:
@@ -19668,10 +19640,8 @@ sections:
     raw: ai̯ au̯ → ɛ ɔ
     stages:
     - slots:
-      - - ai
-        - ̯
-      - - au
-        - ̯
+      - - ai̯
+      - - au̯
     - slots:
       - - ɛ
       - - ɔ
@@ -19681,10 +19651,8 @@ sections:
     stages:
     - kind: set
       members:
-      - - ui
-        - ̯
-      - - iu
-        - ̯
+      - - ui̯
+      - - iu̯
     - e
   - rule_id: Òma-Lóngh-i-u
     source: index_diachronica.html:3054
@@ -19761,8 +19729,7 @@ sections:
     raw: ŋ → ŋ̊ / _#
     stages:
     - ŋ
-    - - ŋ
-      - ̊
+    - ŋ[-voice]
     env:
       patterns:
       - - _
@@ -21619,8 +21586,7 @@ sections:
     - slots:
       - - k
       - - c
-      - - t
-        - ̪
+      - - t̪
   - rule_id: Jawé-pː-pwː-t̪ː-tː-kː-cː
     source: index_diachronica.html:3218
     raw: pː pwː t̪ː tː kː cː → pʰ hʷ t̪ʰ tʰ h jʰ
@@ -21628,16 +21594,14 @@ sections:
     - slots:
       - - pː
       - - pwː
-      - - t
-        - ̪ː
+      - - t̪ː
       - - tː
       - - kː
       - - cː
     - slots:
       - - pʰ
       - - hʷ
-      - - t
-        - ̪ʰ
+      - - t̪ʰ
       - - tʰ
       - - h
       - - jʰ
@@ -21645,8 +21609,7 @@ sections:
     source: index_diachronica.html:3219
     raw: t̪ → l / V_V
     stages:
-    - - t
-      - ̪
+    - t̪
     - l
     env:
       patterns:
@@ -21670,10 +21633,8 @@ sections:
     raw: t̪ t̪ʰ t tʰ → t tʰ c s
     stages:
     - slots:
-      - - t
-        - ̪
-      - - t
-        - ̪ʰ
+      - - t̪
+      - - t̪ʰ
       - - t
       - - tʰ
     - slots:
@@ -21712,8 +21673,7 @@ sections:
     - slots:
       - - k
       - - c
-      - - t
-        - ̪
+      - - t̪
   - rule_id: Nemi-Pije-Fwai-pː-pwː-tː-t̪ː-kː-cː
     source: index_diachronica.html:3228
     raw: pː pwː tː t̪ː kː cː → f hʷ t̪ʰ tʰ h jʰ
@@ -21722,15 +21682,13 @@ sections:
       - - pː
       - - pwː
       - - tː
-      - - t
-        - ̪ː
+      - - t̪ː
       - - kː
       - - cː
     - slots:
       - - f
       - - hʷ
-      - - t
-        - ̪ʰ
+      - - t̪ʰ
       - - tʰ
       - - h
       - - jʰ
@@ -21738,8 +21696,7 @@ sections:
     source: index_diachronica.html:3229
     raw: t̪ → l / V_V
     stages:
-    - - t
-      - ̪
+    - t̪
     - l
     env:
       patterns:
@@ -21778,10 +21735,8 @@ sections:
     raw: t̪ t̪ʰ → t tʰ
     stages:
     - slots:
-      - - t
-        - ̪
-      - - t
-        - ̪ʰ
+      - - t̪
+      - - t̪ʰ
     - slots:
       - - t
       - - tʰ
@@ -21811,12 +21766,10 @@ sections:
     stages:
     - slots:
       - - n
-      - - n
-        - ̥
+      - - n̥
     - slots:
       - - ɲ
-      - - ɲ
-        - ̊
+      - - ɲ[-voice]
     env:
       patterns:
       - - _
@@ -21872,10 +21825,8 @@ sections:
       - - kː
       - - c
       - - cː
-      - - t
-        - ̪
-      - - t
-        - ̪ː
+      - - t̪
+      - - t̪ː
   - rule_id: Proto-Northern-Cː
     source: index_diachronica.html:3243
     raw: Cː → Cʰ
@@ -21966,8 +21917,7 @@ sections:
     source: index_diachronica.html:3255
     raw: t̪ → t
     stages:
-    - - t
-      - ̪
+    - t̪
     - t
   - rule_id: Nixumwak-Nêlêmwa-k_3
     source: index_diachronica.html:3256
@@ -22216,8 +22166,7 @@ sections:
     - slots:
       - - j
       - - c
-      - - t
-        - ̪
+      - - t̪
   - rule_id: Nyelâyu-p-pw-t̪-ʈ-c
     source: index_diachronica.html:3280
     raw: p pw t̪ ʈ c → v (v)w r l j / V_V
@@ -22225,8 +22174,7 @@ sections:
     - slots:
       - - p
       - - pw
-      - - t
-        - ̪
+      - - t̪
       - - ʈ
       - - c
     - slots:
@@ -22250,8 +22198,7 @@ sections:
     raw: t̪ ʈ → r l / _#
     stages:
     - slots:
-      - - t
-        - ̪
+      - - t̪
       - - ʈ
     - slots:
       - - r
@@ -22274,8 +22221,7 @@ sections:
     stages:
     - kind: set
       members:
-      - - t
-        - ̪
+      - - t̪
       - - ʈ
     - t
   - rule_id: Nyelâyu-ɴq
@@ -22573,8 +22519,7 @@ sections:
     - slots:
       - - k
       - - c
-      - - t
-        - ̪
+      - - t̪
   - rule_id: Pwapwâ-pː-pwː-t̪ː-tː-kː-cː
     source: index_diachronica.html:3316
     raw: pː pwː t̪ː tː kː cː → pʰ xʷ t̪ʰ tʰ x s
@@ -22582,16 +22527,14 @@ sections:
     - slots:
       - - pː
       - - pwː
-      - - t
-        - ̪ː
+      - - t̪ː
       - - tː
       - - kː
       - - cː
     - slots:
       - - pʰ
       - - xʷ
-      - - t
-        - ̪ʰ
+      - - t̪ʰ
       - - tʰ
       - - x
       - - s
@@ -22600,12 +22543,11 @@ sections:
     raw: t̪(ʰ) t(ʰ) → cʰ tʰ
     stages:
     - slots:
-      - - t
-        - modifiers:
+      - - modifiers:
           - value: ʰ
             optional: true
           kind: literal
-          value: ̪
+          value: t̪
       - - modifiers:
           - value: ʰ
             optional: true
@@ -22697,8 +22639,7 @@ sections:
     - slots:
       - - k
       - - c
-      - - t
-        - ̪
+      - - t̪
   - rule_id: Proto-Yunaga-pː-pwː-t̪ː-tː-ʈː-cː-kː
     source: index_diachronica.html:3327
     raw: pː pwː t̪ː tː ʈː cː kː → pʰ pwʰ t̪ʰ tʰ ʈʰ jʰ h
@@ -22706,8 +22647,7 @@ sections:
     - slots:
       - - pː
       - - pwː
-      - - t
-        - ̪ː
+      - - t̪ː
       - - tː
       - - ʈː
       - - cː
@@ -22715,8 +22655,7 @@ sections:
     - slots:
       - - pʰ
       - - pwʰ
-      - - t
-        - ̪ʰ
+      - - t̪ʰ
       - - tʰ
       - - ʈʰ
       - - jʰ
@@ -22775,8 +22714,7 @@ sections:
     - slots:
       - - p
       - - pw
-      - - t
-        - ̪
+      - - t̪
       - - ʈ
       - - k
       - - c
@@ -22939,8 +22877,7 @@ sections:
     stages:
     - kind: set
       members:
-      - - t
-        - ̪
+      - - t̪
       - - ʈ
     - t
   - rule_id: Yunaga-2-ð
@@ -23551,10 +23488,8 @@ sections:
       - - m
       - - b
     - slots:
-      - - n
-        - ̼
-      - - t
-        - ̼
+      - - n̼
+      - - t̼
     - slots:
       - - n
       - - t
@@ -32977,8 +32912,7 @@ sections:
     source: index_diachronica.html:4526
     raw: r̀ → r / V_{V,C}
     stages:
-    - - r
-      - ̀
+    - r
     - r
     env:
       patterns:
@@ -33008,8 +32942,7 @@ sections:
     source: index_diachronica.html:4528
     raw: nr̀ → nr
     stages:
-    - - nr
-      - ̀
+    - nr
     - nr
   - rule_id: Achaemanid-Elamite-l
     source: index_diachronica.html:4529
@@ -33130,8 +33063,7 @@ sections:
           - - aːn
     - slots:
       - - õ
-      - - æ
-        - ̃
+      - - æ̃
       - - ã
     env:
       patterns:
@@ -33159,10 +33091,8 @@ sections:
           - - eːm
           - - eːn
     - slots:
-      - - ɔ
-        - ̃
-      - - ɛ
-        - ̃
+      - - ɔ̃
+      - - ɛ̃
       - - õ
       - - ẽ
   - rule_id: Colloquial-Tamil-um
@@ -33382,10 +33312,8 @@ sections:
       - - n
       - - tː
     - slots:
-      - - n
-        - ̪
-      - - t
-        - ̪ː
+      - - n̪
+      - - t̪ː
   - rule_id: Colloquial-Tamil-ɳ
     source: index_diachronica.html:4563
     raw: ɳ → n “(sporadic and dialect development)”
@@ -33612,8 +33540,7 @@ sections:
     source: index_diachronica.html:4605
     raw: l̥ → l
     stages:
-    - - l
-      - ̥
+    - l̥
     - l
   - rule_id: Proto-Aleut-m
     source: index_diachronica.html:4606
@@ -33766,8 +33693,7 @@ sections:
     source: index_diachronica.html:4625
     raw: l̥ → l / medial
     stages:
-    - - l
-      - ̥
+    - l̥
     - l
     env:
       position:
@@ -33887,8 +33813,7 @@ sections:
     source: index_diachronica.html:4635
     raw: l̥ → t / _C
     stages:
-    - - l
-      - ̥
+    - l̥
     - t
     env:
       patterns:
@@ -34132,8 +34057,7 @@ sections:
     source: index_diachronica.html:4656
     raw: l̥ → ʁ / _C
     stages:
-    - - l
-      - ̥
+    - l̥
     - ʁ
     env:
       patterns:
@@ -34384,8 +34308,7 @@ sections:
     source: index_diachronica.html:4678
     raw: l̥ → t / _C
     stages:
-    - - l
-      - ̥
+    - l̥
     - t
     env:
       patterns:
@@ -34589,8 +34512,7 @@ sections:
     source: index_diachronica.html:4698
     raw: l̥ → t / C_
     stages:
-    - - l
-      - ̥
+    - l̥
     - t
     env:
       patterns:
@@ -34867,8 +34789,7 @@ sections:
             - - kind: class
                 value: S
             - - s
-            - - l
-              - ̥
+            - - l̥
   - rule_id: Kuskokwim-Yup’ik-ɣ-ʁ
     source: index_diachronica.html:4721
     raw: ɣ ʁ → k q / _#
@@ -34967,8 +34888,7 @@ sections:
       value: S
     env:
       patterns:
-      - - l
-        - ̥
+      - - l̥
         - _
   - rule_id: Kuskokwim-Yup’ik-t
     source: index_diachronica.html:4727
@@ -35254,8 +35174,7 @@ sections:
             - - kind: class
                 value: S
             - - s
-            - - l
-              - ̥
+            - - l̥
   - rule_id: Nunivak-Yup’ik-ɣ-ʁ
     source: index_diachronica.html:4748
     raw: ɣ ʁ → x χ / _#
@@ -35384,8 +35303,7 @@ sections:
       value: S
     env:
       patterns:
-      - - l
-        - ̥
+      - - l̥
         - _
   - rule_id: Nunivak-Yup’ik-t
     source: index_diachronica.html:4757
@@ -35647,8 +35565,7 @@ sections:
             - - kind: class
                 value: S
             - - s
-            - - l
-              - ̥
+            - - l̥
   - rule_id: Siberian-Yup’ik-ɣ-ʁ
     source: index_diachronica.html:4777
     raw: ɣ ʁ → k q / _#
@@ -35766,8 +35683,7 @@ sections:
       value: S
     env:
       patterns:
-      - - l
-        - ̥
+      - - l̥
         - _
   - rule_id: Siberian-Yup’ik-∅
     source: index_diachronica.html:4784
@@ -36039,8 +35955,7 @@ sections:
             - - kind: class
                 value: S
             - - s
-            - - l
-              - ̥
+            - - l̥
   - rule_id: Unaaliq-Yup’ik-ɣ-ʁ
     source: index_diachronica.html:4806
     raw: ɣ ʁ → k q / _#
@@ -36168,8 +36083,7 @@ sections:
       value: S
     env:
       patterns:
-      - - l
-        - ̥
+      - - l̥
         - _
   - rule_id: Unaaliq-Yup’ik-t
     source: index_diachronica.html:4814
@@ -37309,11 +37223,9 @@ sections:
       - - _
         - kind: set
           members:
+          - - u̯
           - - u
-            - ̯
-          - - u
-          - - i
-            - ̯
+          - - i̯
           - - i
   - rule_id: Gheg-Albanian-ḱ_2
     source: index_diachronica.html:4961
@@ -37386,8 +37298,7 @@ sections:
     source: index_diachronica.html:4967
     raw: ɡ́(ʱ) → d / %_C[+sibilant]
     stages:
-    - - ɡ
-      - ́
+    - - ɡʲ
       - kind: optional
         items:
         - ʱ
@@ -37421,8 +37332,7 @@ sections:
     - slots:
       - - bʱ
       - - dʱ
-      - - ɡ
-        - ́
+      - - ɡʲ
         - kind: optional
           items:
           - ʱ
@@ -37452,10 +37362,8 @@ sections:
           value: V
         - kind: set
           members:
-          - - i
-            - ̯
-          - - u
-            - ̯
+          - - i̯
+          - - u̯
           - - r
           - - k
         - _
@@ -37522,8 +37430,7 @@ sections:
     source: index_diachronica.html:4978
     raw: i̯ → ɟ / {a,e,i}_
     stages:
-    - - i
-      - ̯
+    - i̯
     - ɟ
     env:
       patterns:
@@ -37537,8 +37444,7 @@ sections:
     source: index_diachronica.html:4979
     raw: i̯ → j / _B
     stages:
-    - - i
-      - ̯
+    - i̯
     - j
     env:
       patterns:
@@ -37549,8 +37455,7 @@ sections:
     source: index_diachronica.html:4980
     raw: i̯ → ∅ / E_
     stages:
-    - - i
-      - ̯
+    - i̯
     - null
     env:
       patterns:
@@ -37561,8 +37466,7 @@ sections:
     source: index_diachronica.html:4981
     raw: i̯ → h / V_
     stages:
-    - - i
-      - ̯
+    - i̯
     - h
     env:
       patterns:
@@ -37573,8 +37477,7 @@ sections:
     source: index_diachronica.html:4982
     raw: u̯ → v
     stages:
-    - - u
-      - ̯
+    - u̯
     - v
   - rule_id: Gheg-Albanian-Vn
     source: index_diachronica.html:4983
@@ -37621,14 +37524,10 @@ sections:
     - slots:
       - - kind: set
           members:
-          - - m
-            - ̩
-          - - n
-            - ̩
-      - - l
-        - ̩
-      - - r
-        - ̩
+          - - m̩
+          - - n̩
+      - - l̩
+      - - r̩
     - slots:
       - - e
       - - uj
@@ -37743,11 +37642,9 @@ sections:
       - - _
         - kind: set
           members:
+          - - u̯
           - - u
-            - ̯
-          - - u
-          - - i
-            - ̯
+          - - i̯
           - - i
   - rule_id: Tosk-Albanian-ḱ_2
     source: index_diachronica.html:5000
@@ -37820,8 +37717,7 @@ sections:
     source: index_diachronica.html:5006
     raw: ɡ́(ʱ) → d / %_C[+sibilant]
     stages:
-    - - ɡ
-      - ́
+    - - ɡʲ
       - kind: optional
         items:
         - ʱ
@@ -37855,8 +37751,7 @@ sections:
     - slots:
       - - bʱ
       - - dʱ
-      - - ɡ
-        - ́
+      - - ɡʲ
         - kind: optional
           items:
           - ʱ
@@ -37886,10 +37781,8 @@ sections:
           value: V
         - kind: set
           members:
-          - - i
-            - ̯
-          - - u
-            - ̯
+          - - i̯
+          - - u̯
           - - r
           - - k
         - _
@@ -37956,8 +37849,7 @@ sections:
     source: index_diachronica.html:5017
     raw: i̯ → ɟ / {a,e,i}_
     stages:
-    - - i
-      - ̯
+    - i̯
     - ɟ
     env:
       patterns:
@@ -37971,8 +37863,7 @@ sections:
     source: index_diachronica.html:5018
     raw: i̯ → j / _B
     stages:
-    - - i
-      - ̯
+    - i̯
     - j
     env:
       patterns:
@@ -37983,8 +37874,7 @@ sections:
     source: index_diachronica.html:5019
     raw: i̯ → ∅ / E_
     stages:
-    - - i
-      - ̯
+    - i̯
     - null
     env:
       patterns:
@@ -37995,8 +37885,7 @@ sections:
     source: index_diachronica.html:5020
     raw: i̯ → h / V_
     stages:
-    - - i
-      - ̯
+    - i̯
     - h
     env:
       patterns:
@@ -38007,8 +37896,7 @@ sections:
     source: index_diachronica.html:5021
     raw: u̯ → v
     stages:
-    - - u
-      - ̯
+    - u̯
     - v
   - rule_id: Tosk-Albanian-n
     source: index_diachronica.html:5022
@@ -38062,14 +37950,10 @@ sections:
     - slots:
       - - kind: set
           members:
-          - - m
-            - ̩
-          - - n
-            - ̩
-      - - l
-        - ̩
-      - - r
-        - ̩
+          - - m̩
+          - - n̩
+      - - l̩
+      - - r̩
     - slots:
       - - e
       - - uj
@@ -39020,8 +38904,7 @@ sections:
     stages:
     - kind: set
       members:
-      - - ɡ
-        - ́
+      - - ɡʲ
       - - ɡ
     - j
     env:
@@ -39034,8 +38917,7 @@ sections:
     stages:
     - kind: set
       members:
-      - - ɡ
-        - ́
+      - - ɡʲ
       - - ɡ
     - null
     env:
@@ -39975,8 +39857,7 @@ sections:
     source: index_diachronica.html:5195
     raw: ɡ́ → ts (?)
     stages:
-    - - ɡ
-      - ́
+    - ɡʲ
     - ts
     comment: (?)
     sporadic: true
@@ -40003,8 +39884,7 @@ sections:
     - slots:
       - - bʱ
       - - dʱ
-      - - ɡ
-        - ́ʱ
+      - - ɡʲʱ
       - - ɡʷʱ
     - slots:
       - - p
@@ -40022,8 +39902,7 @@ sections:
     - slots:
       - - bʱ
       - - dʱ
-      - - ɡ
-        - ́ʱ
+      - - ɡʲʱ
       - - ɡʱ
       - - ɡʷʱ
     - slots:
@@ -40196,14 +40075,10 @@ sections:
     raw: m̩ n̩ r̩ l̩ → am an ar aɫ
     stages:
     - slots:
-      - - m
-        - ̩
-      - - n
-        - ̩
-      - - r
-        - ̩
-      - - l
-        - ̩
+      - - m̩
+      - - n̩
+      - - r̩
+      - - l̩
     - slots:
       - - am
       - - an
@@ -40421,8 +40296,7 @@ sections:
     source: index_diachronica.html:5232
     raw: ɡ́ → ts (?)
     stages:
-    - - ɡ
-      - ́
+    - ɡʲ
     - ts
     comment: (?)
     sporadic: true
@@ -40459,8 +40333,7 @@ sections:
     - slots:
       - - bʱ
       - - dʱ
-      - - ɡ
-        - ́ʱ
+      - - ɡʲʱ
       - - ɡʱ
       - - ɡʷʱ
     - slots:
@@ -40633,14 +40506,10 @@ sections:
     raw: m̩ n̩ r̩ l̩ → am an ar aɫ
     stages:
     - slots:
-      - - m
-        - ̩
-      - - n
-        - ̩
-      - - r
-        - ̩
-      - - l
-        - ̩
+      - - m̩
+      - - n̩
+      - - r̩
+      - - l̩
     - slots:
       - - am
       - - an
@@ -40846,8 +40715,7 @@ sections:
     source: index_diachronica.html:5268
     raw: ɡ́ → ts (?)
     stages:
-    - - ɡ
-      - ́
+    - ɡʲ
     - ts
     comment: (?)
     sporadic: true
@@ -40887,8 +40755,7 @@ sections:
     stages:
     - slots:
       - - bʱ
-      - - ɡ
-        - ́ʱ
+      - - ɡʲʱ
       - - modifiers:
           - value: ʷ
             optional: true
@@ -40910,8 +40777,7 @@ sections:
     - slots:
       - - bʱ
       - - dʱ
-      - - ɡ
-        - ́ʱ
+      - - ɡʲʱ
       - - ɡʱ
       - - ɡʷʱ
     - slots:
@@ -41084,14 +40950,10 @@ sections:
     raw: m̩ n̩ r̩ l̩ → am an ar aɫ
     stages:
     - slots:
-      - - m
-        - ̩
-      - - n
-        - ̩
-      - - r
-        - ̩
-      - - l
-        - ̩
+      - - m̩
+      - - n̩
+      - - r̩
+      - - l̩
     - slots:
       - - am
       - - an
@@ -41309,8 +41171,7 @@ sections:
     source: index_diachronica.html:5306
     raw: ɡ́ → ts (?)
     stages:
-    - - ɡ
-      - ́
+    - ɡʲ
     - ts
     comment: (?)
     sporadic: true
@@ -41337,8 +41198,7 @@ sections:
     - slots:
       - - bʱ
       - - dʱ
-      - - ɡ
-        - ́ʱ
+      - - ɡʲʱ
       - - modifiers:
           - value: ʷ
             optional: true
@@ -41361,8 +41221,7 @@ sections:
     - slots:
       - - bʱ
       - - dʱ
-      - - ɡ
-        - ́ʱ
+      - - ɡʲʱ
       - - ɡʱ
       - - ɡʷʱ
     - slots:
@@ -41535,14 +41394,10 @@ sections:
     raw: m̩ n̩ r̩ l̩ → am an ar aɫ
     stages:
     - slots:
-      - - m
-        - ̩
-      - - n
-        - ̩
-      - - r
-        - ̩
-      - - l
-        - ̩
+      - - m̩
+      - - n̩
+      - - r̩
+      - - l̩
     - slots:
       - - am
       - - an
@@ -41760,8 +41615,7 @@ sections:
     source: index_diachronica.html:5343
     raw: ɡ́ → ts (?)
     stages:
-    - - ɡ
-      - ́
+    - ɡʲ
     - ts
     comment: (?)
     sporadic: true
@@ -41788,8 +41642,7 @@ sections:
     - slots:
       - - bʱ
       - - dʱ
-      - - ɡ
-        - ́ʱ
+      - - ɡʲʱ
       - - ɡʱ
       - - ɡʷʱ
     - slots:
@@ -41966,14 +41819,10 @@ sections:
     raw: m̩ n̩ r̩ l̩ → am an ar aɫ
     stages:
     - slots:
-      - - m
-        - ̩
-      - - n
-        - ̩
-      - - r
-        - ̩
-      - - l
-        - ̩
+      - - m̩
+      - - n̩
+      - - r̩
+      - - l̩
     - slots:
       - - am
       - - an
@@ -42191,8 +42040,7 @@ sections:
     source: index_diachronica.html:5379
     raw: ɡ́ → ts (?)
     stages:
-    - - ɡ
-      - ́
+    - ɡʲ
     - ts
     comment: (?)
     sporadic: true
@@ -42232,8 +42080,7 @@ sections:
     stages:
     - slots:
       - - bʱ
-      - - ɡ
-        - ́ʱ
+      - - ɡʲʱ
       - - ɡʷʱ
     - slots:
       - - b
@@ -42250,8 +42097,7 @@ sections:
     - slots:
       - - bʱ
       - - dʱ
-      - - ɡ
-        - ́ʱ
+      - - ɡʲʱ
       - - ɡʱ
       - - modifiers:
           - value: ʷ
@@ -42275,8 +42121,7 @@ sections:
     - slots:
       - - bʱ
       - - dʱ
-      - - ɡ
-        - ́ʱ
+      - - ɡʲʱ
       - - ɡʱ
       - - ɡʷʱ
     - slots:
@@ -42449,14 +42294,10 @@ sections:
     raw: m̩ n̩ r̩ l̩ → am an ar aɫ
     stages:
     - slots:
-      - - m
-        - ̩
-      - - n
-        - ̩
-      - - r
-        - ̩
-      - - l
-        - ̩
+      - - m̩
+      - - n̩
+      - - r̩
+      - - l̩
     - slots:
       - - am
       - - an
@@ -42674,8 +42515,7 @@ sections:
     source: index_diachronica.html:5418
     raw: ɡ́ → ts (?)
     stages:
-    - - ɡ
-      - ́
+    - ɡʲ
     - ts
     comment: (?)
     sporadic: true
@@ -42715,8 +42555,7 @@ sections:
     stages:
     - slots:
       - - bʱ
-      - - ɡ
-        - ́ʱ
+      - - ɡʲʱ
       - - ɡʷʱ
     - slots:
       - - b
@@ -42733,8 +42572,7 @@ sections:
     - slots:
       - - bʱ
       - - dʱ
-      - - ɡ
-        - ́ʱ
+      - - ɡʲʱ
       - - ɡʱ
       - - ɡʷʱ
     - slots:
@@ -42907,14 +42745,10 @@ sections:
     raw: m̩ n̩ r̩ l̩ → am an ar aɫ
     stages:
     - slots:
-      - - m
-        - ̩
-      - - n
-        - ̩
-      - - r
-        - ̩
-      - - l
-        - ̩
+      - - m̩
+      - - n̩
+      - - r̩
+      - - l̩
     - slots:
       - - am
       - - an
@@ -42944,8 +42778,7 @@ sections:
     - slots:
       - - bʱ
       - - dʱ
-      - - ɡ
-        - ́ʱ
+      - - ɡʲʱ
     - slots:
       - - b
       - - d
@@ -42956,8 +42789,7 @@ sections:
     stages:
     - slots:
       - - kʲ
-      - - ɡ
-        - ́
+      - - ɡʲ
     - slots:
       - - s
       - - z
@@ -43031,8 +42863,7 @@ sections:
     source: index_diachronica.html:5451
     raw: u̯ → v
     stages:
-    - - u
-      - ̯
+    - u̯
     - v
   - rule_id: Avestan_2-l
     source: index_diachronica.html:5452
@@ -43046,10 +42877,8 @@ sections:
     stages:
     - kind: set
       members:
-      - - n
-        - ̩
-      - - m
-        - ̩
+      - - n̩
+      - - m̩
     - a
   - rule_id: Avestan_2-l̩,r̩
     source: index_diachronica.html:5454
@@ -43057,10 +42886,8 @@ sections:
     stages:
     - kind: set
       members:
-      - - l
-        - ̩
-      - - r
-        - ̩
+      - - l̩
+      - - r̩
     - - ər
       - kind: optional
         items:
@@ -43607,10 +43434,8 @@ sections:
     raw: r̩ l̩ → {ri,ra} {li,la} / _{S,R} (which vowel crops up is unpredictable)
     stages:
     - slots:
-      - - r
-        - ̩
-      - - l
-        - ̩
+      - - r̩
+      - - l̩
     - slots:
       - - kind: set
           members:
@@ -43635,10 +43460,8 @@ sections:
     raw: r̩ l̩ → {ra,ar} {la,al} / _{s,CC,V,#} (the results are unpredictable)
     stages:
     - slots:
-      - - r
-        - ̩
-      - - l
-        - ̩
+      - - r̩
+      - - l̩
     - slots:
       - - kind: set
           members:
@@ -43667,10 +43490,8 @@ sections:
     raw: m̩ n̩ → am an / _{s,({m,j,w)V}
     stages:
     - slots:
-      - - m
-        - ̩
-      - - n
-        - ̩
+      - - m̩
+      - - n̩
     - slots:
       - - am
       - - an
@@ -43694,10 +43515,8 @@ sections:
     raw: m̩ n̩ → em en / else
     stages:
     - slots:
-      - - m
-        - ̩
-      - - n
-        - ̩
+      - - m̩
+      - - n̩
     - slots:
       - - em
       - - en
@@ -44935,12 +44754,9 @@ sections:
       - - nt
       - - ŋk
     - slots:
-      - - m
-        - ̥
-      - - n
-        - ̥
-      - - ŋ
-        - ̊
+      - - m̥
+      - - n̥
+      - - ŋ[-voice]
   - rule_id: Middle-Welsh-ɔ
     source: index_diachronica.html:5610
     raw: 'ɔ → ə / #_sC'
@@ -44963,8 +44779,7 @@ sections:
       - - r
     - slots:
       - - ɬ
-      - - r
-        - ̥
+      - - r̥
     env:
       patterns:
       - - '#'
@@ -45067,15 +44882,13 @@ sections:
     - slots:
       - - bʱ
       - - dʱ
-      - - ɡ
-        - ́ʱ
+      - - ɡʲʱ
       - - ɡʱ
       - - ɡʷʱ
     - slots:
       - - b
       - - d
-      - - ɡ
-        - ́
+      - - ɡʲ
       - - ɡ
       - - ɡʷ
   - rule_id: Dacian-ḱ-ɡ́
@@ -45084,8 +44897,7 @@ sections:
     stages:
     - slots:
       - - kʲ
-      - - ɡ
-        - ́
+      - - ɡʲ
     - slots:
       - - ts
       - - dz
@@ -45452,8 +45264,7 @@ sections:
     raw: w → u̯ / V[- long]_{#,C}
     stages:
     - w
-    - - u
-      - ̯
+    - u̯
     env:
       patterns:
       - - features:
@@ -45862,8 +45673,7 @@ sections:
       matrix_text: -long
       kind: literal
       value: a
-    - - ɑ
-      - ̃
+    - ɑ̃
     env:
       patterns:
       - - _
@@ -46038,8 +45848,7 @@ sections:
     source: index_diachronica.html:5719
     raw: ɑ̃ː → õː
     stages:
-    - - ɑ
-      - ̃ː
+    - ɑ̃ː
     - õː
   - rule_id: Old-English-V+nas
     source: index_diachronica.html:5720
@@ -46942,8 +46751,7 @@ sections:
       patterns:
       - - f
         - _
-        - n
-        - ̩
+        - n̩
 - section: Early Modern English to Australian English
   index: 17.7.2.1.6
   citation: Pogostick Man, from FireSpeakerWiki contributors (2013), “English sound
@@ -48528,8 +48336,7 @@ sections:
     raw: ∅ → ə̆ / _{n,r}
     stages:
     - null
-    - - ə
-      - ̆
+    - ə̆
     env:
       patterns:
       - - _
@@ -48702,12 +48509,9 @@ sections:
           value: V
         - n
     - slots:
-      - - ʔm
-        - ̩
-      - - ʔn
-        - ̩
-      - - ʔŋ
-        - ̩
+      - - ʔm̩
+      - - ʔn̩
+      - - ʔŋ̩
     env:
       patterns:
       - - _
@@ -53967,8 +53771,7 @@ sections:
     raw: r → r̥ / S[- voice] / _#
     stages:
     - r
-    - - r
-      - ̥
+    - r̥
     env:
       patterns:
       - - features:
@@ -54021,8 +53824,7 @@ sections:
       - - rː
     - slots:
       - - dɬ
-      - - r
-        - ̥
+      - - r̥
     env:
       patterns:
       - - _
@@ -54262,12 +54064,9 @@ sections:
     stages:
     - kind: set
       members:
-      - - n
-        - ̥n
-      - - nn
-        - ̥
-    - - tn
-      - ̥
+      - - n̥n
+      - - nn̥
+    - tn̥
     env:
       patterns:
       - - kind: class
@@ -54278,8 +54077,7 @@ sections:
     raw: nː → tn̥ / V_#
     stages:
     - nː
-    - - tn
-      - ̥
+    - tn̥
     env:
       patterns:
       - - kind: class
@@ -54301,12 +54099,9 @@ sections:
     source: index_diachronica.html:6383
     raw: nn̥,n̥n → n̥
     stages:
-    - - nn
-      - ̥
-      - ',n'
-      - ̥n
-    - - n
-      - ̥
+    - - nn̥
+      - ',n̥n'
+    - n̥
   - rule_id: Early-Icelandic-nː_3
     source: index_diachronica.html:6384
     raw: nː → n
@@ -54319,22 +54114,16 @@ sections:
     stages:
     - kind: set
       members:
-      - - r
-        - ̥n
-      - - r
-        - ̥n
-        - ̥
-      - - rn
-        - ̥
-    - - tn
-      - ̥
+      - - r̥n
+      - - r̥n̥
+      - - rn̥
+    - tn̥
   - rule_id: Early-Icelandic-rn
     source: index_diachronica.html:6386
     raw: rn → tn̥ / _#
     stages:
     - rn
-    - - tn
-      - ̥
+    - tn̥
     env:
       patterns:
       - - _
@@ -54356,8 +54145,7 @@ sections:
     - - kind: set
         members:
         - - r
-        - - r
-          - ̥
+        - - r̥
         - - l
       - ɬ
     - tɬ
@@ -54374,8 +54162,7 @@ sections:
     source: index_diachronica.html:6390
     raw: r̥l → tɬ
     stages:
-    - - r
-      - ̥l
+    - r̥l
     - tɬ
   - rule_id: Early-Icelandic-lː,rl_2
     source: index_diachronica.html:6391
@@ -54431,10 +54218,8 @@ sections:
       - - hr
       - - hn
     - slots:
-      - - r
-        - ̥
-      - - n
-        - ̥
+      - - r̥
+      - - n̥
     env:
       patterns:
       - - '#'
@@ -54458,10 +54243,8 @@ sections:
     source: index_diachronica.html:6397
     raw: n̥ → m̥ / p_#
     stages:
-    - - n
-      - ̥
-    - - m
-      - ̥
+    - n̥
+    - m̥
     env:
       patterns:
       - - p
@@ -56177,10 +55960,8 @@ sections:
             index: 3
           kind: literal
           value: h
-      - - m
-        - ̩
-      - - n
-        - ̩
+      - - m̩
+      - - n̩
     - a
   - rule_id: Aeolian-Greek-bʱ-dʱ-ɡʱ
     source: index_diachronica.html:6558
@@ -56366,10 +56147,8 @@ sections:
             index: 3
           kind: literal
           value: h
-      - - m
-        - ̩
-      - - n
-        - ̩
+      - - m̩
+      - - n̩
     - a
   - rule_id: Attic-Greek-bʱ-dʱ-ɡʱ
     source: index_diachronica.html:6576
@@ -56866,10 +56645,8 @@ sections:
             index: 3
           kind: literal
           value: h
-      - - m
-        - ̩
-      - - n
-        - ̩
+      - - m̩
+      - - n̩
     - a
   - rule_id: Boeotian-Greek-bʱ-dʱ-ɡʱ
     source: index_diachronica.html:6626
@@ -57083,10 +56860,8 @@ sections:
             index: 3
           kind: literal
           value: h
-      - - m
-        - ̩
-      - - n
-        - ̩
+      - - m̩
+      - - n̩
     - a
   - rule_id: Coan-Greek-bʱ-dʱ-ɡʱ
     source: index_diachronica.html:6647
@@ -57274,10 +57049,8 @@ sections:
             index: 3
           kind: literal
           value: h
-      - - m
-        - ̩
-      - - n
-        - ̩
+      - - m̩
+      - - n̩
     - a
   - rule_id: Cretan-Greek-bʱ-dʱ-ɡʱ
     source: index_diachronica.html:6666
@@ -57461,10 +57234,8 @@ sections:
             index: 3
           kind: literal
           value: h
-      - - m
-        - ̩
-      - - n
-        - ̩
+      - - m̩
+      - - n̩
     - a
   - rule_id: Doric-Greek-bʱ-dʱ-ɡʱ
     source: index_diachronica.html:6684
@@ -57677,10 +57448,8 @@ sections:
             index: 3
           kind: literal
           value: h
-      - - m
-        - ̩
-      - - n
-        - ̩
+      - - m̩
+      - - n̩
     - a
   - rule_id: Elian-Greek-bʱ-dʱ-ɡʱ
     source: index_diachronica.html:6706
@@ -57872,10 +57641,8 @@ sections:
             index: 3
           kind: literal
           value: h
-      - - m
-        - ̩
-      - - n
-        - ̩
+      - - m̩
+      - - n̩
     - a
   - rule_id: Ionic-Greek-bʱ-dʱ-ɡʱ
     source: index_diachronica.html:6725
@@ -58208,10 +57975,8 @@ sections:
             index: 3
           kind: literal
           value: h
-      - - m
-        - ̩
-      - - n
-        - ̩
+      - - m̩
+      - - n̩
     - a
   - rule_id: Laconian-Greek-bʱ-dʱ-ɡʱ
     source: index_diachronica.html:6762
@@ -58405,10 +58170,8 @@ sections:
             index: 3
           kind: literal
           value: h
-      - - m
-        - ̩
-      - - n
-        - ̩
+      - - m̩
+      - - n̩
     - a
   - rule_id: Mycenaean-Greek-bʱ-dʱ-ɡʱ
     source: index_diachronica.html:6781
@@ -58555,10 +58318,8 @@ sections:
     stages:
     - slots:
       - - kʲ
-      - - ɡ
-        - ́
-      - - ɡ
-        - ́ʱ
+      - - ɡʲ
+      - - ɡʲʱ
     - slots:
       - - k
       - - ɡ
@@ -58713,14 +58474,10 @@ sections:
     raw: m̩ n̩ r̩ l̩ → am an ar al
     stages:
     - slots:
-      - - m
-        - ̩
-      - - n
-        - ̩
-      - - r
-        - ̩
-      - - l
-        - ̩
+      - - m̩
+      - - n̩
+      - - r̩
+      - - l̩
     - slots:
       - - am
       - - an
@@ -61027,10 +60784,8 @@ sections:
     raw: l̩ r̩ → {ьl,ъl} {ьr,ъr}
     stages:
     - slots:
-      - - l
-        - ̩
-      - - r
-        - ̩
+      - - l̩
+      - - r̩
     - slots:
       - - kind: set
           members:
@@ -61046,10 +60801,8 @@ sections:
     stages:
     - kind: set
       members:
-      - - m
-        - ̩
-      - - n
-        - ̩
+      - - m̩
+      - - n̩
     - kind: set
       members:
       - - ẽ
@@ -61065,10 +60818,8 @@ sections:
     raw: m̩ n̩ → {ьm,ъm} {ьn,ъn}
     stages:
     - slots:
-      - - m
-        - ̩
-      - - n
-        - ̩
+      - - m̩
+      - - n̩
     - slots:
       - - kind: set
           members:
@@ -61351,13 +61102,11 @@ sections:
     stages:
     - slots:
       - - ɛ
-      - - ɛ
-        - ̃
+      - - ɛ̃
       - - ɛː
     - slots:
       - - ɔ
-      - - ɔ
-        - ̃
+      - - ɔ̃
       - - a
     env:
       patterns:
@@ -61528,10 +61277,8 @@ sections:
     stages:
     - kind: set
       members:
-      - - ɛ
-        - ̃
-      - - ɔ
-        - ̃
+      - - ɛ̃
+      - - ɔ̃
     - ã
   - rule_id: Polish-a-ɛ-i-ɔ-u-ɨ-ã
     source: index_diachronica.html:7041
@@ -61619,15 +61366,10 @@ sections:
     stages:
     - kind: set
       members:
-      - - ɔjɔ
-        - ̃
-      - - ɔ
-        - ̃jɔ
-        - ̃
-      - - ɪjɔ
-        - ̃
-    - - ɔ
-      - ̃ː
+      - - ɔjɔ̃
+      - - ɔ̃jɔ̃
+      - - ɪjɔ̃
+    - ɔ̃ː
   - rule_id: Polish-ьjь-ъjь
     source: index_diachronica.html:7046
     raw: ьjь ъjь → i ɨ
@@ -61860,8 +61602,7 @@ sections:
     raw: ã → ɛ̃ / short only
     stages:
     - ã
-    - - ɛ
-      - ̃
+    - ɛ̃
     env:
       patterns:
       - - _
@@ -61872,8 +61613,7 @@ sections:
     stages:
     - ãː
     - ã
-    - - ɔ
-      - ̃
+    - ɔ̃
   - rule_id: Polish-aː-ɔː-ɛː
     source: index_diachronica.html:7065
     raw: aː ɔː ɛː → ɒ o e
@@ -61999,8 +61739,7 @@ sections:
     source: index_diachronica.html:7073
     raw: r̝ → ʂ / C[-voiced]_
     stages:
-    - - r
-      - ̝
+    - r̝
     - ʂ
     env:
       patterns:
@@ -62015,8 +61754,7 @@ sections:
     source: index_diachronica.html:7074
     raw: r̝ → ʂ / _C[+voiced]
     stages:
-    - - r
-      - ̝
+    - r̝
     - ʂ
     env:
       patterns:
@@ -62155,8 +61893,7 @@ sections:
     source: index_diachronica.html:7086
     raw: ɛ̃ → ɛ / _{#,l,ɫ}
     stages:
-    - - ɛ
-      - ̃
+    - ɛ̃
     - ɛ
     env:
       patterns:
@@ -62170,8 +61907,7 @@ sections:
     source: index_diachronica.html:7087
     raw: ɔ̃ → ɔ / _{l,ɫ}
     stages:
-    - - ɔ
-      - ̃
+    - ɔ̃
     - ɔ
     env:
       patterns:
@@ -62184,8 +61920,7 @@ sections:
     source: index_diachronica.html:7088
     raw: ɔ̃ → ɔ / _# (in some regions or dialects)
     stages:
-    - - ɔ
-      - ̃
+    - ɔ̃
     - ɔ
     env:
       patterns:
@@ -62198,17 +61933,13 @@ sections:
     raw: ɛ̃ ɔ̃ → ɛ̃N ɔ̃N / _{S,A}
     stages:
     - slots:
-      - - ɛ
-        - ̃
-      - - ɔ
-        - ̃
+      - - ɛ̃
+      - - ɔ̃
     - slots:
-      - - ɛ
-        - ̃
+      - - ɛ̃
         - kind: class
           value: N
-      - - ɔ
-        - ̃
+      - - ɔ̃
         - kind: class
           value: N
     env:
@@ -62224,15 +61955,11 @@ sections:
     raw: ɛ̃ ɔ̃ → ɛɰ̃ ɔɰ̃ / _F[-palatal]
     stages:
     - slots:
-      - - ɛ
-        - ̃
-      - - ɔ
-        - ̃
+      - - ɛ̃
+      - - ɔ̃
     - slots:
-      - - ɛɰ
-        - ̃
-      - - ɔɰ
-        - ̃
+      - - ɛɰ̃
+      - - ɔɰ̃
     env:
       patterns:
       - - _
@@ -62246,10 +61973,8 @@ sections:
     source: index_diachronica.html:7091
     raw: ɔ̃ → ɔɰ̃ / _# (in standard registers/pronunciations)
     stages:
-    - - ɔ
-      - ̃
-    - - ɔɰ
-      - ̃
+    - ɔ̃
+    - ɔɰ̃
     env:
       patterns:
       - - _
@@ -62260,15 +61985,11 @@ sections:
     raw: ɛ̃ ɔ̃ → ɛj̃ ɔj̃ / _F[+palatal]
     stages:
     - slots:
-      - - ɛ
-        - ̃
-      - - ɔ
-        - ̃
+      - - ɛ̃
+      - - ɔ̃
     - slots:
-      - - ɛj
-        - ̃
-      - - ɔj
-        - ̃
+      - - ɛj̃
+      - - ɔj̃
     env:
       patterns:
       - - _
@@ -62283,8 +62004,7 @@ sections:
     raw: ȵ → j̃ / _F
     stages:
     - ɲ
-    - - j
-      - ̃
+    - j̃
     env:
       patterns:
       - - _
@@ -62467,12 +62187,10 @@ sections:
     stages:
     - slots:
       - - tɕts
-      - - ʑr
-        - ̝
+      - - ʑr̝
     - slots:
       - - jts
-      - - jr
-        - ̝
+      - - jr̝
   - rule_id: Polish-ɕtɕ
     source: index_diachronica.html:7111
     raw: ɕtɕ → js / _{t͜s,s}
@@ -62484,8 +62202,7 @@ sections:
       - - _
         - kind: set
           members:
-          - - t
-            - ͜s
+          - - t͜s
           - - s
   - rule_id: Polish-zʐ
     source: index_diachronica.html:7112
@@ -62524,12 +62241,10 @@ sections:
     stages:
     - slots:
       - - v
-      - - r
-        - ̝
+      - - r̝
     - slots:
       - - f
-      - - r
-        - ̥
+      - - r̥
     env:
       patterns:
       - - features:
@@ -62545,12 +62260,10 @@ sections:
     stages:
     - slots:
       - - v
-      - - r
-        - ̝
+      - - r̝
     - slots:
       - - f
-      - - r
-        - ̥
+      - - r̥
     env:
       patterns:
       - - _
@@ -62568,11 +62281,8 @@ sections:
     raw: r̝̊ r̝ → ʂ ʐ
     stages:
     - slots:
-      - - r
-        - ̝
-        - ̊
-      - - r
-        - ̝
+      - - r̝̊
+      - - r̝
     - slots:
       - - ʂ
       - - ʐ
@@ -62674,8 +62384,7 @@ sections:
     source: index_diachronica.html:7127
     raw: r̝ → r / {ɕ,ʑ}_
     stages:
-    - - r
-      - ̝
+    - r̝
     - r
     env:
       patterns:
@@ -62695,10 +62404,8 @@ sections:
     raw: ɕr̝ ʑr̝ → ʂr ʐr / “‘szron’ and ‘żreć’”, respectively
     stages:
     - slots:
-      - - ɕr
-        - ̝
-      - - ʑr
-        - ̝
+      - - ɕr̝
+      - - ʑr̝
     - slots:
       - - ʂr
       - - ʐr
@@ -62726,8 +62433,7 @@ sections:
     env:
       patterns:
       - - _
-        - r
-        - ̝
+        - r̝
   - rule_id: Polish-ɕ
     source: index_diachronica.html:7132
     raw: ɕ → ∅ / tr̝_tɕ
@@ -62736,8 +62442,7 @@ sections:
     - null
     env:
       patterns:
-      - - tr
-        - ̝
+      - - tr̝
         - _
         - tɕ
   - rule_id: Polish-ɡ
@@ -62968,10 +62673,8 @@ sections:
       - - dz
       - - ts
     - slots:
-      - - d
-        - ͜z
-      - - t
-        - ͜s
+      - - d͜z
+      - - t͜s
   - rule_id: Polish-C+sibilantP
     source: index_diachronica.html:7153
     raw: C[+sibilant]P → C[+alveolopalatal] / _C[+coronal]
@@ -63055,8 +62758,7 @@ sections:
       patterns:
       - - k
         - _
-        - ɛ
-        - ̃
+        - ɛ̃
         - ' '
         - where
         - ' '
@@ -63145,8 +62847,7 @@ sections:
         - kind: set
           members:
           - - s
-          - - t
-            - ͜s
+          - - t͜s
           - - l
           - - w
           - - n
@@ -63504,10 +63205,8 @@ sections:
     raw: l̥ r̥ → ol {or,er} / _#
     stages:
     - slots:
-      - - l
-        - ̥
-      - - r
-        - ̥
+      - - l̥
+      - - r̥
     - slots:
       - - ol
       - - kind: set
@@ -63523,10 +63222,8 @@ sections:
     raw: m̥ n̥ → em en
     stages:
     - slots:
-      - - m
-        - ̥
-      - - n
-        - ̥
+      - - m̥
+      - - n̥
     - slots:
       - - em
       - - en
@@ -64130,10 +63827,8 @@ sections:
     raw: m̩ n̩ → em en
     stages:
     - slots:
-      - - m
-        - ̩
-      - - n
-        - ̩
+      - - m̩
+      - - n̩
     - slots:
       - - em
       - - en
@@ -64141,22 +63836,17 @@ sections:
     source: index_diachronica.html:7253
     raw: n̩ː → n
     stages:
-    - - n
-      - ̩ː
+    - n̩ː
     - n
   - rule_id: Latin-l̩-l̩ː-r̩-r̩ː
     source: index_diachronica.html:7254
     raw: l̩ l̩ː r̩ r̩ː → ol l or r
     stages:
     - slots:
-      - - l
-        - ̩
-      - - l
-        - ̩ː
-      - - r
-        - ̩
-      - - r
-        - ̩ː
+      - - l̩
+      - - l̩ː
+      - - r̩
+      - - r̩ː
     - slots:
       - - ol
       - - l
@@ -64323,8 +64013,7 @@ sections:
     stages:
     - slots:
       - - kʲ
-      - - ɡ
-        - ́
+      - - ɡʲ
     - slots:
       - - k
       - - ɡ
@@ -68426,8 +68115,7 @@ sections:
     source: index_diachronica.html:7576
     raw: ɛ̃ → ã
     stages:
-    - - ɛ
-      - ̃
+    - ɛ̃
     - ã
   - rule_id: French-aı̃,eı̃
     source: index_diachronica.html:7577
@@ -68435,19 +68123,15 @@ sections:
     stages:
     - kind: set
       members:
-      - - aj
-        - ̃
-      - - ej
-        - ̃
-    - - ɛ
-      - ̃
+      - - aj̃
+      - - ej̃
+    - ɛ̃
   - rule_id: French-ỹ
     source: index_diachronica.html:7578
     raw: ỹ → œ̃
     stages:
     - ỹ
-    - - œ
-      - ̃
+    - œ̃
   - rule_id: French-O+voiced
     source: index_diachronica.html:7579
     raw: O[+voiced] → O[-voiced] / _#
@@ -68552,10 +68236,8 @@ sections:
     source: index_diachronica.html:7586
     raw: oı̃ → wɛ̃
     stages:
-    - - oj
-      - ̃
-    - - wɛ
-      - ̃
+    - oj̃
+    - wɛ̃
 - section: Vulgar Latin to Italian
   index: 17.12.1.1.4
   citation: Dewrad, from Boyd-Bownam, P. From Latin to Romance in Sound Charts
@@ -69393,8 +69075,7 @@ sections:
     source: index_diachronica.html:7653
     raw: ɔ̃ → õ
     stages:
-    - - ɔ
-      - ̃
+    - ɔ̃
     - õ
   - rule_id: Portuguese-N
     source: index_diachronica.html:7654
@@ -69576,8 +69257,7 @@ sections:
     source: index_diachronica.html:7662
     raw: ı̃ → iɲ
     stages:
-    - - j
-      - ̃
+    - j̃
     - iɲ
   - rule_id: Portuguese-e-V
     source: index_diachronica.html:7663
@@ -76118,22 +75798,18 @@ sections:
       - - ts
       - - dz
     - slots:
-      - - s
-        - ̪
-      - - z
-        - ̪
+      - - s̪
+      - - z̪
   - rule_id: Spanish-z̪-z-ʒ
     source: index_diachronica.html:8196
     raw: z̪ z ʒ → s̪ s ʃ
     stages:
     - slots:
-      - - z
-        - ̪
+      - - z̪
       - - z
       - - ʒ
     - slots:
-      - - s
-        - ̪
+      - - s̪
       - - s
       - - ʃ
   - rule_id: Spanish-ʃ
@@ -76221,8 +75897,7 @@ sections:
     stages:
     - kind: set
       members:
-      - - s
-        - ̪
+      - - s̪
       - - s
     - slots:
       - - /s
@@ -76239,8 +75914,7 @@ sections:
     stages:
     - kind: set
       members:
-      - - s
-        - ̪
+      - - s̪
       - - s
     - h
     env:
@@ -76253,8 +75927,7 @@ sections:
     stages:
     - kind: set
       members:
-      - - s
-        - ̪
+      - - s̪
       - - s
     - h
     comment: “(in all environments)”
@@ -76262,8 +75935,7 @@ sections:
     source: index_diachronica.html:8209
     raw: s̪ → θ
     stages:
-    - - s
-      - ̪
+    - s̪
     - θ
   - rule_id: Spanish-s̪,s_4
     source: index_diachronica.html:8210
@@ -76271,8 +75943,7 @@ sections:
     stages:
     - kind: set
       members:
-      - - s
-        - ̪
+      - - s̪
       - - s
     - slots:
       - - θ
@@ -76356,8 +76027,7 @@ sections:
     - tɾ
     - kind: set
       members:
-      - - tɾ
-        - ̥
+      - - tɾ̥
       - - tʃ
       - - tʂ
   - rule_id: Spanish-r
@@ -76424,8 +76094,7 @@ sections:
     stages:
     - slots:
       - - kʲ
-      - - ɡ
-        - ́
+      - - ɡʲ
       - - kʷ
       - - ɡʷ
     - slots:
@@ -76440,8 +76109,7 @@ sections:
     - slots:
       - - kind: set
           members:
-          - - ɡ
-            - ́ʰ
+          - - ɡʲʰ
           - - x
       - - kind: set
           members:
@@ -76455,8 +76123,7 @@ sections:
     source: index_diachronica.html:8231
     raw: r̥ → er / _#
     stages:
-    - - r
-      - ̥
+    - r̥
     - er
     env:
       patterns:
@@ -76685,8 +76352,7 @@ sections:
     source: index_diachronica.html:8261
     raw: n̩ → ə → ∅ / C_#
     stages:
-    - - n
-      - ̩
+    - n̩
     - ə
     - null
     env:
@@ -76729,8 +76395,7 @@ sections:
     - slots:
       - - kind: class
           value: R
-      - - Hn
-        - ̩
+      - - Hn̩
     - slots:
       - - ɛ
         - kind: class
@@ -77717,8 +77382,7 @@ sections:
     raw: 'ŋ → j̃ / #_ (not sure if this nasalizes the following vowel or not)'
     stages:
     - ŋ
-    - - j
-      - ̃
+    - j̃
     env:
       patterns:
       - - '#'
@@ -77732,8 +77396,7 @@ sections:
       - - ŋʷ
       - - hʷ
     - slots:
-      - - j
-        - ̃
+      - - j̃
       - - h
 - section: Tuparí
   index: '18.3'
@@ -78033,8 +77696,7 @@ sections:
             - /a
       - - kind: set
           members:
-          - - j
-            - ̃
+          - - j̃
           - - ẽ
     - slots:
       - - e
@@ -78290,8 +77952,7 @@ sections:
                 - /a
       - - kind: set
           members:
-          - - j
-            - ̃
+          - - j̃
           - - ẽ
     - slots:
       - - a
@@ -78715,14 +78376,12 @@ sections:
             - /a
       - - kind: set
           members:
-          - - j
-            - ̃
+          - - j̃
           - - ẽ
     - slots:
       - - a
       - - e
-      - - j
-        - ̃
+      - - j̃
 - section: Tupí-Guaraní
   index: '18.4'
 - section: Proto-Tupí-Guaraní to Akwára
@@ -78754,8 +78413,7 @@ sections:
         - kind: set
           members:
           - - i
-          - - j
-            - ̃
+          - - j̃
   - rule_id: Akwára-k-b-r
     source: index_diachronica.html:8486
     raw: k b r → {ŋ,∅} {w,m} {n,r,t} / _#
@@ -78882,10 +78540,8 @@ sections:
       - - kind: set
           members:
           - - ẽ
-          - - j
-            - ̃
-      - - ɨ
-        - ̃
+          - - j̃
+      - - ɨ̃
       - - kind: set
           members:
           - - u
@@ -78924,8 +78580,7 @@ sections:
         - kind: set
           members:
           - - i
-          - - j
-            - ̃
+          - - j̃
   - rule_id: Cocama-ʔ-ts-ŋ
     source: index_diachronica.html:8502
     raw: ʔ ts ŋ → ∅ {ts,tʃ} n
@@ -79076,10 +78731,8 @@ sections:
       - - kind: set
           members:
           - - ẽ
-          - - j
-            - ̃
-      - - ɨ
-        - ̃
+          - - j̃
+      - - ɨ̃
     - slots:
       - - a
       - - i
@@ -79148,8 +78801,7 @@ sections:
         - kind: set
           members:
           - - i
-          - - j
-            - ̃
+          - - j̃
   - rule_id: Guajajara-ts
     source: index_diachronica.html:8522
     raw: ts → {h,∅}
@@ -79253,10 +78905,8 @@ sections:
     - slots:
       - - ã
       - - ẽ
-      - - j
-        - ̃
-      - - ɨ
-        - ̃
+      - - j̃
+      - - ɨ̃
       - - kind: set
           members:
           - - õ
@@ -79300,8 +78950,7 @@ sections:
         - kind: set
           members:
           - - i
-          - - j
-            - ̃
+          - - j̃
   - rule_id: Guaraní-k
     source: index_diachronica.html:8536
     raw: k → ∅
@@ -79407,8 +79056,7 @@ sections:
         - kind: set
           members:
           - - i
-          - - j
-            - ̃
+          - - j̃
   - rule_id: Guarayo-b,k-r
     source: index_diachronica.html:8548
     raw: '{b,k} r → ∅ {r,∅} / _#'
@@ -79506,10 +79154,8 @@ sections:
     - slots:
       - - ã
       - - ẽ
-      - - j
-        - ̃
-      - - ɨ
-        - ̃
+      - - j̃
+      - - ɨ̃
       - - ũ
     env:
       patterns:
@@ -79556,8 +79202,7 @@ sections:
         - kind: set
           members:
           - - i
-          - - j
-            - ̃
+          - - j̃
   - rule_id: Kamayurá-ts
     source: index_diachronica.html:8559
     raw: ts → {h,j,∅}
@@ -79708,8 +79353,7 @@ sections:
     - - e
       - kind: class
         value: N
-    - - j
-      - ̃
+    - j̃
     env:
       patterns:
       - - _
@@ -79720,8 +79364,7 @@ sections:
     stages:
     - slots:
       - - ẽ
-      - - j
-        - ̃
+      - - j̃
       - - ũ
     - slots:
       - - kind: set
@@ -79730,8 +79373,7 @@ sections:
           - - e
       - - kind: set
           members:
-          - - j
-            - ̃
+          - - j̃
           - - i
       - - kind: set
           members:
@@ -79798,8 +79440,7 @@ sections:
         - kind: set
           members:
           - - i
-          - - j
-            - ̃
+          - - j̃
   - rule_id: Sirionó-k
     source: index_diachronica.html:8585
     raw: k → ∅ / _#
@@ -79978,12 +79619,10 @@ sections:
     - slots:
       - - ã
       - - ẽ
-      - - j
-        - ̃
+      - - j̃
       - - kind: set
           members:
-          - - ɨ
-            - ̃
+          - - ɨ̃
           - - ĩ
       - - õ
     env:
@@ -79997,8 +79636,7 @@ sections:
     - slots:
       - - kind: set
           members:
-          - - ɨ
-            - ̃
+          - - ɨ̃
           - - õ
       - - ũ
     - slots:
@@ -80026,8 +79664,7 @@ sections:
         - kind: set
           members:
           - - i
-          - - j
-            - ̃
+          - - j̃
   - rule_id: Classical-Tupi-ts
     source: index_diachronica.html:8603
     raw: ts → {s,ʃ}
@@ -80042,8 +79679,7 @@ sections:
     raw: i → ı̃ / ʔ_# (sporadic)
     stages:
     - i
-    - - j
-      - ̃
+    - j̃
     env:
       patterns:
       - - ʔ
@@ -80285,8 +79921,7 @@ sections:
         - kind: set
           members:
           - - i
-          - - j
-            - ̃
+          - - j̃
   - rule_id: Urubu-k
     source: index_diachronica.html:8650
     raw: k → {k,∅} / _#
@@ -80434,8 +80069,7 @@ sections:
             - kind: class
               value: N
           - - ã
-      - - j
-        - ̃
+      - - j̃
       - - kind: set
           members:
           - - u
@@ -80451,8 +80085,7 @@ sections:
     raw: ɨ̃ ẽ õ → ∅ {ẽ,e} {o,õ,u,ũ}
     stages:
     - slots:
-      - - ɨ
-        - ̃
+      - - ɨ̃
       - - ẽ
       - - õ
     - slots:
@@ -80728,13 +80361,11 @@ sections:
     source: index_diachronica.html:8726
     raw: ǀ̃(n) → ǂ̃n
     stages:
-    - - ǀ
-      - ̃
+    - - ǀ̃
       - kind: optional
         items:
         - n
-    - - ǂ
-      - ̃n
+    - ǂ̃n
   - rule_id: "Ç\x81̬Ana-!"
     source: index_diachronica.html:8727
     raw: '! → !~k'
@@ -80754,8 +80385,7 @@ sections:
     source: index_diachronica.html:8729
     raw: '!̬ → ɡ'
     stages:
-    - - '!'
-      - ̬
+    - '!̬'
     - ɡ
   - rule_id: "Ç\x81̬Ana-!̃n"
     source: index_diachronica.html:8730
@@ -80763,10 +80393,8 @@ sections:
     stages:
     - kind: set
       members:
-      - - '!'
-        - ̃
-      - - '!'
-        - ̃n
+      - - '!̃'
+      - - '!̃n'
     - ŋ
   - rule_id: "Ç\x81̬Ana-ts"
     source: index_diachronica.html:8731
@@ -80802,23 +80430,19 @@ sections:
     source: index_diachronica.html:8737
     raw: ǀ̃(n) → ǂ̃n
     stages:
-    - - ǀ
-      - ̃
+    - - ǀ̃
       - kind: optional
         items:
         - n
-    - - ǂ
-      - ̃n
+    - ǂ̃n
   - rule_id: "Ç\x81Ani-!-!̬-!̃"
     source: index_diachronica.html:8738
     raw: '! !̬ !̃ → !~k !̬~ɡ !̃(n)~ŋɡ'
     stages:
     - slots:
       - - '!'
-      - - '!'
-        - ̬
-      - - '!'
-        - ̃
+      - - '!̬'
+      - - '!̃'
     - slots:
       - - kind: set
           members:
@@ -80826,15 +80450,12 @@ sections:
           - - k
       - - kind: set
           members:
-          - - '!'
-            - ̬
+          - - '!̬'
           - - ɡ
       - - kind: set
           members:
-          - - '!'
-            - ̃
-          - - '!'
-            - ̃n
+          - - '!̃'
+          - - '!̃n'
           - - ŋɡ
   - rule_id: "Ç\x81Ani-!x"
     source: index_diachronica.html:8739
@@ -80887,13 +80508,11 @@ sections:
     source: index_diachronica.html:8747
     raw: ǀ̃(n) → ǂ̃
     stages:
-    - - ǀ
-      - ̃
+    - - ǀ̃
       - kind: optional
         items:
         - n
-    - - ǂ
-      - ̃
+    - ǂ̃
   - rule_id: Buga-!-!ˀ-!̬-!̃
     source: index_diachronica.html:8748
     raw: '! !ˀ !̬ !̃ → k ∅ ɡ ŋɡ'
@@ -80901,10 +80520,8 @@ sections:
     - slots:
       - - '!'
       - - '!ˀ'
-      - - '!'
-        - ̬
-      - - '!'
-        - ̃
+      - - '!̬'
+      - - '!̃'
     - slots:
       - - k
       - - null
@@ -80920,13 +80537,11 @@ sections:
     source: index_diachronica.html:8750
     raw: '!̃n → ŋɡj~!̃'
     stages:
-    - - '!'
-      - ̃n
+    - '!̃n'
     - kind: variation
       alternatives:
       - - ŋɡj
-      - - '!'
-        - ̃
+      - - '!̃'
   - rule_id: Buga-ts
     source: index_diachronica.html:8751
     raw: ts → {ts~tsʰ,ts,s}
@@ -80958,12 +80573,9 @@ sections:
     stages:
     - kind: set
       members:
-      - - '!'
-        - ̃
-      - - '!'
-        - ̃n
-    - - ǂ
-      - ̃
+      - - '!̃'
+      - - '!̃n'
+    - ǂ̃
   - rule_id: Kxoe-!-!ˀ-!-!̃
     source: index_diachronica.html:8758
     raw: '! !ˀ ! !̃ → k ∅ ɡ ŋɡ'
@@ -80972,8 +80584,7 @@ sections:
       - - '!'
       - - '!ˀ'
       - - '!'
-      - - '!'
-        - ̃
+      - - '!̃'
     - slots:
       - - k
       - - null
@@ -80985,15 +80596,13 @@ sections:
     stages:
     - slots:
       - - '!x'
-      - - '!'
-        - ̃n
+      - - '!̃n'
     - slots:
       - - x
       - - kind: variation
           alternatives:
           - - ŋɡj
-          - - '!'
-            - ̃
+          - - '!̃'
   - rule_id: Kxoe-ts-dz
     source: index_diachronica.html:8760
     raw: ts dz → {ç,tç} dʒ
@@ -81044,15 +80653,13 @@ sections:
     source: index_diachronica.html:8769
     raw: ǀ̃(n) → {ǂ̃,ǂ}
     stages:
-    - - ǀ
-      - ̃
+    - - ǀ̃
       - kind: optional
         items:
         - n
     - kind: set
       members:
-      - - ǂ
-        - ̃
+      - - ǂ̃
       - - ǂ
   - rule_id: Nama-!-!ˀ-!̃n
     source: index_diachronica.html:8770
@@ -81061,13 +80668,11 @@ sections:
     - slots:
       - - '!'
       - - '!ˀ'
-      - - '!'
-        - ̃n
+      - - '!̃n'
     - slots:
       - - '!ɡ'
       - - '~'
-      - - '!'
-        - ̃
+      - - '!̃'
   - rule_id: Nama-ǂ-ǂ̃n,ǂˀ,ǂxʼ
     source: index_diachronica.html:8771
     raw: ǂ {ǂ̃n,ǂˀ,ǂxʼ} → ǂɡ ǂ
@@ -81076,8 +80681,7 @@ sections:
       - - ǂ
       - - kind: set
           members:
-          - - ǂ
-            - ̃n
+          - - ǂ̃n
           - - ǂˀ
           - - ǂxʼ
     - slots:
@@ -81117,13 +80721,11 @@ sections:
     source: index_diachronica.html:8778
     raw: ǀ̃(n) → ǂ̃
     stages:
-    - - ǀ
-      - ̃
+    - - ǀ̃
       - kind: optional
         items:
         - n
-    - - ǂ
-      - ̃
+    - ǂ̃
   - rule_id: Naro-ts-dz
     source: index_diachronica.html:8779
     raw: ts dz → {ts~tsʰ,ts,s} dz~ts
@@ -81163,31 +80765,26 @@ sections:
     source: index_diachronica.html:8785
     raw: ǀ̃(n) → ǂ̃
     stages:
-    - - ǀ
-      - ̃
+    - - ǀ̃
       - kind: optional
         items:
         - n
-    - - ǂ
-      - ̃
+    - ǂ̃
   - rule_id: '!Ora-!-!̃n'
     source: index_diachronica.html:8786
     raw: '! !̃n → ! !̃'
     stages:
     - slots:
       - - '!'
-      - - '!'
-        - ̃n
+      - - '!̃n'
     - slots:
       - - '!'
-      - - '!'
-        - ̃
+      - - '!̃'
   - rule_id: '!Ora-ǂ̃n'
     source: index_diachronica.html:8787
     raw: ǂ̃n → ǂ
     stages:
-    - - ǂ
-      - ̃n
+    - ǂ̃n
     - ǂ
   - rule_id: '!Ora-ǁˀ'
     source: index_diachronica.html:8788
@@ -81217,8 +80814,7 @@ sections:
     source: index_diachronica.html:8794
     raw: ǀ̃(n) → j
     stages:
-    - - ǀ
-      - ̃
+    - - ǀ̃
       - kind: optional
         items:
         - n
@@ -81230,14 +80826,11 @@ sections:
     - slots:
       - - '!'
       - - '!ˀ'
-      - - '!'
-        - ̬
+      - - '!̬'
       - - kind: set
           members:
-          - - '!'
-            - ̃
-          - - '!'
-            - ̃n
+          - - '!̃'
+          - - '!̃n'
       - - '!x'
     - slots:
       - - k
@@ -81251,8 +80844,7 @@ sections:
     stages:
     - slots:
       - - ǂ
-      - - ǂ
-        - ̃n
+      - - ǂ̃n
       - - ǂˀ
     - slots:
       - - c
@@ -81324,8 +80916,7 @@ sections:
     raw: ǀ̃(n) ǀxʼ → j ǀˀ
     stages:
     - slots:
-      - - ǀ
-        - ̃
+      - - ǀ̃
         - kind: optional
           items:
           - n
@@ -81340,14 +80931,11 @@ sections:
     - slots:
       - - '!'
       - - '!ˀ'
-      - - '!'
-        - ̬
+      - - '!̬'
       - - kind: set
           members:
-          - - '!'
-            - ̃
-          - - '!'
-            - ̃n
+          - - '!̃'
+          - - '!̃n'
       - - '!x'
     - slots:
       - - k
@@ -81360,8 +80948,7 @@ sections:
     raw: ǂ̃n ǂxʼ → ɲ ǂˀ
     stages:
     - slots:
-      - - ǂ
-        - ̃n
+      - - ǂ̃n
       - - ǂxʼ
     - slots:
       - - ɲ
@@ -81424,28 +81011,23 @@ sections:
     source: index_diachronica.html:8816
     raw: ǀ̃(n) → ǂ̃n
     stages:
-    - - ǀ
-      - ̃
+    - - ǀ̃
       - kind: optional
         items:
         - n
-    - - ǂ
-      - ̃n
+    - ǂ̃n
   - rule_id: "Ç\x80̬Ui-!̃-!x"
     source: index_diachronica.html:8817
     raw: '!̃ !x → !̃(n) !x~x'
     stages:
     - slots:
-      - - '!'
-        - ̃
+      - - '!̃'
       - - '!x'
     - slots:
       - - kind: set
           members:
-          - - '!'
-            - ̃
-          - - '!'
-            - ̃n
+          - - '!̃'
+          - - '!̃n'
       - - kind: set
           members:
           - - '!x'
@@ -81917,10 +81499,8 @@ sections:
       - - ⁿQʰ
       - - kind: set
           members:
-          - - ǀʰ
-            - ͜q
-          - - ǀʰ
-            - ͜ɢ
+          - - ǀʰ͜q
+          - - ǀʰ͜ɢ
       - - Q͡q
     - slots:
       - - modifiers:
@@ -82994,10 +82574,8 @@ sections:
       - - kind: class
           value: C
     - slots:
-      - - b
-        - ̚
-      - - ɡ
-        - ̚
+      - - b̚
+      - - ɡ̚
     env:
       patterns:
       - - _
@@ -90515,19 +90093,13 @@ sections:
     raw: ɑ́ ə́ ʊ́ → ɑ̄ ə̄ ʊ̄
     stages:
     - slots:
-      - - ɑ
-        - ́
-      - - ə
-        - ́
-      - - ʊ
-        - ́
+      - - ɑ́
+      - - ə́
+      - - ʊ́
     - slots:
-      - - ɑ
-        - ̄
-      - - ə
-        - ̄
-      - - ʊ
-        - ̄
+      - - ɑ̄
+      - - ə̄
+      - - ʊ̄
   - rule_id: Sarcee-e,ə-ʊ
     source: index_diachronica.html:10142
     raw: '{e,ə} ʊ → ɑ u'
@@ -92219,11 +91791,9 @@ sections:
     - slots:
       - - kind: set
           members:
-          - - æ
-            - ̆
+          - - æ̆
           - - ă
-      - - æ
-        - ̆
+      - - æ̆
       - - ɑ
   status: skipped
 - section: Proto-Athabaskan to Lower Tanana
@@ -93010,10 +92580,8 @@ sections:
     source: index_diachronica.html:10444
     raw: 'ʋ̃ → l̃ / #_'
     stages:
-    - - ʋ
-      - ̃
-    - - l
-      - ̃
+    - ʋ̃
+    - l̃
     env:
       patterns:
       - - '#'
@@ -93027,8 +92595,7 @@ sections:
       - - ũ
     - slots:
       - - i
-      - - j
-        - ̃
+      - - j̃
     env:
       patterns:
       - - '#'
@@ -93044,14 +92611,11 @@ sections:
     raw: 'ʋ̃ ɪ̃ → ũ ı̃ / #N[-labial]_'
     stages:
     - slots:
-      - - ʋ
-        - ̃
-      - - ɪ
-        - ̃
+      - - ʋ̃
+      - - ɪ̃
     - slots:
       - - ũ
-      - - j
-        - ̃
+      - - j̃
     env:
       patterns:
       - - '#'
@@ -93068,8 +92632,7 @@ sections:
     stages:
     - slots:
       - - i
-      - - j
-        - ̃
+      - - j̃
       - - features:
           - name: round
             value: '-'
@@ -93078,8 +92641,7 @@ sections:
           value: V
     - slots:
       - - uɪ
-      - - uɪ
-        - ̃
+      - - uɪ̃
       - - features:
           - name: round
             value: +
@@ -93096,8 +92658,7 @@ sections:
     source: index_diachronica.html:10448
     raw: 'ʋ̃ → ʋ / #R[-labial]_'
     stages:
-    - - ʋ
-      - ̃
+    - ʋ̃
     - ʋ
     env:
       patterns:
@@ -93146,8 +92707,7 @@ sections:
     raw: 'ɠʷ → w̃ / #_V[+nas]'
     stages:
     - ɠʷ
-    - - w
-      - ̃
+    - w̃
     env:
       patterns:
       - - '#'
@@ -93188,10 +92748,8 @@ sections:
     source: index_diachronica.html:10453
     raw: 'ɪ̃ → ɛ̃ / #(C)V_C'
     stages:
-    - - ɪ
-      - ̃
-    - - ɛ
-      - ̃
+    - ɪ̃
+    - ɛ̃
     env:
       patterns:
       - - '#'
@@ -93210,12 +92768,10 @@ sections:
     stages:
     - slots:
       - - ɰ
-      - - ɰ
-        - ̃
+      - - ɰ̃
     - slots:
       - - j
-      - - j
-        - ̃
+      - - j̃
     env:
       patterns:
       - - '#'
@@ -93228,12 +92784,10 @@ sections:
     stages:
     - slots:
       - - ɪ
-      - - ɪ
-        - ̃
+      - - ɪ̃
     - slots:
       - - i
-      - - j
-        - ̃
+      - - j̃
     env:
       patterns:
       - - '#'
@@ -93254,8 +92808,7 @@ sections:
     source: index_diachronica.html:10456
     raw: 'ʋ̃ → m / #(C)V_'
     stages:
-    - - ʋ
-      - ̃
+    - ʋ̃
     - m
     env:
       patterns:
@@ -93893,12 +93446,9 @@ sections:
     - slots:
       - - kind: optional
           items:
-          - n
-          - ̪
-        - t
-        - ̪ʰ
-      - - t
-        - ̪
+          - n̪
+        - t̪ʰ
+      - - t̪
   - rule_id: Amu-ndj,nz
     source: index_diachronica.html:10500
     raw: '{ndj,nz} → n̪d̪'
@@ -93907,9 +93457,7 @@ sections:
       members:
       - - ndj
       - - nz
-    - - n
-      - ̪d
-      - ̪
+    - n̪d̪
 - section: Proto-Sam to Bajuni
   index: 30.1.1.3.2
   citation: Pogostick Man, from Nurse, Derek (1985), “Dentality, Areal Features, and
@@ -93929,12 +93477,9 @@ sections:
     - slots:
       - - kind: optional
           items:
-          - n
-          - ̪
-        - t
-        - ̪ʰ
-      - - t
-        - ̪
+          - n̪
+        - t̪ʰ
+      - - t̪
   - rule_id: Bajuni-ndj,nz-ɲz
     source: index_diachronica.html:10507
     raw: '{ndj,nz} ɲz → n̪d̪ n̪ ð'
@@ -93946,11 +93491,8 @@ sections:
           - - nz
       - - ɲz
     - slots:
-      - - n
-        - ̪d
-        - ̪
-      - - n
-        - ̪
+      - - n̪d̪
+      - - n̪
       - - ð
 - section: Proto-Sam to Mwiini
   index: 30.1.1.3.3
@@ -93971,20 +93513,15 @@ sections:
     - slots:
       - - kind: optional
           items:
-          - n
-          - ̪
-        - t
-        - ̪ʰ
-      - - t
-        - ̪
+          - n̪
+        - t̪ʰ
+      - - t̪
   - rule_id: Mwiini-ndj
     source: index_diachronica.html:10514
     raw: ndj → n̪d̪
     stages:
     - ndj
-    - - n
-      - ̪d
-      - ̪
+    - n̪d̪
   - rule_id: Mwiini-ɲ
     source: index_diachronica.html:10515
     raw: ɲ → {ɲ,n̪}
@@ -93993,8 +93530,7 @@ sections:
     - kind: set
       members:
       - - ɲ
-      - - n
-        - ̪
+      - - n̪
 - section: Proto-Sam to Siu-Pate
   index: 30.1.1.3.4
   citation: Pogostick Man, from Nurse, Derek (1985), “Dentality, Areal Features, and
@@ -94014,12 +93550,9 @@ sections:
     - slots:
       - - kind: optional
           items:
-          - n
-          - ̪
-        - t
-        - ̪ʰ
-      - - t
-        - ̪
+          - n̪
+        - t̪ʰ
+      - - t̪
   - rule_id: Siu-Pate-ndj,nz-z
     source: index_diachronica.html:10522
     raw: '{ndj,nz} z → n̪d̪ ð'
@@ -94031,9 +93564,7 @@ sections:
           - - nz
       - - z
     - slots:
-      - - n
-        - ̪d
-        - ̪
+      - - n̪d̪
       - - ð
 - section: Proto-Sam to Proto-Aweera
   index: 30.1.1.3.5
@@ -94052,8 +93583,7 @@ sections:
       - - z
       - - c
     - slots:
-      - - ɲd
-        - ̪
+      - - ɲd̪
       - - ʃ
 - section: Proto-Sam to Lower Pokomo
   index: 30.1.1.3.6
@@ -94069,8 +93599,7 @@ sections:
     raw: l → d̪
     stages:
     - l
-    - - d
-      - ̪
+    - d̪
 - section: Pre-Proto-Bantu to Proto-Manenguba
   index: 30.1.2
   citation: Pogostick Man, from Hedinger, Robert (1987), The Manenguba Languages (Bantu
@@ -94369,12 +93898,10 @@ sections:
     source: index_diachronica.html:10554
     raw: 'ɰɰ̃ →l l̃ / #(C)V_'
     stages:
-    - - ɰɰ
-      - ̃
+    - ɰɰ̃
     - slots:
       - - l
-      - - l
-        - ̃
+      - - l̃
     env:
       patterns:
       - - '#'
@@ -94433,8 +93960,7 @@ sections:
       - - ɟ
       - - ʄ
       - - t
-      - - ɠ
-        - ̥p
+      - - ɠ̥p
   - rule_id: Proto-Potou-Akanic-NV1+mid-+nasl̃
     source: index_diachronica.html:10558
     raw: (N)V₁[+mid +nas](l̃) → CV[-nas]n
@@ -94454,8 +93980,7 @@ sections:
         value: V
       - kind: optional
         items:
-        - l
-        - ̃
+        - l̃
     - - kind: class
         value: C
       - features:
@@ -94477,10 +94002,8 @@ sections:
         value: V
       - kind: optional
         items:
-        - ʋ
-        - ̃
-        - ',l'
-        - ̃
+        - ʋ̃
+        - ',l̃'
     - - features:
         - name: nas
           value: '-'
@@ -94618,16 +94141,12 @@ sections:
     stages:
     - slots:
       - - ɰ
-      - - ɰ
-        - ̃
-      - - w
-        - ̃
+      - - ɰ̃
+      - - w̃
     - slots:
       - - h
-      - - h
-        - ̃
-      - - h
-        - ̃ʷ
+      - - h̃
+      - - h̃ʷ
     env:
       patterns:
       - - '#'
@@ -94637,8 +94156,7 @@ sections:
     raw: h̃ hʷ → ɕ ɕʷ
     stages:
     - slots:
-      - - h
-        - ̃
+      - - h̃
       - - hʷ
     - slots:
       - - ɕ
@@ -94648,8 +94166,7 @@ sections:
     raw: 'h → ɲı̃ / #_ã'
     stages:
     - h
-    - - ɲj
-      - ̃
+    - ɲj̃
     env:
       patterns:
       - - '#'
@@ -94693,12 +94210,10 @@ sections:
     stages:
     - slots:
       - - l
-      - - l
-        - ̃
+      - - l̃
     - slots:
       - - j
-      - - j
-        - ̃
+      - - j̃
     env:
       patterns:
       - - '#'
@@ -94796,8 +94311,7 @@ sections:
     raw: 'f → j̃ / #_V[+nas]'
     stages:
     - f
-    - - j
-      - ̃
+    - j̃
     env:
       patterns:
       - - '#'
@@ -94816,11 +94330,9 @@ sections:
       - - kind: set
           members:
           - - p
-          - - ʋ
-            - ̃
+          - - ʋ̃
       - - c
-      - - k
-        - ͜p
+      - - k͜p
     - slots:
       - - f
       - - s
@@ -94942,8 +94454,7 @@ sections:
     source: index_diachronica.html:10589
     raw: 'ı̃ → ∅ / #_ã'
     stages:
-    - - j
-      - ̃
+    - j̃
     - null
     env:
       patterns:
@@ -94967,8 +94478,7 @@ sections:
     stages:
     - slots:
       - - ɛ
-      - - ɛ
-        - ̃
+      - - ɛ̃
     - slots:
       - - e
       - - ẽ
@@ -95023,8 +94533,7 @@ sections:
     - kind: set
       members:
       - - ɥ
-      - - ɥ
-        - ̃
+      - - ɥ̃
     env:
       patterns:
       - - _
@@ -95156,8 +94665,7 @@ sections:
     - slots:
       - - oi
       - - ɔi
-      - - ɔ
-        - ̃i
+      - - ɔ̃i
       - - kind: set
           members:
           - - a
@@ -95165,30 +94673,23 @@ sections:
         - i
       - - kind: set
           members:
-          - - ɛ
-            - ̃
+          - - ɛ̃
           - - ẽ
         - i
       - - ei
     - slots:
       - - oe
       - - ɔɛ
-      - - ɔ
-        - ̃ɛ
-        - ̃
+      - - ɔ̃ɛ̃
       - - ɛɛ
-      - - ɛ
-        - ̃ɛ
-        - ̃
+      - - ɛ̃ɛ̃
       - - ee
   - rule_id: Proto-Fon-ãi
     source: index_diachronica.html:10624
     raw: ãi → ɛ̃ɛ̃
     stages:
     - ãi
-    - - ɛ
-      - ̃ɛ
-      - ̃
+    - ɛ̃ɛ̃
 - section: Proto-Gbe to Proto-Gen
   index: 30.3.1.1.4
   citation: Pogostick Man, from Capo, Hounkpati B.C. (1991), A Comparative Phonology
@@ -95259,8 +94760,7 @@ sections:
     stages:
     - slots:
       - - ɛ
-      - - ɛ
-        - ̃
+      - - ɛ̃
     - slots:
       - - e
       - - ẽ
@@ -95382,8 +94882,7 @@ sections:
           - - ẽ
     - slots:
       - - ə
-      - - ə
-        - ̃
+      - - ə̃
   - rule_id: Proto-Vhe-hʷ
     source: index_diachronica.html:10656
     raw: hʷ → w
@@ -95674,12 +95173,10 @@ sections:
     stages:
     - slots:
       - - ə
-      - - ə
-        - ̃
+      - - ə̃
     - slots:
       - - ɛ
-      - - ɛ
-        - ̃
+      - - ɛ̃
   - rule_id: Kpándo-t,k-d,ɡ
     source: index_diachronica.html:10690
     raw: '{t,k} {d,ɡ} → ts dz / _i'
@@ -95753,12 +95250,10 @@ sections:
     stages:
     - slots:
       - - ə
-      - - ə
-        - ̃
+      - - ə̃
     - slots:
       - - ɛ
-      - - ɛ
-        - ̃
+      - - ɛ̃
   - rule_id: Pecı́-k,ts-ɡ,dz
     source: index_diachronica.html:10699
     raw: '{k,ts} {ɡ,dz} → tʃ dʒ / _i'
@@ -96395,8 +95890,7 @@ sections:
     source: index_diachronica.html:10801
     raw: ı̃ → i
     stages:
-    - - j
-      - ̃
+    - j̃
     - i
   - rule_id: Papabuco-Chatino-e
     source: index_diachronica.html:10802
@@ -96724,8 +96218,7 @@ sections:
     raw: ɛ → ı̃ / S_#
     stages:
     - ɛ
-    - - j
-      - ̃
+    - j̃
     env:
       patterns:
       - - kind: class
@@ -96957,8 +96450,7 @@ sections:
           members:
           - - ik
           - - e
-          - - j
-            - ̃
+          - - j̃
           - - ẽ
   - rule_id: Yaitepec-Chatino-ʃ_2
     source: index_diachronica.html:10853
@@ -97058,8 +96550,7 @@ sections:
     raw: ẽ → ı̃ / {t,h}_#
     stages:
     - ẽ
-    - - j
-      - ̃
+    - j̃
     env:
       patterns:
       - - kind: set
@@ -97073,8 +96564,7 @@ sections:
     raw: ẽ → ı̃ / _ʔ#
     stages:
     - ẽ
-    - - j
-      - ̃
+    - j̃
     env:
       patterns:
       - - _
@@ -97085,8 +96575,7 @@ sections:
     raw: ẽ → ı̃ / ʔ_# “in one case”
     stages:
     - ẽ
-    - - j
-      - ̃
+    - j̃
     env:
       patterns:
       - - ʔ
@@ -97430,8 +96919,7 @@ sections:
     raw: k → s̪ / _{ɨ,u}
     stages:
     - k
-    - - s
-      - ̪
+    - s̪
     env:
       patterns:
       - - _
@@ -97444,8 +96932,7 @@ sections:
     raw: k → s̪ / {ɨ,u}_
     stages:
     - k
-    - - s
-      - ̪
+    - s̪
     env:
       patterns:
       - - kind: set
@@ -97664,8 +97151,7 @@ sections:
     source: index_diachronica.html:10950
     raw: s̪ → ʂ
     stages:
-    - - s
-      - ̪
+    - s̪
     - ʂ
   - rule_id: Proto-Western-Miwok-ʈ
     source: index_diachronica.html:10951
@@ -97701,8 +97187,7 @@ sections:
     raw: ʂ → s̪
     stages:
     - ʂ
-    - - s
-      - ̪
+    - s̪
   - rule_id: Mutsun-ʈ
     source: index_diachronica.html:10958
     raw: ʈ → {ʈ,ts,tʃ} / _{j,ɾ}
@@ -106275,8 +105760,7 @@ sections:
     raw: n̩ → e / n_ (this is admittedly a bit conjectural; the paper is not being
       very clear here)
     stages:
-    - - n
-      - ̩
+    - n̩
     - e
     comment: the paper is not being very clear here); n_ (this is admittedly a bit
       conjectural
@@ -108595,8 +108079,7 @@ sections:
     raw: i → v̩ / m_%
     stages:
     - i
-    - - v
-      - ̩
+    - v̩
     env:
       patterns:
       - - m
@@ -108610,8 +108093,7 @@ sections:
       - - u
       - - o
     - slots:
-      - - v
-        - ̩
+      - - v̩
       - - u
   - rule_id: Laze-B
     source: index_diachronica.html:11920
@@ -108759,8 +108241,7 @@ sections:
           - - s
         - n
     - slots:
-      - - l
-        - ̥
+      - - l̥
       - - features:
           - name: voice
             value: '-'
@@ -108777,10 +108258,8 @@ sections:
     source: index_diachronica.html:11927
     raw: n̥ → l̥ / %_V
     stages:
-    - - n
-      - ̥
-    - - l
-      - ̥
+    - n̥
+    - l̥
     env:
       patterns:
       - - '%'
@@ -108804,8 +108283,7 @@ sections:
     source: index_diachronica.html:11929
     raw: l̥ → ɬ / %_V
     stages:
-    - - l
-      - ̥
+    - l̥
     - ɬ
     env:
       patterns:
@@ -108922,8 +108400,7 @@ sections:
     raw: i → v̩ / m_
     stages:
     - i
-    - - v
-      - ̩
+    - v̩
     env:
       patterns:
       - - m
@@ -108936,8 +108413,7 @@ sections:
       - - u
       - - o
     - slots:
-      - - v
-        - ̩
+      - - v̩
       - - u
   - rule_id: Mosuo-Na-B
     source: index_diachronica.html:11942
@@ -109066,10 +108542,8 @@ sections:
     source: index_diachronica.html:11948
     raw: n̥ → l̥ / %_V
     stages:
-    - - n
-      - ̥
-    - - l
-      - ̥
+    - n̥
+    - l̥
     env:
       patterns:
       - - '%'
@@ -109093,8 +108567,7 @@ sections:
     source: index_diachronica.html:11950
     raw: l̥ → ɬ / %_V
     stages:
-    - - l
-      - ̥
+    - l̥
     - ɬ
     env:
       patterns:
@@ -109259,8 +108732,7 @@ sections:
       - - u
       - - o
     - slots:
-      - - v
-        - ̩
+      - - v̩
       - - u
   - rule_id: Naxi-B
     source: index_diachronica.html:11965
@@ -109268,8 +108740,7 @@ sections:
     stages:
     - kind: class
       value: B
-    - - v
-      - ̩
+    - v̩
     env:
       patterns:
       - - kind: set
@@ -109411,10 +108882,8 @@ sections:
     source: index_diachronica.html:11972
     raw: n̥ → l̥ → h / %_V
     stages:
-    - - n
-      - ̥
-    - - l
-      - ̥
+    - n̥
+    - l̥
     - h
     env:
       patterns:
@@ -112830,8 +112299,7 @@ sections:
           members:
           - - o
           - - õ
-          - - j
-            - ̃
+          - - j̃
   - rule_id: Proto-Iroquoian-m
     source: index_diachronica.html:12323
     raw: m → w / _ã
@@ -112854,8 +112322,7 @@ sections:
         - kind: set
           members:
           - - i
-          - - j
-            - ̃
+          - - j̃
   - rule_id: Proto-Iroquoian-tʰ
     source: index_diachronica.html:12325
     raw: tʰ → ts / _i
@@ -112907,8 +112374,7 @@ sections:
     source: index_diachronica.html:12330
     raw: ı̃ → i
     stages:
-    - - j
-      - ̃
+    - j̃
     - i
   - rule_id: Proto-Iroquoian-k
     source: index_diachronica.html:12331
@@ -113315,8 +112781,7 @@ sections:
       - - õ
     - slots:
       - - o
-      - - ʌ
-        - ̃
+      - - ʌ̃
   - rule_id: Cherokee-r
     source: index_diachronica.html:12370
     raw: r → l
@@ -114732,10 +114197,8 @@ sections:
       - - õ
       - - o
     - slots:
-      - - ɛ
-        - ̃
-      - - ɔ
-        - ̃
+      - - ɛ̃
+      - - ɔ̃
       - - u
   - rule_id: Wyandot-n_2
     source: index_diachronica.html:12496
@@ -114772,8 +114235,7 @@ sections:
     source: index_diachronica.html:12498
     raw: ɛ̃(ː) → ã(ː) / w_
     stages:
-    - - ɛ
-      - ̃
+    - ɛ̃
     - ã
     env:
       patterns:
@@ -115328,8 +114790,7 @@ sections:
       - - ẽ
       - - õ
     - slots:
-      - - ʌ
-        - ̃
+      - - ʌ̃
       - - ũ
   - rule_id: Proto-Mohawk-Oneida-ts
     source: index_diachronica.html:12542
@@ -115748,8 +115209,7 @@ sections:
     source: index_diachronica.html:12573
     raw: — wə̃ → ũ / {h,s}_
     stages:
-    - - wə
-      - ̃
+    - wə̃
     - ũ
     env:
       patterns:
@@ -116226,8 +115686,7 @@ sections:
       - ̊
       - kind: optional
         items:
-        - H
-        - ̊
+        - H̊
     env:
       patterns:
       - - _
@@ -116275,8 +115734,7 @@ sections:
       - ̊
       - kind: class
         value: V
-      - ̊ʔ
-      - ̊
+      - ̊ʔ̊
     env:
       patterns:
       - - _
@@ -117007,10 +116465,8 @@ sections:
       - - ẽ
       - - õ
     - slots:
-      - - ɛ
-        - ̃
-      - - ɔ
-        - ̃
+      - - ɛ̃
+      - - ɔ̃
   - rule_id: Seneca-∅
     source: index_diachronica.html:12672
     raw: ∅ → h / k_n
@@ -117224,8 +116680,7 @@ sections:
       members:
       - - ẽ
       - - õ
-    - - ə
-      - ̃
+    - ə̃
   - rule_id: Tuscarora-ts_2
     source: index_diachronica.html:12690
     raw: ts → θ
@@ -117369,18 +116824,16 @@ sections:
     source: index_diachronica.html:12707
     raw: ə̃(ː) → ɨ̃(ː) / ! “when both short and stressed”
     stages:
-    - - ə
-      - features:
-        - name: long
-          value: '-'
-        - name: stress
-          value: +
-        matrix_text: -long, +stress
-        matrix_colon: true
-        kind: literal
-        value: ̃
-    - - ɨ
-      - ̃
+    - features:
+      - name: long
+        value: '-'
+      - name: stress
+        value: +
+      matrix_text: -long, +stress
+      matrix_colon: true
+      kind: literal
+      value: ə̃
+    - ɨ̃
     exception:
       patterns:
       - - kind: matrix
@@ -117446,14 +116899,10 @@ sections:
       - - w
       - - j
     - slots:
-      - - n
-        - ̥
-      - - r
-        - ̥
-      - - w
-        - ̥
-      - - j
-        - ̊
+      - - n̥
+      - - r̥
+      - - w̥
+      - - j̊
     env:
       patterns:
       - - _
@@ -117494,12 +116943,9 @@ sections:
     raw: r̥ w̥ j̊ → s f ʃ
     stages:
     - slots:
-      - - r
-        - ̥
-      - - w
-        - ̥
-      - - j
-        - ̊
+      - - r̥
+      - - w̥
+      - - j̊
     - slots:
       - - s
       - - f
@@ -117524,13 +116970,11 @@ sections:
     raw: ə̃(ː) a(ː) o(ː) → ɨ̃(ː) ɔ(ː) u(ː) (“in all positions”)
     stages:
     - slots:
-      - - ə
-        - ̃
+      - - ə̃
       - - a
       - - o
     - slots:
-      - - ɨ
-        - ̃
+      - - ɨ̃
       - - ɔ
       - - u
     comment: (“in all positions”)
@@ -117551,8 +116995,7 @@ sections:
       - - ẽ
       - - õ
     - slots:
-      - - j
-        - ̃
+      - - j̃
       - - ũ
   - rule_id: Proto-Siouan-t,h
     source: index_diachronica.html:12730
@@ -118965,8 +118408,7 @@ sections:
     stages:
     - slots:
       - - ã
-      - - j
-        - ̃
+      - - j̃
       - - ũ
     - slots:
       - - a
@@ -120856,8 +120298,7 @@ sections:
     source: index_diachronica.html:13080
     raw: ŋ̊ → h
     stages:
-    - - ŋ
-      - ̊
+    - ŋ[-voice]
     - h
   - rule_id: Ahom-N-voice-l̥
     source: index_diachronica.html:13081
@@ -120870,8 +120311,7 @@ sections:
           matrix_text: '- voice'
           kind: class
           value: N
-      - - l
-        - ̥
+      - - l̥
     - slots:
       - - features:
           - name: voice
@@ -120977,8 +120417,7 @@ sections:
     source: index_diachronica.html:13094
     raw: ɲ̊ → j
     stages:
-    - - ɲ
-      - ̊
+    - ɲ[-voice]
     - j
   - rule_id: Saek-N-voice
     source: index_diachronica.html:13095
@@ -121338,8 +120777,7 @@ sections:
     raw: iə → ı̆ / _C%
     stages:
     - iə
-    - - j
-      - ̆
+    - j̆
     env:
       patterns:
       - - _
@@ -121350,8 +120788,7 @@ sections:
     source: index_diachronica.html:13129
     raw: ɨ̯a → aː
     stages:
-    - - ɨ
-      - ̯a
+    - ɨ̯a
     - aː
   - rule_id: Central-Tai-ɛi-ei
     source: index_diachronica.html:13130
@@ -121437,8 +120874,7 @@ sections:
     raw: ɨə → ɨ̆ / _C%
     stages:
     - ɨə
-    - - ɨ
-      - ̆
+    - ɨ̆
     env:
       patterns:
       - - _
@@ -121450,10 +120886,8 @@ sections:
     raw: ɨ̆ i̯o → u ə
     stages:
     - slots:
-      - - ɨ
-        - ̆
-      - - i
-        - ̯o
+      - - ɨ̆
+      - - i̯o
     - slots:
       - - u
       - - ə
@@ -121468,10 +120902,8 @@ sections:
     raw: u̯ɨ u̯o → {ɨ,ə} u
     stages:
     - slots:
-      - - u
-        - ̯ɨ
-      - - u
-        - ̯o
+      - - u̯ɨ
+      - - u̯o
     - slots:
       - - kind: set
           members:
@@ -121484,8 +120916,7 @@ sections:
     stages:
     - slots:
       - - uo
-      - - ɨ
-        - ̯u
+      - - ɨ̯u
     - slots:
       - - u
       - - u
@@ -121499,8 +120930,7 @@ sections:
     source: index_diachronica.html:13147
     raw: ɨ̯u → uː
     stages:
-    - - ɨ
-      - ̯u
+    - ɨ̯u
     - uː
   - rule_id: Lungchow-o-u̯ɔ,ɨɔ,ɔ
     source: index_diachronica.html:13148
@@ -121510,8 +120940,7 @@ sections:
       - - o
       - - kind: set
           members:
-          - - u
-            - ̯ɔ
+          - - u̯ɔ
           - - ɨɔ
           - - ɔ
     - slots:
@@ -121533,8 +120962,7 @@ sections:
     source: index_diachronica.html:13150
     raw: i̯e → i
     stages:
-    - - i
-      - ̯e
+    - i̯e
     - i
   - rule_id: Lungchow-iɛ,i̯ɛ
     source: index_diachronica.html:13151
@@ -121546,8 +120974,7 @@ sections:
           items:
           - i
         - ɛ
-      - - i
-        - ̯ɛ
+      - - i̯ɛ
     - eː
   - rule_id: Lungchow-uɔ-ɨ̯ɔ
     source: index_diachronica.html:13152
@@ -121555,8 +120982,7 @@ sections:
     stages:
     - slots:
       - - uɔ
-      - - ɨ
-        - ̯ɔ
+      - - ɨ̯ɔ
     - slots:
       - - oː
       - - ɨ
@@ -121567,14 +120993,10 @@ sections:
     - slots:
       - - kind: set
           members:
-          - - ɨo
-            - ̯
-          - - ɨa
-            - ̯
-          - - ɨe
-            - ̯
-      - - ie
-        - ̯
+          - - ɨo̯
+          - - ɨa̯
+          - - ɨe̯
+      - - ie̯
     - slots:
       - - ɨː
       - - iː
@@ -121584,12 +121006,9 @@ sections:
     stages:
     - kind: set
       members:
-      - - uɨ
-        - ̯
-      - - ua
-        - ̯
-      - - ue
-        - ̯
+      - - uɨ̯
+      - - ua̯
+      - - ue̯
     - uː
   - rule_id: Lungchow-ai
     source: index_diachronica.html:13155
@@ -121616,12 +121035,10 @@ sections:
     raw: u̯əi uəi uai i̯əu iau → oːi uːi uːiau oːu
     stages:
     - slots:
-      - - u
-        - ̯əi
+      - - u̯əi
       - - uəi
       - - uai
-      - - i
-        - ̯əu
+      - - i̯əu
       - - iau
     - slots:
       - - oːi
@@ -121651,8 +121068,7 @@ sections:
     source: index_diachronica.html:13160
     raw: ɨ̯ai → aːi
     stages:
-    - - ɨ
-      - ̯ai
+    - ɨ̯ai
     - aːi
   - rule_id: Lungchow-ɔ-ɨ
     source: index_diachronica.html:13161
@@ -121672,8 +121088,7 @@ sections:
     source: index_diachronica.html:13162
     raw: u̯əi → oːi
     stages:
-    - - u
-      - ̯əi
+    - u̯əi
     - oːi
   - rule_id: Lungchow-o,ə
     source: index_diachronica.html:13163
@@ -121717,8 +121132,7 @@ sections:
     source: index_diachronica.html:13167
     raw: i̯əu → au
     stages:
-    - - i
-      - ̯əu
+    - i̯əu
     - au
   - rule_id: Lungchow-ɛ-i
     source: index_diachronica.html:13168
@@ -121917,8 +121331,7 @@ sections:
     raw: r → r̥
     stages:
     - r
-    - - r
-      - ̥
+    - r̥
   - rule_id: T’ien-Pao-s,z
     source: index_diachronica.html:13204
     raw: '{s,z} → t'
@@ -121966,8 +121379,7 @@ sections:
     - slots:
       - - ə
       - - ei
-      - - oʊ
-        - ̯
+      - - oʊ̯
 - section: Proto-Tai to North Tai
   index: 38.1.1.4
   citation: Pogostick Man, from Li, Fang Kuei (1977). “A Handbook of Comparative Tai”.
@@ -122081,10 +121493,8 @@ sections:
     raw: m̥ n̥ → m n
     stages:
     - slots:
-      - - m
-        - ̥
-      - - n
-        - ̥
+      - - m̥
+      - - n̥
     - slots:
       - - m
       - - n
@@ -122112,8 +121522,7 @@ sections:
         members:
         - - l
         - - r
-    - - r
-      - ̥
+    - r̥
   - rule_id: North-Tai-n
     source: index_diachronica.html:13222
     raw: n → ∅ / _r
@@ -122165,8 +121574,7 @@ sections:
           - - ɣ
         - ʷ
     - slots:
-      - - r
-        - ̥
+      - - r̥
       - - h
       - - kind: set
           members:
@@ -122191,8 +121599,7 @@ sections:
     raw: iə → ı̆ / _C%
     stages:
     - iə
-    - - j
-      - ̆
+    - j̆
     env:
       patterns:
       - - _
@@ -122203,8 +121610,7 @@ sections:
     source: index_diachronica.html:13229
     raw: ɨ̆ → a / _K
     stages:
-    - - ɨ
-      - ̆
+    - ɨ̆
     - a
     env:
       patterns:
@@ -122223,16 +121629,12 @@ sections:
     stages:
     - kind: set
       members:
-      - - ɨ
-        - ̯u
-      - - i
-        - ̯ɛ
+      - - ɨ̯u
+      - - i̯ɛ
     - kind: variation
       alternatives:
-      - - ɨə
-        - ̯
-      - - ɨa
-        - ̯
+      - - ɨə̯
+      - - ɨa̯
     env:
       patterns:
       - - _
@@ -122242,10 +121644,8 @@ sections:
     raw: u̯o i̯o → u o
     stages:
     - slots:
-      - - u
-        - ̯o
-      - - i
-        - ̯o
+      - - u̯o
+      - - i̯o
     - slots:
       - - u
       - - o
@@ -122253,24 +121653,19 @@ sections:
     source: index_diachronica.html:13233
     raw: ɨ̯a → ɨa̯~ɨə̯
     stages:
-    - - ɨ
-      - ̯a
+    - ɨ̯a
     - kind: variation
       alternatives:
-      - - ɨa
-        - ̯
-      - - ɨə
-        - ̯
+      - - ɨa̯
+      - - ɨə̯
   - rule_id: North-Tai-u̯ɔ,u̯a
     source: index_diachronica.html:13234
     raw: '{u̯ɔ,u̯a} → ua~uə'
     stages:
     - kind: set
       members:
-      - - u
-        - ̯ɔ
-      - - u
-        - ̯a
+      - - u̯ɔ
+      - - u̯a
     - kind: variation
       alternatives:
       - - ua
@@ -122290,8 +121685,7 @@ sections:
     source: index_diachronica.html:13236
     raw: ɨ̯ɔ → ɨa~ɨə
     stages:
-    - - ɨ
-      - ̯ɔ
+    - ɨ̯ɔ
     - kind: variation
       alternatives:
       - - ɨa
@@ -122301,14 +121695,11 @@ sections:
     raw: uɨ̯ ua̯ → ɨə uɔ̯ → ɨː ɔː
     stages:
     - slots:
-      - - uɨ
-        - ̯
-      - - ua
-        - ̯
+      - - uɨ̯
+      - - ua̯
     - slots:
       - - ɨə
-      - - uɔ
-        - ̯
+      - - uɔ̯
     - slots:
       - - ɨː
       - - ɔː
@@ -122351,8 +121742,7 @@ sections:
     - kind: set
       members:
       - - r
-      - - r
-        - ̥
+      - - r̥
     - ð
   - rule_id: Dioi-v
     source: index_diachronica.html:13246
@@ -122401,8 +121791,7 @@ sections:
     - kind: set
       members:
       - - r
-      - - r
-        - ̥
+      - - r̥
     - l
   - rule_id: Po-Ai-ɗ
     source: index_diachronica.html:13255
@@ -122430,10 +121819,8 @@ sections:
     source: index_diachronica.html:13258
     raw: ɨ̆ə → ɨ̆ / _C%
     stages:
-    - - ɨ
-      - ̆ə
-    - - ɨ
-      - ̆
+    - ɨ̆ə
+    - ɨ̆
     env:
       patterns:
       - - _
@@ -122444,8 +121831,7 @@ sections:
     source: index_diachronica.html:13259
     raw: ɨ̆ → a / _K
     stages:
-    - - ɨ
-      - ̆
+    - ɨ̆
     - a
     env:
       patterns:
@@ -122456,8 +121842,7 @@ sections:
     source: index_diachronica.html:13260
     raw: ɨ̆ → ə
     stages:
-    - - ɨ
-      - ̆
+    - ɨ̆
     - ə
   - rule_id: Po-Ai-uə
     source: index_diachronica.html:13261
@@ -122477,10 +121862,8 @@ sections:
     stages:
     - kind: variation
       alternatives:
-      - - ɨə
-        - ̯
-      - - ɨa
-        - ̯
+      - - ɨə̯
+      - - ɨa̯
     - ɨː
     env:
       patterns:
@@ -122492,10 +121875,8 @@ sections:
     stages:
     - kind: variation
       alternatives:
-      - - ɨə
-        - ̯
-      - - ɨa
-        - ̯
+      - - ɨə̯
+      - - ɨa̯
     - ɨ
     env:
       patterns:
@@ -122507,8 +121888,7 @@ sections:
     source: index_diachronica.html:13265
     raw: i̯o → o
     stages:
-    - - i
-      - ̯o
+    - i̯o
     - o
   - rule_id: Po-Ai-e
     source: index_diachronica.html:13266
@@ -122545,14 +121925,12 @@ sections:
       - - iɛ
     - slots:
       - - eː
-      - - j
-        - ̆
+      - - j̆
   - rule_id: Po-Ai-i̯e
     source: index_diachronica.html:13269
     raw: i̯e → i
     stages:
-    - - i
-      - ̯e
+    - i̯e
     - i
   - rule_id: Po-Ai-o
     source: index_diachronica.html:13270
@@ -122587,8 +121965,7 @@ sections:
     source: index_diachronica.html:13273
     raw: u̯ɨ → ɔ / m_
     stages:
-    - - u
-      - ̯ɨ
+    - u̯ɨ
     - ɔ
     env:
       patterns:
@@ -122598,8 +121975,7 @@ sections:
     source: index_diachronica.html:13274
     raw: u̯ɨ → ɨ
     stages:
-    - - u
-      - ̯ɨ
+    - u̯ɨ
     - ɨ
   - rule_id: Po-Ai-ɨa̯~ɨə̯
     source: index_diachronica.html:13275
@@ -122607,10 +121983,8 @@ sections:
     stages:
     - kind: variation
       alternatives:
-      - - ɨa
-        - ̯
-      - - ɨə
-        - ̯
+      - - ɨa̯
+      - - ɨə̯
     - iː
     env:
       patterns:
@@ -122622,10 +121996,8 @@ sections:
     stages:
     - kind: variation
       alternatives:
-      - - ɨa
-        - ̯
-      - - ɨə
-        - ̯
+      - - ɨa̯
+      - - ɨə̯
     - ɨː
   - rule_id: Po-Ai-ua~uə
     source: index_diachronica.html:13277
@@ -122650,8 +122022,7 @@ sections:
       alternatives:
       - - ua
       - - u
-        - '@'
-        - ̯
+        - '@̯'
     - uː
   - rule_id: Po-Ai-ɨɔ
     source: index_diachronica.html:13280
@@ -122671,16 +122042,14 @@ sections:
     stages:
     - kind: variation
       alternatives:
-      - - ɨ
-        - ̯a
+      - - ɨ̯a
       - - ɨə
     - ɨː
   - rule_id: Po-Ai-ue̯
     source: index_diachronica.html:13282
     raw: ue̯ → u / _C%
     stages:
-    - - ue
-      - ̯
+    - ue̯
     - u
     env:
       patterns:
@@ -122692,22 +122061,17 @@ sections:
     source: index_diachronica.html:13283
     raw: ue̯ → uː
     stages:
-    - - ue
-      - ̯
+    - ue̯
     - uː
   - rule_id: Po-Ai-ɨo̯-ɨa̯-ie̯-ɨe̯
     source: index_diachronica.html:13284
     raw: ɨo̯ ɨa̯ ie̯ ɨe̯ → uː aː eː iː
     stages:
     - slots:
-      - - ɨo
-        - ̯
-      - - ɨa
-        - ̯
-      - - ie
-        - ̯
-      - - ɨe
-        - ̯
+      - - ɨo̯
+      - - ɨa̯
+      - - ie̯
+      - - ɨe̯
     - slots:
       - - uː
       - - aː
@@ -122741,16 +122105,14 @@ sections:
     source: index_diachronica.html:13287
     raw: ɨ̯ai → ɨːi
     stages:
-    - - ɨ
-      - ̯ai
+    - ɨ̯ai
     - ɨːi
   - rule_id: Po-Ai-u̯əi-ɔi
     source: index_diachronica.html:13288
     raw: u̯əi ɔi → (w)iː oːi
     stages:
     - slots:
-      - - u
-        - ̯əi
+      - - u̯əi
       - - ɔi
     - slots:
       - - kind: optional
@@ -122809,8 +122171,7 @@ sections:
     source: index_diachronica.html:13293
     raw: i̯əu → uː
     stages:
-    - - i
-      - ̯əu
+    - i̯əu
     - uː
   - rule_id: Po-Ai-uəi-uai-iau
     source: index_diachronica.html:13294
@@ -122833,8 +122194,7 @@ sections:
     source: index_diachronica.html:13299
     raw: r̥ → r
     stages:
-    - - r
-      - ̥
+    - r̥
     - r
   - rule_id: Wu-Ming-s
     source: index_diachronica.html:13300
@@ -122860,8 +122220,7 @@ sections:
     raw: u → aʊ̯
     stages:
     - u
-    - - aʊ
-      - ̯
+    - aʊ̯
   - rule_id: Wu-Ming-əi
     source: index_diachronica.html:13303
     raw: əi → ai
@@ -122966,8 +122325,7 @@ sections:
       - - tʰr
     - slots:
       - - tʰ
-      - - r
-        - ̥
+      - - r̥
   - rule_id: Southwest-Tai-d
     source: index_diachronica.html:13317
     raw: d → ∅ / _{l,r}
@@ -122990,8 +122348,7 @@ sections:
       - - r
     - slots:
       - - s
-      - - r
-        - ̥
+      - - r̥
   - rule_id: Southwest-Tai-xr
     source: index_diachronica.html:13319
     raw: xr → h
@@ -123034,8 +122391,7 @@ sections:
     raw: iə → ı̆ / _C% (not in all languages)
     stages:
     - iə
-    - - j
-      - ̆
+    - j̆
     env:
       patterns:
       - - _
@@ -123047,8 +122403,7 @@ sections:
     source: index_diachronica.html:13325
     raw: ɨ̯a → aː
     stages:
-    - - ɨ
-      - ̯a
+    - ɨ̯a
     - aː
   - rule_id: Southwest-Tai-ɛi-ei
     source: index_diachronica.html:13326
@@ -123099,8 +122454,7 @@ sections:
     source: index_diachronica.html:13334
     raw: r̥ → h
     stages:
-    - - r
-      - ̥
+    - r̥
     - h
   - rule_id: Lao-dʒ
     source: index_diachronica.html:13335
@@ -123167,17 +122521,14 @@ sections:
     source: index_diachronica.html:13345
     raw: r̥ → r̥ / “literary”
     stages:
-    - - r
-      - ̥
-    - - r
-      - ̥
+    - r̥
+    - r̥
     comment: “literary”
   - rule_id: Lü-r̥_2
     source: index_diachronica.html:13346
     raw: r̥ → h
     stages:
-    - - r
-      - ̥
+    - r̥
     - h
   - rule_id: Lü-dʒ
     source: index_diachronica.html:13347
@@ -123268,20 +122619,14 @@ sections:
     - slots:
       - - kind: set
           members:
-          - - uɨ
-            - ̯
-          - - ua
-            - ̯
-          - - ue
-            - ̯
+          - - uɨ̯
+          - - ua̯
+          - - ue̯
       - - kind: set
           members:
-          - - ɨa
-            - ̯
-          - - ɨe
-            - ̯
-      - - ie
-        - ̯
+          - - ɨa̯
+          - - ɨe̯
+      - - ie̯
     - slots:
       - - o
       - - ə
@@ -123321,8 +122666,7 @@ sections:
     source: index_diachronica.html:13363
     raw: r̥ → h
     stages:
-    - - r
-      - ̥
+    - r̥
     - h
   - rule_id: Shan-ts
     source: index_diachronica.html:13364
@@ -123369,20 +122713,14 @@ sections:
     - slots:
       - - kind: set
           members:
-          - - uɨ
-            - ̯
-          - - ua
-            - ̯
-          - - ue
-            - ̯
+          - - uɨ̯
+          - - ua̯
+          - - ue̯
       - - kind: set
           members:
-          - - ɨa
-            - ̯
-          - - ɨe
-            - ̯
-      - - ie
-        - ̯
+          - - ɨa̯
+          - - ɨe̯
+      - - ie̯
     - slots:
       - - o
       - - ə
@@ -123425,8 +122763,7 @@ sections:
     source: index_diachronica.html:13377
     raw: r̥ → h
     stages:
-    - - r
-      - ̥
+    - r̥
     - h
   - rule_id: Siamese-ŋ-ɡ-ɣ
     source: index_diachronica.html:13378
@@ -123474,12 +122811,9 @@ sections:
     - slots:
       - - kind: set
           members:
-          - - u
-            - ̯o
-          - - u
-            - ̯ɨ
-      - - u
-        - ̯ɔ
+          - - u̯o
+          - - u̯ɨ
+      - - u̯ɔ
     - slots:
       - - o
       - - ɔː
@@ -123487,18 +122821,15 @@ sections:
     source: index_diachronica.html:13382
     raw: u̯a → aː
     stages:
-    - - u
-      - ̯a
+    - u̯a
     - aː
   - rule_id: Siamese-ɨ̯u-i̯o
     source: index_diachronica.html:13383
     raw: ɨ̯u i̯o → uː u
     stages:
     - slots:
-      - - ɨ
-        - ̯u
-      - - i
-        - ̯o
+      - - ɨ̯u
+      - - i̯o
     - slots:
       - - uː
       - - u
@@ -123520,8 +122851,7 @@ sections:
     source: index_diachronica.html:13385
     raw: i̯e → e
     stages:
-    - - i
-      - ̯e
+    - i̯e
     - e
   - rule_id: Siamese-iɛ,i̯ɛ
     source: index_diachronica.html:13386
@@ -123533,8 +122863,7 @@ sections:
           items:
           - i
         - ɛ
-      - - i
-        - ̯ɛ
+      - - i̯ɛ
     - ɛː
   - rule_id: Siamese-ɨɔ,ɨ̯ɔ
     source: index_diachronica.html:13387
@@ -123543,8 +122872,7 @@ sections:
     - kind: set
       members:
       - - ɨɔ
-      - - ɨ
-        - ̯ɔ
+      - - ɨ̯ɔ
     - ɔː
   - rule_id: Siamese-a
     source: index_diachronica.html:13388
@@ -123560,8 +122888,7 @@ sections:
     source: index_diachronica.html:13389
     raw: ɨ̯ai → aːi
     stages:
-    - - ɨ
-      - ̯ai
+    - ɨ̯ai
     - aːi
   - rule_id: Siamese-u̯əi,ɔi
     source: index_diachronica.html:13390
@@ -123569,8 +122896,7 @@ sections:
     stages:
     - kind: set
       members:
-      - - u
-        - ̯əi
+      - - u̯əi
       - - ɔi
     - ɔːi
   - rule_id: Siamese-əɨ
@@ -123622,8 +122948,7 @@ sections:
     raw: ɨ̯əu au → au aːu
     stages:
     - slots:
-      - - ɨ
-        - ̯əu
+      - - ɨ̯əu
       - - au
     - slots:
       - - au
@@ -123673,8 +122998,7 @@ sections:
     source: index_diachronica.html:13405
     raw: r̥ → h
     stages:
-    - - r
-      - ̥
+    - r̥
     - h
   - rule_id: Black-Tai-ɡ-ɡl
     source: index_diachronica.html:13406
@@ -123725,8 +123049,7 @@ sections:
     source: index_diachronica.html:13414
     raw: r̥ → h
     stages:
-    - - r
-      - ̥
+    - r̥
     - h
   - rule_id: White-Tai-kʰ,ɣ-ɡ-ɡl,r
     source: index_diachronica.html:13415
@@ -123791,20 +123114,14 @@ sections:
     - slots:
       - - kind: set
           members:
-          - - uɨ
-            - ̯
-          - - ua
-            - ̯
-          - - ue
-            - ̯
+          - - uɨ̯
+          - - ua̯
+          - - ue̯
       - - kind: set
           members:
-          - - ɨa
-            - ̯
-          - - ɨe
-            - ̯
-      - - ie
-        - ̯
+          - - ɨa̯
+          - - ɨe̯
+      - - ie̯
     - slots:
       - - o
       - - ə
@@ -124216,8 +123533,7 @@ sections:
     stages:
     - slots:
       - - o
-      - - o
-        - ̰
+      - - o̰
     - slots:
       - - u
       - - ʊ
@@ -124232,14 +123548,11 @@ sections:
           - - ɔ
       - - kind: set
           members:
-          - - ə
-            - ̰
-          - - ɔ
-            - ̰
+          - - ə̰
+          - - ɔ̰
     - slots:
       - - a
-      - - a
-        - ̰
+      - - a̰
   - rule_id: Proto-Totonacan-e,ɨ-ḛ-ɨ̰
     source: index_diachronica.html:13515
     raw: '{e,ɨ} {ḛ ɨ̰} → i ḭ'
@@ -124253,8 +123566,7 @@ sections:
           members:
           - - ḛ
             - ' '
-            - ɨ
-            - ̰
+            - ɨ̰
     - slots:
       - - i
       - - ḭ
@@ -129627,8 +128939,7 @@ sections:
     raw: n → h̃ / V_V
     stages:
     - n
-    - - h
-      - ̃
+    - h̃
     env:
       patterns:
       - - kind: class
@@ -129871,8 +129182,7 @@ sections:
     source: index_diachronica.html:14141
     raw: h̃ → h (not Souletin)
     stages:
-    - - h
-      - ̃
+    - h̃
     - h
     comment: (not Souletin)
   - rule_id: Basque-u-ũ
@@ -129904,10 +129214,8 @@ sections:
             value: ',k'
           - ',ɣ'
           - ',l'
-          - ',s'
-          - ̺
-          - ',s'
-          - ̻
+          - ',s̺'
+          - ',s̻'
           - ',ʃ'
           - ',h'
     comment: (Souletin)
@@ -129926,12 +129234,9 @@ sections:
       - - _
         - kind: set
           members:
-          - - s
-            - ̻
-          - - ts
-            - ̺
-          - - ts
-            - ̻
+          - - s̻
+          - - ts̺
+          - - ts̻
     comment: (Souletin); (but not _s̺)
   - rule_id: Basque-õ
     source: index_diachronica.html:14144
@@ -129979,10 +129284,8 @@ sections:
         - _
         - kind: set
           members:
-          - - s
-            - ̺
-          - - s
-            - ̻
+          - - s̺
+          - - s̻
         - kind: class
           value: C
   - rule_id: Basque-i
@@ -130170,10 +129473,8 @@ sections:
           members:
           - - kind: class
               value: N
-          - - s
-            - ̺
-          - - s
-            - ̻
+          - - s̺
+          - - s̻
         - kind: class
           value: S
   - rule_id: Basque-∅_5
@@ -130355,10 +129656,8 @@ sections:
     raw: s̻ ts̻ → ʃ tʃ / {E,j}_ (mostly Biscayan)
     stages:
     - slots:
-      - - s
-        - ̻
-      - - ts
-        - ̻
+      - - s̻
+      - - ts̻
     - slots:
       - - ʃ
       - - tʃ
@@ -130743,10 +130042,8 @@ sections:
           members:
           - - ɾ
           - - r
-          - - s
-            - ̺
-          - - s
-            - ̻
+          - - s̺
+          - - s̻
     comment: (Souletin, Roncalese)
   - rule_id: Basque-eʊ
     source: index_diachronica.html:14211
@@ -130868,25 +130165,19 @@ sections:
       though these latter two may be varieties of Guipuscoan)
     stages:
     - slots:
-      - - s
-        - ̻
-      - - ts
-        - ̺
+      - - s̻
+      - - ts̺
     - slots:
-      - - s
-        - ̺
-      - - ts
-        - ̻
+      - - s̺
+      - - ts̻
     comment: (Biscayan, partially in Guipuscoan, Donostia, San Sebastián, though these
       latter two may be dialects of Guipuscoan)
   - rule_id: Basque-s̻
     source: index_diachronica.html:14226
     raw: s̻ → s̺ / _{C,#} (sometimes)
     stages:
-    - - s
-      - ̻
-    - - s
-      - ̺
+    - s̻
+    - s̺
     env:
       patterns:
       - - _
@@ -130901,8 +130192,7 @@ sections:
     source: index_diachronica.html:14228
     raw: its̺ → tʃ / _# (Biscayan)
     stages:
-    - - its
-      - ̺
+    - its̺
     - tʃ
     env:
       patterns:
@@ -130933,8 +130223,7 @@ sections:
     source: index_diachronica.html:14231
     raw: 's̺ → tʃ / #_ (Guipuscoan)'
     stages:
-    - - s
-      - ̺
+    - s̺
     - tʃ
     env:
       patterns:
@@ -130946,11 +130235,9 @@ sections:
     raw: s̺ → ʃ̺ “for most French Basque speakers (Trask 1997:84), due to French influence”
       according to Campbell
     stages:
-    - - s
-      - ̺
+    - s̺
     - slots:
-      - - ʃ
-        - ̺according
+      - - ʃ̺according
       - - to
       - - kind: class
           value: C
@@ -131341,10 +130628,8 @@ sections:
     - æ
     - kind: set
       members:
-      - - eə
-        - ̯
-      - - ɪə
-        - ̯
+      - - eə̯
+      - - ɪə̯
     env:
       patterns:
       - - _
@@ -131395,18 +130680,15 @@ sections:
     - u
     - kind: set
       members:
-      - - iʊ
-        - ̯
+      - - iʊ̯
       - - ʉ
       - - ɯ
   - rule_id: California-Vowel-Shift-English-oʊ̯
     source: index_diachronica.html:14307
     raw: oʊ̯ → eʊ̯ (“common only within certain social groups”)
     stages:
-    - - oʊ
-      - ̯
-    - - eʊ
-      - ̯
+    - oʊ̯
+    - eʊ̯
     comment: (“common only within certain social groups”)
 - section: Belgian and Netherlandish Dutch Monophthongization
   index: '46.3'
@@ -132129,8 +131411,7 @@ sections:
     raw: ɪ → ɪ̞
     stages:
     - ɪ
-    - - ɪ
-      - ̞
+    - ɪ̞
 - section: Old Norse to Faroese Vowel Shift
   index: '46.13'
   citation: johanpeturdam
@@ -132659,10 +131940,8 @@ sections:
       - - uʊ
       - - oʊ
     - slots:
-      - - ʉʊ
-        - ̈
-      - - əʊ
-        - ̈
+      - - ʉʊ̈
+      - - əʊ̈
       - - kind: optional
           items:
           - a
@@ -133000,8 +132279,7 @@ sections:
     env:
       patterns:
       - - _
-        - s
-        - ̩
+        - s̩
     comment: '(http://amritas.com/101023.htm#10192359); (NB: The article doesn’t have
       an underscore indicating whether this occurs before or after the /s̩/, but the
       linked page indicates where this change occurred); (Ōgami)'
@@ -133046,10 +132324,8 @@ sections:
       - - i
       - - u
     - slots:
-      - - s
-        - ̩
-      - - f
-        - ̩
+      - - s̩
+      - - f̩
     comment: (http://amritas.com/101023.htm#10192359); (Ōgami)
 - section: 'List 4: Other'
   index: '47.4'

@@ -1,0 +1,6 @@
+# Structured parity deviation ledger (0059 / ADR-0019).
+# Waivers apply only when owner_approved is true. Each entry needs a rule_id
+# and a non-empty reason. Do not set owner_approved to hide an unexplained gap.
+owner_approved: false
+approval_note: ""
+entries: []

@@ -27,6 +27,7 @@ class InventorySplitSummary:
     structured_rows: int
     matched_keys: int
     match_rate: float
+    unmatched_rule_ids: frozenset[str] = frozenset()
 
 
 @dataclass(frozen=True)
@@ -71,6 +72,7 @@ def summarize_inventory_parity(
         structured_keys = _inventory_keys(structured_df)
         union = legacy_keys | structured_keys
         matched = legacy_keys & structured_keys
+        unmatched = union - matched
         rate = (100.0 * len(matched) / len(union)) if union else 100.0
         summaries.append(
             InventorySplitSummary(
@@ -79,6 +81,7 @@ def summarize_inventory_parity(
                 structured_rows=len(structured_df),
                 matched_keys=len(matched),
                 match_rate=rate,
+                unmatched_rule_ids=frozenset(key[0] for key in unmatched),
             )
         )
     return InventoryParitySummary(splits=tuple(summaries))

@@ -1,5 +1,5 @@
 Type: task
-Status: ready
+Status: in-progress
 Plan: [0003-plan-cleaned-rule-index.md](0003-plan-cleaned-rule-index.md)
 Overview: Meet 0059 cutover gates or record approved waivers in a deviation ledger.
 

@@ -7,8 +7,19 @@ import sys
 from collections.abc import Sequence
 from pathlib import Path
 
-from conlanger.scripts.pipeline_defaults import DEFAULT_INVENTORY_DIR
+from conlanger.scripts.pipeline_defaults import (
+    DEFAULT_COMPILED_YAML,
+    DEFAULT_INVENTORY_DIR,
+)
 from conlanger.structured.config.loaders import load_parser_config
+from conlanger.structured.parity.gates import (
+    DeviationLedger,
+    evaluate_compiled_gate,
+    evaluate_inventory_gate,
+    format_compiled_gate,
+    format_inventory_gate,
+    load_deviation_ledger,
+)
 from conlanger.structured.parity.inventory import (
     format_inventory_parity_summary,
     summarize_inventory_parity,
@@ -26,6 +37,8 @@ from conlanger.structured.parse.models import IdentityMismatch
 from conlanger.structured.paths import (
     DEFAULT_HTML,
     DEFAULT_LEGACY_YAML,
+    DEFAULT_PARITY_DEVIATION_LEDGER,
+    DEFAULT_STRUCTURED_COMPILED_YAML,
     DEFAULT_STRUCTURED_INVENTORY_DIR,
     DEFAULT_STRUCTURED_PARSE_DIR,
     ROOT,
@@ -80,6 +93,52 @@ def format_identity_mismatch_report(
     return lines
 
 
+def _emit_inventory_gate(
+    legacy_dir: Path,
+    structured_dir: Path,
+    ledger: DeviationLedger,
+) -> int:
+    if not legacy_dir.is_dir():
+        print(
+            f"ERROR: legacy inventory dir not found at {legacy_dir}",
+            file=sys.stderr,
+        )
+        return 1
+    if not structured_dir.is_dir():
+        print(
+            f"ERROR: structured inventory dir not found at {structured_dir}",
+            file=sys.stderr,
+        )
+        return 1
+    summary = summarize_inventory_parity(legacy_dir, structured_dir)
+    print(format_inventory_parity_summary(summary))
+    result = evaluate_inventory_gate(legacy_dir, structured_dir, ledger)
+    print(format_inventory_gate(result))
+    return 0 if result.passed else 1
+
+
+def _emit_compiled_gate(
+    legacy_path: Path,
+    structured_path: Path,
+    ledger: DeviationLedger,
+) -> int:
+    if not legacy_path.is_file():
+        print(
+            f"ERROR: legacy compiled YAML not found at {legacy_path}",
+            file=sys.stderr,
+        )
+        return 1
+    if not structured_path.is_file():
+        print(
+            f"ERROR: structured compiled YAML not found at {structured_path}",
+            file=sys.stderr,
+        )
+        return 1
+    result = evaluate_compiled_gate(legacy_path, structured_path, ledger)
+    print(format_compiled_gate(result))
+    return 0 if result.passed else 1
+
+
 def emit_identity_gate_result(
     *,
     mismatches: Sequence[IdentityMismatch],
@@ -109,8 +168,10 @@ def main() -> int:
 Gates:
   identity — ``rule_id``, section ``index``/``section``, ``raw``, ``source``, and
     ``status`` must match between legacy YAML and structured HTML parse (task 0065).
-  inventory — row-key agreement in rule-inventory CSV splits vs legacy (summary only).
-  compiled — (planned) per-rule ``asca_rules.yml`` byte identity in validate profile.
+  inventory — ≥95% row-key agreement in each rule-inventory CSV split, or an
+    owner-approved deviation ledger covering every sub-threshold rule.
+  compiled — ≥95% of rules have byte-identical ``asca_rules.yml`` entries
+    (validate profile), or the same ledger covers every differing rule.
 """
     )
     ap.add_argument(
@@ -144,36 +205,51 @@ Gates:
         help="structured validate inventory directory",
     )
     ap.add_argument(
+        "--legacy-compiled",
+        type=Path,
+        default=DEFAULT_COMPILED_YAML,
+        help="legacy validate-profile ``asca_rules.yml``",
+    )
+    ap.add_argument(
+        "--structured-compiled",
+        type=Path,
+        default=DEFAULT_STRUCTURED_COMPILED_YAML,
+        help="structured validate-profile ``asca_rules.yml``",
+    )
+    ap.add_argument(
+        "--ledger",
+        type=Path,
+        default=DEFAULT_PARITY_DEVIATION_LEDGER,
+        help="deviation ledger; waivers apply only when owner_approved is true",
+    )
+    ap.add_argument(
         "--gate",
-        choices=("identity", "inventory", "all"),
+        choices=("identity", "inventory", "compiled", "all"),
         default="identity",
         help="parity gate to run",
     )
     args = ap.parse_args()
+    ledger = load_deviation_ledger(args.ledger)
 
     run_identity = args.gate in {"identity", "all"}
     run_inventory = args.gate in {"inventory", "all"}
+    run_compiled = args.gate in {"compiled", "all"}
 
     if not run_identity:
-        if not args.legacy_inventory_dir.is_dir():
-            print(
-                f"ERROR: legacy inventory dir not found at {args.legacy_inventory_dir}",
-                file=sys.stderr,
-            )
-            return 1
-        if not args.structured_inventory_dir.is_dir():
-            print(
-                "ERROR: structured inventory dir not found at "
-                f"{args.structured_inventory_dir}",
-                file=sys.stderr,
-            )
-            return 1
-        summary = summarize_inventory_parity(
+        exit_code = 0
+        if run_inventory and _emit_inventory_gate(
             args.legacy_inventory_dir,
             args.structured_inventory_dir,
-        )
-        print(format_inventory_parity_summary(summary))
-        return 0
+            ledger,
+        ):
+            exit_code = 1
+        if run_compiled and _emit_compiled_gate(
+            args.legacy_compiled,
+            args.structured_compiled,
+            ledger,
+        ):
+            exit_code = 1
+        return exit_code
 
     if not args.html.is_file():
         print(f"ERROR: HTML not found at {args.html}", file=sys.stderr)
@@ -200,26 +276,20 @@ Gates:
     ):
         return 1
 
-    if run_inventory:
-        if not args.legacy_inventory_dir.is_dir():
-            print(
-                f"ERROR: legacy inventory dir not found at {args.legacy_inventory_dir}",
-                file=sys.stderr,
-            )
-            return 1
-        if not args.structured_inventory_dir.is_dir():
-            print(
-                "ERROR: structured inventory dir not found at "
-                f"{args.structured_inventory_dir}",
-                file=sys.stderr,
-            )
-            return 1
-        summary = summarize_inventory_parity(
-            args.legacy_inventory_dir,
-            args.structured_inventory_dir,
-        )
-        print(format_inventory_parity_summary(summary))
-    return 0
+    exit_code = 0
+    if run_inventory and _emit_inventory_gate(
+        args.legacy_inventory_dir,
+        args.structured_inventory_dir,
+        ledger,
+    ):
+        exit_code = 1
+    if run_compiled and _emit_compiled_gate(
+        args.legacy_compiled,
+        args.structured_compiled,
+        ledger,
+    ):
+        exit_code = 1
+    return exit_code
 
 
 if __name__ == "__main__":

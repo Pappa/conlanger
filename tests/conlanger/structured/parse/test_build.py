@@ -54,6 +54,27 @@ def test_parse_rule_surface_missing_arrow() -> None:
         parse_rule_surface("only literal")
 
 
+def test_combining_diacritics_map_with_their_base_letter() -> None:
+    built = build_structured_rule_from_surface(
+        rule_id="palatal",
+        source="test",
+        raw="ɡ́ʱ → ts",
+        working_line="ɡ́ʱ → ts",
+        ipa_mappings={"ɡ́": "ɡʲ", "ŋ̊": "ŋ[-voice]"},
+    )
+    assert built.parsed, built.skip_reason
+    assert render_legacy_rule_fields(built.rule)["stages"] == ["ɡʲʱ", "ts"]
+
+    ring = build_structured_rule_from_surface(
+        rule_id="ring",
+        source="test",
+        raw="ŋ̊ → h",
+        working_line="ŋ̊ → h",
+        ipa_mappings={"ɡ́": "ɡʲ", "ŋ̊": "ŋ[-voice]"},
+    )
+    assert render_legacy_rule_fields(ring.rule)["stages"] == ["ŋ[-voice]", "h"]
+
+
 def test_ipa_mappings_walk_modifiers_sets_variation_gaps_and_bindings() -> None:
     assert normalize_ipa_text("", {"ã": "a"}) == ""
     built = build_structured_rule_from_surface(

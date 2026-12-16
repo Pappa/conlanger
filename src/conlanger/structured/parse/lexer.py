@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import unicodedata
 from enum import Enum, auto
 
 from conlanger.structured.models.segments import SUBSCRIPT_BY_MARK
@@ -56,6 +57,11 @@ _LITERAL_CONTINUE = (
 )
 
 
+def is_combining_mark(char: str) -> bool:
+    """True for Unicode marks that attach to the preceding base letter."""
+    return unicodedata.category(char).startswith("M")
+
+
 def consumes_literal_grapheme(text: str, start: int) -> int:
     """Return end index (exclusive) for one literal ``value`` at ``start``."""
     index = start
@@ -69,7 +75,11 @@ def consumes_literal_grapheme(text: str, start: int) -> int:
         if text[index] in _CLASSIFIED_SUBSCRIPTS:
             break
         index += 1
+        while index < length and is_combining_mark(text[index]):
+            index += 1
         while index < length and text[index] in _MODIFIER_CHARS:
+            index += 1
+        while index < length and is_combining_mark(text[index]):
             index += 1
         while (
             index < length
