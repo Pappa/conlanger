@@ -11,14 +11,10 @@ from conlanger.scripts.config_loaders import (
     load_compiler_config,
 )
 from conlanger.scripts.pipeline_defaults import path_for_operator_message
-from conlanger.structured.config.loaders import load_parser_config
-from conlanger.structured.io import load_structured_index
+from conlanger.structured.legacy_document import load_legacy_document
 from conlanger.structured.paths import (
     DEFAULT_STRUCTURED_COMPILED_YAML,
     DEFAULT_STRUCTURED_YAML,
-)
-from conlanger.structured.render.legacy_strings import (
-    structured_index_to_legacy_document,
 )
 from conlanger.tools.compiled_rules_yaml import (
     COMPILED_RULES_YAML_NAME,
@@ -69,11 +65,7 @@ def main() -> int:
         print(f"ERROR: structured YAML not found at {args.yaml_in}", file=sys.stderr)
         return 1
 
-    structured = load_structured_index(args.yaml_in.read_text(encoding="utf-8"))
-    feature_mappings = load_parser_config().feature_mappings
-    legacy_doc = structured_index_to_legacy_document(
-        structured, feature_mappings=feature_mappings
-    )
+    legacy_doc = load_legacy_document(args.yaml_in)
 
     compiler_config = apply_compiler_config_cli_overrides(
         load_compiler_config(args.compiler_config),

@@ -1,6 +1,8 @@
-"""Sample HTML rules and append heuristic ASCA-guess fixture rows.
+"""Sample structured index rules and append heuristic ASCA-guess fixture rows.
 
-RNG seed is fixed (default 20260802) and recorded beside the fixture.
+Rules come from ``index_diachronica_structured.yml`` rendered to legacy-shaped
+strings (``--yaml-in`` overrides the path). RNG seed is fixed (default 20260802)
+and recorded beside the fixture.
 """
 
 from __future__ import annotations
@@ -8,24 +10,27 @@ from __future__ import annotations
 import argparse
 import csv
 import hashlib
+import json
 import random
 import re
 import sys
+from collections.abc import Mapping
 from pathlib import Path
-
-ROOT = Path(__file__).resolve().parents[3]
-sys.path.insert(0, str(ROOT / "src"))
 
 from conlanger.appliers.asca import (
     ASCAValidationError,
     validate_asca,
 )
-from conlanger.compile.models.rules import DiachronicSeries
-from conlanger.ingest.parser import IndexDiachronicaParser
-from conlanger.scripts.config_loaders import load_compiler_config, load_parser_config
-from conlanger.utils.parsing import load_html_document
+from conlanger.compile.models.rules import (
+    DiachronicSeries,
+    RuleTitle,
+    SoundChangeRule,
+)
+from conlanger.scripts.config_loaders import load_compiler_config
+from conlanger.scripts.pipeline_defaults import ROOT
+from conlanger.structured.legacy_document import load_legacy_document
+from conlanger.structured.paths import DEFAULT_STRUCTURED_YAML
 
-DEFAULT_HTML = ROOT / "data/diachronica/index_diachronica.html"
 DEFAULT_CSV = ROOT / "tests/fixtures/sound_change_rules.csv"
 DEFAULT_SEED = 20260802
 DEFAULT_N = 500
@@ -126,10 +131,40 @@ def strip_io_optionals(text: str) -> str:
     return text
 
 
-def guess_field(value: str | None, *, is_env: bool = False) -> str:
+def context_text(value: str | Mapping[str, object] | None) -> str:
+    """Return the pattern string of a legacy env/exception value.
+
+    Mapping contexts keep their ASCA-shaped pattern under ``context``; ``position``
+    and ``dialect`` prose conditions have no ASCA form, so they are dropped.
+    """
     if value is None:
         return ""
-    text = strip_prose(value)
+    if isinstance(value, Mapping):
+        pattern = value.get("context")
+        return pattern if isinstance(pattern, str) else ""
+    return value
+
+
+def describe_context(value: str | Mapping[str, object] | None) -> str:
+    """Return an env/exception value for the descriptive CSV columns.
+
+    Strings pass through. Mapping contexts are kept whole as JSON, so ``position``
+    and ``dialect`` conditions stay visible next to the ASCA guess.
+    """
+    if value is None:
+        return ""
+    if isinstance(value, Mapping):
+        return json.dumps(value, ensure_ascii=False)
+    return value
+
+
+def guess_field(
+    value: str | Mapping[str, object] | None, *, is_env: bool = False
+) -> str:
+    text = context_text(value)
+    if not text:
+        return ""
+    text = strip_prose(text)
     text = _LEADING_DASH_RE.sub("", text).strip()
     text = text.translate(_SUBSCRIPT_TRANS)
     text = normalise_zero(text)
@@ -186,6 +221,7 @@ def fixture_id(source: str) -> str:
 def build_sound_change_rule(
     guess: dict[str, str], *, source: str
 ) -> DiachronicSeries | None:
+    """Wrap ASCA-shaped guess fields in a one-rule series, without recompiling."""
     if not guess["asca_input"] or not guess["asca_output"]:
         return None
     change = {
@@ -196,14 +232,11 @@ def build_sound_change_rule(
         change["env"] = guess["asca_env"]
     if guess["asca_exception"]:
         change["exception"] = guess["asca_exception"]
-    return DiachronicSeries(
-        {
-            "index": "fixture",
-            "section": source.replace(":", "_"),
-            "rules": [change],
-        },
-        format="asca",
-        compiler_config=load_compiler_config(),
+    return DiachronicSeries.from_parts(
+        [
+            RuleTitle("fixture", source.replace(":", "_")),
+            SoundChangeRule(**change, compiler_config=load_compiler_config()),
+        ]
     )
 
 
@@ -240,17 +273,15 @@ def load_existing(path: Path) -> list[dict[str, str]]:
         return rows
 
 
-def collect_schg_rules(html_path: Path) -> list[dict]:
-    html_root = load_html_document(html_path)
-    doc = IndexDiachronicaParser(load_parser_config()).parse(
-        html_root, source_file=html_path.name
-    )
+def collect_schg_rules(yaml_path: Path) -> list[dict]:
+    """Return every rule in structured YAML as a legacy-shaped rule dict."""
+    doc = load_legacy_document(yaml_path)
     return [rule for section in doc["sections"] for rule in section.get("rules", [])]
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--html", type=Path, default=DEFAULT_HTML)
+    parser.add_argument("--yaml-in", type=Path, default=DEFAULT_STRUCTURED_YAML)
     parser.add_argument("--csv", type=Path, default=DEFAULT_CSV)
     parser.add_argument("--seed", type=int, default=DEFAULT_SEED)
     parser.add_argument("-n", type=int, default=DEFAULT_N)
@@ -274,7 +305,7 @@ def main() -> int:
             )
             return 1
 
-    all_rules = collect_schg_rules(args.html)
+    all_rules = collect_schg_rules(args.yaml_in)
     rng = random.Random(args.seed)
     if len(all_rules) < args.n:
         print(f"only {len(all_rules)} rules available", file=sys.stderr)
@@ -292,8 +323,8 @@ def main() -> int:
         parts = {
             "input": stages[0] if stages else "",
             "output": stages[-1] if len(stages) >= 2 else "",
-            "env": rule.get("env", ""),
-            "exception": rule.get("exception", ""),
+            "env": describe_context(rule.get("env")),
+            "exception": describe_context(rule.get("exception")),
         }
         guess = guess_asca_fields(rule)
         scr = build_sound_change_rule(guess, source=source)
@@ -334,7 +365,7 @@ def main() -> int:
 
     note = args.csv.with_suffix(".asca_guess_seed.txt")
     note.write_text(
-        f"seed={args.seed}\nn={args.n}\nhtml={args.html.name}\n"
+        f"seed={args.seed}\nn={args.n}\nyaml={args.yaml_in.name}\n"
         f"asca_guess_ok={ok_count}\nasca_guess_total={len(new_rows)}\n"
         f"asca=0.10.2\n",
         encoding="utf-8",
