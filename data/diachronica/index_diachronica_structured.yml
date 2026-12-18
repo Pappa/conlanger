@@ -10024,11 +10024,7 @@ sections:
     - e
     env:
       patterns:
-      - - in
-        - ' '
-        - odd
-        - ' '
-        - syllables
+      - - _
     exception:
       patterns:
       - - _
@@ -10037,6 +10033,7 @@ sections:
           - - w
           - - j
           - - H
+    comment: in odd syllables
   - rule_id: Menominee-r
     source: index_diachronica.html:1961
     raw: r → n
@@ -11496,12 +11493,12 @@ sections:
     - s
     env:
       patterns:
-      - - maybe
+      - - _
     exception:
       patterns:
       - - _
         - '#'
-    comment: '?'
+    comment: ?; maybe
     sporadic: true
   - rule_id: Proto-Japonic-dʒ
     source: index_diachronica.html:2113
@@ -74889,11 +74886,7 @@ sections:
       - - '#'
         - _
         - e
-    exception:
-      patterns:
-      - - kind: class
-          value: L
-        - ogudorese
+    comment: Logudorese
   - rule_id: Sardinian-r_3
     source: index_diachronica.html:8124
     raw: 'r → arː / #_(j)B / Logudorese'
@@ -74909,11 +74902,7 @@ sections:
           - j
         - kind: class
           value: B
-    exception:
-      patterns:
-      - - kind: class
-          value: L
-        - ogudorese
+    comment: Logudorese
 - section: Vulgar Latin to Spanish
   index: 17.12.1.1.10
   citation: '? and Serafı́n, the former citing Penny, Ralph (2002), A History of the
@@ -90477,9 +90466,6 @@ sections:
       - - d
       - - j
     - j
-    env:
-      patterns:
-      - - null
     exception:
       patterns:
       - - _
@@ -98122,13 +98108,7 @@ sections:
       patterns:
       - - _
         - H
-        - ','
-        - ' '
-        - short
-        - ' '
-        - only
-        - )
-    comment: when stressed (
+    comment: short only; when stressed (
   - rule_id: Palewyami-V
     source: index_diachronica.html:11149
     raw: V → e / C”VC_

@@ -2,7 +2,6 @@ Type: task
 Status: ready
 Plan: [0003-plan-cleaned-rule-index.md](0003-plan-cleaned-rule-index.md)
 Overview: Move shared code out of `ingest` so `compile` does not import `ingest` before parser deletion.
-Blocked by: 0071
 
 ## Problem Statement
 

@@ -10,6 +10,7 @@ from conlanger.structured.models.contexts import Context
 from conlanger.structured.models.document import StructuredIndex, StructuredSection
 from conlanger.structured.models.rule import StructuredRule
 from conlanger.structured.models.segments import (
+    ClassSegment,
     Feature,
     LiteralSegment,
     MatrixSegment,
@@ -306,3 +307,40 @@ def test_render_segment_synthesizes_matrices_and_rejects_unknown_kinds() -> None
     }
     with pytest.raises(Tier1RenderError):
         render_segment(object())  # type: ignore[arg-type]
+
+
+@pytest.mark.parametrize(
+    ("segment", "expected"),
+    [
+        (
+            ClassSegment(
+                value="V",
+                subscript=Subscript(kind="slot", index=2),
+                stressed=True,
+            ),
+            "V:[+stress]₂",
+        ),
+        (
+            ClassSegment(
+                value="V",
+                subscript=Subscript(kind="slot", index=1),
+                stressed=True,
+                features=[Feature(name="long", value="-")],
+            ),
+            "V:[+stress]₁[-long]",
+        ),
+        (
+            ClassSegment(
+                value="V",
+                subscript=Subscript(kind="slot", index=1),
+                features=[Feature(name="high", value="+")],
+            ),
+            "V₁[+high]",
+        ),
+    ],
+)
+def test_render_segment_places_stress_before_subscript(
+    segment: ClassSegment, expected: str
+) -> None:
+    """Legacy shape: stress mark, then subscript, then any feature matrix."""
+    assert render_segment(segment) == expected

@@ -15,6 +15,7 @@ from conlanger.scripts.pipeline_defaults import (
     DEFAULT_INVENTORY_DIR,
     DEFAULT_PROBE,
     ROOT,
+    path_for_operator_message,
 )
 from conlanger.scripts.validation_cli import (
     asca_version,
@@ -190,8 +191,8 @@ def main() -> int:
     correction_rule_ids = matched_correction_rule_ids(rows, corrections)
     summary = summarize_inventory(
         rows,
-        source_yaml=str(args.compiled_in.relative_to(ROOT)),
-        probe_words=str(args.probe_words.relative_to(ROOT)),
+        source_yaml=path_for_operator_message(args.compiled_in),
+        probe_words=path_for_operator_message(args.probe_words),
         asca_version=asca_version(asca_command),
         field_isolation_rows=field_rows,
         correction_rule_ids=correction_rule_ids,
@@ -203,9 +204,9 @@ def main() -> int:
     fail_n = len(filter_inventory_by_ok(current_df, ok=False))
     skipped_n = len(filter_inventory_skipped(current_df))
     lines = [
-        f"wrote {success_path.relative_to(ROOT)} rows={ok_n}",
-        f"wrote {error_path.relative_to(ROOT)} rows={fail_n}",
-        f"wrote {skipped_path.relative_to(ROOT)} rows={skipped_n}",
+        f"wrote {path_for_operator_message(success_path)} rows={ok_n}",
+        f"wrote {path_for_operator_message(error_path)} rows={fail_n}",
+        f"wrote {path_for_operator_message(skipped_path)} rows={skipped_n}",
     ]
     if args.field_isolation:
         field_df = field_isolation_rows_to_dataframe(field_rows)
@@ -214,18 +215,18 @@ def main() -> int:
         field_skipped_n = len(filter_field_isolation_skipped(field_df))
         lines.extend(
             [
-                f"wrote {field_success_path.relative_to(ROOT)} rows={field_ok_n}",
-                f"wrote {field_error_path.relative_to(ROOT)} rows={field_fail_n}",
-                f"wrote {field_skipped_path.relative_to(ROOT)} rows={field_skipped_n}",
+                f"wrote {path_for_operator_message(field_success_path)} rows={field_ok_n}",
+                f"wrote {path_for_operator_message(field_error_path)} rows={field_fail_n}",
+                f"wrote {path_for_operator_message(field_skipped_path)} rows={field_skipped_n}",
             ]
         )
     lines.extend(
         [
             (
-                f"{changelog_action} {changelog_path.relative_to(ROOT)} flips={flip_n} "
+                f"{changelog_action} {path_for_operator_message(changelog_path)} flips={flip_n} "
                 f"timestamp={run_timestamp}"
             ),
-            f"wrote {summary_path.relative_to(ROOT)}",
+            f"wrote {path_for_operator_message(summary_path)}",
         ]
     )
     print("\n".join(lines))

@@ -4501,9 +4501,9 @@ sections:
     source: index_diachronica.html:1960
     input: æ
     output: e
-    env: in odd syllables
+    env: _
     exception: _{w,j,[-place]}
-    rule: æ > e / in odd syllables // _{w,j,[-place]}
+    rule: æ > e / _ // _{w,j,[-place]}
   - rule_id: Menominee-r
     source: index_diachronica.html:1961
     input: r
@@ -5106,9 +5106,9 @@ sections:
     source: index_diachronica.html:2112
     input: tʃ
     output: s
-    env: maybe
+    env: _
     exception: _#
-    rule: tʃ > s / maybe // _#
+    rule: tʃ > s / _ // _#
   - rule_id: Proto-Japonic-dʒ
     source: index_diachronica.html:2113
     input: dʒ
@@ -9282,9 +9282,9 @@ sections:
     rule: V > ∅ / CVC_CV:[+stress]
   - rule_id: Lemerig-CV1C”V2
     source: index_diachronica.html:3157
-    input: CV=1 CV=2 :[+stress]
-    output: 2 2 :[+stress]
-    rule: CV=1 CV=2 :[+stress] > 2 2 :[+stress]
+    input: CV=1 CV:[+stress]=2
+    output: 2 2:[+stress]
+    rule: CV=1 CV:[+stress]=2 > 2 2:[+stress]
 - section: Proto-Oceanic to Mwotlap
   index: 10.3.4
   rules:
@@ -9375,15 +9375,15 @@ sections:
       / _
   - rule_id: Mwotlap-CV1C”V2
     source: index_diachronica.html:3180
-    input: '{CV=1,V=1} CV=2 :[+stress]'
+    input: '{CV=1,V=1} CV:[+stress]=2'
     output: '{C2,2} 2'
-    rule: '{CV=1,V=1} CV=2 :[+stress] > {C2,2} 2'
+    rule: '{CV=1,V=1} CV:[+stress]=2 > {C2,2} 2'
   - rule_id: Mwotlap-V1
     source: index_diachronica.html:3181
     input: V=1
     output: ∅
-    env: _V=2 :[+stress]
-    rule: V=1 > ∅ / _V=2 :[+stress]
+    env: _V:[+stress]=2
+    rule: V=1 > ∅ / _V:[+stress]=2
   - rule_id: Mwotlap-V
     source: index_diachronica.html:3182
     input: V
@@ -11920,9 +11920,9 @@ sections:
     rule: V > ∅ / CVC_CV:[+stress]
   - rule_id: Vera’a-CV1C”V2
     source: index_diachronica.html:3745
-    input: CV=1 CV=2 :[+stress]
-    output: 2 2 :[+stress]
-    rule: CV=1 CV=2 :[+stress] > 2 2 :[+stress]
+    input: CV=1 CV:[+stress]=2
+    output: 2 2:[+stress]
+    rule: CV=1 CV:[+stress]=2 > 2 2:[+stress]
   - rule_id: Vera’a-b-d
     source: index_diachronica.html:3746
     input: b d
@@ -32475,15 +32475,13 @@ sections:
     input: r
     output: ur:[+long]
     env: '#_e'
-    exception: Logudorese
-    rule: 'r > ur:[+long] / #_e // Logudorese'
+    rule: 'r > ur:[+long] / #_e'
   - rule_id: Sardinian-r_3
     source: index_diachronica.html:8124
     input: r
     output: ar:[+long]
     env: '#_(j)V:[+back]'
-    exception: Logudorese
-    rule: 'r > ar:[+long] / #_(j)V:[+back] // Logudorese'
+    rule: 'r > ar:[+long] / #_(j)V:[+back]'
 - section: Vulgar Latin to Spanish
   index: 17.12.1.1.10
   rules:
@@ -39647,9 +39645,8 @@ sections:
     source: index_diachronica.html:10178
     input: '{d,j}'
     output: j
-    env: ∅
     exception: _#
-    rule: '{d,j} > j / ∅ // _#'
+    rule: '{d,j} > j // _#'
   - rule_id: Kiowa-Apache-xʲ-j
     source: index_diachronica.html:10179
     input: xʲ j
@@ -42117,8 +42114,8 @@ sections:
     input: i:[+stress]
     output: e
     env: _CVC#
-    exception: _[-place], short only)
-    rule: i:[+stress] > e / _CVC# // _[-place], short only)
+    exception: _[-place]
+    rule: i:[+stress] > e / _CVC# // _[-place]
   - rule_id: Palewyami-V
     source: index_diachronica.html:11149
     input: V
@@ -43109,8 +43106,8 @@ sections:
     source: index_diachronica.html:11420
     input: ∅
     output: '0'
-    env: V=0 :[+stress, tone:55]_
-    rule: ∅ > 0 / V=0 :[+stress, tone:55]_
+    env: V:[+stress]=0:[tone:55]_
+    rule: ∅ > 0 / V:[+stress]=0:[tone:55]_
   - rule_id: Chilliwack-Halkomelem-V3ʔR
     source: index_diachronica.html:11421
     input: V:[tone:55]ʔ:[+son,-syl]
@@ -43307,8 +43304,8 @@ sections:
     source: index_diachronica.html:11520
     input: ∅
     output: '0'
-    env: V=0 :[+stress, tone:55]ʔ_
-    rule: ∅ > 0 / V=0 :[+stress, tone:55]ʔ_
+    env: V:[+stress]=0:[tone:55]ʔ_
+    rule: ∅ > 0 / V:[+stress]=0:[tone:55]ʔ_
   - rule_id: Nooksack-ʔR
     source: index_diachronica.html:11521
     alternatives:
@@ -46216,9 +46213,9 @@ sections:
     rule: r > ∅ / V_V
   - rule_id: Cayuga-V1”V2-”V1ːV2
     source: index_diachronica.html:12414
-    input: V=1 V=2 :[+stress] 1 :[+stress, +long]2
-    output: 1 :[+stress]2 1 :[+stress, -long]2
-    rule: V=1 V=2 :[+stress] 1 :[+stress, +long]2 > 1 :[+stress]2 1 :[+stress, -long]2
+    input: V=1 V:[+stress]=2 1:[+stress] ː2
+    output: 1:[+stress] 2 1:[+stress] [-long]2
+    rule: V=1 V:[+stress]=2 1:[+stress] ː2 > 1:[+stress] 2 1:[+stress] [-long]2
   - rule_id: Cayuga-eː
     source: index_diachronica.html:12415
     input: e
@@ -46233,9 +46230,9 @@ sections:
     rule: o > õ / _õ
   - rule_id: Cayuga-”V0V0
     source: index_diachronica.html:12417
-    input: V=0 :[+stress]0
+    input: V:[+stress]=0 0
     output: 0:[+long, -accent]
-    rule: V=0 :[+stress]0 > 0:[+long, -accent]
+    rule: V:[+stress]=0 0 > 0:[+long, -accent]
   - rule_id: Cayuga-R
     source: index_diachronica.html:12418
     input: '[+son,-syl]'
@@ -47175,9 +47172,9 @@ sections:
     rule: V:[+long] > V / V_
   - rule_id: Seneca-V1”V2
     source: index_diachronica.html:12655
-    input: V=1 V=2 :[+stress]
-    output: 1 :[+stress]2
-    rule: V=1 V=2 :[+stress] > 1 :[+stress]2
+    input: V=1 V:[+stress]=2
+    output: 1:[+stress] 2
+    rule: V=1 V:[+stress]=2 > 1:[+stress] 2
   - rule_id: Seneca-aː_2
     source: index_diachronica.html:12656
     input: a

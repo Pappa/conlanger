@@ -290,3 +290,45 @@ def test_not_universal_sets_sporadic_focus() -> None:
     assert fields["env"] == "_"
     assert fields["sporadic"] is True
     assert fields["comment"] == "not universal"
+
+
+@pytest.mark.parametrize(
+    ("raw", "env", "exception", "comment", "sporadic"),
+    [
+        # Menominee-æ
+        (
+            "æ → e / in odd syllables ! _{w,j}",
+            "_",
+            "_{w,j}",
+            "in odd syllables",
+            None,
+        ),
+        # Proto-Japonic-tʃ
+        ("tʃ → s / maybe ! _#?", "_", "_#", "?; maybe", True),
+        # Kiowa-Apache-d,j
+        ("{d,j} → j / ∅ / _#", None, "_#", None, None),
+        # Sardinian-r_2
+        ("r → urː / #_e / Logudorese", "#_e", None, "Logudorese", None),
+    ],
+)
+def test_prose_env_heads_and_tails_match_legacy(
+    raw: str,
+    env: str | None,
+    exception: str | None,
+    comment: str | None,
+    sporadic: bool | None,
+) -> None:
+    fields = _fields(raw)
+    assert fields["env"] == env
+    assert fields["exception"] == exception
+    assert fields["comment"] == comment
+    assert fields["sporadic"] is sporadic
+
+
+def test_short_only_exception_tail_moves_to_comment() -> None:
+    """Palewyami-i: ``(! _H, short only)`` keeps ``_H`` as the exception."""
+    fields = _fields("i → e / _CVC#, when stressed (! _H, short only)")
+    assert fields["env"] == "_CVC#"
+    assert fields["exception"] == "_H"
+    assert fields["comment"] is not None
+    assert "short only" in fields["comment"]

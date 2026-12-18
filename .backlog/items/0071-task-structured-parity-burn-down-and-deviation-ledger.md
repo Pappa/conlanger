@@ -1,5 +1,5 @@
 Type: task
-Status: in-progress
+Status: resolved
 Plan: [0003-plan-cleaned-rule-index.md](0003-plan-cleaned-rule-index.md)
 Overview: Meet 0059 cutover gates or record approved waivers in a deviation ledger.
 
@@ -21,3 +21,10 @@ Run full pipeline: `create_structured_index` → `compile_structured_rules` → 
 ## Notes
 
 - Do not waive failures silently; 0059 forbids silent waive.
+
+## Resolution
+
+- All 0059 gates pass with an empty ledger (`compare_structured_parity --gate all` exits 0): identity 100%; inventory success 99.99%, error 97.88%, skipped 100.00%; compiled byte identity 99.64% (8583 of 8614).
+- Burn-down: re-ran structured validate (stale inventory); stress now renders before the subscript (`V:[+stress]₂`); legacy prose heuristics ported into `structured/parse/prose.py` (`maybe`, `odd syllables`, bare `∅` env, dialect-name exception tail, `, short only)` tail); `validate_rules` accepts a relative `--compiled-in`.
+- Residual diffs (Basque-*L, Portuguese-e, 31 compiled rules) move to [0076](0076-task-structured-parity-residual-diffs.md): fix or ledger with owner approval before cutover.
+- AC4 not applicable: plan 0003 **Not yet specified** never contained a "structured stack implementation (Q7 step 2+)" item.

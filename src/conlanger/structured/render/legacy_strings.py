@@ -65,24 +65,38 @@ def _matrix_inner(
     return inner
 
 
+def _has_matrix(segment: LiteralSegment | ClassSegment) -> bool:
+    return bool(segment.features) or segment.matrix_text is not None
+
+
+def _render_stress(segment: LiteralSegment | ClassSegment) -> str:
+    return ":[+stress]" if segment.stressed else ""
+
+
+def _render_matrix_suffix(
+    segment: LiteralSegment | ClassSegment,
+    feature_mappings: FeatureMappings | None,
+) -> str:
+    if not _has_matrix(segment):
+        return ""
+    inner = _matrix_inner(segment.features, segment.matrix_text, feature_mappings)
+    opener = ":[" if segment.matrix_colon else "["
+    return f"{opener}{inner}]"
+
+
 def _render_stress_and_matrix(
     segment: LiteralSegment | ClassSegment,
     feature_mappings: FeatureMappings | None,
 ) -> str:
-    has_matrix = bool(segment.features) or segment.matrix_text is not None
-    inner = _matrix_inner(segment.features, segment.matrix_text, feature_mappings)
     if (
         segment.stressed
         and segment.matrix_colon
-        and has_matrix
+        and _has_matrix(segment)
         and isinstance(segment, LiteralSegment)
     ):
+        inner = _matrix_inner(segment.features, segment.matrix_text, feature_mappings)
         return f":[+stress,{inner}]"
-    text = ":[+stress]" if segment.stressed else ""
-    if has_matrix:
-        opener = ":[" if segment.matrix_colon else "["
-        text += f"{opener}{inner}]"
-    return text
+    return _render_stress(segment) + _render_matrix_suffix(segment, feature_mappings)
 
 
 def _synthesize_matrix_inner(features: list[Feature]) -> str:
@@ -114,10 +128,16 @@ def _render_host(
     text = segment.value
     for modifier in segment.modifiers:
         text += _render_modifier(modifier)
-    if segment.subscript is not None:
-        text += _render_subscript(segment.subscript)
-    text += _render_stress_and_matrix(segment, feature_mappings)
-    return text
+    if segment.subscript is None:
+        return text + _render_stress_and_matrix(segment, feature_mappings)
+    # Legacy shape for a subscripted host: stress, subscript, then matrix
+    # (``V:[+stress]₁[-long]``).
+    return (
+        text
+        + _render_stress(segment)
+        + _render_subscript(segment.subscript)
+        + _render_matrix_suffix(segment, feature_mappings)
+    )
 
 
 def render_segment(

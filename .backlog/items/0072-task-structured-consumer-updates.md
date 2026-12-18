@@ -2,7 +2,6 @@ Type: task
 Status: ready
 Plan: [0003-plan-cleaned-rule-index.md](0003-plan-cleaned-rule-index.md)
 Overview: Point notebooks and `sample_asca_guess_fixtures` at structured SoT or documented dual path.
-Blocked by: 0071
 
 ## Problem Statement
 

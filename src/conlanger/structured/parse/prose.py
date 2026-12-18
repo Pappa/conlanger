@@ -7,6 +7,8 @@ parse is cleared into ``comment`` and reported as ``env_fallback``.
 
 from __future__ import annotations
 
+import re
+
 from pydantic import Field
 
 from conlanger.structured.models.contexts import DialectValue, PositionValue
@@ -43,6 +45,14 @@ from conlanger.utils.syllable_position import (
 from conlanger.utils.transform_fields import normalize_stress_conditions
 
 _DOUBLE_SLASH = " // "
+
+# Prose env heads and exception tails the lenient grammar would read as
+# segments (legacy parity, 0071).
+_MAYBE_ENV_RE = re.compile(r"^maybe\??$", re.IGNORECASE)
+_ODD_SYLLABLES_ENV_RE = re.compile(r"^(?:in\s+)?odd\s+syllables?$", re.IGNORECASE)
+_VOID_ENV = "∅"
+_DIALECT_NAME_RE = re.compile(r"^[A-Z][a-zA-Z]+$")
+_SHORT_ONLY_TAIL_RE = re.compile(r"^(_[^,]+),\s*short\s+only\)$", re.IGNORECASE)
 
 
 class ProseAdjustment(FrozenStrictModel):
@@ -108,6 +118,12 @@ def prepare_prose(working_line: str) -> ProseAdjustment:
             else:
                 exception = tail
 
+    env, head_comments, head_sporadic = _prose_env_head(env)
+    exception, tail_comments = _prose_exception_tail(exception)
+    comments.extend(head_comments)
+    comments.extend(tail_comments)
+    sporadic = sporadic or head_sporadic
+
     env_field = _prose_field(env, bare_position=exception is None)
     exc_field = _prose_field(exception, bare_position=True)
     comments.extend(env_field.comments)
@@ -153,6 +169,31 @@ def prepare_prose(working_line: str) -> ProseAdjustment:
         exception_dialect=exception_dialect,
         env_fallback="; ".join(cleared) if cleared else None,
     )
+
+
+def _prose_env_head(text: str | None) -> tuple[str | None, list[str], bool]:
+    """Bare focus for ``maybe`` / ``odd syllables``; drop a void ``∅`` env."""
+    if not text:
+        return text, [], False
+    if _MAYBE_ENV_RE.match(text):
+        return "_", ["maybe"], True
+    if _ODD_SYLLABLES_ENV_RE.match(text):
+        return "_", [text], False
+    if text == _VOID_ENV:
+        return None, [], False
+    return text, [], False
+
+
+def _prose_exception_tail(text: str | None) -> tuple[str | None, list[str]]:
+    """Move a dialect name or ``, short only)`` tail into comment."""
+    if not text:
+        return text, []
+    if _DIALECT_NAME_RE.match(text):
+        return None, [text]
+    match = _SHORT_ONLY_TAIL_RE.match(text)
+    if match:
+        return match.group(1), ["short only"]
+    return text, []
 
 
 class _FieldProse(FrozenStrictModel):
