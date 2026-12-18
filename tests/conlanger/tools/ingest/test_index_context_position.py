@@ -1,12 +1,12 @@
 import pytest
 
-from conlanger.ingest.models.index_models import IndexContext, IndexRule
 from conlanger.ingest.parser import IndexDiachronicaParser
 from conlanger.ingest.utils.index_context_position import (
     apply_index_context_position_extraction,
     apply_position_extraction_to_context,
     extract_position_from_context,
 )
+from conlanger.utils.index_models import IndexContext, IndexRule
 
 
 @pytest.mark.parametrize(

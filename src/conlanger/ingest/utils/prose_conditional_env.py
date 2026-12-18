@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from conlanger.ingest.models.index_models import IndexRule
+from conlanger.utils.index_models import IndexRule
 from conlanger.utils.input_stage_matrix import attach_focus_matrix_to_input_stage
 from conlanger.utils.prose_env import normalize_prose_conditional_env_field
 

@@ -6,7 +6,7 @@ from conlanger.utils.file_io import write_manual_mappings_matched_csv
 
 
 def test_write_manual_mappings_matched_csv(tmp_path: Path):
-    from conlanger.ingest.models.mappings import ManualMappingMatch
+    from conlanger.utils.mappings import ManualMappingMatch
 
     path = tmp_path / "manual_mappings_matched_rules.csv"
     write_manual_mappings_matched_csv(

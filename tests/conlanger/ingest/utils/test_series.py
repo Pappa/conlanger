@@ -5,7 +5,7 @@ from __future__ import annotations
 import pytest
 
 from conlanger.ingest.utils.corpus_apply import apply_series_expansions
-from conlanger.ingest.utils.series import (
+from conlanger.utils.series import (
     is_collective_subscript_token,
     is_correspondence_series_token,
     is_identity_subscript_token,

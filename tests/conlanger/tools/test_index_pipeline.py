@@ -10,8 +10,8 @@ import pytest
 from fixtures.minimal_mappings import minimal_parser_feature_mappings
 from lxml import html
 
-from conlanger.ingest.models.mappings import ParserConfig
 from conlanger.ingest.parser import IndexDiachronicaParser
+from conlanger.utils.mappings import ParserConfig
 
 _INDEX_HTML = """\
 <!doctype html>

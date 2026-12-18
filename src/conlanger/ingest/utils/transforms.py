@@ -2,15 +2,15 @@
 
 from __future__ import annotations
 
-from conlanger.ingest.models.index_models import (
-    IndexRule,
-)
 from conlanger.utils.gloss import (
     comment_has_uncertainty_qualifier,
     extract_field_wrapped_quoted_gloss_from_field,
     extract_trailing_gloss_from_field,
     extract_uncertainty_qualifier_from_field,
     field_has_uncertainty_qualifier,
+)
+from conlanger.utils.index_models import (
+    IndexRule,
 )
 from conlanger.utils.input_stage_matrix import attach_focus_matrix_to_input_stage
 from conlanger.utils.syllable_position import (

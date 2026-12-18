@@ -48,14 +48,6 @@ from typing import Any
 
 from lxml import html
 
-from conlanger.ingest.models.index_models import Index, IndexRule, IndexSection
-from conlanger.ingest.models.mappings import (
-    ManualMapping,
-    ManualMappingMatch,
-    ParserConfig,
-    apply_manual_mappings,
-    apply_section_mappings,
-)
 from conlanger.ingest.utils.corpus_apply import (
     apply_feature_mappings,
     apply_ipa_mappings,
@@ -82,6 +74,14 @@ from conlanger.ingest.utils.transforms import (
     apply_trailing_glosses,
 )
 from conlanger.utils.gloss import is_quoted_prose_paragraph
+from conlanger.utils.index_models import Index, IndexRule, IndexSection
+from conlanger.utils.mappings import (
+    ManualMapping,
+    ManualMappingMatch,
+    ParserConfig,
+    apply_manual_mappings,
+    apply_section_mappings,
+)
 from conlanger.utils.parsing import (
     extract_element_text,
     normalize_sub_tags,

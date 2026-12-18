@@ -17,9 +17,9 @@ from conlanger.compile.tools.asca.syllable_position import (
     project_syllable_stress_compiled_env,
     strip_editorial_in_before_syllable_position,
 )
-from conlanger.ingest.models.index_models import IndexContext, IndexRule
 from conlanger.ingest.utils.transforms import apply_syllable_position_editorial_strip
 from conlanger.scripts.config_loaders import load_compiler_config
+from conlanger.utils.index_models import IndexContext, IndexRule
 
 
 @pytest.mark.parametrize(

@@ -7,7 +7,7 @@ from conlanger.compile.position_in_projection import (
     materialize_position_in_asca,
     project_position_in_target,
 )
-from conlanger.ingest.models.index_models import (
+from conlanger.utils.index_models import (
     EnvExceptionInput,
     IndexContext,
     PositionValue,

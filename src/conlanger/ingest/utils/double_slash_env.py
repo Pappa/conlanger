@@ -5,9 +5,9 @@ from __future__ import annotations
 import re
 from typing import Any
 
-from conlanger.ingest.models.index_models import IndexContext, IndexRule
 from conlanger.ingest.utils.prose_position_env import normalize_bare_prose_position_env
 from conlanger.utils.gloss import extract_uncertainty_qualifier_from_field
+from conlanger.utils.index_models import IndexContext, IndexRule
 
 _DOUBLE_SLASH_SEP = " // "
 

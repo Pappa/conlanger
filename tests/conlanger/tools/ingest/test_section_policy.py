@@ -1,11 +1,11 @@
 import pytest
 
-from conlanger.ingest.models.index_models import IndexRule
 from conlanger.ingest.utils.section_policy import (
     is_catch_all_else_env,
     is_else_env_candidate,
     resolve_catch_all_else_rules,
 )
+from conlanger.utils.index_models import IndexRule
 
 
 def _rule(data: dict) -> IndexRule:

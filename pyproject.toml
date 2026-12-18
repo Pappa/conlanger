@@ -123,3 +123,8 @@ modules = [
     "conlanger.structured",
     "conlanger.compile",
 ]
+# Transitional: parity gates compare against legacy output until legacy deletion (0074).
+ignore_imports = [
+    "conlanger.structured.parity.gates -> conlanger.tools.compiled_rules_yaml",
+    "conlanger.structured.parity.inventory -> conlanger.tools.index_inventory",
+]

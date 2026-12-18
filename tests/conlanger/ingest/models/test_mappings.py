@@ -1,12 +1,16 @@
-"""Unit tests for parse-time mapping helpers in ``conlanger.ingest.models.mappings``."""
+"""Unit tests for parse-time mapping helpers in ``conlanger.utils.mappings``."""
 
 from __future__ import annotations
 
 import pytest
 
 from conlanger.compile.models.config import CompilerConfig, PositionTemplates
-from conlanger.ingest.models.index_models import IndexRule
-from conlanger.ingest.models.mappings import (
+from conlanger.ingest.utils.corpus_apply import (
+    apply_feature_mappings,
+    apply_ipa_mappings,
+)
+from conlanger.utils.index_models import IndexRule
+from conlanger.utils.mappings import (
     FeatureMapping,
     ManualMapping,
     ManualMappingHit,
@@ -15,10 +19,6 @@ from conlanger.ingest.models.mappings import (
     apply_section_mappings,
     normalize_feature_matrices_in_field,
     normalize_ipa_in_field,
-)
-from conlanger.ingest.utils.corpus_apply import (
-    apply_feature_mappings,
-    apply_ipa_mappings,
 )
 from tests.fixtures.minimal_mappings import (
     minimal_feature_mappings,

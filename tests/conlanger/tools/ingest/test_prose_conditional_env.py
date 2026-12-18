@@ -1,10 +1,10 @@
 import pytest
 
-from conlanger.ingest.models.index_models import IndexRule
 from conlanger.ingest.utils.prose_conditional_env import (
     apply_prose_conditional_env_conditions,
     normalize_prose_conditional_env_field,
 )
+from conlanger.utils.index_models import IndexRule
 
 
 @pytest.mark.parametrize(

@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from conlanger.ingest.models.index_models import IndexRule
 from conlanger.utils.flatten_nested_sets import flatten_nested_sets
+from conlanger.utils.index_models import IndexRule
 
 __all__ = [
     "flatten_nested_sets",

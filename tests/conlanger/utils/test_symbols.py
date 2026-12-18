@@ -1,6 +1,6 @@
 import pytest
 
-from conlanger.ingest.utils.symbols import (
+from conlanger.utils.symbols import (
     normalize_index_stress_marks,
 )
 

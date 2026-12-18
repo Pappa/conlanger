@@ -14,11 +14,11 @@ from pydantic import (
     model_serializer,
 )
 
-from conlanger.ingest.utils.symbols import normalize_index_stress_marks
 from conlanger.utils.gloss import apply_dialects_to_context
 from conlanger.utils.parsing import (
     extract_rule_parts,
 )
+from conlanger.utils.symbols import normalize_index_stress_marks
 
 PositionValue = bool | str | list[str]
 DialectValue = bool | str | list[str]

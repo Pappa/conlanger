@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from conlanger.ingest.models.mappings import ManualMappingMatch
+from conlanger.utils.mappings import ManualMappingMatch
 
 MANUAL_MAPPINGS_MATCHED_CSV_COLUMNS = [
     "section_index",

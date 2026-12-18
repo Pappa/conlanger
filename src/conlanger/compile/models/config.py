@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
-from conlanger.ingest.models.mappings import FeatureMapping
-from conlanger.ingest.utils.series import section_index_prefixes
+from conlanger.utils.mappings import FeatureMapping
+from conlanger.utils.series import section_index_prefixes
 
 
 class PositionTemplates(BaseModel):

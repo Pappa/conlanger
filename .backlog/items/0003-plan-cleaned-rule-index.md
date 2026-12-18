@@ -98,7 +98,7 @@ A parallel track adds **structured rules** (**`StructuredRule`** JSON/YAML, no s
 | [0070-task-structured-chains-alternatives-and-render.md](0070-task-structured-chains-alternatives-and-render.md) | Chains, alternatives, parallel nulls, compile fan-out. | resolved |
 | [0071-task-structured-parity-burn-down-and-deviation-ledger.md](0071-task-structured-parity-burn-down-and-deviation-ledger.md) | 0059 parity gates; deviation ledger. | resolved |
 | [0072-task-structured-consumer-updates.md](0072-task-structured-consumer-updates.md) | Notebooks and `sample_asca_guess_fixtures` on structured path. | resolved |
-| [0073-task-neutral-extract-compile-ingest-shared-code.md](0073-task-neutral-extract-compile-ingest-shared-code.md) | Neutral shared modules; end `compile`→`ingest` imports. | ready |
+| [0073-task-neutral-extract-compile-ingest-shared-code.md](0073-task-neutral-extract-compile-ingest-shared-code.md) | Neutral shared modules; end `compile`→`ingest` imports. | resolved |
 | [0074-task-structured-sot-cutover-and-delete-legacy-parse.md](0074-task-structured-sot-cutover-and-delete-legacy-parse.md) | Promote structured SoT; delete legacy ingest parser. | ready |
 | [0075-task-docs-and-import-lint-hygiene.md](0075-task-docs-and-import-lint-hygiene.md) | Doc and lint drift from spike 0058 open question 8. | ready |
 | [0076-task-structured-parity-residual-diffs.md](0076-task-structured-parity-residual-diffs.md) | Fix or ledger residual legacy-vs-structured parity diffs before cutover. | ready |

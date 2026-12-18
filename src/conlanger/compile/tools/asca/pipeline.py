@@ -71,7 +71,7 @@ from conlanger.compile.tools.asca.voice_prerequisite_diacritics import (
     normalize_asca_voice_prerequisite_diacritics,
 )
 from conlanger.compile.utils.symbols import normalize_symbols_for_asca
-from conlanger.ingest.models.mappings import normalize_feature_matrices_in_field
+from conlanger.utils.mappings import normalize_feature_matrices_in_field
 
 
 def _resolve_compiler_config(

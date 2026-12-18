@@ -1,15 +1,15 @@
 import pytest
 from lxml import html
 
-from conlanger.ingest.models.index_models import Index, IndexContext, IndexRule
-from conlanger.ingest.models.mappings import (
+from conlanger.ingest.parser import IndexDiachronicaParser
+from conlanger.scripts.config_loaders import load_parser_config
+from conlanger.utils.index_models import Index, IndexContext, IndexRule
+from conlanger.utils.mappings import (
     IpaMapping,
     ManualMapping,
     ManualMappingMatch,
     ParserConfig,
 )
-from conlanger.ingest.parser import IndexDiachronicaParser
-from conlanger.scripts.config_loaders import load_parser_config
 
 _FX_SECTION_INDEX = "1.0"
 _FX_SECTION_NAME = "Proto-Indo-European to Klingon"

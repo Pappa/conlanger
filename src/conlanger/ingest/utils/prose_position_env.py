@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from conlanger.ingest.models.index_models import IndexRule
+from conlanger.utils.index_models import IndexRule
 from conlanger.utils.prose_env import normalize_bare_prose_position_env
 
 

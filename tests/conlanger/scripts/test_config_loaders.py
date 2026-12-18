@@ -4,19 +4,19 @@ from pathlib import Path
 
 import pytest
 
-from conlanger.ingest.models.mappings import (
-    IpaMapping,
-    ManualMapping,
-    ParserConfig,
-    SkipRule,
-    SkipSection,
-)
 from conlanger.scripts.config_loaders import (
     _load_yaml_dict,
     _load_yaml_list,
     compiler_config_for_compile,
     load_compiler_config,
     load_parser_config,
+)
+from conlanger.utils.mappings import (
+    IpaMapping,
+    ManualMapping,
+    ParserConfig,
+    SkipRule,
+    SkipSection,
 )
 
 

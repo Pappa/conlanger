@@ -4,11 +4,11 @@ from __future__ import annotations
 
 import re
 
-from conlanger.ingest.models.index_models import IndexContext, IndexRule
 from conlanger.utils.gloss import (
     extract_trailing_gloss_from_field,
     extract_uncertainty_qualifier_from_field,
 )
+from conlanger.utils.index_models import IndexContext, IndexRule
 
 _CATCH_ALL_ELSE_ENV_RE = re.compile(r"^\s*else\??\s*$", re.IGNORECASE)
 _ELSE_ENV_CANDIDATE_RE = re.compile(r"\belse\b", re.IGNORECASE)

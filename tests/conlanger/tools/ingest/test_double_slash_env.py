@@ -3,7 +3,6 @@ import pytest
 from conlanger.compile.project_index_context import (
     resolve_rule_env_exception_for_compile,
 )
-from conlanger.ingest.models.index_models import IndexContext, IndexRule
 from conlanger.ingest.utils.double_slash_env import (
     _merge_position,
     apply_double_slash_env_conditions,
@@ -14,6 +13,7 @@ from conlanger.ingest.utils.double_slash_env import (
 from conlanger.ingest.utils.index_context_position import (
     apply_index_context_position_extraction,
 )
+from conlanger.utils.index_models import IndexContext, IndexRule
 
 
 @pytest.mark.parametrize(

@@ -9,13 +9,13 @@ normalized material into structured ``position``.
 
 from __future__ import annotations
 
-from conlanger.ingest.models.index_models import IndexRule
-from conlanger.ingest.models.mappings import (
+from conlanger.utils.index_models import IndexRule
+from conlanger.utils.mappings import (
     FeatureMapping,
     normalize_feature_matrices_in_field,
     normalize_ipa_in_field,
 )
-from conlanger.ingest.utils.series import expand_collectives_in_field
+from conlanger.utils.series import expand_collectives_in_field
 
 
 def apply_series_expansions(

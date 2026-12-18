@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from conlanger.ingest.models.index_models import IndexContext, IndexRule
+from conlanger.utils.index_models import IndexContext, IndexRule
 from conlanger.utils.prose_env import extract_position_from_context
 
 

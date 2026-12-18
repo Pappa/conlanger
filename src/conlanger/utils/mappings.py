@@ -13,8 +13,8 @@ from pydantic import (
     model_validator,
 )
 
-from conlanger.ingest.models.parser import SkipRule, SkipSection
-from conlanger.ingest.utils.series import section_index_prefixes
+from conlanger.utils.series import section_index_prefixes
+from conlanger.utils.skip_models import SkipRule, SkipSection
 
 
 class GroupMapping(BaseModel):

@@ -1,9 +1,5 @@
 import pytest
 
-from conlanger.ingest.models.index_models import (
-    IndexRule,
-    join_rule_comment,
-)
 from conlanger.ingest.utils.index_context_position import (
     apply_index_context_position_extraction,
 )
@@ -12,6 +8,10 @@ from conlanger.ingest.utils.transforms import (
     apply_stress_conditions,
     apply_trailing_glosses,
     normalize_stress_conditions,
+)
+from conlanger.utils.index_models import (
+    IndexRule,
+    join_rule_comment,
 )
 from conlanger.utils.transform_fields import normalize_medial_env_field
 

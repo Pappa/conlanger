@@ -6,8 +6,8 @@ from conlanger.compile.tools.asca.pipeline import (
     compile_asca_field_pre_subscript,
     compile_asca_rule_fields,
 )
-from conlanger.ingest.models.index_models import IndexRule
 from conlanger.ingest.utils.corpus_apply import apply_feature_mappings
+from conlanger.utils.index_models import IndexRule
 from tests.fixtures.minimal_mappings import (
     minimal_compile_feature_mappings,
     minimal_compiler_config,
