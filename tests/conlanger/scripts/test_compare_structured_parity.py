@@ -188,10 +188,10 @@ def test_compare_structured_parity_compiled_gate_passes_when_ledger_covers_diff(
     _write_compiled(legacy, [("r1", "a > b")])
     _write_compiled(structured, [("r1", "a > c")])
     ledger.write_text(
-        "owner_approved: true\n"
         "entries:\n"
         "  - rule_id: r1\n"
-        "    reason: approved render difference\n",
+        "    reason: approved render difference\n"
+        "    owner_approved: true\n",
         encoding="utf-8",
     )
     monkeypatch.setattr(

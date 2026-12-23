@@ -12,6 +12,7 @@ from conlanger.structured.parity.gates import (
     format_compiled_gate,
     format_inventory_gate,
     load_deviation_ledger,
+    waived_rule_ids,
 )
 from conlanger.tools.index_inventory import INVENTORY_SUCCESS_CSV_NAME
 
@@ -104,11 +105,11 @@ def test_approved_ledger_waives_every_subthreshold_rule(tmp_path: Path) -> None:
     legacy, structured = _half_match_dirs(tmp_path)
     ledger_path = tmp_path / "ledger.yml"
     ledger_path.write_text(
-        "owner_approved: true\n"
-        "approval_note: owner accepted the prose fallback\n"
         "entries:\n"
         "  - rule_id: only-legacy\n"
-        "    reason: structured keeps this rule in comment\n",
+        "    reason: structured keeps this rule in comment\n"
+        "    owner_approved: true\n"
+        "    approval_note: owner accepted the prose fallback\n",
         encoding="utf-8",
     )
 
@@ -130,10 +131,10 @@ def test_unapproved_ledger_does_not_waive(tmp_path: Path) -> None:
     legacy, structured = _half_match_dirs(tmp_path)
     ledger_path = tmp_path / "ledger.yml"
     ledger_path.write_text(
-        "owner_approved: false\n"
         "entries:\n"
         "  - rule_id: only-legacy\n"
-        "    reason: documented but not approved\n",
+        "    reason: documented but not approved\n"
+        "    owner_approved: false\n",
         encoding="utf-8",
     )
 
@@ -147,11 +148,31 @@ def test_unapproved_ledger_does_not_waive(tmp_path: Path) -> None:
     assert "inventory_gate=FAIL" in format_inventory_gate(result)
 
 
+def test_approval_is_per_entry(tmp_path: Path) -> None:
+    ledger_path = tmp_path / "ledger.yml"
+    ledger_path.write_text(
+        "entries:\n"
+        "  - rule_id: approved\n"
+        "    reason: fine\n"
+        "    owner_approved: true\n"
+        "  - rule_id: pending\n"
+        "    reason: fine\n",
+        encoding="utf-8",
+    )
+
+    ledger = load_deviation_ledger(ledger_path)
+
+    assert waived_rule_ids(ledger) == frozenset({"approved"})
+
+
 def test_blank_reason_does_not_waive(tmp_path: Path) -> None:
     legacy, structured = _half_match_dirs(tmp_path)
     ledger_path = tmp_path / "ledger.yml"
     ledger_path.write_text(
-        "owner_approved: true\nentries:\n  - rule_id: only-legacy\n    reason: '   '\n",
+        "entries:\n"
+        "  - rule_id: only-legacy\n"
+        "    reason: '   '\n"
+        "    owner_approved: true\n",
         encoding="utf-8",
     )
 
@@ -187,10 +208,10 @@ def test_ledger_must_name_every_subthreshold_rule(tmp_path: Path) -> None:
     _write_success(structured, [{**shared, "rule_id": "kept"}])
     ledger_path = tmp_path / "ledger.yml"
     ledger_path.write_text(
-        "owner_approved: true\n"
         "entries:\n"
         "  - rule_id: gap-a\n"
-        "    reason: one of two gaps\n",
+        "    reason: one of two gaps\n"
+        "    owner_approved: true\n",
         encoding="utf-8",
     )
 
@@ -245,10 +266,10 @@ def test_approved_ledger_waives_compiled_byte_diff(tmp_path: Path) -> None:
     _write_compiled(structured, [("r1", "a > b"), ("r2", "c > e")])
     ledger_path = tmp_path / "ledger.yml"
     ledger_path.write_text(
-        "owner_approved: true\n"
         "entries:\n"
         "  - rule_id: r2\n"
-        "    reason: intentional render difference\n",
+        "    reason: intentional render difference\n"
+        "    owner_approved: true\n",
         encoding="utf-8",
     )
 

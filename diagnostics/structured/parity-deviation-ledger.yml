@@ -1,32 +1,42 @@
 # Structured parity deviation ledger (0059 / ADR-0019).
-# Waivers apply only when owner_approved is true. Each entry needs a rule_id
-# and a non-empty reason. Do not set owner_approved to hide an unexplained gap.
-# Entries below were proposed in 0076 and await owner approval (0076 AC 2).
-owner_approved: false
-approval_note: ""
+# A waiver applies only to an entry with owner_approved: true. Each entry needs
+# a rule_id and a non-empty reason. Do not set owner_approved to hide an
+# unexplained gap.
 entries:
 - rule_id: Portuguese-e
   reason: >-
     Legacy keeps a stray `”` in the env (`/ ”_$ɪ:[+long]#`) and fails ASCA
     validation. Structured drops it and succeeds.
+  owner_approved: true
+  approval_note: Approved by the owner on 2026-12-23 (0076).
 - rule_id: Cayuga-”VCCCaCV
   reason: >-
     Legacy output has unbalanced parentheses (`{V:[+stress]((C)CaCV,...}`).
     Structured puts the stress on the optional C and balances them.
+  owner_approved: true
+  approval_note: Approved by the owner on 2026-12-23 (0076).
 - rule_id: Onondaga-”VCCCaCV
   reason: >-
     Legacy output has unbalanced parentheses (`{V:[+stress]((C)CaCV,...}`).
     Structured puts the stress on the optional C and balances them.
+  owner_approved: true
+  approval_note: Approved by the owner on 2026-12-23 (0076).
 - rule_id: Onondaga-”VːCCVː
   reason: >-
     Legacy output has unbalanced parentheses (`(C):[+stress]((C)CV:[-long]`).
     Structured emits `(C)(C:[+stress])CV:[-long]`.
+  owner_approved: true
+  approval_note: Approved by the owner on 2026-12-23 (0076).
 - rule_id: French-V”e
   reason: >-
     Index `→ ”Vi` marks V as stressed. Structured renders `V:[+stress]i`;
     legacy renders `Vi:[+stress]`, which moves the stress onto the i.
+  owner_approved: true
+  approval_note: Approved by the owner on 2026-12-23 (0076).
 - rule_id: Spanish-”je.o-”je.a
   reason: >-
     Index `”jo` marks the syllable stressed. Structured renders `jo:[+stress]`
     (the vowel). Legacy renders `j:[+stress]o` (the glide) only because `}` is
     not a boundary in its stress regex.
+  owner_approved: true
+  approval_note: Approved by the owner on 2026-12-23 (0076).

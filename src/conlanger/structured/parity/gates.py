@@ -16,11 +16,11 @@ CUTOVER_THRESHOLD_PERCENT = 95.0
 class DeviationEntry(FrozenStrictModel):
     rule_id: str
     reason: str
+    owner_approved: bool = False
+    approval_note: str = ""
 
 
 class DeviationLedger(FrozenStrictModel):
-    owner_approved: bool = False
-    approval_note: str = ""
     entries: tuple[DeviationEntry, ...] = ()
 
 
@@ -57,10 +57,14 @@ def load_deviation_ledger(path: Path) -> DeviationLedger:
 
 
 def waived_rule_ids(ledger: DeviationLedger | None) -> frozenset[str]:
-    """Rule ids an owner-approved ledger may waive. Blank reasons do not waive."""
-    if ledger is None or not ledger.owner_approved:
+    """Rule ids with an owner-approved entry. Blank reasons do not waive."""
+    if ledger is None:
         return frozenset()
-    return frozenset(entry.rule_id for entry in ledger.entries if entry.reason.strip())
+    return frozenset(
+        entry.rule_id
+        for entry in ledger.entries
+        if entry.owner_approved and entry.reason.strip()
+    )
 
 
 def evaluate_inventory_gate(

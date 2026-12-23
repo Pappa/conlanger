@@ -220,7 +220,7 @@ Gates:
         "--ledger",
         type=Path,
         default=DEFAULT_PARITY_DEVIATION_LEDGER,
-        help="deviation ledger; waivers apply only when owner_approved is true",
+        help="deviation ledger; a waiver applies only to entries with owner_approved: true",
     )
     ap.add_argument(
         "--gate",

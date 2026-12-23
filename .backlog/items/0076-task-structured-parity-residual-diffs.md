@@ -1,5 +1,5 @@
 Type: task
-Status: ready
+Status: resolved
 Plan: [0077-plan-structured-rules-migration.md](0077-plan-structured-rules-migration.md)
 Overview: Fix or ledger the residual legacy-vs-structured diffs left after the 0071 parity gates passed.
 
@@ -43,7 +43,7 @@ For each rule below, compare the legacy and structured outputs in `diagnostics/c
 ## Acceptance Criteria
 
 1. Every rule listed above is either byte-identical in compiled output (and matching in inventory) or has a ledger entry with its `rule_id` and a non-empty reason.
-2. Ledger entries carry owner approval (`owner_approved: true`, with `approval_note`) before 0074 starts.
+2. Each ledger entry carries its own owner approval (`owner_approved: true`, with `approval_note`) before 0074 starts.
 3. `uv run compare_structured_parity --gate all` still passes.
 4. `uv run check` passes.
 
