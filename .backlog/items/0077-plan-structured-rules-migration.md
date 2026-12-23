@@ -1,5 +1,5 @@
 Type: epic-duck:plan
-Status: in-progress
+Status: resolved
 
 ## Destination
 
