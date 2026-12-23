@@ -6,12 +6,11 @@ from pathlib import Path
 from typing import Any
 
 from conlanger.compile.models.config import CompilerConfig
+from conlanger.scripts.pipeline_defaults import DEFAULT_COMPILER_CONFIG
 from conlanger.utils.config_yaml import load_feature_mappings, load_yaml_dict
 
 _REPO_ROOT = Path(__file__).resolve().parents[3]
 _CONFIG_ROOT = _REPO_ROOT / "config"
-
-_DEFAULT_COMPILER_CONFIG = _CONFIG_ROOT / "compile" / "asca" / "compiler_config.yml"
 
 
 def _load_group_mappings(path: Path) -> dict[str, str]:
@@ -109,7 +108,7 @@ def load_compiler_config(path: Path | None = None) -> CompilerConfig:
     config_root = (
         _CONFIG_ROOT / "compile" / "asca" if path is None else Path(path).parent
     )
-    compiler_yaml = _DEFAULT_COMPILER_CONFIG if path is None else Path(path)
+    compiler_yaml = DEFAULT_COMPILER_CONFIG if path is None else Path(path)
 
     raw = load_yaml_dict(compiler_yaml)
     global_map, sections = _load_compiler_series(raw)

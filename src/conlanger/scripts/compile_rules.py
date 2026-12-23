@@ -19,6 +19,7 @@ from conlanger.parse.render import render_index_document
 from conlanger.scripts.config_loaders import compiler_config_for_compile
 from conlanger.scripts.pipeline_defaults import (
     DEFAULT_COMPILED_YAML,
+    DEFAULT_COMPILER_CONFIG,
     DEFAULT_YAML,
     path_for_operator_message,
 )
@@ -37,8 +38,8 @@ def main() -> int:
     ap.add_argument(
         "--compiler-config",
         type=Path,
-        default=None,
-        help="compiler YAML package (default: Pydantic defaults only, no file)",
+        default=DEFAULT_COMPILER_CONFIG,
+        help=f"compiler YAML package (default: {path_for_operator_message(DEFAULT_COMPILER_CONFIG)})",
     )
     ap.add_argument(
         "--sample-sporadic",

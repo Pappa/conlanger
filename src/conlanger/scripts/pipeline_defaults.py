@@ -12,6 +12,7 @@ DEFAULT_PARSE_DIR = ROOT / DEFAULT_DIAGNOSTICS_DIR / "parse"
 DEFAULT_COMPILE_DIR = ROOT / DEFAULT_DIAGNOSTICS_DIR / "compile"
 DEFAULT_COMPILED_YAML = DEFAULT_COMPILE_DIR / "asca_rules.yml"
 DEFAULT_PROBE = ROOT / "tests" / "fixtures" / "asca_probe_words.wsca"
+DEFAULT_COMPILER_CONFIG = ROOT / "config" / "compile" / "asca" / "compiler_config.yml"
 
 
 def path_for_operator_message(path: Path) -> str:

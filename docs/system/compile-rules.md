@@ -9,11 +9,9 @@ Stage 2 of the sound-change rule pipeline: **parse → compile → validate** ([
 ```bash
 uv run create_index
 # Validate profile (fan-out, reproducible seed, no sporadic sampling)
-uv run compile_rules --compiler-config config/compile/asca/compiler_config.yml
+uv run compile_rules
 uv run validate_rules
 
-# Pipeline / ML (class defaults: single stochastic path, sporadic sampling on)
-uv run compile_rules
 # or explicit mappings:
 uv run compile_rules --compiler-config config/pipeline/compiler_config.yml
 ```
