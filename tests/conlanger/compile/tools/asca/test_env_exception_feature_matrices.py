@@ -5,7 +5,6 @@ import pytest
 from conlanger.compile.tools.asca.env_exception_feature_matrices import (
     _attach_matrix_to_literal_segment,
     _attach_matrix_to_token,
-    _merge_feature_matrix_inners,
     apply_segment_at_focus_matrix_to_input,
     flip_feature_matrix_polarity,
     parse_bare_feature_matrix,
@@ -47,18 +46,6 @@ def test_parse_bare_feature_matrix(text, expected):
 )
 def test_flip_feature_matrix_polarity(matrix, expected):
     assert flip_feature_matrix_polarity(matrix) == expected
-
-
-@pytest.mark.parametrize(
-    ("inner_a", "inner_b", "expected"),
-    [
-        ("", "+stress", "+stress"),
-        ("+long", "", "+long"),
-        ("+long", "+stress", "+long, +stress"),
-    ],
-)
-def test_merge_feature_matrix_inners(inner_a, inner_b, expected):
-    assert _merge_feature_matrix_inners(inner_a, inner_b) == expected
 
 
 @pytest.mark.parametrize(

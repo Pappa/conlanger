@@ -24,7 +24,7 @@ import re
 
 from conlanger.compile.tools.asca._patterns import IPA_SEGMENT
 from conlanger.compile.tools.features import apply_features_to_token
-from conlanger.utils.bracket_scanner import is_square_bracket_wrapped
+from conlanger.utils.bracket_scanner import rewrite_outside_square_brackets
 
 _ASPIRATED = "\u02b0"
 _BREATHY_FEATURES = ("+spread", "+voice")
@@ -64,28 +64,18 @@ def _expand_voiced_aspiration(segment: str) -> str:
     return apply_features_to_token(segment, _BREATHY_FEATURES)
 
 
-def _rewrite_outside_brackets(text: str) -> str:
-    parts: list[str] = []
-    for segment in re.split(r"(\[[^\]]*\])", text):
-        if not segment:
-            continue
-        if is_square_bracket_wrapped(segment):
-            parts.append(segment)
-            continue
-        parts.append(
-            _IPA_ASPIRATED_SEGMENT_RE.sub(
-                lambda match: _expand_voiced_aspiration(match.group(1)),
-                segment,
-            )
-        )
-    return "".join(parts)
+def _rewrite_segment(segment: str) -> str:
+    return _IPA_ASPIRATED_SEGMENT_RE.sub(
+        lambda match: _expand_voiced_aspiration(match.group(1)),
+        segment,
+    )
 
 
 def normalize_asca_voice_prerequisite_diacritics(text: str) -> str:
     """Rewrite IPA ``ʰ`` that violates ASCA voice prerequisites."""
     if not text or _ASPIRATED not in text:
         return text
-    return _rewrite_outside_brackets(text)
+    return rewrite_outside_square_brackets(text, _rewrite_segment)
 
 
 __all__ = ["normalize_asca_voice_prerequisite_diacritics"]

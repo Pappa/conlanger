@@ -8,7 +8,7 @@ On-disk ASCA compile output written by `uv run compile_rules`. **Not** source of
 
 | Field | Type | Notes |
 | --- | --- | --- |
-| `schema_version` | `4` | Required; v1–v3 remain readable for transition |
+| `schema_version` | `4` | Required; any other value is an error |
 | `sections` | list | Mirrors index section headers; omits `status: skipped` sections |
 
 Each section object:
@@ -47,4 +47,4 @@ Every entry includes `rule_id` and `source` (`file:line` provenance).
 
 On successful rows, exactly one of a top-level field object (no `steps`/`alternatives` keys), `alternatives`, or `steps` is used. Inventory CSVs hold pass/fail — not `valid` flags on this file.
 
-`validate_rules` validates each recorded `rule` string; list position supplies `step_idx` / `alt_idx` where needed. v3 string-only rows remain supported during transition.
+`validate_rules` validates each recorded `rule` string; list position supplies `step_idx` / `alt_idx` where needed.

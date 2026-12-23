@@ -5,58 +5,19 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
-import yaml
-
 from conlanger.compile.models.config import CompilerConfig
-from conlanger.utils.mappings import FeatureMapping
+from conlanger.utils.config_yaml import load_feature_mappings, load_yaml_dict
 
 _REPO_ROOT = Path(__file__).resolve().parents[3]
 _CONFIG_ROOT = _REPO_ROOT / "config"
 
 _DEFAULT_COMPILER_CONFIG = _CONFIG_ROOT / "compile" / "asca" / "compiler_config.yml"
 
-_SUPPORTED_FEATURE_MAPPING_KINDS = frozenset(
-    {"rename", "rename_invert", "rename_polarity", "bundle", "tone"}
-)
-
-
-def _load_yaml_dict(path: Path) -> dict[str, Any]:
-    loaded = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
-    if not isinstance(loaded, dict):
-        raise TypeError("Data is not the expected type: dict")
-    return loaded
-
-
-def _load_feature_mappings(path: Path) -> dict[str, FeatureMapping]:
-    if not path.is_file():
-        return {}
-    raw = _load_yaml_dict(path)
-    out: dict[str, FeatureMapping] = {}
-    for index_feature, entry in raw.items():
-        if not isinstance(entry, dict):
-            continue
-        kind = str(entry.get("mapping_kind", "")).strip()
-        if kind not in _SUPPORTED_FEATURE_MAPPING_KINDS:
-            raise ValueError(
-                f"unsupported feature mapping_kind {kind!r} for "
-                f"{index_feature!r} (supported: rename, rename_invert, "
-                f"rename_polarity, bundle, tone)"
-            )
-        out[str(index_feature)] = FeatureMapping(
-            index_feature=str(index_feature),
-            mapping_kind=kind,
-            asca_target=str(entry.get("asca_target", "")),
-            host=str(entry.get("host", "")),
-            confidence=str(entry.get("confidence", "")),
-            notes=str(entry.get("notes", "")),
-        )
-    return out
-
 
 def _load_group_mappings(path: Path) -> dict[str, str]:
     if not path.is_file():
         return {}
-    raw = _load_yaml_dict(path)
+    raw = load_yaml_dict(path)
     out: dict[str, str] = {}
     for grouping, entry in raw.items():
         if isinstance(entry, str):
@@ -150,14 +111,14 @@ def load_compiler_config(path: Path | None = None) -> CompilerConfig:
     )
     compiler_yaml = _DEFAULT_COMPILER_CONFIG if path is None else Path(path)
 
-    raw = _load_yaml_dict(compiler_yaml)
+    raw = load_yaml_dict(compiler_yaml)
     global_map, sections = _load_compiler_series(raw)
     group_path = config_root / "group_mappings.yml"
     feature_path = config_root / "feature_mappings.yml"
 
     payload: dict[str, Any] = {
         "group_mappings": _load_group_mappings(group_path),
-        "feature_mappings": _load_feature_mappings(feature_path),
+        "feature_mappings": load_feature_mappings(feature_path),
         "series_mappings_global": global_map,
         "series_mappings_sections": sections,
     }

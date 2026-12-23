@@ -166,11 +166,6 @@ def test_project_position_in_compiled_field_env_set_syllable_tail(text, expected
             ":{C_CV, <(..)_(..)>:[-stress]}:",
         ),
         ("w_ in U[-stress]", ":{w_, <(..)_(..)>:[-stress]}:"),
-        ("in U:[+stress]", "<(..)_(..)>:[+stress]"),
-        (
-            "in U:[+stress][+lo]",
-            "<(..)_(..)>:[+stress][+lo]",
-        ),
         ("U[-nas]", "<(..)_(..)>:[-nas]"),
     ],
 )

@@ -191,16 +191,6 @@ def _column_branch_pairs_tokens(
     return None
 
 
-def _column_branch_pairs(
-    input_col: str, output_col: str
-) -> list[tuple[str, str]] | None:
-    input_tokens = parse_field_tokens(input_col.strip())
-    output_tokens = parse_field_tokens(output_col.strip())
-    if not input_tokens or not output_tokens:
-        return None
-    return _column_branch_pairs_tokens(input_tokens[0], output_tokens[0])
-
-
 def _finalize_branch_io_tokens(
     input_tokens: tuple[FieldToken, ...],
     output_tokens: tuple[FieldToken, ...],
@@ -283,23 +273,3 @@ def expand_parallel_output_null_branches_from_tokens(
     return _supplement_single_column_null_deletion_branches(
         zipped, input_tokens, output_tokens
     )
-
-
-def expand_parallel_output_null_branches(
-    input_text: str, output_text: str
-) -> list[tuple[str, str]] | None:
-    """Return zipped branch ``(input, output)`` pairs when output sets contain ``∅``.
-
-    Returns ``None`` when the rule is out of scope. Uniform-width columns zip by
-    index; uneven widths use a Cartesian product (ticket 109).
-    """
-    branches = expand_parallel_output_null_branches_from_tokens(
-        parse_field_tokens(input_text.strip()),
-        parse_field_tokens(output_text.strip()),
-    )
-    if branches is None:
-        return None
-    return [
-        (render_field_tokens(input_tokens), render_field_tokens(output_tokens))
-        for input_tokens, output_tokens in branches
-    ]

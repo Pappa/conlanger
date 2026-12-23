@@ -7,7 +7,7 @@ from conlanger.compile.tools.features import (
     add_features_to_matrix_body,
     apply_features_to_token,
 )
-from conlanger.utils.bracket_scanner import is_square_bracket_wrapped
+from conlanger.utils.bracket_scanner import rewrite_outside_square_brackets
 
 _PHARYNGEALIZED = "\u02e4"
 _PHARYNGEAL_FEATURES = ("-atr", "+rtr")
@@ -49,21 +49,11 @@ def _rewrite_pharyngealized_segment(segment: str) -> str:
     return apply_features_to_token(base, _PHARYNGEAL_FEATURES)
 
 
-def _rewrite_outside_brackets(text: str) -> str:
-    parts: list[str] = []
-    for segment in re.split(r"(\[[^\]]*\])", text):
-        if not segment:
-            continue
-        if is_square_bracket_wrapped(segment):
-            parts.append(segment)
-            continue
-        parts.append(
-            _IN_SEGMENT_PHARYNGEALIZED_RE.sub(
-                lambda match: _rewrite_pharyngealized_segment(match.group(1)),
-                segment,
-            )
-        )
-    return "".join(parts)
+def _rewrite_segment(segment: str) -> str:
+    return _IN_SEGMENT_PHARYNGEALIZED_RE.sub(
+        lambda match: _rewrite_pharyngealized_segment(match.group(1)),
+        segment,
+    )
 
 
 def normalize_asca_pharyngealized_marks(text: str) -> str:
@@ -79,7 +69,7 @@ def normalize_asca_pharyngealized_marks(text: str) -> str:
         lambda match: _expand_pharyngealized_set_members(match.group(1)),
         text,
     )
-    return _rewrite_outside_brackets(text)
+    return rewrite_outside_square_brackets(text, _rewrite_segment)
 
 
 __all__ = ["normalize_asca_pharyngealized_marks"]

@@ -20,7 +20,7 @@ from __future__ import annotations
 import re
 
 from conlanger.compile.tools.asca._patterns import IPA_SEGMENT
-from conlanger.utils.bracket_scanner import is_square_bracket_wrapped
+from conlanger.utils.bracket_scanner import rewrite_outside_square_brackets
 
 _PRENASAL = "\u207f"
 _VALID_PRENASAL_GRAPHEMES = frozenset({"ⁿd", "ⁿt"})
@@ -40,26 +40,17 @@ def _expand_ipa_prenasal(match: re.Match[str]) -> str:
     return f"N {segment}"
 
 
-def _rewrite_outside_brackets(text: str) -> str:
-    parts: list[str] = []
-    for segment in re.split(r"(\[[^\]]*\])", text):
-        if not segment:
-            continue
-        if is_square_bracket_wrapped(segment):
-            parts.append(segment)
-            continue
-        segment = _CLASS_INFIX_RE.sub(r"\1 N \2", segment)
-        segment = _CLASS_PREFIX_RE.sub(r"N \1", segment)
-        segment = _IPA_PREFIX_RE.sub(_expand_ipa_prenasal, segment)
-        parts.append(segment)
-    return "".join(parts)
+def _rewrite_segment(segment: str) -> str:
+    segment = _CLASS_INFIX_RE.sub(r"\1 N \2", segment)
+    segment = _CLASS_PREFIX_RE.sub(r"N \1", segment)
+    return _IPA_PREFIX_RE.sub(_expand_ipa_prenasal, segment)
 
 
 def normalize_prenasal_prefix(text: str) -> str:
     """Expand Index ``ⁿ`` prenasal prefix notation to ASCA-legal segments."""
     if not text or _PRENASAL not in text:
         return text
-    return _rewrite_outside_brackets(text)
+    return rewrite_outside_square_brackets(text, _rewrite_segment)
 
 
 __all__ = ["normalize_prenasal_prefix"]

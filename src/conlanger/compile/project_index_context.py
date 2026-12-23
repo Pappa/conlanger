@@ -145,17 +145,3 @@ def resolve_rule_env_exception_for_compile(
         exc_str = merge_medial_boundary_exception(exc_str)
 
     return env_str, exc_str
-
-
-def env_exception_input_to_string(
-    value: EnvExceptionInput,
-    *,
-    position_templates: dict[str, str] | None = None,
-) -> str:
-    """Coerce YAML ``env`` / ``exception`` field to a compile string."""
-    if isinstance(value, str):
-        return value
-    ctx = (
-        value if isinstance(value, IndexContext) else IndexContext.model_validate(value)
-    )
-    return resolve_index_context_to_string(ctx, position_templates)

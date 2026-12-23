@@ -7,7 +7,6 @@ import pytest
 from conlanger.compile.models.compile_fields import RuleInput, RuleOutput
 from conlanger.compile.models.rules import SoundChangeRule
 from conlanger.compile.tools.asca.parallel import (
-    _column_branch_pairs,
     drop_mixed_parallel_null_columns,
     drop_mixed_parallel_null_columns_tokens,
     expand_parallel_output_null_branches_from_tokens,
@@ -126,10 +125,6 @@ def test_rule_field_model_validate_from_dict():
 
 def test_drop_mixed_parallel_null_columns_whitespace_only():
     assert drop_mixed_parallel_null_columns("   ") == "   "
-
-
-def test_column_branch_pairs_empty_columns():
-    assert _column_branch_pairs("", "{a,b}") is None
 
 
 def test_optional_output_alternatives_use_field_token_gate():

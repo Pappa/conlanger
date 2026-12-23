@@ -6,7 +6,6 @@ import pytest
 import yaml
 
 from conlanger.compile.project_index_context import (
-    env_exception_input_to_string,
     resolve_index_context_to_string,
     resolve_rule_env_exception_for_compile,
 )
@@ -70,17 +69,6 @@ def test_index_context_yaml_round_trip(yaml_doc, expected):
         yaml.safe_dump({"env": ctx.model_dump(exclude_none=True)})
     )
     assert round_trip["env"] == expected
-
-
-@pytest.mark.parametrize(
-    "input, expected",
-    [
-        pytest.param("_#", "_#", id="passthrough"),
-        pytest.param(IndexContext(context="_#"), "_#", id="index_context"),
-    ],
-)
-def test_env_exception_input_to_string(input, expected):
-    assert env_exception_input_to_string(input) == expected
 
 
 @pytest.mark.parametrize(

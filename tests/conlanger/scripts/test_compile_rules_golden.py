@@ -225,7 +225,6 @@ def test_pipeline_smoke_leaves_committed_inventory_alone(
         ),
         patch.object(validate_mod, "asca_supports_validate", return_value=True),
         patch.object(validate_mod, "asca_version", return_value="0.10.3"),
-        patch("conlanger.tools.index_inventory.validate_asca", return_value=True),
         patch(
             "conlanger.tools.index_inventory.validate_asca_body",
             return_value=True,

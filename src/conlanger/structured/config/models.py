@@ -6,6 +6,9 @@ from typing import Any
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
+from conlanger.utils.mappings import FeatureMapping
+from conlanger.utils.series import section_index_prefixes
+
 
 class _Strict(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -47,15 +50,6 @@ class IpaMapping(_Strict):
     index_feature: str
     ipa_target: str
     confidence: str | None = None
-    notes: str = ""
-
-
-class FeatureMapping(_Strict):
-    index_feature: str
-    mapping_kind: str
-    asca_target: str
-    host: str = ""
-    confidence: str = ""
     notes: str = ""
 
 
@@ -111,27 +105,9 @@ class ParserConfig(_Strict):
 
     def resolved_section_mappings(self, section_index: str) -> dict[str, str]:
         """Merge section rows via longest-prefix ancestry; child overrides parent."""
-        parts = [part for part in section_index.split(".") if part]
-        prefixes = [".".join(parts[:index]) for index in range(1, len(parts) + 1)]
         result: dict[str, str] = {}
-        if not section_index:
-            return result
-        for prefix in prefixes:
+        for prefix in section_index_prefixes(section_index):
             section_map = self.section_mappings_sections.get(prefix)
             if section_map:
                 result.update(section_map)
         return result
-
-
-class CompilerConfigStub(_Strict):
-    """Compile-time YAML loaded for structured scripts; expanded in task 0067."""
-
-    group_mappings: dict[str, str] = Field(default_factory=dict)
-    feature_mappings: dict[str, FeatureMapping] = Field(default_factory=dict)
-    series_mappings_global: dict[str, str] = Field(default_factory=dict)
-    series_mappings_sections: dict[str, dict[str, str]] = Field(default_factory=dict)
-    sample_sporadic: bool | None = None
-    sample_dialect: bool | None = None
-    sample_alternatives: bool | None = None
-    seed: int | None = None
-    position_templates: dict[str, Any] | None = None

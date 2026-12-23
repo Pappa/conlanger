@@ -8,12 +8,13 @@ from __future__ import annotations
 import pytest
 from lxml import html
 
-from conlanger.structured.config.models import FeatureMapping, ParserConfig
+from conlanger.structured.config.models import ParserConfig
 from conlanger.structured.io import dump_structured_index, load_structured_index
 from conlanger.structured.parse.html_source import parse_html_tree
 from conlanger.structured.render.legacy_strings import (
     structured_index_to_legacy_document,
 )
+from conlanger.utils.mappings import FeatureMapping
 
 _VOICED = {
     "voiced": FeatureMapping(

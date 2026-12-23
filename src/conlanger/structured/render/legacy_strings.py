@@ -7,7 +7,6 @@ import unicodedata
 from collections.abc import Mapping
 from typing import Any
 
-from conlanger.structured.config.models import FeatureMapping
 from conlanger.structured.models.contexts import Context
 from conlanger.structured.models.document import StructuredIndex
 from conlanger.structured.models.rule import StructuredRule
@@ -31,8 +30,8 @@ from conlanger.structured.models.segments import (
     VariationSegment,
     subscript_mark,
 )
-from conlanger.structured.render.feature_names import project_feature_inner
 from conlanger.utils.flatten_nested_sets import flatten_nested_sets
+from conlanger.utils.mappings import FeatureMapping, project_feature_inner
 
 _INDEX_STRESS = "\u201d"
 

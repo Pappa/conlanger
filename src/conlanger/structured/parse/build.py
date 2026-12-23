@@ -29,12 +29,6 @@ class StructuredRuleBuildResult(StrictModel):
     env_fallback: str | None = None
 
 
-def is_surface_parseable(working_line: str) -> tuple[bool, str | None]:
-    if _nested_brace_check(working_line):
-        return False, "unbalanced_braces"
-    return True, None
-
-
 def _nested_brace_check(text: str) -> bool:
     depth = 0
     for char in text:

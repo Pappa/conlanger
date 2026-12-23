@@ -51,3 +51,48 @@ For each rule below, compare the legacy and structured outputs in `diagnostics/c
 
 - Regenerate with `create_structured_index` → `compile_structured_rules` → `validate_rules --compiled-in diagnostics/structured/compile/asca_rules.yml --inventory-dir diagnostics/structured/inventory`.
 - Where legacy output is itself broken (unbalanced parentheses, stray `”`), prefer the ledger over copying the defect.
+
+## Approved deviations
+
+Copied from `diagnostics/parity-deviation-ledger.yml` when [0079](0079-task-structured-package-refactoring.md) deleted that file.
+
+```yaml
+entries:
+- rule_id: Portuguese-e
+  reason: >-
+    Legacy keeps a stray `”` in the env (`/ ”_$ɪ:[+long]#`) and fails ASCA
+    validation. Structured drops it and succeeds.
+  owner_approved: true
+  approval_note: Approved by the owner on 2026-12-23 (0076).
+- rule_id: Cayuga-”VCCCaCV
+  reason: >-
+    Legacy output has unbalanced parentheses (`{V:[+stress]((C)CaCV,...}`).
+    Structured puts the stress on the optional C and balances them.
+  owner_approved: true
+  approval_note: Approved by the owner on 2026-12-23 (0076).
+- rule_id: Onondaga-”VCCCaCV
+  reason: >-
+    Legacy output has unbalanced parentheses (`{V:[+stress]((C)CaCV,...}`).
+    Structured puts the stress on the optional C and balances them.
+  owner_approved: true
+  approval_note: Approved by the owner on 2026-12-23 (0076).
+- rule_id: Onondaga-”VːCCVː
+  reason: >-
+    Legacy output has unbalanced parentheses (`(C):[+stress]((C)CV:[-long]`).
+    Structured emits `(C)(C:[+stress])CV:[-long]`.
+  owner_approved: true
+  approval_note: Approved by the owner on 2026-12-23 (0076).
+- rule_id: French-V”e
+  reason: >-
+    Index `→ ”Vi` marks V as stressed. Structured renders `V:[+stress]i`;
+    legacy renders `Vi:[+stress]`, which moves the stress onto the i.
+  owner_approved: true
+  approval_note: Approved by the owner on 2026-12-23 (0076).
+- rule_id: Spanish-”je.o-”je.a
+  reason: >-
+    Index `”jo` marks the syllable stressed. Structured renders `jo:[+stress]`
+    (the vowel). Legacy renders `j:[+stress]o` (the glide) only because `}` is
+    not a boundary in its stress regex.
+  owner_approved: true
+  approval_note: Approved by the owner on 2026-12-23 (0076).
+```

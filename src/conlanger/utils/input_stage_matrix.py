@@ -1,4 +1,4 @@
-"""Attach segment-at-focus feature matrices to Index rule input stages (parse tier)."""
+"""Merge feature matrices and attach them to Index rule input stages."""
 
 from __future__ import annotations
 
@@ -12,7 +12,8 @@ _TRAILING_LENGTH_SEGMENT_RE = re.compile(
 )
 
 
-def _merge_matrix_inners(inner_a: str, inner_b: str) -> str:
+def merge_matrix_inners(inner_a: str, inner_b: str) -> str:
+    """Join two matrix interiors into one comma-separated interior."""
     left = inner_a.strip().rstrip(",")
     right = inner_b.strip()
     if not left:
@@ -36,7 +37,7 @@ def attach_focus_matrix_to_input_stage(
 
     colon_match = _COLON_MATRIX_RE.match(input_stage)
     if colon_match is not None:
-        merged = _merge_matrix_inners(colon_match.group("inner"), matrix_inner)
+        merged = merge_matrix_inners(colon_match.group("inner"), matrix_inner)
         host = colon_match.group("host")
         rest = colon_match.group("rest")
         return [f"{host}:[{merged}]{rest}", *stages[1:]]
@@ -44,7 +45,7 @@ def attach_focus_matrix_to_input_stage(
     postfix_match = _POSTFIX_MATRIX_RE.match(input_stage)
     if postfix_match is not None:
         existing_inner = postfix_match.group("mtx")[1:-1]
-        merged = _merge_matrix_inners(existing_inner, matrix_inner)
+        merged = merge_matrix_inners(existing_inner, matrix_inner)
         host = postfix_match.group("host")
         return [f"{host}[{merged}]", *stages[1:]]
 
@@ -56,7 +57,7 @@ def attach_focus_matrix_to_input_stage(
     length_match = _TRAILING_LENGTH_SEGMENT_RE.match(input_stage)
     if length_match is not None:
         body = length_match.group("body")
-        merged = _merge_matrix_inners("+long", matrix_inner)
+        merged = merge_matrix_inners("+long", matrix_inner)
         return [f"{body}:[{merged}]", *stages[1:]]
 
     return [f"{input_stage}:{matrix}", *stages[1:]]

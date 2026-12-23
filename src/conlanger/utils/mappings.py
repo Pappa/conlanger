@@ -1,14 +1,14 @@
-"""Feature-mapping model and matrix rename helper for compile-time fields."""
+"""Feature-mapping model and matrix feature renames for parse and compile."""
 
 from __future__ import annotations
 
 import re
+from collections.abc import Mapping
 
-from pydantic import BaseModel, ConfigDict
+from conlanger.utils.models import FrozenStrictModel
 
 
-class FeatureMapping(BaseModel):
-    model_config = ConfigDict(frozen=True)
+class FeatureMapping(FrozenStrictModel):
     index_feature: str
     mapping_kind: str
     asca_target: str
@@ -17,14 +17,11 @@ class FeatureMapping(BaseModel):
     notes: str = ""
 
 
-def normalize_feature_matrices_in_field(
-    text: str,
-    mappings: dict[str, FeatureMapping],
-) -> str:
-    """Replace Index matrix feature names inside ``[...]`` with ASCA targets."""
-    if not text or not mappings:
-        return text
-    names = sorted(mappings.keys(), key=len, reverse=True)
+def project_feature_inner(inner: str, mappings: Mapping[str, FeatureMapping]) -> str:
+    """Rewrite Index names inside one matrix interior (no surrounding brackets)."""
+    if not inner or not mappings:
+        return inner
+    names = sorted(mappings, key=len, reverse=True)
     feature_re = re.compile(
         r"([+-])\s*(" + "|".join(re.escape(name) for name in names) + r")(?![a-zA-Z])"
     )
@@ -46,8 +43,18 @@ def normalize_feature_matrices_in_field(
             return f"{flipped}{mapping.asca_target}"
         return match.group(0)
 
-    def replace_bracket_inner(match: re.Match[str]) -> str:
-        inner = feature_re.sub(replace_polarity_and_name, match.group(1))
-        return f"[{inner}]"
+    return feature_re.sub(replace_polarity_and_name, inner)
 
-    return re.sub(r"\[([^\]]*)\]", replace_bracket_inner, text)
+
+def normalize_feature_matrices_in_field(
+    text: str,
+    mappings: Mapping[str, FeatureMapping],
+) -> str:
+    """Replace Index matrix feature names inside ``[...]`` with ASCA targets."""
+    if not text or not mappings:
+        return text
+    return re.sub(
+        r"\[([^\]]*)\]",
+        lambda match: f"[{project_feature_inner(match.group(1), mappings)}]",
+        text,
+    )

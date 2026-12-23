@@ -1,6 +1,6 @@
 """Validation inventory for cleaned rule index (ticket 12).
 
-Whole-rule ``ok`` uses ``validate_asca`` (syntax + baseline probe run). Per-field
+Whole-rule ``ok`` uses ``validate_asca_body`` (syntax + baseline probe run). Per-field
 checks (ticket 36) use ``validate_asca_part`` on compiled ``SoundChangeRule``
 field strings — Tier 1–2 / field-local syntax only. ``blame=multi`` means the
 whole rule failed while every present field passed in isolation (uneven sets,
@@ -22,12 +22,11 @@ from pydantic import BaseModel, ConfigDict, field_validator
 from conlanger.appliers.asca import (
     ASCARulePart,
     ASCAValidationError,
-    validate_asca,
     validate_asca_body,
     validate_asca_part,
 )
 from conlanger.compile.models.config import CompilerConfig
-from conlanger.compile.models.rules import DiachronicSeries, SoundChangeRule
+from conlanger.compile.models.rules import SoundChangeRule
 from conlanger.tools.compiled_rule_shape import compiled_rule_validation_specs
 from conlanger.tools.inventory_error_clusters import (
     CLUSTER_CSV_BY_FAILURE_CLASS,
@@ -199,9 +198,6 @@ FIELD_ISOLATION_ERROR_CSV_NAME = "field-isolation-error.csv"
 FIELD_ISOLATION_SKIPPED_CSV_NAME = "field-isolation-skipped.csv"
 SECTION_SKIPPED_FAILURE_CLASS = "section_skipped"
 RULE_SKIPPED_FAILURE_CLASS = "rule_skipped"
-SKIPPED_FAILURE_CLASSES = frozenset(
-    {SECTION_SKIPPED_FAILURE_CLASS, RULE_SKIPPED_FAILURE_CLASS}
-)
 
 
 class InventoryOk(StrEnum):
@@ -243,45 +239,19 @@ FIELD_ISOLATION_CSV_COLUMNS = [
 ]
 
 
-def _coerce_ok_value(value: object) -> InventoryOk:
-    """Map a cell value to :class:`InventoryOk` (legacy ``0``/``1``/``2`` accepted)."""
-    if value in (InventoryOk.SKIPPED, OK_SKIPPED, 2, 2.0, "2"):
-        return InventoryOk.SKIPPED
-    if value is None or value is pd.NA:
-        return InventoryOk.SKIPPED
-    if isinstance(value, bool):
-        return InventoryOk.OK if value else InventoryOk.FAILED
-    if isinstance(value, float) and pd.isna(value):
-        return InventoryOk.SKIPPED
-    if value in (InventoryOk.OK, OK_TRUE, 1, 1.0):
-        return InventoryOk.OK
-    if value in (InventoryOk.FAILED, OK_FALSE, 0, 0.0):
-        return InventoryOk.FAILED
-    text = str(value).strip().lower()
-    if text in {"", "nan", "none"}:
-        return InventoryOk.SKIPPED
-    if text in {"true", "1", "ok"}:
-        return InventoryOk.OK
-    if text in {"false", "0", "failed"}:
-        return InventoryOk.FAILED
-    if text in {"2", "skipped"}:
-        return InventoryOk.SKIPPED
-    return InventoryOk.SKIPPED
+def _parse_ok_value(value: object) -> InventoryOk:
+    """Return the :class:`InventoryOk` for a cell; reject any other value."""
+    try:
+        return InventoryOk(value)
+    except ValueError:
+        expected = ", ".join(InventoryOk)
+        msg = f"unknown inventory ok value {value!r} (expected one of {expected})"
+        raise ValueError(msg) from None
 
 
-def _coerce_ok_column(series: pd.Series) -> pd.Series:
+def _parse_ok_column(series: pd.Series) -> pd.Series:
     """Return a string series of :class:`InventoryOk` values for ``ok`` / ``whole_ok``."""
-    return series.map(_coerce_ok_value).astype("string")
-
-
-def _alt_idx_key(series: pd.Series) -> pd.Series:
-    """Normalize ``alt_idx`` (int / empty / NaN / CSV float) into a string key."""
-    return _inventory_branch_key(series)
-
-
-def _step_idx_key(series: pd.Series) -> pd.Series:
-    """Normalize ``step_idx`` (int / empty / NaN / CSV float) into a string key."""
-    return _inventory_branch_key(series)
+    return series.map(_parse_ok_value).astype("string")
 
 
 def _inventory_branch_key(series: pd.Series) -> pd.Series:
@@ -311,7 +281,7 @@ def validation_rows_to_dataframe(rows: list[ValidationRow]) -> pd.DataFrame:
     df = pd.DataFrame(
         [row.as_csv_dict() for row in rows], columns=VALIDATION_CSV_COLUMNS
     )
-    df["ok"] = _coerce_ok_column(df["ok"])
+    df["ok"] = _parse_ok_column(df["ok"])
     return df
 
 
@@ -322,7 +292,7 @@ def filter_inventory_by_ok(df: pd.DataFrame, *, ok: bool) -> pd.DataFrame:
     """
     if df.empty:
         return df.copy()
-    column = _coerce_ok_column(df["ok"])
+    column = _parse_ok_column(df["ok"])
     target = OK_TRUE if ok else OK_FALSE
     return df.loc[column == target].reset_index(drop=True)
 
@@ -331,7 +301,7 @@ def filter_inventory_skipped(df: pd.DataFrame) -> pd.DataFrame:
     """Return config hold-out rows (``ok=SKIPPED``) for the skipped inventory CSV."""
     if df.empty:
         return df.copy()
-    return df.loc[_coerce_ok_column(df["ok"]) == OK_SKIPPED].reset_index(drop=True)
+    return df.loc[_parse_ok_column(df["ok"]) == OK_SKIPPED].reset_index(drop=True)
 
 
 def ok_flip_changelog_rows(
@@ -358,18 +328,18 @@ def ok_flip_changelog_rows(
         previous if "step_idx" in previous.columns else previous.assign(step_idx="")
     )
     prev = previous.loc[:, ["source", "alt_idx", "step_idx", "ok"]].copy()
-    prev["_alt_key"] = _alt_idx_key(prev["alt_idx"])
-    prev["_step_key"] = _step_idx_key(prev["step_idx"])
-    prev["ok"] = _coerce_ok_column(prev["ok"])
+    prev["_alt_key"] = _inventory_branch_key(prev["alt_idx"])
+    prev["_step_key"] = _inventory_branch_key(prev["step_idx"])
+    prev["ok"] = _parse_ok_column(prev["ok"])
     prev = prev.drop_duplicates(subset=["source", "_alt_key", "_step_key"], keep="last")
     prev = prev.set_index(["source", "_alt_key", "_step_key"])["ok"]
     cur = current.loc[
         :,
         ["section_index", "rule_id", "alt_idx", "step_idx", "source", "ok"],
     ].copy()
-    cur["_alt_key"] = _alt_idx_key(cur["alt_idx"])
-    cur["_step_key"] = _step_idx_key(cur["step_idx"])
-    cur["ok"] = _coerce_ok_column(cur["ok"])
+    cur["_alt_key"] = _inventory_branch_key(cur["alt_idx"])
+    cur["_step_key"] = _inventory_branch_key(cur["step_idx"])
+    cur["ok"] = _parse_ok_column(cur["ok"])
     cur = cur.drop_duplicates(subset=["source", "_alt_key", "_step_key"], keep="last")
     merged = cur.join(
         prev.rename("_prev_ok"),
@@ -379,24 +349,10 @@ def ok_flip_changelog_rows(
     flipped = merged.loc[merged["ok"] != merged["_prev_ok"]].copy()
     if flipped.empty:
         return empty
-    flipped["alt_idx"] = _alt_idx_key(flipped["alt_idx"])
-    flipped["step_idx"] = _step_idx_key(flipped["step_idx"])
+    flipped["alt_idx"] = _inventory_branch_key(flipped["alt_idx"])
+    flipped["step_idx"] = _inventory_branch_key(flipped["step_idx"])
     flipped["timestamp"] = timestamp
     return flipped.loc[:, CHANGELOG_CSV_COLUMNS].reset_index(drop=True)
-
-
-def top_error_tokens(
-    rows: list[ValidationRow],
-    failure_class: str,
-    *,
-    limit: int | None = 5,
-) -> list[tuple[str, int]]:
-    """Return the most frequent ``error_token`` values for a failure class."""
-    return top_error_tokens_from_dataframe(
-        validation_rows_to_dataframe(rows),
-        failure_class,
-        limit=limit,
-    )
 
 
 def top_error_tokens_from_dataframe(
@@ -662,11 +618,6 @@ class ValidationRow(FrozenStrictModel):
                 kwargs.setdefault(name, value)
         super().__init__(**kwargs)
 
-    @field_validator("ok", mode="before")
-    @classmethod
-    def _coerce_ok(cls, value: object) -> InventoryOk:
-        return _coerce_ok_value(value)
-
     @field_validator("rule_id", mode="before")
     @classmethod
     def _coerce_rule_id(cls, value: object) -> str:
@@ -724,11 +675,6 @@ class FieldIsolationRow(FrozenStrictModel):
             for name, value in zip(_FIELD_ISOLATION_ROW_POSITIONAL, args, strict=False):
                 kwargs.setdefault(name, value)
         super().__init__(**kwargs)
-
-    @field_validator("whole_ok", mode="before")
-    @classmethod
-    def _coerce_whole_ok(cls, value: object) -> InventoryOk:
-        return _coerce_ok_value(value)
 
     @field_validator("rule_id", mode="before")
     @classmethod
@@ -802,7 +748,7 @@ def filter_field_isolation_success(df: pd.DataFrame) -> pd.DataFrame:
     """Return clean field-isolation rows (whole ok, fields ok, not skipped)."""
     if df.empty:
         return df.copy()
-    whole_ok = _coerce_ok_column(df["whole_ok"])
+    whole_ok = _parse_ok_column(df["whole_ok"])
     field_fail = _field_isolation_field_failure_mask(df)
     return df.loc[(whole_ok == OK_TRUE) & ~field_fail].reset_index(drop=True)
 
@@ -811,7 +757,7 @@ def filter_field_isolation_error(df: pd.DataFrame) -> pd.DataFrame:
     """Return field-isolation error rows (whole fail or field fail, not skipped)."""
     if df.empty:
         return df.copy()
-    whole_ok = _coerce_ok_column(df["whole_ok"])
+    whole_ok = _parse_ok_column(df["whole_ok"])
     field_fail = _field_isolation_field_failure_mask(df)
     return df.loc[
         ((whole_ok == OK_FALSE) | field_fail) & (whole_ok != OK_SKIPPED)
@@ -822,9 +768,7 @@ def filter_field_isolation_skipped(df: pd.DataFrame) -> pd.DataFrame:
     """Return field-isolation rows for config hold-outs (``whole_ok=SKIPPED``)."""
     if df.empty:
         return df.copy()
-    return df.loc[_coerce_ok_column(df["whole_ok"]) == OK_SKIPPED].reset_index(
-        drop=True
-    )
+    return df.loc[_parse_ok_column(df["whole_ok"]) == OK_SKIPPED].reset_index(drop=True)
 
 
 def filter_field_isolation_by_whole_ok(
@@ -838,7 +782,7 @@ def filter_field_isolation_by_whole_ok(
     """
     if df.empty:
         return df.copy()
-    column = _coerce_ok_column(df["whole_ok"])
+    column = _parse_ok_column(df["whole_ok"])
     target = OK_TRUE if whole_ok else OK_FALSE
     return df.loc[column == target].reset_index(drop=True)
 
@@ -1017,7 +961,7 @@ def field_isolation_rows_to_dataframe(rows: list[FieldIsolationRow]) -> pd.DataF
     df = pd.DataFrame(
         [row.as_csv_dict() for row in rows], columns=FIELD_ISOLATION_CSV_COLUMNS
     )
-    df["whole_ok"] = _coerce_ok_column(df["whole_ok"])
+    df["whole_ok"] = _parse_ok_column(df["whole_ok"])
     return df
 
 
@@ -1076,7 +1020,6 @@ def format_field_isolation_blame_section(rows: list[FieldIsolationRow]) -> list[
 def _asca_validation_row(
     compiled_rule: str,
     *,
-    series: DiachronicSeries | None = None,
     section_index: str,
     section_name: str,
     rule_id: str,
@@ -1089,14 +1032,11 @@ def _asca_validation_row(
     """Validate a compiled ASCA rule line and build its ``ValidationRow``."""
 
     try:
-        if series is not None:
-            validate_asca(series, probe_words=probe_words, asca_bin=asca_bin)
-        else:
-            validate_asca_body(
-                compiled_rule,
-                probe_words=probe_words,
-                asca_bin=asca_bin,
-            )
+        validate_asca_body(
+            compiled_rule,
+            probe_words=probe_words,
+            asca_bin=asca_bin,
+        )
     except ASCAValidationError as exc:
         err = str(exc)
         failure_class = classify_error(err)
@@ -1129,95 +1069,6 @@ def _asca_validation_row(
         ok=OK_TRUE,
         rule=compiled_rule,
     )
-
-
-def validate_index_rule_with_targets(
-    section: dict[str, Any],
-    rule: dict[str, Any],
-    rule_id: str,
-    *,
-    probe_words: Path | None,
-    compiler_config: CompilerConfig | None = None,
-    asca_bin: str | None = None,
-) -> tuple[list[ValidationRow], list[InventoryTarget]]:
-    """Validate one index rule and return inventory rows with compile targets."""
-    section_index = str(section.get("index", ""))
-    section_name = str(section.get("section", ""))
-    source = str(rule.get("source", ""))
-
-    if section.get("status") == "skipped":
-        row = ValidationRow(
-            section_index=section_index,
-            section_name=section_name,
-            rule_id=rule_id,
-            source=source,
-            ok=OK_SKIPPED,
-            failure_class=SECTION_SKIPPED_FAILURE_CLASS,
-            description="section skipped at compile (parser_config skip_sections)",
-        )
-        return [row], [InventoryTarget()]
-
-    if rule.get("status") == "skipped":
-        row = ValidationRow(
-            section_index=section_index,
-            section_name=section_name,
-            rule_id=rule_id,
-            source=source,
-            ok=OK_SKIPPED,
-            failure_class=RULE_SKIPPED_FAILURE_CLASS,
-            description="held-out (commented rule)",
-        )
-        return [row], [InventoryTarget()]
-
-    targets = resolve_inventory_targets(
-        section, rule, rule_id, compiler_config=compiler_config
-    )
-    rows: list[ValidationRow] = []
-    for target in targets:
-        if target.format_error is not None:
-            err = target.format_error
-            failure_class = "format_error"
-            error_token, suggested, expected = parse_unknown_token_error(err)
-            rows.append(
-                ValidationRow(
-                    section_index=section_index,
-                    section_name=section_name,
-                    rule_id=rule_id,
-                    alt_idx=target.alt_idx,
-                    step_idx=target.step_idx,
-                    source=source,
-                    ok=OK_FALSE,
-                    failure_class=failure_class,
-                    error_token=error_token,
-                    suggested=suggested,
-                    expected=expected,
-                    description=err,
-                )
-            )
-            continue
-
-        assert target.series is not None
-        rules = [
-            str(part).strip()
-            for part in target.series.parts
-            if isinstance(part, SoundChangeRule)
-        ]
-        compiled_rule = rules[0] if rules else ""
-        rows.append(
-            _asca_validation_row(
-                compiled_rule,
-                series=target.series,
-                section_index=section_index,
-                section_name=section_name,
-                rule_id=rule_id,
-                alt_idx=target.alt_idx,
-                step_idx=target.step_idx,
-                source=source,
-                probe_words=probe_words,
-                asca_bin=asca_bin,
-            )
-        )
-    return rows, targets
 
 
 class CompiledIndexRule(BaseModel):
@@ -1439,73 +1290,6 @@ def trim_compiled_rules_for_row_limit(
     return trimmed
 
 
-def iter_index_rule_inventory_bundles(
-    doc: dict[str, Any],
-    *,
-    probe_words: Path | None,
-    compiler_config: CompilerConfig | None = None,
-    asca_bin: str | None = None,
-) -> list[CompiledIndexRule]:
-    """Validate the index and return one bundle per index rule in document order."""
-    bundles: list[CompiledIndexRule] = []
-    for section in doc.get("sections") or []:
-        rules = section.get("rules") or []
-        for rule in rules:
-            rule_id = str(rule.get("rule_id", ""))
-            rows, targets = validate_index_rule_with_targets(
-                section,
-                rule,
-                rule_id,
-                probe_words=probe_words,
-                compiler_config=compiler_config,
-                asca_bin=asca_bin,
-            )
-            bundles.append(
-                CompiledIndexRule(
-                    section=section,
-                    rule=rule,
-                    rule_id=rule_id,
-                    validation_rows=rows,
-                    compile_targets=targets,
-                )
-            )
-    return bundles
-
-
-def iter_inventory_with_field_isolation(
-    doc: dict[str, Any],
-    *,
-    field_isolation: bool = False,
-    probe_words: Path | None,
-    compiler_config: CompilerConfig | None = None,
-    asca_bin: str | None = None,
-) -> tuple[list[ValidationRow], list[FieldIsolationRow]]:
-    """Validate the index and build matching field-isolation sidecar rows."""
-    validation_rows: list[ValidationRow] = []
-    field_rows: list[FieldIsolationRow] = []
-    for bundle in iter_index_rule_inventory_bundles(
-        doc,
-        probe_words=probe_words,
-        compiler_config=compiler_config,
-        asca_bin=asca_bin,
-    ):
-        validation_rows.extend(bundle.validation_rows)
-        if field_isolation:
-            field_rows.extend(
-                field_isolation_rows_for_validation_rows(
-                    bundle.validation_rows,
-                    bundle.compile_targets,
-                    asca_bin=asca_bin,
-                )
-            )
-    return validation_rows, field_rows
-
-
-def write_validation_csv(rows: list[ValidationRow], path: Path) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    validation_rows_to_dataframe(rows).to_csv(path, index=False)
-
-
 def load_inventory_csv(inventory_dir: Path) -> pd.DataFrame | None:
     """Load prior inventory rows from success/error/skipped split CSVs.
 
@@ -1520,7 +1304,7 @@ def load_inventory_csv(inventory_dir: Path) -> pd.DataFrame | None:
         path = inventory_dir / name
         if path.is_file():
             frame = pd.read_csv(path)
-            frame["ok"] = _coerce_ok_column(frame["ok"])
+            frame["ok"] = _parse_ok_column(frame["ok"])
             frames.append(frame)
     if not frames:
         return None
@@ -1704,8 +1488,8 @@ def section_outcome_stats(rows: list[ValidationRow]) -> SectionOutcomeStats:
     """Return mutually exclusive section outcome counts.
 
     - **skipped** — every rule in the section has ``failure_class=section_skipped``.
-    - **all_ok** — not skipped; every rule has ``ok=1``.
-    - **none_ok** — not skipped; every rule has ``ok=0``.
+    - **all_ok** — not skipped; every rule has ``ok=OK``.
+    - **none_ok** — not skipped; every rule has ``ok=FAILED``.
     - **some_ok** — not skipped; mix of validated outcomes.
     """
     by_section = _rows_by_section(rows)
@@ -1731,24 +1515,6 @@ def section_outcome_stats(rows: list[ValidationRow]) -> SectionOutcomeStats:
         none_ok=none_ok,
         skipped=skipped,
     )
-
-
-def section_all_ok_stats(rows: list[ValidationRow]) -> tuple[int, int, float]:
-    """Return count of sections with every rule ok, active total, and percentage.
-
-    Sections with ``status: skipped`` are excluded from the denominator.
-    """
-    outcomes = section_outcome_stats(rows)
-    active_total = outcomes.total - outcomes.skipped
-    pct = (100.0 * outcomes.all_ok / active_total) if active_total else 0.0
-    return outcomes.all_ok, active_total, pct
-
-
-def section_skip_stats(rows: list[ValidationRow]) -> tuple[int, int, float]:
-    """Return skipped section count, total sections (including skipped), and pct."""
-    outcomes = section_outcome_stats(rows)
-    pct = (100.0 * outcomes.skipped / outcomes.total) if outcomes.total else 0.0
-    return outcomes.skipped, outcomes.total, pct
 
 
 def summarize_inventory(

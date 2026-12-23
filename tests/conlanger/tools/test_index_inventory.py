@@ -6,6 +6,7 @@ import pytest
 
 from conlanger.appliers.asca import ASCAValidationError
 from conlanger.compile.models.rules import SoundChangeRule
+from conlanger.tools.compiled_rules_yaml import build_asca_rules_document
 from conlanger.tools.index_inventory import (
     CHANGELOG_CSV_COLUMNS,
     OK_FALSE,
@@ -16,7 +17,6 @@ from conlanger.tools.index_inventory import (
     CompiledIndexRule,
     FieldIsolationRow,
     ValidationRow,
-    _coerce_ok_value,
     append_ok_flip_changelog,
     build_field_isolation_row,
     classify_error,
@@ -31,32 +31,27 @@ from conlanger.tools.index_inventory import (
     filter_inventory_by_ok,
     filter_inventory_skipped,
     iter_compiled_index_rules,
-    iter_index_rule_inventory_bundles,
     iter_validated_compiled_rules,
     load_inventory_csv,
     matched_correction_rule_ids,
     ok_flip_changelog_rows,
     parse_error_description,
     parse_unknown_token_error,
-    section_all_ok_stats,
     section_outcome_stats,
     summarize_inventory,
     top_error_descriptions_from_dataframe,
-    top_error_tokens,
+    top_error_tokens_from_dataframe,
     top_error_tokens_with_suggested_from_dataframe,
     trim_compiled_rules_for_row_limit,
-    validate_index_rule_with_targets,
     validation_rows_to_dataframe,
     write_field_isolation_csvs,
     write_filtered_inventory_csvs,
     write_ok_flip_changelog,
-    write_validation_csv,
 )
 from conlanger.tools.inventory_targets import (
     resolve_inventory_targets,
-    series_for_alternative,
+    series_for_sound_change_rule,
 )
-from tests.conftest import ASCA_VALIDATE_INSTALLED
 
 _SECTION = {"index": "1.0", "section": "Test Section"}
 
@@ -194,12 +189,12 @@ def test_validation_row_as_csv_dict():
     }
 
 
-def test_series_for_alternative_wraps_compiled_rule_without_reparse():
+def test_series_for_sound_change_rule_wraps_compiled_rule_without_reparse():
     """Ticket 99: inventory alternatives reuse compiled peers, not index stages."""
     alternative = SoundChangeRule(
         input="d", output="∅", env="V_V", detect_alternatives=False
     )
-    series = series_for_alternative(_SECTION, {}, "r0", alternative, None)
+    series = series_for_sound_change_rule(_SECTION, "r0", alternative)
     rule_parts = [part for part in series.parts if isinstance(part, SoundChangeRule)]
     assert len(rule_parts) == 1
     assert rule_parts[0] is alternative
@@ -236,7 +231,7 @@ def test_ok_flip_changelog_rows_keys_on_source_and_alt_idx():
     assert list(flips["ok"]) == [OK_FALSE]
 
 
-def test_write_validation_csv(tmp_path: Path):
+def test_write_filtered_inventory_csvs_columns_and_error_hints(tmp_path: Path):
     rows = [
         ValidationRow(
             section_index="1.0",
@@ -261,10 +256,12 @@ def test_write_validation_csv(tmp_path: Path):
             description="Syntax Error: Unknown feature 'voiced'. Did you mean voice?",
         ),
     ]
-    out = tmp_path / "nested" / "inventory.csv"
-    write_validation_csv(rows, out)
-    with out.open(encoding="utf-8") as handle:
-        parsed = list(csv.DictReader(handle))
+    out = tmp_path / "nested"
+    write_filtered_inventory_csvs(validation_rows_to_dataframe(rows), out)
+    parsed = []
+    for name in ("rule-inventory-success.csv", "rule-inventory-error.csv"):
+        with (out / name).open(encoding="utf-8") as handle:
+            parsed.extend(csv.DictReader(handle))
     assert parsed[0]["ok"] == "OK"
     assert parsed[0]["section_index"] == "1.0"
     assert parsed[1]["error_token"] == "voiced"
@@ -272,7 +269,7 @@ def test_write_validation_csv(tmp_path: Path):
     assert list(parsed[0].keys())[-1] == "description"
 
 
-def test_top_error_tokens():
+def test_top_error_tokens_from_dataframe():
     rows = [
         ValidationRow(
             section_index="1",
@@ -341,9 +338,16 @@ def test_top_error_tokens():
             description="err",
         ),
     ]
-    assert top_error_tokens(rows, "unknown_character") == [("→", 2), ("ː", 1)]
-    assert top_error_tokens(rows, "unknown_feature") == [("voiced", 2), ("sibilant", 1)]
-    assert top_error_tokens(rows, "unknown_grouping") == []
+    df = validation_rows_to_dataframe(rows)
+    assert top_error_tokens_from_dataframe(df, "unknown_character") == [
+        ("→", 2),
+        ("ː", 1),
+    ]
+    assert top_error_tokens_from_dataframe(df, "unknown_feature") == [
+        ("voiced", 2),
+        ("sibilant", 1),
+    ]
+    assert top_error_tokens_from_dataframe(df, "unknown_grouping") == []
 
 
 def test_top_error_tokens_with_suggested_from_dataframe():
@@ -505,14 +509,15 @@ def test_top_error_tokens_unlimited():
         )
         for index, token in enumerate(("R", "E", "U", "H", "B", "X"))
     ]
-    assert top_error_tokens(rows, "unknown_grouping", limit=5) == [
+    df = validation_rows_to_dataframe(rows)
+    assert top_error_tokens_from_dataframe(df, "unknown_grouping", limit=5) == [
         ("R", 1),
         ("E", 1),
         ("U", 1),
         ("H", 1),
         ("B", 1),
     ]
-    assert len(top_error_tokens(rows, "unknown_grouping", limit=None)) == 6
+    assert len(top_error_tokens_from_dataframe(df, "unknown_grouping", limit=None)) == 6
 
 
 def test_section_outcome_stats():
@@ -564,21 +569,6 @@ def test_section_outcome_stats_empty():
     assert outcomes.some_ok == 0
     assert outcomes.none_ok == 0
     assert outcomes.skipped == 0
-
-
-def test_section_all_ok_stats():
-    rows = [
-        ValidationRow("1", "A", "r0", "s:1", OK_TRUE, "", "", "", "", ""),
-        ValidationRow("1", "A", "r1", "s:2", OK_TRUE, "", "", "", "", ""),
-        ValidationRow("2", "B", "r0", "s:3", OK_TRUE, "", "", "", "", ""),
-        ValidationRow("2", "B", 1, "s:4", OK_FALSE, "syntax_other", "", "", ""),
-        ValidationRow("3", "C", 0, "s:5", OK_FALSE, "syntax_other", "", "", ""),
-    ]
-    assert section_all_ok_stats(rows) == (1, 3, 100.0 / 3)
-
-
-def test_section_all_ok_stats_empty():
-    assert section_all_ok_stats([]) == (0, 0, 0.0)
 
 
 def test_summarize_inventory_common_errors():
@@ -1382,52 +1372,42 @@ def test_ok_flip_changelog_rows_empty_after_inventory_csv_roundtrip(tmp_path: Pa
     assert flips.empty
 
 
-def test_coerce_ok_value_maps_legacy_and_numeric_literals():
-    assert _coerce_ok_value(True) == OK_TRUE
-    assert _coerce_ok_value(False) == OK_FALSE
-    assert _coerce_ok_value(1) == OK_TRUE
-    assert _coerce_ok_value(0) == OK_FALSE
-    assert _coerce_ok_value(2) == OK_SKIPPED
-    assert _coerce_ok_value("") == OK_SKIPPED
-    assert _coerce_ok_value("True") == OK_TRUE
-    assert _coerce_ok_value("False") == OK_FALSE
-    assert _coerce_ok_value("OK") == OK_TRUE
-    assert _coerce_ok_value("FAILED") == OK_FALSE
-    assert _coerce_ok_value("SKIPPED") == OK_SKIPPED
+@pytest.mark.parametrize("value", ["OK", "FAILED", "SKIPPED"])
+def test_load_inventory_csv_accepts_ok_values(tmp_path: Path, value: str):
+    path = tmp_path / "rule-inventory-success.csv"
+    path.write_text(f"source,ok\ns:1,{value}\n", encoding="utf-8")
+    loaded = load_inventory_csv(tmp_path)
+    assert loaded is not None
+    assert list(loaded["ok"]) == [value]
 
 
-def test_ok_flip_changelog_rows_reads_legacy_numeric_previous():
+@pytest.mark.parametrize(
+    ("cell", "named"),
+    [
+        ("1", "1"),
+        ("0", "0"),
+        ("2", "2"),
+        ("True", "True"),
+        ("ok", "'ok'"),
+        ("PASSED", "'PASSED'"),
+        ("", "nan"),
+    ],
+)
+def test_load_inventory_csv_rejects_unknown_ok_value(
+    tmp_path: Path, cell: str, named: str
+):
+    path = tmp_path / "rule-inventory-success.csv"
+    path.write_text(f"source,ok\ns:1,{cell}\n", encoding="utf-8")
+    with pytest.raises(ValueError, match=f"unknown inventory ok value .*{named}"):
+        load_inventory_csv(tmp_path)
+
+
+def test_field_isolation_filters_reject_unknown_whole_ok_value():
     import pandas as pd
 
-    previous = pd.DataFrame(
-        [
-            {
-                "section_index": "1",
-                "rule_id": "r0",
-                "alt_idx": "",
-                "source": "s:1",
-                "ok": 1,
-            }
-        ]
-    )
-    current = validation_rows_to_dataframe(
-        [
-            ValidationRow(
-                "1",
-                "A",
-                "r0",
-                "s:1",
-                OK_FALSE,
-                "syntax_other",
-                "",
-                "",
-                "err",
-            )
-        ]
-    )
-    flips = ok_flip_changelog_rows(previous, current, timestamp="2026-10-17T12:00:00Z")
-    assert len(flips) == 1
-    assert flips.iloc[0]["ok"] == OK_FALSE
+    df = pd.DataFrame([{"whole_ok": 1}])
+    with pytest.raises(ValueError, match="unknown inventory ok value 1"):
+        filter_field_isolation_skipped(df)
 
 
 def test_filter_inventory_by_ok_empty_dataframe():
@@ -1940,66 +1920,39 @@ def test_build_field_isolation_row_two_fields_fail(mock_validate_part):
     assert row.blame == "input|env"
 
 
-@pytest.mark.skipif(not ASCA_VALIDATE_INSTALLED, reason="asca validate not available")
-@patch("conlanger.tools.index_inventory.validate_asca", return_value=True)
-def test_iter_index_rule_inventory_bundles_one_per_rule(mock_validate):
-    doc = {
-        "sections": [
-            {
-                "index": "1",
-                "section": "A",
-                "rules": [
-                    {"stages": ["a", "b"], "rule_id": "r0", "source": "s:1"},
-                    {"stages": ["c", "d"], "rule_id": "r1", "source": "s:2"},
-                ],
-            }
-        ]
-    }
-    bundles = iter_index_rule_inventory_bundles(doc, probe_words=None)
-    assert len(bundles) == 2
-    assert [bundle.rule_id for bundle in bundles] == ["r0", "r1"]
-    assert len(bundles[0].validation_rows) == 1
+def _validated_rows(rule: dict) -> list[ValidationRow]:
+    """Compile one index rule, then validate it as ``validate_rules`` does."""
+    bundles = iter_compiled_index_rules({"sections": [{**_SECTION, "rules": [rule]}]})
+    compiled = build_asca_rules_document(bundles)
+    (bundle,) = iter_validated_compiled_rules(compiled, probe_words=None)
+    return bundle.validation_rows
 
 
-@patch("conlanger.tools.index_inventory.validate_asca", return_value=True)
-def test_validate_index_rule_chain_emits_one_row_per_step(mock_validate):
+@patch("conlanger.tools.index_inventory.validate_asca_body", return_value=True)
+def test_validated_chain_emits_one_row_per_step(mock_validate):
     rule = {
         "stages": ["p", "t", "k"],
         "raw": "p → t → k",
         "source": "chain:1",
     }
-    rows, targets = validate_index_rule_with_targets(
-        _SECTION,
-        rule,
-        "chain-r0",
-        probe_words=None,
-    )
+    rows = _validated_rows(rule)
     assert len(rows) == 2
     assert [row.step_idx for row in rows] == [0, 1]
     assert all(row.alt_idx is None for row in rows)
     assert mock_validate.call_count == 2
-    for row, target in zip(rows, targets, strict=True):
-        series_rules = [
-            part for part in target.series.parts if isinstance(part, SoundChangeRule)
-        ]
-        assert len(series_rules) == 1
-        assert row.rule == str(series_rules[0]).strip()
+    assert [row.rule for row in rows] == ["p > t", "t > k"]
 
 
-@patch("conlanger.tools.index_inventory.validate_asca", return_value=True)
-def test_validate_index_rule_optional_output_is_stable_across_calls(mock_validate):
+@patch("conlanger.tools.index_inventory.validate_asca_body", return_value=True)
+def test_validated_optional_output_is_stable_across_calls(mock_validate):
     rule = {
         "stages": ["d", "{∅,ð}"],
         "env": "V_V",
         "raw": "d → {∅,ð} / V_V",
         "source": "opt:1",
     }
-    first_rows, _ = validate_index_rule_with_targets(
-        _SECTION, rule, "opt-r0", probe_words=None
-    )
-    second_rows, _ = validate_index_rule_with_targets(
-        _SECTION, rule, "opt-r0", probe_words=None
-    )
+    first_rows = _validated_rows(rule)
+    second_rows = _validated_rows(rule)
     assert len(first_rows) == 2
     assert [(r.alt_idx, r.ok, r.rule) for r in first_rows] == [
         (r.alt_idx, r.ok, r.rule) for r in second_rows
@@ -2053,14 +2006,15 @@ def test_field_isolation_integration_multi_blame():
     assert row.output_ok is True
     assert row.blame == "multi"
 
-    rows, targets = validate_index_rule_with_targets(
-        _SECTION,
-        {"stages": ["{p,t}", "{b}"], "raw": "{p,t} → {b}", "source": "s:multi"},
-        "r0",
-        probe_words=None,
-    )
-    assert len(rows) == 1
-    assert rows[0].ok == OK_FALSE
+    rule = {
+        "stages": ["{p,t}", "{b}"],
+        "raw": "{p,t} → {b}",
+        "source": "s:multi",
+        "rule_id": "r0",
+    }
+    rows = _validated_rows(rule)
+    assert [row.ok for row in rows] == [OK_FALSE]
+    targets = resolve_inventory_targets(_SECTION, rule, "r0")
     field_rows = field_isolation_rows_for_validation_rows(rows, targets)
     assert field_rows[0].blame == "multi"
 
@@ -2106,9 +2060,7 @@ def test_iter_compiled_index_rules_skips_section_status():
 
 
 @patch("conlanger.tools.index_inventory.validate_asca_body", return_value=True)
-def test_iter_validated_compiled_rules_from_v1_document(mock_validate):
-    from conlanger.tools.compiled_rules_yaml import build_asca_rules_document
-
+def test_iter_validated_compiled_rules_one_bundle_per_rule(mock_validate):
     doc = {
         "sections": [
             {
@@ -2119,15 +2071,16 @@ def test_iter_validated_compiled_rules_from_v1_document(mock_validate):
                         "stages": ["a", "b"],
                         "rule_id": "r0",
                         "source": "s:1",
-                    }
+                    },
+                    {"stages": ["c", "d"], "rule_id": "r1", "source": "s:2"},
                 ],
             }
         ]
     }
-    compile_bundles = iter_compiled_index_rules(doc)
-    compiled = build_asca_rules_document(compile_bundles)
+    compiled = build_asca_rules_document(iter_compiled_index_rules(doc))
     bundles = iter_validated_compiled_rules(compiled, probe_words=None)
-    assert len(bundles) == 1
+    assert [bundle.rule_id for bundle in bundles] == ["r0", "r1"]
+    assert len(bundles[0].validation_rows) == 1
     assert bundles[0].validation_rows[0].ok == OK_TRUE
     assert bundles[0].validation_rows[0].rule == "a > b"
 
@@ -2135,7 +2088,7 @@ def test_iter_validated_compiled_rules_from_v1_document(mock_validate):
 @patch("conlanger.tools.index_inventory.validate_asca_body", return_value=True)
 def test_compiled_validation_uses_rule_line_without_series_round_trip(mock_body):
     compiled = {
-        "schema_version": 3,
+        "schema_version": 4,
         "sections": [
             {
                 "index": "17.7.2",
@@ -2168,7 +2121,7 @@ def test_compiled_validation_uses_rule_line_without_series_round_trip(mock_body)
 
 def test_iter_compiled_inventory_rejects_ambiguous_rule_shape():
     compiled = {
-        "schema_version": 3,
+        "schema_version": 4,
         "sections": [
             {
                 "index": "1",
@@ -2178,7 +2131,7 @@ def test_iter_compiled_inventory_rejects_ambiguous_rule_shape():
                         "rule_id": "bad",
                         "source": "s:1",
                         "rule": "a > b",
-                        "alternatives": ["a > b"],
+                        "alternatives": [{"rule": "a > b"}],
                     },
                 ],
             }
@@ -2191,7 +2144,7 @@ def test_iter_compiled_inventory_rejects_ambiguous_rule_shape():
 
 def test_iter_compiled_inventory_handles_skipped_and_compile_error():
     compiled = {
-        "schema_version": 3,
+        "schema_version": 4,
         "sections": [
             {
                 "index": "1",

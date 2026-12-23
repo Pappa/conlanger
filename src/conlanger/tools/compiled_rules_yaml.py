@@ -11,18 +11,10 @@ from conlanger.compile.models.config import CompilerConfig
 from conlanger.compile.models.rules import DiachronicSeries, SoundChangeRule
 from conlanger.compile.utils.rng import rng_for_compile_config
 from conlanger.tools.compiled_rule_shape import inventory_targets_to_compiled_fields
-from conlanger.tools.compiled_target_serde import (
-    deserialize_series,
-    inventory_target_from_yaml,
-    inventory_target_to_yaml,
-    serialize_series,
-    sound_change_rule_from_series,
-)
 from conlanger.tools.inventory_targets import InventoryTarget, mini_section
 
 COMPILED_RULES_YAML_NAME = "asca_rules.yml"
 COMPILED_RULES_SCHEMA_VERSION = 4
-SUPPORTED_COMPILED_RULES_SCHEMA_VERSIONS = frozenset({1, 2, 3, 4})
 
 
 def yaml_string_representer(dumper: yaml.Dumper, data: str) -> yaml.nodes.ScalarNode:
@@ -169,13 +161,11 @@ def read_compiled_rules_yaml(path: Path) -> dict[str, Any]:
         msg = f"compiled rules YAML must be a mapping: {path}"
         raise TypeError(msg)
     version = document.get("schema_version")
-    if version not in SUPPORTED_COMPILED_RULES_SCHEMA_VERSIONS:
-        supported = ", ".join(
-            str(v) for v in sorted(SUPPORTED_COMPILED_RULES_SCHEMA_VERSIONS)
-        )
+    if version != COMPILED_RULES_SCHEMA_VERSION:
         msg = (
             f"unsupported compiled rules schema_version {version!r} "
-            f"(expected one of {supported})"
+            f"(expected {COMPILED_RULES_SCHEMA_VERSION}); "
+            "regenerate the file with `uv run compile_rules`"
         )
         raise ValueError(msg)
     return document
@@ -199,11 +189,6 @@ __all__ = [
     "COMPILED_RULES_YAML_NAME",
     "build_asca_rules_document",
     "compiled_rule_entry",
-    "deserialize_series",
-    "inventory_target_from_yaml",
-    "inventory_target_to_yaml",
     "read_compiled_rules_yaml",
-    "serialize_series",
-    "sound_change_rule_from_series",
     "write_compiled_rules_yaml",
 ]

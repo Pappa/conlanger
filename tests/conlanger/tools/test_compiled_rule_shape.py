@@ -8,7 +8,6 @@ from conlanger.compile.models.config import CompilerConfig
 from conlanger.tools.compiled_rule_shape import (
     compiled_rule_validation_specs,
     inventory_targets_to_compiled_fields,
-    target_rule_line,
     target_to_compiled_object,
 )
 from conlanger.tools.compiled_rules_yaml import compiled_rule_entry
@@ -113,17 +112,6 @@ def test_inventory_targets_late_chain_stage_alternatives_use_steps():
         assert [step["rule"] for step in branch["steps"]] == expected
 
 
-def test_compiled_rule_validation_specs_v2_targets_fallback():
-    entry = {
-        "rule_id": "r0",
-        "source": "s:1",
-        "targets": [
-            {"rule": "a > b", "step_idx": None, "alt_idx": None},
-        ],
-    }
-    assert compiled_rule_validation_specs(entry) == [("a > b", None, None)]
-
-
 def test_compiled_rule_validation_specs_v4_single_rule_object():
     entry = {
         "rule_id": "r0",
@@ -134,9 +122,42 @@ def test_compiled_rule_validation_specs_v4_single_rule_object():
     assert compiled_rule_validation_specs(entry) == [("a > b", None, None)]
 
 
-def test_target_rule_line_requires_content():
+def test_target_to_compiled_object_requires_content():
     with pytest.raises(ValueError, match="missing ASCA"):
-        target_rule_line(InventoryTarget())
+        target_to_compiled_object(InventoryTarget())
+
+
+def test_target_to_compiled_object_uses_group_mapped_env(fx_sample_compiler_config):
+    rule = {"stages": ["f", "p"], "env": "#_V{Z,C[-voice],r}", "source": "s:1"}
+    (target,) = resolve_inventory_targets(
+        {"index": "6.2.2.1.2", "section": "Test"},
+        rule,
+        "r0",
+        compiler_config=fx_sample_compiler_config,
+    )
+    line = target_to_compiled_object(target)["rule"]
+    assert "[+cont]" in line
+    assert "Z" not in line
+
+
+@pytest.mark.parametrize(
+    "entry",
+    [
+        pytest.param({"steps": ["a > b"]}, id="string-step"),
+        pytest.param({"steps": [[{"rule": "a > b"}]]}, id="list-step"),
+        pytest.param({"steps": [{"alternatives": ["a > b"]}]}, id="string-step-branch"),
+        pytest.param({"alternatives": ["a > b"]}, id="string-alternative"),
+        pytest.param({"alternatives": [{"steps": ["a > b"]}]}, id="string-branch-step"),
+    ],
+)
+def test_compiled_rule_validation_specs_rejects_pre_v4_rows(entry):
+    with pytest.raises(TypeError, match="invalid"):
+        compiled_rule_validation_specs(entry)
+
+
+def test_compiled_rule_validation_specs_rejects_v2_targets():
+    with pytest.raises(ValueError, match="exactly one"):
+        compiled_rule_validation_specs({"targets": [{"rule": "a > b"}]})
 
 
 def test_inventory_targets_to_compiled_fields_empty():
@@ -152,7 +173,7 @@ def test_inventory_targets_to_compiled_fields_empty():
 def test_compiled_rule_validation_specs_rejects_ambiguous_keys():
     with pytest.raises(ValueError, match="exactly one"):
         compiled_rule_validation_specs(
-            {"rule_id": "x", "rule": "a > b", "steps": ["a > b"]},
+            {"rule_id": "x", "rule": "a > b", "steps": [{"rule": "a > b"}]},
         )
 
 
@@ -173,8 +194,8 @@ def test_compiled_rule_validation_specs_rejects_invalid_alternative_branch():
 def test_compiled_rule_validation_specs_step_alternatives_block():
     entry = {
         "steps": [
-            "a > b",
-            {"alternatives": ["c > d", "c > e"]},
+            {"rule": "a > b"},
+            {"alternatives": [{"rule": "c > d"}, {"rule": "c > e"}]},
         ],
     }
     assert compiled_rule_validation_specs(entry) == [
@@ -206,8 +227,8 @@ def test_compiled_rule_validation_specs_v4_step_alternatives_objects():
 def test_compiled_rule_validation_specs_branch_alternatives():
     entry = {
         "alternatives": [
-            {"steps": ["r > r", "r > ∅"]},
-            {"steps": ["r > h", "h > h"]},
+            {"steps": [{"rule": "r > r"}, {"rule": "r > ∅"}]},
+            {"steps": [{"rule": "r > h"}, {"rule": "h > h"}]},
         ],
     }
     assert compiled_rule_validation_specs(entry) == [

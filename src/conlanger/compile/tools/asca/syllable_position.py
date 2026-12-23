@@ -57,9 +57,6 @@ _IN_COMMA_SYLLABLE_HOST_MATRIX_RE = re.compile(
     r",\s+in\s+(?:U:|U|%:?)(?P<tail>(?:\[[^\]]+\])+)",
 )
 _WHOLE_IN_U_COLON_STRESS_RE = re.compile(r"^in\s+(?:U:|U|%:|%)(?P<feat>\[-stress\])$")
-_WHOLE_IN_SYLLABLE_HOST_MATRIX_RE = re.compile(
-    r"^in\s+(?:U:|U|%:|%)(?P<tail>(?:\[[^\]]+\])+)$",
-)
 _WHOLE_SYLLABLE_HOST_BRACKET_MATRIX_RE = re.compile(
     r"^(?:in\s+)?(?:U|%)(?P<tail>(?:\[[^\]]+\])+)$",
 )
@@ -167,30 +164,6 @@ def _rewrite_comma_in_syllable_host_matrix(text: str) -> str:
     )
 
 
-def _matrix_brackets_from_tail(tail: str) -> str | None:
-    if re.fullmatch(r"\[\+stress\](?:\[[^\]]+\])*", tail):
-        return tail
-    if re.fullmatch(r"\[\+stress,\s*.+\]", tail) is None:
-        return None
-    features = re.findall(r"\+[^\s,\]]+", tail)
-    if not features or features[0] != "+stress":
-        return None
-    return "".join(f"[{feature}]" for feature in features)
-
-
-def _rewrite_legacy_whole_in_syllable_host_matrix(text: str) -> str:
-    match = _WHOLE_IN_SYLLABLE_HOST_MATRIX_RE.fullmatch(text.strip())
-    if match is None:
-        return text
-    tail = match.group("tail")
-    if re.fullmatch(r"\[-stress\]", tail):
-        return "<(..)_(..)>:[-stress]"
-    matrix_tail = _matrix_brackets_from_tail(tail)
-    if matrix_tail is None:
-        return text
-    return f"<(..)_(..)>:{matrix_tail}"
-
-
 def _rewrite_compound_mechanical_syllable_edge_env(text: str) -> str | None:
     match = _COMPOUND_MECHANICAL_SYLLABLE_EDGE_RE.match(text.strip())
     if match is None:
@@ -216,7 +189,6 @@ def project_position_in_compiled_field(text: str | None) -> str | None:
         projected = _IN_MECHANICAL_HASH_U_TAIL_RE.sub(" #<(..)_(..)>", projected)
         projected = _IN_MECHANICAL_U_HASH_TAIL_RE.sub(" <(..)_(..)>#", projected)
 
-    projected = _rewrite_legacy_whole_in_syllable_host_matrix(projected)
     projected = _rewrite_in_syllable_host_matrix_tail(projected)
     projected = _WHOLE_IN_U_COLON_STRESS_RE.sub(
         lambda match: f"<(..)_(..)>:{match.group('feat')}",

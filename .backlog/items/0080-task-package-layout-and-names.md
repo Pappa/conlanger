@@ -2,7 +2,6 @@ Type: task
 Status: ready
 Plan: [0077-plan-structured-rules-migration.md](0077-plan-structured-rules-migration.md)
 Overview: Lay packages out as parse, compile, and validate, and drop "structured" from names, without changing output.
-Blocked by: 0079
 
 ## Problem Statement
 

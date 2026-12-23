@@ -2,21 +2,10 @@
 
 from pathlib import Path
 
-import pytest
-
 from conlanger.scripts.config_loaders import (
-    _load_yaml_dict,
     compiler_config_for_compile,
     load_compiler_config,
 )
-
-
-def test_load_yaml_dict(tmp_path: Path):
-    path = tmp_path / "dict.yml"
-    path.write_text("[cat, dog]\n", encoding="utf-8")
-    with pytest.raises(TypeError, match="Data is not the expected type: dict"):
-        print("dict", _load_yaml_dict(path))
-        _load_yaml_dict(path)
 
 
 def test_load_group_mappings_from_yaml(tmp_path: Path):
@@ -143,3 +132,21 @@ def test_load_compiler_config_skips_malformed_section_rows(tmp_path: Path):
     config = load_compiler_config(path)
     assert config.lookup_series_mapping("17.10", "h₁") == "ʔ"
     assert config.lookup_series_mapping("1", "h₁") == "h"
+
+
+def test_load_compiler_config_string_group_and_non_dict_feature_rows(tmp_path: Path):
+    path = tmp_path / "compiler_config.yml"
+    path.write_text("series_mappings:\n  global: {}\n", encoding="utf-8")
+    (tmp_path / "group_mappings.yml").write_text("S: P\n", encoding="utf-8")
+    (tmp_path / "feature_mappings.yml").write_text("x: not-a-dict\n", encoding="utf-8")
+    config = load_compiler_config(path)
+    assert config.group_mappings == {"S": "P"}
+    assert config.feature_mappings == {}
+
+
+def test_load_compiler_config_ignores_non_dict_series_mappings(tmp_path: Path):
+    path = tmp_path / "compiler_config.yml"
+    path.write_text("series_mappings: []\n", encoding="utf-8")
+    config = load_compiler_config(path)
+    assert config.series_mappings_global == {}
+    assert config.series_mappings_sections == {}

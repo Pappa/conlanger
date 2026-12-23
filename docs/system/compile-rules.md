@@ -57,7 +57,7 @@ Per rule, each compile line is an **object** with decomposed ASCA fields (`input
 | Sporadic compile skip | `status: compile_skipped`, `rule` |
 | Compile failure | `compile_error` (no compile lines) |
 
-`validate_rules` runs ASCA on each object’s `rule` string (v3 string rows remain readable). No pydantic compile-model deserialization from disk.
+`validate_rules` runs ASCA on each object’s `rule` string. No pydantic compile-model deserialization from disk.
 
 No `valid` flags — inventory CSVs hold pass/fail.
 

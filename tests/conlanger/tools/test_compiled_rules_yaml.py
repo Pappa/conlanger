@@ -231,8 +231,12 @@ def test_read_compiled_rules_yaml_rejects_bad_document(tmp_path: Path):
     with pytest.raises(TypeError, match="mapping"):
         read_compiled_rules_yaml(path)
 
-    path.write_text("schema_version: 99\nsections: []\n", encoding="utf-8")
-    with pytest.raises(ValueError, match="schema_version"):
+
+@pytest.mark.parametrize("version", [1, 2, 3, 99])
+def test_read_compiled_rules_yaml_accepts_only_v4(tmp_path: Path, version: int):
+    path = tmp_path / "asca_rules.yml"
+    path.write_text(f"schema_version: {version}\nsections: []\n", encoding="utf-8")
+    with pytest.raises(ValueError, match=rf"schema_version {version} \(expected 4\)"):
         read_compiled_rules_yaml(path)
 
 

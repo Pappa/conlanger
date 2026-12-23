@@ -7,29 +7,10 @@ import pytest
 from conlanger.structured.parse.build import (
     StructuredRuleBuildResult,
     build_structured_rule_from_surface,
-    is_surface_parseable,
     normalize_ipa_text,
 )
 from conlanger.structured.parse.grammar import RuleSurfaceParseError, parse_rule_surface
 from conlanger.structured.render.legacy_strings import render_legacy_rule_fields
-
-
-def test_is_surface_parseable_accepts_feature_matrix() -> None:
-    ok, reason = is_surface_parseable("C[+voice] → k")
-    assert ok
-    assert reason is None
-
-
-def test_is_surface_parseable_accepts_prose_words() -> None:
-    ok, reason = is_surface_parseable("t → k / if _#")
-    assert ok
-    assert reason is None
-
-
-def test_is_surface_parseable_accepts_plain_spine() -> None:
-    ok, reason = is_surface_parseable("t → k / _#")
-    assert ok
-    assert reason is None
 
 
 def test_build_structured_rule_from_surface_parse_error() -> None:

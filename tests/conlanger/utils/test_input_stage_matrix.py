@@ -4,7 +4,10 @@ from __future__ import annotations
 
 import pytest
 
-from conlanger.utils.input_stage_matrix import attach_focus_matrix_to_input_stage
+from conlanger.utils.input_stage_matrix import (
+    attach_focus_matrix_to_input_stage,
+    merge_matrix_inners,
+)
 
 
 @pytest.mark.parametrize(
@@ -24,3 +27,15 @@ from conlanger.utils.input_stage_matrix import attach_focus_matrix_to_input_stag
 def test_attach_focus_matrix_to_input_stage(stages, matrix, expected):
     result = attach_focus_matrix_to_input_stage(stages, matrix)
     assert result == expected
+
+
+@pytest.mark.parametrize(
+    ("inner_a", "inner_b", "expected"),
+    [
+        ("", "+stress", "+stress"),
+        ("+long", "", "+long"),
+        ("+long,", " +stress", "+long, +stress"),
+    ],
+)
+def test_merge_matrix_inners(inner_a, inner_b, expected):
+    assert merge_matrix_inners(inner_a, inner_b) == expected

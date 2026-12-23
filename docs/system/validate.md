@@ -4,7 +4,7 @@ Stage 3 of the sound-change rule pipeline: **parse → compile → validate** ([
 
 After [Index Diachronica parse](./index-diachronica-parser.md) and [compile_rules](./compile-rules.md) (on-disk `asca_rules.yml`), validate runs the applier checker and records inventory. This stage is the **correction loop** — **compile validation** per compiled target measures whether the **applier-neutral index** ([ADR-0002](../adr/0002-applier-neutral-yaml-rule-index.md)) produces valid ASCA, clusters failures for **class-first** correction, and iterates until adoption criteria are met. It is **not** ingest-time validation ([ADR-0003](../adr/0003-validate-after-applier-compile.md)): index fields may remain Index-shaped; the gate is post-compile `validate_asca`.
 
-**Stale compile:** v1 `asca_rules.yml` has no index fingerprint. After changing `index_diachronica.yml`, run `uv run compile_rules` before `uv run validate_rules` ([ADR-0018](../adr/0018-compiled-asca-rules-yaml.md)).
+**Stale compile:** `asca_rules.yml` has no index fingerprint. After changing `index_diachronica.yml`, run `uv run compile_rules` before `uv run validate_rules` ([ADR-0018](../adr/0018-compiled-asca-rules-yaml.md)).
 
 **Glossary:** [GLOSSARY.md](../../GLOSSARY.md) — *Corpus rule*, *Failure class*, *Validation report*, *Status*, *Class-first*, *Historical fidelity*
 
@@ -78,13 +78,12 @@ flowchart TD
 
 | Step | What happens | Code / artifact |
 | --- | --- | --- |
-| 1 | Parse HTML → applier-neutral YAML | `parse_html_tree` → `data/diachronica/index_diachronica.yml` |
-| 2 | For each index rule in each section | `iter_inventory_with_field_isolation()` in `index_inventory.py` |
-| 3 | Build mini-section (one rule) | `mini_section()` |
-| 4 | Compile | `DiachronicSeries(mini, compiler_config=…)` |
-| 5 | Validate | `validate_asca(..., probe_words=tests/fixtures/asca_probe_words.wsca)` |
-| 6 | Classify failure | `classify_error()`, `parse_unknown_token_error()` |
-| 7 | Emit artifacts | See [Validation report](#validation-report) below |
+| 1 | Read compiled rules | `read_compiled_rules_yaml()` ← `diagnostics/compile/asca_rules.yml` |
+| 2 | For each compiled rule in each section | `iter_validated_compiled_rules()` in `index_inventory.py` |
+| 3 | Expand to validation targets | `compiled_rule_validation_specs()` |
+| 4 | Validate | `validate_asca_body(..., probe_words=tests/fixtures/asca_probe_words.wsca)` |
+| 5 | Classify failure | `classify_error()`, `parse_unknown_token_error()` |
+| 6 | Emit artifacts | See [Validation report](#validation-report) below |
 
 **Scope:** One inventory row per **compile-expanded validation target** (not whole-section-only). A single index rule may emit multiple rows when compile fans out optional-output **alternatives** (`alt_idx`) or adjacent **stages** chain steps (`step_idx`). Each row runs `validate_asca` on a one-rule mini-series; the `rule` column is that target’s compiled ASCA line (not a stochastic parent pick). Compile RNG comes from `seed` in `config/compile/asca/compiler_config.yml` (default profile uses `seed: 0` for reproducible validate/diagnostics) so optional-output and sporadic plumbing does not flip `ok` across regen. Omit `seed` (and do not pass `--seed` on `compile_rules`) for unseeded compile. Config hold-outs (`status: skipped` from `skip_rules` / `skip_sections`, rendered as ASCA comments) inventory as `ok=SKIPPED` with description `held-out (commented rule)`. Missing-`→` and other unlisted parse failures inventory as `ok=FAILED` through compile validation.
 
@@ -136,7 +135,7 @@ Temporary **analysis artifacts**, not long-term source of truth ([ADR-0010](../a
 
 `alt_idx` is the 0-based optional-output alternative index (e.g. `d → {∅,ð}` emits one row per alternative and never the parent's random pick); it is empty when the target is not an alternative branch. `step_idx` is the 0-based chain step from `expand_chained_index_rule` (empty for single-step rules). See ticket 158.
 
-**`ok` / `whole_ok` values** (`InventoryOk` in `index_inventory.py`): `FAILED`, `OK`, `SKIPPED`. New inventory CSVs write these strings only. Changelog flip detection and `load_inventory_csv` coerce legacy numeric cells (`0` / `1` / `2`) and boolean-ish strings when reading older files.
+**`ok` / `whole_ok` values** (`InventoryOk` in `index_inventory.py`): `FAILED`, `OK`, `SKIPPED`. Inventory CSVs hold these strings only; reading any other value, including an empty cell, is an error.
 
 **Summary markdown (`rule-inventory-summary.md`):**
 

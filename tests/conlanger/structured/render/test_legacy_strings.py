@@ -5,7 +5,6 @@ from __future__ import annotations
 import pytest
 
 from conlanger.structured.config.loaders import load_parser_config
-from conlanger.structured.config.models import FeatureMapping
 from conlanger.structured.models.contexts import Context
 from conlanger.structured.models.document import StructuredIndex, StructuredSection
 from conlanger.structured.models.rule import StructuredRule
@@ -29,6 +28,7 @@ from conlanger.structured.render.legacy_strings import (
     render_segment,
     structured_index_to_legacy_document,
 )
+from conlanger.utils.mappings import FeatureMapping
 
 _FEATURE_MAPPINGS = load_parser_config().feature_mappings
 

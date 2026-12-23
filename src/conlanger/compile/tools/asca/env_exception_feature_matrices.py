@@ -15,6 +15,7 @@ from conlanger.utils.bracket_scanner import (
     is_brace_wrapped,
     is_square_bracket_wrapped,
 )
+from conlanger.utils.input_stage_matrix import merge_matrix_inners
 
 _BARE_MATRIX_RE = re.compile(r"^\[(?P<inner>[^\]]+)\]$")
 _FEATURE_POLARITY_RE = re.compile(r"([+-])\s*([^,+-\]]+)")
@@ -50,16 +51,6 @@ def flip_feature_matrix_polarity(matrix: str) -> str:
     return f"[{inner}]"
 
 
-def _merge_feature_matrix_inners(inner_a: str, inner_b: str) -> str:
-    left = inner_a.strip().rstrip(",")
-    right = inner_b.strip()
-    if not left:
-        return right
-    if not right:
-        return left
-    return f"{left}, {right}"
-
-
 def _token_has_class_host_bracket_matrix(text: str) -> bool:
     """True when ``text`` contains an Index class letter + bracket matrix."""
     return _CLASS_HOST_BRACKET_RE.search(text) is not None
@@ -93,14 +84,14 @@ def _attach_matrix_to_token(token: str, matrix: str) -> str:
     host_bracket = _SINGLE_HOST_BRACKET_RE.fullmatch(text)
     if host_bracket is not None:
         host = host_bracket.group(1)
-        merged = _merge_feature_matrix_inners(host_bracket.group(2), matrix_inner)
+        merged = merge_matrix_inners(host_bracket.group(2), matrix_inner)
         return f"{host}[{merged}]"
 
     host_colon = _HOST_COLON_MATRIX_RE.match(text)
     if host_colon is not None:
         host = host_colon.group(1)
         existing_inner = host_colon.group(2)[1:-1]
-        merged = _merge_feature_matrix_inners(existing_inner, matrix_inner)
+        merged = merge_matrix_inners(existing_inner, matrix_inner)
         return f"{host}:[{merged}]{host_colon.group('rest')}"
 
     literal = _attach_matrix_to_literal_segment(text, matrix)
@@ -116,7 +107,7 @@ def _attach_matrix_to_token(token: str, matrix: str) -> str:
 
     def class_repl(match: re.Match[str]) -> str:
         host = match.group("host")
-        merged = _merge_feature_matrix_inners(match.group("matrix"), matrix_inner)
+        merged = merge_matrix_inners(match.group("matrix"), matrix_inner)
         return f"{host}[{merged}]"
 
     if _token_has_class_host_bracket_matrix(text):
@@ -126,7 +117,7 @@ def _attach_matrix_to_token(token: str, matrix: str) -> str:
         host = match.group("host")
         if re.search(r"[A-Z]", host):
             return match.group(0)
-        merged = _merge_feature_matrix_inners(match.group("matrix"), matrix_inner)
+        merged = merge_matrix_inners(match.group("matrix"), matrix_inner)
         return f"{host}[{merged}]"
 
     if _IPA_HOST_BRACKET_RE.search(text):

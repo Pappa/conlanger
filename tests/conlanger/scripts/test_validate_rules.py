@@ -13,6 +13,7 @@ from conlanger.scripts import validate_rules as validate
 from conlanger.scripts import validation_cli
 from conlanger.tools.index_inventory import (
     CHANGELOG_CSV_COLUMNS,
+    OK_FALSE,
     OK_TRUE,
     CompiledIndexRule,
     FieldIsolationRow,
@@ -47,7 +48,7 @@ def _write_fake_fork(root: Path) -> Path:
 
 def _write_min_compiled_yaml(path: Path) -> None:
     path.write_text(
-        "schema_version: 3\nsections: []\n",
+        "schema_version: 4\nsections: []\n",
         encoding="utf-8",
     )
 
@@ -193,14 +194,14 @@ def test_validate_rules_writes_validation_inventory(
             {"stages": [], "status": "skipped"},
         ],
     }
-    mock_read_compiled.return_value = {"schema_version": 1, "sections": [section]}
+    mock_read_compiled.return_value = {"schema_version": 4, "sections": [section]}
     rows = [
         ValidationRow(
             section_index="1",
             section_name="A",
             rule_id=0,
             source="s:1",
-            ok=True,
+            ok=OK_TRUE,
             rule="",
         ),
         ValidationRow(
@@ -208,7 +209,7 @@ def test_validate_rules_writes_validation_inventory(
             section_name="A",
             rule_id=1,
             source="s:2",
-            ok=False,
+            ok=OK_FALSE,
             rule="",
             failure_class="syntax_other",
             description="err",
@@ -221,7 +222,7 @@ def test_validate_rules_writes_validation_inventory(
             rule_id=0,
             source="s:1",
             rule="",
-            whole_ok=True,
+            whole_ok=OK_TRUE,
             input_ok=True,
             output_ok=True,
             env_ok=None,
@@ -336,8 +337,8 @@ def test_validate_rules_reset_changelog_overwrites_existing(
         encoding="utf-8",
     )
     section = {"index": "1", "section": "A", "rules": [{"stages": ["a", "b"]}]}
-    mock_read_compiled.return_value = {"schema_version": 1, "sections": [section]}
-    row = ValidationRow("1", "A", 0, "s:1", True, "", "", "", "", "")
+    mock_read_compiled.return_value = {"schema_version": 4, "sections": [section]}
+    row = ValidationRow("1", "A", 0, "s:1", OK_TRUE, "", "", "", "", "")
     mock_iter_bundles.return_value = [_bundle(section, section["rules"][0], "0", [row])]
     mock_flip_rows.return_value = MagicMock()
 
@@ -401,7 +402,7 @@ def test_validate_rules_reset_changelog_empty_flips_writes_header_only(
     changelog_path.write_text("old,data\n", encoding="utf-8")
     row = ValidationRow("1", "A", "r0", "s:1", OK_TRUE, "", "", "", "", "")
     section = {"index": "1", "section": "A", "rules": [{"stages": ["a", "b"]}]}
-    mock_read_compiled.return_value = {"schema_version": 1, "sections": [section]}
+    mock_read_compiled.return_value = {"schema_version": 4, "sections": [section]}
     mock_iter_bundles.return_value = [
         _bundle(section, section["rules"][0], "r0", [row]),
     ]

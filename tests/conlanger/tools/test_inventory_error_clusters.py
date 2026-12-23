@@ -24,7 +24,7 @@ def _error_row(
         "rule_id": "rule-1",
         "alt_idx": "",
         "source": "file:1",
-        "ok": "False",
+        "ok": "FAILED",
         "failure_class": failure_class,
         "error_token": error_token,
         "suggested": "",

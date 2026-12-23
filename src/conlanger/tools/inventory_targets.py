@@ -50,18 +50,6 @@ def series_for_sound_change_rule(
     )
 
 
-def series_for_alternative(
-    section: dict[str, Any],
-    rule: dict[str, Any],
-    rule_id: str,
-    alternative: SoundChangeRule,
-    compiler_config: CompilerConfig | None,
-) -> DiachronicSeries:
-    """Build a standalone series for one already-compiled alternative."""
-    del rule, compiler_config
-    return series_for_sound_change_rule(section, rule_id, alternative)
-
-
 def _compiled_field_segment(
     rule: SoundChangeRule, field: Literal["input", "output"]
 ) -> str:

@@ -9,12 +9,9 @@ import pytest
 
 from conlanger.structured.config import loaders as loaders_mod
 from conlanger.structured.config.loaders import (
-    _load_yaml_dict,
     _load_yaml_list,
     config_root,
-    load_compiler_config_stub,
     load_index_corrections,
-    load_manual_mappings,
     load_parser_config,
 )
 from conlanger.structured.config.models import (
@@ -59,27 +56,6 @@ def test_load_index_corrections_default_path_uses_config_root(
     assert load_index_corrections() == {"z": "m → n"}
 
 
-def test_load_manual_mappings_default_path_uses_config_root(
-    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
-) -> None:
-    parser_dir = tmp_path / "parser"
-    parser_dir.mkdir()
-    (parser_dir / "manual_mappings.yml").write_text(
-        "- from: a\n  to: b\n",
-        encoding="utf-8",
-    )
-    monkeypatch.setattr(loaders_mod, "_CONFIG_ROOT", tmp_path)
-    rows = load_manual_mappings()
-    assert len(rows) == 1
-    assert rows[0].from_text == "a"
-
-
-def test_load_compiler_config_stub_reads_group_mappings():
-    config = load_compiler_config_stub()
-    assert isinstance(config.group_mappings, dict)
-    assert config.group_mappings  # committed file is non-empty
-
-
 def _write_parser_fragments(
     tmp_path: Path,
     *,
@@ -103,13 +79,6 @@ def test_load_yaml_list_rejects_non_list(tmp_path: Path):
     path.write_text("cat: dog\n", encoding="utf-8")
     with pytest.raises(TypeError, match="list"):
         _load_yaml_list(path)
-
-
-def test_load_yaml_dict_rejects_non_dict(tmp_path: Path):
-    path = tmp_path / "dict.yml"
-    path.write_text("[cat, dog]\n", encoding="utf-8")
-    with pytest.raises(TypeError, match="dict"):
-        _load_yaml_dict(path)
 
 
 def test_load_manual_mappings_rejects_duplicate_from(tmp_path: Path):
@@ -256,51 +225,6 @@ def test_load_index_corrections_missing_file(tmp_path: Path):
     assert load_index_corrections(missing) == {}
 
 
-def test_load_compiler_config_stub_group_mapping_string_form(tmp_path: Path):
-    compiler_path = tmp_path / "compiler_config.yml"
-    compiler_path.write_text("series_mappings:\n  global: {}\n", encoding="utf-8")
-    (tmp_path / "group_mappings.yml").write_text("S: P\n", encoding="utf-8")
-    (tmp_path / "feature_mappings.yml").write_text("x: not-a-dict\n", encoding="utf-8")
-    config = load_compiler_config_stub(compiler_path)
-    assert config.group_mappings == {"S": "P"}
-    assert config.feature_mappings == {}
-
-
-def test_load_compiler_config_stub_group_mapping_dict_form(tmp_path: Path):
-    compiler_path = tmp_path / "compiler_config.yml"
-    compiler_path.write_text("series_mappings:\n  global: {}\n", encoding="utf-8")
-    (tmp_path / "group_mappings.yml").write_text("S:\n  mapping: P\n", encoding="utf-8")
-    (tmp_path / "feature_mappings.yml").write_text("{}\n", encoding="utf-8")
-    assert load_compiler_config_stub(compiler_path).group_mappings == {"S": "P"}
-
-
-def test_load_compiler_config_stub_series_section_mappings(tmp_path: Path):
-    compiler_path = tmp_path / "compiler_config.yml"
-    compiler_path.write_text(
-        "series_mappings:\n"
-        "  global:\n    s: S\n"
-        "  sections:\n"
-        "    - section: sec1\n"
-        "      t: T\n",
-        encoding="utf-8",
-    )
-    (tmp_path / "group_mappings.yml").write_text("{}\n", encoding="utf-8")
-    (tmp_path / "feature_mappings.yml").write_text("{}\n", encoding="utf-8")
-    config = load_compiler_config_stub(compiler_path)
-    assert config.series_mappings_global == {"s": "S"}
-    assert config.series_mappings_sections == {"sec1": {"t": "T"}}
-
-
-def test_load_compiler_config_stub_ignores_invalid_series_blocks(tmp_path: Path):
-    compiler_path = tmp_path / "compiler_config.yml"
-    compiler_path.write_text("series_mappings: []\n", encoding="utf-8")
-    (tmp_path / "group_mappings.yml").write_text("{}\n", encoding="utf-8")
-    (tmp_path / "feature_mappings.yml").write_text("{}\n", encoding="utf-8")
-    config = load_compiler_config_stub(compiler_path)
-    assert config.series_mappings_global == {}
-    assert config.series_mappings_sections == {}
-
-
 def test_manual_mapping_count_validator_preserves_explicit_count():
     row = ManualMapping(from_text="a", to_text="b", count=3)
     assert row.count == 3
@@ -313,20 +237,6 @@ def test_parser_config_skip_validators_reject_bad_shapes(tmp_path: Path):
     )
     with pytest.raises(ValueError, match="skip_sections"):
         load_parser_config(path)
-
-
-def test_load_compiler_config_stub_from_tmp_path(tmp_path: Path):
-    compiler_path = tmp_path / "compiler_config.yml"
-    compiler_path.write_text(
-        "sample_sporadic: false\nseries_mappings:\n  global:\n    s: S\n",
-        encoding="utf-8",
-    )
-    (tmp_path / "group_mappings.yml").write_text("C: K\n", encoding="utf-8")
-    (tmp_path / "feature_mappings.yml").write_text("{}\n", encoding="utf-8")
-    config = load_compiler_config_stub(compiler_path)
-    assert config.group_mappings == {"C": "K"}
-    assert config.sample_sporadic is False
-    assert config.series_mappings_global == {"s": "S"}
 
 
 def test_load_parser_config_high_only_override(tmp_path: Path):

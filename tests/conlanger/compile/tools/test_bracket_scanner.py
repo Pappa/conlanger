@@ -7,6 +7,7 @@ from conlanger.utils.bracket_scanner import (
     BRACKETS,
     is_brace_wrapped,
     is_square_bracket_wrapped,
+    rewrite_outside_square_brackets,
     split_outside_brackets,
 )
 
@@ -131,3 +132,17 @@ def test_is_brace_wrapped(text, expected):
 def test_is_square_bracket_wrapped(text, expected):
     assert is_square_bracket_wrapped(text) == expected
     assert BRACKETS.wraps(text) == expected
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("", ""),
+        ("ab", "AB"),
+        ("a[+voice]b", "A[+voice]B"),
+        ("[+a][-b]", "[+a][-b]"),
+        ("a[+voice", "A[+VOICE"),
+    ],
+)
+def test_rewrite_outside_square_brackets_keeps_matrices(text, expected):
+    assert rewrite_outside_square_brackets(text, str.upper) == expected

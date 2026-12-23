@@ -7,7 +7,7 @@ import re
 from conlanger.compile.tools.asca.subscript_references import (
     _SUBSCRIPT_TO_ASCII,
 )
-from conlanger.utils.bracket_scanner import is_square_bracket_wrapped
+from conlanger.utils.bracket_scanner import rewrite_outside_square_brackets
 
 _RING_ABOVE = "\u030a"
 _NO_AUDIBLE_RELEASE = "\u031a"
@@ -89,25 +89,15 @@ def _rewrite_combining_marks(text: str) -> str:
     return text
 
 
-def _rewrite_outside_brackets(text: str) -> str:
-    parts: list[str] = []
-    for segment in re.split(r"(\[[^\]]*\])", text):
-        if not segment:
-            continue
-        if is_square_bracket_wrapped(segment):
-            parts.append(segment)
-            continue
-        segment = _rewrite_combining_marks(segment)
-        segment = _rewrite_prose_class_subscripts(segment)
-        parts.append(segment)
-    return "".join(parts)
+def _rewrite_segment(segment: str) -> str:
+    return _rewrite_prose_class_subscripts(_rewrite_combining_marks(segment))
 
 
 def normalize_index_segment_diacritics(text: str) -> str:
     """Map Index segment diacritics to ASCA-accepted segments and features."""
     if not text:
         return text
-    return _rewrite_outside_brackets(text)
+    return rewrite_outside_square_brackets(text, _rewrite_segment)
 
 
 __all__ = ["normalize_index_segment_diacritics"]

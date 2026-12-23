@@ -3,10 +3,25 @@
 import pytest
 
 from conlanger.compile.tools.asca.parallel import (
-    _column_branch_pairs,
+    _column_branch_pairs_tokens,
     drop_mixed_parallel_null_columns,
-    expand_parallel_output_null_branches,
+    expand_parallel_output_null_branches_from_tokens,
 )
+from conlanger.compile.tools.field_tokens import (
+    parse_field_tokens,
+    render_field_tokens,
+)
+
+
+def _null_branches(input_text: str, output_text: str) -> list[tuple[str, str]] | None:
+    branches = expand_parallel_output_null_branches_from_tokens(
+        parse_field_tokens(input_text), parse_field_tokens(output_text)
+    )
+    if branches is None:
+        return None
+    return [
+        (render_field_tokens(inp), render_field_tokens(out)) for inp, out in branches
+    ]
 
 
 @pytest.mark.parametrize(
@@ -36,10 +51,10 @@ def test_drop_mixed_parallel_null_columns_side(side, expected):
 
 
 def test_paired_null_set_supplements_identity_branch_deletion_only():
-    branches = expand_parallel_output_null_branches("{r,h}", "{∅,h}")
+    branches = _null_branches("{r,h}", "{∅,h}")
     assert branches is not None
     assert ("h", "∅") in branches
-    assert expand_parallel_output_null_branches("{pʰ,ŋ}", "{∅,j}") == [
+    assert _null_branches("{pʰ,ŋ}", "{∅,j}") == [
         ("pʰ", "∅"),
         ("ŋ", "j"),
     ]
@@ -123,10 +138,7 @@ def test_drop_mixed_parallel_null_columns_proto_star_token_unchanged():
 def test_expand_parallel_output_null_branches(
     input_text, output_text, expected_branches
 ):
-    assert (
-        expand_parallel_output_null_branches(input_text, output_text)
-        == expected_branches
-    )
+    assert _null_branches(input_text, output_text) == expected_branches
 
 
 @pytest.mark.parametrize(
@@ -138,7 +150,7 @@ def test_expand_parallel_output_null_branches(
 def test_expand_parallel_output_null_branches_uneven_width_counts(
     input_text, output_text, expected_count
 ):
-    branches = expand_parallel_output_null_branches(input_text, output_text)
+    branches = _null_branches(input_text, output_text)
     assert branches is not None
     assert len(branches) == expected_count
 
@@ -155,7 +167,7 @@ def test_expand_parallel_output_null_branches_uneven_width_counts(
     ],
 )
 def test_expand_parallel_output_null_branches_out_of_scope(input_text, output_text):
-    assert expand_parallel_output_null_branches(input_text, output_text) is None
+    assert _null_branches(input_text, output_text) is None
 
 
 @pytest.mark.parametrize(
@@ -166,4 +178,6 @@ def test_expand_parallel_output_null_branches_out_of_scope(input_text, output_te
     ],
 )
 def test_column_branch_pairs_rejects_non_uniform_set_widths(input_col, output_col):
-    assert _column_branch_pairs(input_col, output_col) is None
+    (input_token,) = parse_field_tokens(input_col)
+    (output_token,) = parse_field_tokens(output_col)
+    assert _column_branch_pairs_tokens(input_token, output_token) is None

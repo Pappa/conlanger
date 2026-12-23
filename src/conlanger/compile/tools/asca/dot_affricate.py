@@ -24,7 +24,7 @@ from __future__ import annotations
 import re
 
 from conlanger.compile.tools.asca._patterns import IPA_SEGMENT
-from conlanger.utils.bracket_scanner import is_square_bracket_wrapped
+from conlanger.utils.bracket_scanner import rewrite_outside_square_brackets
 
 _RANGE_DOT = "\ue000"  # placeholder while normalising single dots
 _INDEX_SEGMENT = rf"(?:{IPA_SEGMENT}|[A-Z])\d*"
@@ -46,21 +46,11 @@ def _restore_range_dots(text: str) -> str:
     return text.replace(_RANGE_DOT, "..")
 
 
-def _rewrite_outside_brackets(text: str) -> str:
-    text = _AFTER_FEATURE_MATRIX.sub(r"\1", text)
-    parts: list[str] = []
-    for segment in re.split(r"(\[[^\]]*\])", text):
-        if not segment:
-            continue
-        if is_square_bracket_wrapped(segment):
-            parts.append(segment)
-            continue
-        segment = _BEFORE_SET.sub(r"\1", segment)
-        segment = _BEFORE_CLOSE_PAREN.sub(r"\1", segment)
-        segment = _BETWEEN_SEGMENTS.sub(r"\1", segment)
-        segment = _TRAILING_DOT.sub(r"\1", segment)
-        parts.append(segment)
-    return "".join(parts)
+def _rewrite_segment(segment: str) -> str:
+    segment = _BEFORE_SET.sub(r"\1", segment)
+    segment = _BEFORE_CLOSE_PAREN.sub(r"\1", segment)
+    segment = _BETWEEN_SEGMENTS.sub(r"\1", segment)
+    return _TRAILING_DOT.sub(r"\1", segment)
 
 
 def normalize_dot_affricate_notation(text: str) -> str:
@@ -68,7 +58,8 @@ def normalize_dot_affricate_notation(text: str) -> str:
     if not text or "." not in text:
         return text
     protected = _protect_range_dots(text)
-    normalized = _rewrite_outside_brackets(protected)
+    protected = _AFTER_FEATURE_MATRIX.sub(r"\1", protected)
+    normalized = rewrite_outside_square_brackets(protected, _rewrite_segment)
     return _restore_range_dots(normalized)
 
 

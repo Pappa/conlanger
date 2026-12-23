@@ -8,11 +8,6 @@ from conlanger.structured.config.models import ManualMapping
 from conlanger.structured.parse.models import StructuredManualMappingHit
 
 
-def section_index_prefixes(section_index: str) -> list[str]:
-    parts = [part for part in section_index.split(".") if part]
-    return [".".join(parts[:index]) for index in range(1, len(parts) + 1)]
-
-
 def apply_section_mappings(text: str, section_mappings: dict[str, str]) -> str:
     """Replace section-scoped tokens on the working line."""
     if not text or not section_mappings:

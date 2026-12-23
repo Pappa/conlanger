@@ -5,11 +5,9 @@ from __future__ import annotations
 from typing import Any
 
 from conlanger.compile.models.compile_fields import RuleEnv, RuleInput, RuleOutput
-from conlanger.tools.compiled_target_serde import inventory_target_from_yaml
 from conlanger.tools.inventory_targets import InventoryTarget
 
 CompiledStepItem = dict[str, Any]
-AlternativeItem = dict[str, Any]
 
 
 def _compiled_segment_value(
@@ -43,13 +41,7 @@ def target_to_compiled_object(target: InventoryTarget) -> dict[str, Any]:
     raise ValueError(msg)
 
 
-def target_rule_line(target: InventoryTarget) -> str:
-    return target_to_compiled_object(target)["rule"]
-
-
 def _compiled_rule_line(item: Any) -> str:
-    if isinstance(item, str):
-        return item.strip()
     if isinstance(item, dict):
         rule = item.get("rule")
         if rule is not None:
@@ -147,8 +139,6 @@ def _alternative_item_validation_specs(
     alt_idx: int,
     item: Any,
 ) -> list[tuple[str, int | None, int | None]]:
-    if isinstance(item, str):
-        return [(item.strip(), None, alt_idx)]
     if isinstance(item, dict):
         steps = item.get("steps")
         if isinstance(steps, list):
@@ -168,13 +158,6 @@ def _step_item_validation_specs(
     step_idx: int,
     item: Any,
 ) -> list[tuple[str, int | None, int | None]]:
-    if isinstance(item, str):
-        return [(item.strip(), step_idx, None)]
-    if isinstance(item, list):
-        return [
-            (_compiled_rule_line(line), step_idx, branch_idx)
-            for branch_idx, line in enumerate(item)
-        ]
     if isinstance(item, dict):
         alts = item.get("alternatives")
         if isinstance(alts, list):
@@ -194,17 +177,6 @@ def compiled_rule_validation_specs(
     rule_entry: dict[str, Any],
 ) -> list[tuple[str, int | None, int | None]]:
     """Return ASCA lines with inventory ``step_idx`` / ``alt_idx`` for validation."""
-    if rule_entry.get("targets"):
-        specs: list[tuple[str, int | None, int | None]] = []
-        for yaml_target in rule_entry["targets"]:
-            target = inventory_target_from_yaml(yaml_target)
-            line = (target.asca_rule or "").strip()
-            if not line:
-                msg = "compiled target missing rule line"
-                raise ValueError(msg)
-            specs.append((line, target.step_idx, target.alt_idx))
-        return specs
-
     has_steps = "steps" in rule_entry
     has_alternatives = "alternatives" in rule_entry
     if has_steps and has_alternatives:
@@ -214,7 +186,7 @@ def compiled_rule_validation_specs(
         if "rule" in rule_entry and "input" not in rule_entry:
             msg = "compiled rule must have exactly one of rule, alternatives, or steps"
             raise ValueError(msg)
-        specs = []
+        specs: list[tuple[str, int | None, int | None]] = []
         for step_idx, item in enumerate(rule_entry["steps"] or []):
             specs.extend(_step_item_validation_specs(step_idx, item))
         return specs
@@ -222,7 +194,7 @@ def compiled_rule_validation_specs(
         if "rule" in rule_entry and "input" not in rule_entry:
             msg = "compiled rule must have exactly one of rule, alternatives, or steps"
             raise ValueError(msg)
-        specs: list[tuple[str, int | None, int | None]] = []
+        specs = []
         for alt_idx, item in enumerate(rule_entry["alternatives"] or []):
             specs.extend(_alternative_item_validation_specs(alt_idx, item))
         return specs

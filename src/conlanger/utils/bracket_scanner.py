@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+import re
+from collections.abc import Callable
+
 from conlanger.utils.models import FrozenStrictModel
 
 
@@ -78,6 +81,8 @@ BRACES = BracketScanner(open="{", close="}")
 PARENS = BracketScanner(open="(", close=")")
 BRACKETS = BracketScanner(open="[", close="]")
 
+_SQUARE_BRACKET_SPLIT_RE = re.compile(r"(\[[^\]]*\])")
+
 INDEX_GROUPERS: tuple[BracketScanner, ...] = (BRACES, PARENS, BRACKETS)
 
 
@@ -89,6 +94,15 @@ def is_brace_wrapped(text: str) -> bool:
 def is_square_bracket_wrapped(text: str) -> bool:
     """True when ``text`` is wrapped in a single ``[…]`` pair (surface check only)."""
     return BRACKETS.wraps(text)
+
+
+def rewrite_outside_square_brackets(text: str, rewrite: Callable[[str], str]) -> str:
+    """Apply ``rewrite`` to each stretch of ``text`` outside ``[…]``; keep matrices."""
+    return "".join(
+        part if is_square_bracket_wrapped(part) else rewrite(part)
+        for part in _SQUARE_BRACKET_SPLIT_RE.split(text)
+        if part
+    )
 
 
 def split_outside_brackets(
