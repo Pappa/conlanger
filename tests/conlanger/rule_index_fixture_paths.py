@@ -13,7 +13,9 @@ from pathlib import Path
 
 RULE_INDEX_FIXTURES = Path(__file__).resolve().parents[1] / "fixtures" / "rule_index"
 
-RENDER_GOLDEN_SLICE_LEGACY_YAML = RULE_INDEX_FIXTURES / "render_golden_slice_legacy.yml"
+RENDER_GOLDEN_SLICE_STRINGS_YAML = (
+    RULE_INDEX_FIXTURES / "render_golden_slice_strings.yml"
+)
 RENDER_GOLDEN_SLICE_INDEX_YAML = RULE_INDEX_FIXTURES / "render_golden_slice_index.yml"
 RENDER_GOLDEN_SLICE_HTML = RULE_INDEX_FIXTURES / "render_golden_slice.html"
 SURFACE_PARSE_GOLDEN_RULES_YAML = RULE_INDEX_FIXTURES / "surface_parse_golden_rules.yml"

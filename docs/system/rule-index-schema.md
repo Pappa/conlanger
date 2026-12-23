@@ -4,7 +4,7 @@ Shape of `data/diachronica/index_diachronica.yml`, written by [`create_index`](.
 
 ## Document
 
-- **`RuleIndex`**: `name`, `sections[]` (no top-level `rules` key).
+- **`IndexDocument`**: `name`, `sections[]` (no top-level `rules` key).
 - **`IndexSection`**: `section`, `index`, optional `citation`, `comments`, `rules`, `status`.
 
 ## Rule

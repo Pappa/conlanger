@@ -19,6 +19,6 @@ class IndexSection(StrictModel):
     status: Literal["skipped"] | None = None
 
 
-class RuleIndex(StrictModel):
+class IndexDocument(StrictModel):
     name: str
     sections: list[IndexSection] = Field(default_factory=list)

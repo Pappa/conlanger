@@ -13,7 +13,9 @@ from conlanger.compile.compiled_rules_yaml import (
     build_asca_rules_document,
     write_compiled_rules_yaml,
 )
-from conlanger.parse.legacy_document import load_legacy_document
+from conlanger.parse.config.loaders import load_parser_config
+from conlanger.parse.io import load_index_document
+from conlanger.parse.render import render_index_document
 from conlanger.scripts.config_loaders import compiler_config_for_compile
 from conlanger.scripts.pipeline_defaults import (
     DEFAULT_COMPILED_YAML,
@@ -68,7 +70,10 @@ def main() -> int:
         print(f"ERROR: parsed YAML not found at {args.yaml_in}", file=sys.stderr)
         return 1
 
-    doc = load_legacy_document(args.yaml_in)
+    index = load_index_document(args.yaml_in.read_text(encoding="utf-8"))
+    doc = render_index_document(
+        index, feature_mappings=load_parser_config().feature_mappings
+    )
     compiler_config = compiler_config_for_compile(
         args.compiler_config,
         sample_sporadic=args.sample_sporadic,

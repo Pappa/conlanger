@@ -10,9 +10,9 @@ from lxml import html
 
 from conlanger.parse.config.models import ParserConfig
 from conlanger.parse.html_source import parse_html_tree
-from conlanger.parse.io import dump_rule_index, load_rule_index
-from conlanger.parse.render.legacy_strings import (
-    structured_index_to_legacy_document,
+from conlanger.parse.io import dump_index_document, load_index_document
+from conlanger.parse.render.strings import (
+    render_index_document,
 )
 from conlanger.utils.mappings import FeatureMapping
 
@@ -76,8 +76,8 @@ def _parse_section(
         _INDEX_HTML.format(section_id=section_id, section_body=section_body)
     )
     parsed = parse_html_tree(root, ParserConfig(), source_file=source_file)
-    reloaded = load_rule_index(dump_rule_index(parsed.document))
-    doc = structured_index_to_legacy_document(reloaded, feature_mappings=_VOICED)
+    reloaded = load_index_document(dump_index_document(parsed.document))
+    doc = render_index_document(reloaded, feature_mappings=_VOICED)
     assert len(doc["sections"]) == 1
     return doc["sections"][0]
 

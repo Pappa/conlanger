@@ -5,15 +5,15 @@ from __future__ import annotations
 import pytest
 
 from conlanger.parse.io import (
+    dump_index_document,
     dump_index_rule,
-    dump_rule_index,
+    load_index_document,
     load_index_rule,
-    load_rule_index,
     segment_from_structure,
     segment_to_structure,
 )
 from conlanger.parse.models.contexts import Binding, Context
-from conlanger.parse.models.document import IndexSection, RuleIndex
+from conlanger.parse.models.document import IndexDocument, IndexSection
 from conlanger.parse.models.rule import IndexRule
 from conlanger.parse.models.segments import (
     BoundarySegment,
@@ -30,7 +30,7 @@ from conlanger.parse.models.segments import (
 
 
 def test_index_document_round_trip() -> None:
-    document = RuleIndex(
+    document = IndexDocument(
         name="Index Diachronica",
         sections=[
             IndexSection(
@@ -50,8 +50,8 @@ def test_index_document_round_trip() -> None:
             )
         ],
     )
-    text = dump_rule_index(document)
-    restored = load_rule_index(text)
+    text = dump_index_document(document)
+    restored = load_index_document(text)
     assert restored == document
 
 

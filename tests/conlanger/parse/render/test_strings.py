@@ -1,4 +1,4 @@
-"""Tests for ``conlanger.parse.render.legacy_strings``."""
+"""Tests for ``conlanger.parse.render.strings``."""
 
 from __future__ import annotations
 
@@ -8,7 +8,7 @@ from conlanger.parse.build import build_index_rule_from_surface
 from conlanger.parse.config.loaders import load_parser_config
 from conlanger.parse.grammar import parse_rule_surface
 from conlanger.parse.models.contexts import Context
-from conlanger.parse.models.document import IndexSection, RuleIndex
+from conlanger.parse.models.document import IndexDocument, IndexSection
 from conlanger.parse.models.rule import IndexRule
 from conlanger.parse.models.segments import (
     ClassSegment,
@@ -21,19 +21,19 @@ from conlanger.parse.models.segments import (
     SyllableSegment,
 )
 from conlanger.parse.overlays import apply_series_expansions
-from conlanger.parse.render.legacy_strings import (
-    Tier1RenderError,
-    render_legacy_index_rule,
-    render_legacy_rule_fields,
+from conlanger.parse.render.strings import (
+    UnsupportedSegmentError,
+    render_index_document,
+    render_index_rule,
+    render_rule_fields,
     render_segment,
-    structured_index_to_legacy_document,
 )
 from conlanger.utils.mappings import FeatureMapping
 
 _FEATURE_MAPPINGS = load_parser_config().feature_mappings
 
 # Expected rendered fields for each surface string (corrections not applied).
-_LEGACY_FIELDS: dict[str, tuple[list[str], str | None, str | None]] = {
+_STRING_FIELDS: dict[str, tuple[list[str], str | None, str | None]] = {
     "Proto-Omotic-VNC": (["VNC", "VːC[+voice]"], None, None),
     "Proto-Omotic-dz-ʃ-tʃ": (["dz ʃ tʃ", "ʒ s₁ s₂"], None, None),
     "Hiw-stress-v": (["V:[+stress]", "ə"], "_CV", None),
@@ -57,7 +57,7 @@ def test_render_skipped_rule_has_empty_stages() -> None:
         status="skipped",
         comment="note",
     )
-    fields = render_legacy_rule_fields(rule)
+    fields = render_rule_fields(rule)
     assert fields == {"stages": [], "env": None, "exception": None}
 
 
@@ -70,7 +70,7 @@ def test_render_literal_with_required_modifier() -> None:
             Stage(slots=[[LiteralSegment(value="s", modifiers=[Modifier(value="₁")])]])
         ],
     )
-    assert render_legacy_rule_fields(rule)["stages"] == ["s₁"]
+    assert render_rule_fields(rule)["stages"] == ["s₁"]
 
 
 def test_render_env_with_position_returns_mapping() -> None:
@@ -84,7 +84,7 @@ def test_render_env_with_position_returns_mapping() -> None:
         ],
         env=Context(patterns=[[LiteralSegment(value="_")]], position={"in": True}),
     )
-    env = render_legacy_rule_fields(rule)["env"]
+    env = render_rule_fields(rule)["env"]
     assert isinstance(env, dict)
     assert env["context"] == "_"
     assert env["position"] == {"in": True}
@@ -108,11 +108,11 @@ def test_matrix_segment_renders_index_feature_names() -> None:
             )
         ],
     )
-    assert render_legacy_rule_fields(rule)["stages"] == ["[+voiced]"]
+    assert render_rule_fields(rule)["stages"] == ["[+voiced]"]
 
 
-def test_structured_index_to_legacy_document_round_trip_shape() -> None:
-    document = RuleIndex(
+def test_render_index_document_shape() -> None:
+    document = IndexDocument(
         name="Index Diachronica",
         sections=[
             IndexSection(
@@ -132,10 +132,11 @@ def test_structured_index_to_legacy_document_round_trip_shape() -> None:
             )
         ],
     )
-    legacy = structured_index_to_legacy_document(document)
-    rule = legacy["sections"][0]["rules"][0]
+    rendered_index = render_index_document(document)
+    assert rendered_index["name"] == "Index Diachronica"
+    rule = rendered_index["sections"][0]["rules"][0]
     assert rule["stages"] == ["a", "b"]
-    rendered = render_legacy_index_rule(document.sections[0].rules[0])  # type: ignore[index]
+    rendered = render_index_rule(document.sections[0].rules[0])  # type: ignore[index]
     assert rendered["stages"] == ["a", "b"]
 
 
@@ -149,14 +150,14 @@ def _render_surface(rule_id: str, raw_by_rule_id: dict[str, str]) -> dict:
         ipa_mappings={},
     )
     assert built.parsed, built.skip_reason
-    return render_legacy_rule_fields(built.rule, feature_mappings=_FEATURE_MAPPINGS)
+    return render_rule_fields(built.rule, feature_mappings=_FEATURE_MAPPINGS)
 
 
-@pytest.mark.parametrize("rule_id", sorted(_LEGACY_FIELDS))
+@pytest.mark.parametrize("rule_id", sorted(_STRING_FIELDS))
 def test_rendered_fields_match_expected(
     rule_id: str, surface_parse_golden_raw_by_rule_id: dict[str, str]
 ) -> None:
-    stages, env, exception = _LEGACY_FIELDS[rule_id]
+    stages, env, exception = _STRING_FIELDS[rule_id]
     rendered = _render_surface(rule_id, surface_parse_golden_raw_by_rule_id)
     assert rendered["stages"] == stages
     assert rendered["env"] == env
@@ -176,7 +177,7 @@ def test_series_expansion_renders_as_a_set(
         ipa_mappings={},
     )
     assert built.parsed, built.skip_reason
-    rendered = render_legacy_rule_fields(built.rule)
+    rendered = render_rule_fields(built.rule)
     assert rendered["stages"] == ["{s₁,s₂,s₃}", "ʃ"]
 
 
@@ -207,13 +208,13 @@ def test_feature_mappings_rewrite_matrix_names() -> None:
         raw="a",
         stages=parsed.stages,
     )
-    rendered = render_legacy_rule_fields(rule, feature_mappings=mappings)
+    rendered = render_rule_fields(rule, feature_mappings=mappings)
     assert rendered["stages"][1] == "C[+voice,-long,tone:11,-low tone,+cor,+other]"
 
 
 def test_optional_modifier_stays_on_the_set() -> None:
     parsed = parse_rule_surface("{x,ɢ}(ʷ) → ∅")
-    rendered = render_legacy_rule_fields(
+    rendered = render_rule_fields(
         IndexRule(
             rule_id="set-mod",
             source="s",
@@ -226,7 +227,7 @@ def test_optional_modifier_stays_on_the_set() -> None:
 
 def test_environment_keeps_spaces_outside_brackets() -> None:
     parsed = parse_rule_surface("kʼ → k / #_, _#")
-    rendered = render_legacy_rule_fields(
+    rendered = render_rule_fields(
         IndexRule(
             rule_id="space",
             source="s",
@@ -258,7 +259,7 @@ def test_stress_shapes_are_normalized(
     surface: str, stages: list[str], env: str | None
 ) -> None:
     parsed = parse_rule_surface(surface)
-    rendered = render_legacy_rule_fields(
+    rendered = render_rule_fields(
         IndexRule(
             rule_id="stress",
             source="s",
@@ -301,11 +302,11 @@ def test_render_segment_synthesizes_matrices_and_rejects_unknown_kinds() -> None
         raw="a → b",
         env=Context(position={"initial": True}, dialect="north"),
     )
-    assert render_legacy_rule_fields(positioned)["env"] == {
+    assert render_rule_fields(positioned)["env"] == {
         "position": {"initial": True},
         "dialect": "north",
     }
-    with pytest.raises(Tier1RenderError):
+    with pytest.raises(UnsupportedSegmentError):
         render_segment(object())  # type: ignore[arg-type]
 
 

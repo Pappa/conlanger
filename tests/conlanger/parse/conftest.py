@@ -5,18 +5,18 @@ from __future__ import annotations
 import pytest
 import yaml
 
-from conlanger.parse.io import load_rule_index
+from conlanger.parse.io import load_index_document
 from tests.conlanger.rule_index_fixture_paths import (
     RENDER_GOLDEN_SLICE_INDEX_YAML,
-    RENDER_GOLDEN_SLICE_LEGACY_YAML,
+    RENDER_GOLDEN_SLICE_STRINGS_YAML,
     SURFACE_PARSE_GOLDEN_RULES_YAML,
 )
 
 
 @pytest.fixture(scope="session")
-def render_golden_slice_legacy_rules() -> dict[str, dict]:
+def render_golden_slice_strings_rules() -> dict[str, dict]:
     document = yaml.safe_load(
-        RENDER_GOLDEN_SLICE_LEGACY_YAML.read_text(encoding="utf-8")
+        RENDER_GOLDEN_SLICE_STRINGS_YAML.read_text(encoding="utf-8")
     )
     return {
         rule["rule_id"]: rule
@@ -28,7 +28,7 @@ def render_golden_slice_legacy_rules() -> dict[str, dict]:
 
 @pytest.fixture(scope="session")
 def render_golden_slice_index_rules():
-    document = load_rule_index(
+    document = load_index_document(
         RENDER_GOLDEN_SLICE_INDEX_YAML.read_text(encoding="utf-8")
     )
     out = {}

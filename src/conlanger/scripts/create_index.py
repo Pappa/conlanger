@@ -16,7 +16,7 @@ from conlanger.parse.html_source import (
     parse_html_tree,
     write_parse_diagnostics,
 )
-from conlanger.parse.io import dump_rule_index
+from conlanger.parse.io import dump_index_document
 from conlanger.scripts.pipeline_defaults import (
     DEFAULT_HTML,
     DEFAULT_PARSE_DIR,
@@ -49,7 +49,7 @@ def main() -> int:
 
     args.yaml_out.parent.mkdir(parents=True, exist_ok=True)
     args.yaml_out.write_text(
-        dump_rule_index(parse_result.document),
+        dump_index_document(parse_result.document),
         encoding="utf-8",
     )
 

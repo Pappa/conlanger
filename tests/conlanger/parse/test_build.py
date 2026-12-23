@@ -10,7 +10,7 @@ from conlanger.parse.build import (
     normalize_ipa_text,
 )
 from conlanger.parse.grammar import RuleSurfaceParseError, parse_rule_surface
-from conlanger.parse.render.legacy_strings import render_legacy_rule_fields
+from conlanger.parse.render.strings import render_rule_fields
 
 
 def test_build_index_rule_from_surface_parse_error() -> None:
@@ -44,7 +44,7 @@ def test_combining_diacritics_map_with_their_base_letter() -> None:
         ipa_mappings={"ɡ́": "ɡʲ", "ŋ̊": "ŋ[-voice]"},
     )
     assert built.parsed, built.skip_reason
-    assert render_legacy_rule_fields(built.rule)["stages"] == ["ɡʲʱ", "ts"]
+    assert render_rule_fields(built.rule)["stages"] == ["ɡʲʱ", "ts"]
 
     ring = build_index_rule_from_surface(
         rule_id="ring",
@@ -53,7 +53,7 @@ def test_combining_diacritics_map_with_their_base_letter() -> None:
         working_line="ŋ̊ → h",
         ipa_mappings={"ɡ́": "ɡʲ", "ŋ̊": "ŋ[-voice]"},
     )
-    assert render_legacy_rule_fields(ring.rule)["stages"] == ["ŋ[-voice]", "h"]
+    assert render_rule_fields(ring.rule)["stages"] == ["ŋ[-voice]", "h"]
 
 
 def test_ipa_mappings_walk_modifiers_sets_variation_gaps_and_bindings() -> None:
@@ -66,7 +66,7 @@ def test_ipa_mappings_walk_modifiers_sets_variation_gaps_and_bindings() -> None:
         ipa_mappings={"ã": "a"},
     )
     assert built.parsed, built.skip_reason
-    rendered = render_legacy_rule_fields(built.rule)
+    rendered = render_rule_fields(built.rule)
     assert rendered["stages"] == ["a(ː)", "{a}(ʷ)~b"]
     assert rendered["env"] == "_(…a)"
     assert rendered["exception"] == "C = a"

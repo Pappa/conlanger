@@ -14,7 +14,7 @@ from conlanger.parse.config.models import ParserConfig
 from conlanger.parse.html_source import parse_html_tree
 from conlanger.parse.io import dump_index_rule, load_index_rule
 from conlanger.parse.overlays import apply_manual_mappings
-from conlanger.parse.render.legacy_strings import render_legacy_rule_fields
+from conlanger.parse.render.strings import render_rule_fields
 from conlanger.parse.section_policy import resolve_catch_all_else_rules
 
 
@@ -31,7 +31,7 @@ def _build(raw: str) -> IndexRuleBuildResult:
 def _fields(raw: str) -> dict:
     result = _build(raw)
     assert result.parsed, result.skip_reason
-    rendered = render_legacy_rule_fields(result.rule)
+    rendered = render_rule_fields(result.rule)
     rendered["comment"] = result.rule.comment
     rendered["sporadic"] = result.rule.sporadic
     return rendered
@@ -139,15 +139,13 @@ def test_unparsed_remainder_keeps_position_and_dialect() -> None:
     medial = _build("t → k / _[ when medially")
     assert medial.parsed, medial.skip_reason
     assert medial.env_fallback == "env:_["
-    assert render_legacy_rule_fields(medial.rule)["env"] == {
-        "position": {"medial": True}
-    }
+    assert render_rule_fields(medial.rule)["env"] == {"position": {"medial": True}}
     assert medial.rule.comment == "_["
 
     dialect = _build("t → k / _[ in southern dialects")
     assert dialect.parsed, dialect.skip_reason
     assert dialect.env_fallback == "env:_["
-    assert render_legacy_rule_fields(dialect.rule)["env"] == {"dialect": "southern"}
+    assert render_rule_fields(dialect.rule)["env"] == {"dialect": "southern"}
     assert dialect.rule.comment == "_["
 
 
@@ -167,10 +165,10 @@ def test_blin_else_after_word_boundary_mapping() -> None:
     catch_all = _build("ɢ(ʷ) → x(ʷ) / else")
     assert previous.parsed and catch_all.parsed
     resolved = resolve_catch_all_else_rules([previous.rule, catch_all.rule])
-    rendered = render_legacy_rule_fields(resolved[1])
+    rendered = render_rule_fields(resolved[1])
     assert rendered["env"] is None
     assert rendered["exception"] == "#_, _#"
-    assert render_legacy_rule_fields(resolved[0])["env"] == "#_, _#"
+    assert render_rule_fields(resolved[0])["env"] == "#_, _#"
 
 
 def test_unparsed_environment_clears_to_comment() -> None:
@@ -179,7 +177,7 @@ def test_unparsed_environment_clears_to_comment() -> None:
     assert result.env_fallback == "env:_["
     assert result.rule.env is None
     assert result.rule.comment == "_["
-    rendered = render_legacy_rule_fields(result.rule)
+    rendered = render_rule_fields(result.rule)
     assert rendered["stages"] == ["t", "k"]
     assert rendered["env"] is None
 
@@ -189,19 +187,19 @@ def test_else_rule_copies_previous_environment_as_exception() -> None:
     catch_all = _build("ɢ(ʷ) → x(ʷ) / else (sporadic)")
     assert previous.parsed and catch_all.parsed
     resolved = resolve_catch_all_else_rules([previous.rule, catch_all.rule])
-    rendered = render_legacy_rule_fields(resolved[1])
+    rendered = render_rule_fields(resolved[1])
     assert rendered["stages"] == ["ɢ(ʷ)", "x(ʷ)"]
     assert rendered["env"] is None
     assert rendered["exception"] == "#_, _#"
     assert resolved[1].sporadic is True
     assert resolved[1].comment == "(sporadic)"
-    assert render_legacy_rule_fields(resolved[0])["env"] == "#_, _#"
+    assert render_rule_fields(resolved[0])["env"] == "#_, _#"
 
 
 def test_else_without_previous_environment_stays_else() -> None:
     only = _build("t → k / else")
     resolved = resolve_catch_all_else_rules([only.rule])
-    assert render_legacy_rule_fields(resolved[0])["env"] == "else"
+    assert render_rule_fields(resolved[0])["env"] == "else"
 
 
 def test_env_fallback_is_listed_in_parse_diagnostics() -> None:
@@ -228,12 +226,10 @@ def test_position_mapping_round_trips_through_index_yaml() -> None:
     result = _build("t → r / medially")
     assert result.parsed
     restored = load_index_rule(dump_index_rule(result.rule))
-    assert render_legacy_rule_fields(restored)["env"] == {"position": {"medial": True}}
+    assert render_rule_fields(restored)["env"] == {"position": {"medial": True}}
     near = _build("t → k / near C")
     restored_near = load_index_rule(dump_index_rule(near.rule))
-    assert render_legacy_rule_fields(restored_near)["env"] == {
-        "position": {"near": "C"}
-    }
+    assert render_rule_fields(restored_near)["env"] == {"position": {"near": "C"}}
 
 
 def test_double_slash_splits_environment_and_penult_tail() -> None:
@@ -256,7 +252,7 @@ def test_unparsed_exception_clears_to_comment() -> None:
     assert result.env_fallback == "exception:_["
     assert result.rule.exception is None
     assert result.rule.comment == "_["
-    rendered = render_legacy_rule_fields(result.rule)
+    rendered = render_rule_fields(result.rule)
     assert rendered["env"] == "_#"
 
 

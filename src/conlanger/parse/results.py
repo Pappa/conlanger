@@ -5,7 +5,7 @@ from __future__ import annotations
 from pydantic import Field
 
 from conlanger.parse.config.models import ParserConfig
-from conlanger.parse.models.document import RuleIndex
+from conlanger.parse.models.document import IndexDocument
 from conlanger.parse.models.segments import StrictModel
 from conlanger.utils.models import FrozenStrictModel
 
@@ -31,7 +31,7 @@ class UnparsedRuleDiagnostic(FrozenStrictModel):
 
 
 class HtmlParseResult(StrictModel):
-    document: RuleIndex
+    document: IndexDocument
     manual_mapping_matches: list[ManualMappingMatch] = Field(default_factory=list)
     matched_manual_froms: set[str] = Field(default_factory=set)
     matched_correction_ids: set[str] = Field(default_factory=set)

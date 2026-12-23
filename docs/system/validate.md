@@ -268,7 +268,7 @@ Index `status: skipped` → `#\t{raw}` in ASCA output. Inventory marks `ok=SKIPP
 | [`index_inventory.py`](../../src/conlanger/validate/index_inventory.py) | Per-rule validation, CSV/changelog/summary |
 | [`parse/io.py`](../../src/conlanger/parse/io.py) | Read/write typed index YAML |
 | [`html_source.py`](../../src/conlanger/parse/html_source.py) | HTML → typed index (`parse_html_tree`) |
-| [`legacy_document.py`](../../src/conlanger/parse/legacy_document.py) | Typed index → string document for compile |
+| [`render/strings.py`](../../src/conlanger/parse/render/strings.py) | Typed index → string document for compile |
 | [`rules.py`](../../src/conlanger/compile/models/rules.py) | Section compile (`DiachronicSeries`) |
 | [`asca.py`](../../src/conlanger/appliers/asca.py) | `validate_asca_body` |
 

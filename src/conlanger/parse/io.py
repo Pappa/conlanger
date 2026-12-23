@@ -8,7 +8,7 @@ import yaml
 from pydantic import TypeAdapter
 
 from conlanger.parse.models.contexts import Context
-from conlanger.parse.models.document import RuleIndex
+from conlanger.parse.models.document import IndexDocument
 from conlanger.parse.models.rule import IndexRule
 from conlanger.parse.models.segments import (
     BoundarySegment,
@@ -282,7 +282,7 @@ def dump_index_rule(rule: IndexRule) -> str:
     )
 
 
-def load_rule_index(text: str) -> RuleIndex:
+def load_index_document(text: str) -> IndexDocument:
     """Parse a full rule index document."""
     loaded = yaml.safe_load(text)
     if not isinstance(loaded, dict):
@@ -295,10 +295,10 @@ def load_rule_index(text: str) -> RuleIndex:
         if rules is not None:
             section_payload["rules"] = [rule_from_structure(rule) for rule in rules]
         sections.append(section_payload)
-    return RuleIndex.model_validate({**loaded, "sections": sections})
+    return IndexDocument.model_validate({**loaded, "sections": sections})
 
 
-def dump_rule_index(document: RuleIndex) -> str:
+def dump_index_document(document: IndexDocument) -> str:
     """Emit compact YAML for a rule index document."""
     sections_out: list[dict[str, Any]] = []
     for section in document.sections:

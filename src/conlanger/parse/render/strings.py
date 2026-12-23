@@ -8,7 +8,7 @@ from collections.abc import Mapping
 from typing import Any
 
 from conlanger.parse.models.contexts import Context
-from conlanger.parse.models.document import RuleIndex
+from conlanger.parse.models.document import IndexDocument
 from conlanger.parse.models.rule import IndexRule
 from conlanger.parse.models.segments import (
     BoundarySegment,
@@ -39,7 +39,7 @@ EnvExceptionValue = str | dict[str, Any] | None
 FeatureMappings = Mapping[str, FeatureMapping]
 
 
-class Tier1RenderError(TypeError):
+class UnsupportedSegmentError(TypeError):
     """Segment kind is not supported by the string renderer."""
 
 
@@ -228,7 +228,7 @@ def render_segment(
             + render_segment(segment.repeat_of, feature_mappings=feature_mappings)
             + ")"
         )
-    raise Tier1RenderError(
+    raise UnsupportedSegmentError(
         f"segment kind {getattr(segment, 'kind', type(segment).__name__)} "
         "is not supported"
     )
@@ -340,7 +340,7 @@ def _render_position(
     return rendered
 
 
-def render_legacy_rule_fields(
+def render_rule_fields(
     rule: IndexRule,
     *,
     feature_mappings: FeatureMappings | None = None,
@@ -360,22 +360,22 @@ def render_legacy_rule_fields(
     }
 
 
-def render_legacy_index_rule(
+def render_index_rule(
     rule: IndexRule,
     *,
     feature_mappings: FeatureMappings | None = None,
 ) -> dict[str, Any]:
     """Full rule mapping with string fields for compile (preserves metadata)."""
     payload = rule.model_dump(mode="python", exclude_none=True)
-    rendered = render_legacy_rule_fields(rule, feature_mappings=feature_mappings)
+    rendered = render_rule_fields(rule, feature_mappings=feature_mappings)
     payload["stages"] = rendered["stages"]
     payload["env"] = rendered["env"]
     payload["exception"] = rendered["exception"]
     return payload
 
 
-def structured_index_to_legacy_document(
-    document: RuleIndex,
+def render_index_document(
+    document: IndexDocument,
     *,
     feature_mappings: FeatureMappings | None = None,
 ) -> dict[str, Any]:
@@ -386,7 +386,7 @@ def structured_index_to_legacy_document(
         rules = section.rules
         if rules is not None:
             section_data["rules"] = [
-                render_legacy_index_rule(rule, feature_mappings=feature_mappings)
+                render_index_rule(rule, feature_mappings=feature_mappings)
                 for rule in rules
             ]
         sections_out.append(section_data)

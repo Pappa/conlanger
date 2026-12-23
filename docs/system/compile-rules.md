@@ -34,7 +34,7 @@ Compile logic lives in `inventory_targets.resolve_inventory_targets` and `Diachr
 
 ## From typed rules to strings
 
-Compile works on strings ([ADR-0019](../adr/0019-structured-rules-typed-stages.md)). **`load_legacy_document(path)`** in [`parse/legacy_document.py`](../../src/conlanger/parse/legacy_document.py) loads the typed YAML, renders `stages` / `env` / `exception` to Index-shaped strings, applies `config/parser/feature_mappings.yml`, and flattens nested sets. `compile_rules` and notebook 05_01 both read the index through it. Contexts with `position` or `dialect` render to an **`IndexContext`** mapping, which compile projects to strings.
+Compile works on strings ([ADR-0019](../adr/0019-structured-rules-typed-stages.md)). **`render_index_document`** in [`parse/render/strings.py`](../../src/conlanger/parse/render/strings.py) renders `stages` / `env` / `exception` of the loaded index to Index-shaped strings and flattens nested sets. `compile_rules` and notebook 05_01 both read the index with `load_index_document` and render it with `feature_mappings=load_parser_config().feature_mappings` (`config/parser/feature_mappings.yml`); without the mappings, the rendered feature names change. Contexts with `position` or `dialect` render to an **`IndexContext`** mapping, which compile projects to strings.
 
 ## `asca_rules.yml` v4 (summary)
 

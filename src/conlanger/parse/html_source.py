@@ -13,7 +13,7 @@ from conlanger.parse.file_io import (
     MANUAL_MAPPINGS_MATCHED_CSV_NAME,
     write_csv_rows,
 )
-from conlanger.parse.models.document import IndexSection, RuleIndex
+from conlanger.parse.models.document import IndexDocument, IndexSection
 from conlanger.parse.models.rule import IndexRule
 from conlanger.parse.overlays import (
     apply_manual_mappings,
@@ -45,9 +45,9 @@ def parse_html_tree(
     *,
     source_file: str = "index",
 ) -> HtmlParseResult:
-    """Parse a loaded Index Diachronica HTML tree into a ``RuleIndex``."""
+    """Parse a loaded Index Diachronica HTML tree into a ``IndexDocument``."""
     result = HtmlParseResult(
-        document=RuleIndex(name="Index Diachronica"),
+        document=IndexDocument(name="Index Diachronica"),
         config=config,
     )
     normalised = normalize_sub_tags(doc)

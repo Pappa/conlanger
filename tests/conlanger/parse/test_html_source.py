@@ -17,10 +17,10 @@ from conlanger.parse.html_source import (
     write_parse_diagnostics,
 )
 from conlanger.parse.io import rule_to_structure
-from conlanger.parse.models.document import RuleIndex
+from conlanger.parse.models.document import IndexDocument
 from conlanger.parse.models.rule import IndexRule
 from conlanger.parse.models.segments import Stage
-from conlanger.parse.render import render_legacy_rule_fields
+from conlanger.parse.render import render_rule_fields
 from conlanger.parse.results import (
     HtmlParseResult,
     ManualMappingMatch,
@@ -29,7 +29,7 @@ from conlanger.parse.results import (
 from conlanger.utils.parsing import load_html_document
 from tests.conlanger.rule_index_fixture_paths import (
     RENDER_GOLDEN_SLICE_HTML,
-    RENDER_GOLDEN_SLICE_LEGACY_YAML,
+    RENDER_GOLDEN_SLICE_STRINGS_YAML,
 )
 
 
@@ -40,7 +40,7 @@ def render_golden_slice_parse_result():
     return parse_html_tree(html_root, config, source_file=RENDER_GOLDEN_SLICE_HTML.name)
 
 
-def _index_rules(document: RuleIndex) -> Iterator[IndexRule]:
+def _index_rules(document: IndexDocument) -> Iterator[IndexRule]:
     for section in document.sections:
         yield from section.rules or []
 
@@ -89,7 +89,7 @@ def test_parse_html_tree_handles_inline_section_variants() -> None:
 
 def test_write_parse_diagnostics_emits_manual_mapping_csv(tmp_path) -> None:
     result = HtmlParseResult(
-        document=RuleIndex(name="Index Diachronica"),
+        document=IndexDocument(name="Index Diachronica"),
         manual_mapping_matches=[
             ManualMappingMatch(
                 section_index="1",
@@ -133,7 +133,9 @@ def test_parse_html_tree_keeps_section_and_provenance_fields(
             rule.get("status"),
         )
 
-    golden = yaml.safe_load(RENDER_GOLDEN_SLICE_LEGACY_YAML.read_text(encoding="utf-8"))
+    golden = yaml.safe_load(
+        RENDER_GOLDEN_SLICE_STRINGS_YAML.read_text(encoding="utf-8")
+    )
     expected = [
         identity(section["index"], section["section"], rule)
         for section in golden["sections"]
@@ -198,7 +200,7 @@ def test_overlays_apply_correction_then_manual_then_section() -> None:
     result = _parse_section("*D → d", config=config)
     (rule,) = _index_rules(result.document)
     assert rule.raw == "*D → d"
-    assert render_legacy_rule_fields(rule)["stages"] == ["D", "t"]
+    assert render_rule_fields(rule)["stages"] == ["D", "t"]
     assert result.unmatched_manual_mappings == []
     assert result.unmatched_corrections == []
 
@@ -216,7 +218,7 @@ def test_else_after_else_keeps_its_environment() -> None:
     rules = list(_index_rules(result.document))
     assert rules[1].exception == rules[0].env
     assert rules[2].exception is None
-    assert render_legacy_rule_fields(rules[2])["env"] == "else"
+    assert render_rule_fields(rules[2])["env"] == "else"
 
 
 def test_else_copies_position_only_environment() -> None:

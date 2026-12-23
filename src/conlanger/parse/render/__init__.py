@@ -1,15 +1,15 @@
 """Index rule rendering (typed rules → Index-shaped strings for compile)."""
 
-from conlanger.parse.render.legacy_strings import (
-    Tier1RenderError,
-    render_legacy_index_rule,
-    render_legacy_rule_fields,
-    structured_index_to_legacy_document,
+from conlanger.parse.render.strings import (
+    UnsupportedSegmentError,
+    render_index_document,
+    render_index_rule,
+    render_rule_fields,
 )
 
 __all__ = [
-    "Tier1RenderError",
-    "render_legacy_index_rule",
-    "render_legacy_rule_fields",
-    "structured_index_to_legacy_document",
+    "UnsupportedSegmentError",
+    "render_index_document",
+    "render_index_rule",
+    "render_rule_fields",
 ]
