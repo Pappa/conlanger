@@ -58,5 +58,6 @@ section_index,section_name,rule_id,alt_idx,source,rule,whole_ok,failure_class,in
 37.1.2.6,Proto-Northern Iroquoian to Tuscarora,Tuscarora-ˀt_5,,index_diachronica.html:12695,,SKIPPED,rule_skipped,,,,,,,,,,,,,none
 37.1.2.6,Proto-Northern Iroquoian to Tuscarora,Tuscarora-ˀt_6,,index_diachronica.html:12696,,SKIPPED,rule_skipped,,,,,,,,,,,,,none
 42.1,Proto-Uralic to Pre-Finnic,Pre-Finnic-a,,index_diachronica.html:13768,,SKIPPED,rule_skipped,,,,,,,,,,,,,none
+44.2,Proto-Basque to Basque,Basque-*L,,index_diachronica.html:14134,,SKIPPED,rule_skipped,,,,,,,,,,,,,none
 46.14,Pre-Slavic Vowel Changes,Pre-Slavic-Vowel-Changes-i,,index_diachronica.html:14438,,SKIPPED,rule_skipped,,,,,,,,,,,,,none
 46.19,Southern [United States] Shift (English),Southern-United-States-Shift-English-aɪ_4,,index_diachronica.html:14479,,SKIPPED,rule_skipped,,,,,,,,,,,,,none

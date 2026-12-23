@@ -1,94 +1,68 @@
-"""Tests for ``create_index`` CLI (parse-only)."""
+"""Tests for ``create_index`` CLI."""
 
 from __future__ import annotations
 
 import sys
 from pathlib import Path
-from unittest.mock import patch
 
-import pytest
-
-from conlanger.scripts import create_index as regen
-
-
-@pytest.fixture(autouse=True)
-def tmp_root(tmp_path: Path, mocker):
-    return mocker.patch("conlanger.scripts.create_index.ROOT", tmp_path)
+from conlanger.scripts import create_index as mod
+from conlanger.structured.config.models import ManualMapping, ParserConfig
+from tests.conlanger.structured_fixture_paths import RENDER_GOLDEN_SLICE_HTML
 
 
-def _configure_parser_mock(
-    mock_parser_cls, *, sections=None, matches=None, unmatched=None
-):
-    mock_parser = mock_parser_cls.return_value
-    mock_parser.parse.return_value = {"sections": sections or []}
-    mock_parser.manual_mapping_matches = matches or []
-    mock_parser.unmatched_manual_mappings = unmatched or []
-    return mock_parser
-
-
-@patch.object(regen, "write_cleaned_index")
-@patch.object(regen, "IndexDiachronicaParser")
-def test_create_index_writes_manual_mappings_matched_csv(
-    mock_parser_cls,
-    _mock_write_index,
-    tmp_path: Path,
-    capsys,
-):
-    from conlanger.utils.mappings import ManualMapping, ManualMappingMatch
-
-    html_path = tmp_path / "index.html"
-    html_path.write_text("<html><body></body></html>", encoding="utf-8")
+def test_create_index_smoke(tmp_path: Path, monkeypatch) -> None:
+    yaml_out = tmp_path / "index.yml"
     parse_dir = tmp_path / "parse"
-    _configure_parser_mock(
-        mock_parser_cls,
-        matches=[
-            ManualMappingMatch(
-                section_index="17.5.1",
-                section_name="Proto-Indo-European to Old Irish",
-                rule_id="r0",
-                source="index.html:10",
-                from_text="s → z / _C[+voice]",
-                to_text="s → z / _C[+voice]",
-            )
-        ],
-        unmatched=[ManualMapping(from_text="unused-from", to_text="x", reason="")],
-    )
-
-    with patch.object(
+    monkeypatch.setattr(
         sys,
         "argv",
         [
             "create_index",
             "--html",
-            str(html_path),
+            str(RENDER_GOLDEN_SLICE_HTML),
             "--yaml-out",
-            str(tmp_path / "out.yml"),
+            str(yaml_out),
             "--parse-dir",
             str(parse_dir),
         ],
-    ):
-        assert regen.main() == 0
-
-    matched_path = parse_dir / "manual_mappings_matched_rules.csv"
-    assert matched_path.is_file()
-    assert not (parse_dir / "rule-comment-phrases.md").exists()
-    text = matched_path.read_text(encoding="utf-8")
-    assert "from_text" in text
-    assert "to_text" in text
-    assert "s → z / _C[+voice]" in text
-    err = capsys.readouterr().err
-    assert "unused-from" in err
-    assert "manual mapping" in err.lower()
+    )
+    assert mod.main() == 0
+    assert yaml_out.is_file()
+    assert (parse_dir / "unparsed_rules.csv").is_file()
 
 
-def test_create_index_errors_when_html_missing(tmp_path: Path):
-    with patch.object(
+def test_create_index_missing_html(tmp_path: Path, monkeypatch) -> None:
+    missing = tmp_path / "missing.html"
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        ["create_index", "--html", str(missing)],
+    )
+    assert mod.main() == 1
+
+
+def test_create_index_warns_about_unmatched_config(
+    tmp_path: Path, monkeypatch, capsys
+) -> None:
+    config = ParserConfig(
+        corrections={"no-such-rule": "a → b"},
+        manual_mappings=[ManualMapping(from_text="no such text", to_text="x")],
+    )
+    monkeypatch.setattr(mod, "load_parser_config", lambda: config)
+    monkeypatch.setattr(
         sys,
         "argv",
         [
             "create_index",
             "--html",
-            str(tmp_path / "missing.html"),
+            str(RENDER_GOLDEN_SLICE_HTML),
+            "--yaml-out",
+            str(tmp_path / "index.yml"),
+            "--parse-dir",
+            str(tmp_path / "parse"),
         ],
-    ):
-        assert regen.main() == 1
+    )
+    assert mod.main() == 0
+    err = capsys.readouterr().err
+    assert "unmatched manual mapping from='no such text'" in err
+    assert "unmatched correction rule_id='no-such-rule'" in err

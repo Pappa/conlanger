@@ -54,12 +54,12 @@ One Index Diachronica `<h2>` section — a named language-change block (index, t
 _Avoid_: `DiachronicSeries` as the glossary term for this level; conflating “section” with “rule line”; boolean `skipped: true` on the section
 
 **Corpus rule**:
-One structured entry in the rule index, normally corresponding to a single Index Diachronica rule line (including internal sets/alternations when needed). It always carries **stages**, **raw**, **rule id**, and **source**; **environment** and **exception** are optional (absent environment = any; absent exception = none). **Status** is omitted unless owner config marks the rule skipped. A line with no change arrow is still a corpus rule (not auto-skipped); its **stages** hold the pre-env text and compile validation may fail.
+One structured entry in the rule index, normally corresponding to a single Index Diachronica rule line (including internal sets/alternations when needed). It always carries **stages**, **raw**, **rule id**, and **source**; **environment** and **exception** are optional (absent environment = any; absent exception = none). **Status** is omitted unless owner config marks the rule skipped. A line with no change arrow is still a corpus rule (not auto-skipped); its **stages** are empty and it is listed in the unparsed-rules diagnostics.
 _Avoid_: treating every surface alternation as a separate authored rule by default; using “rule” when the whole HTML section is meant; required `input`/`output` fields as the index shape (replaced by **stages**); positional `rule_idx` as the stored identifier; `skip: true`; auto-skipping missing-arrow or prose lines at parse
 
 **Stages**:
-The ordered list of opaque Index-shaped strings on a index rule that encode the change spine — successive forms separated by arrows in the Index line. Cleaned **stages** strings do not embed rule arrows (`→` or `>`); arrows appear only in **raw**. Length 2 is a single-step change (former `input` then `output`); length ≥ 3 is a chain (compile expands adjacent pairs; parse does not split the chain into extra index rows). Length 1 is a line with no `→`: the pre-env / pre-exception / pre-comment text; compile supplies a missing output. Each entry stays an opaque string (sets, matrices, class letters intact), not a structured segment object.
-_Avoid_: `input`/`output` as the stored spine; encoding the chain only as `" > "` inside a single string field; list-typed `input` with scalar `output`; parse-time chain split into extra YAML rows; treating a length-1 spine as a skip
+The ordered list of typed stages on an index rule that encodes the change spine — successive forms separated by arrows in the Index line. Each stage holds one or more **slots** of typed segments (literals, class letters, sets, matrices, null). Rule arrows (`→` or `>`) appear only in **raw**. Length 2 is a single-step change (former `input` then `output`); length ≥ 3 is a chain (compile expands adjacent pairs; parse does not split the chain into extra index rows). Empty **stages** mean the rule is skipped, is prose only, or could not be parsed. Compile reads a rendered, Index-shaped string for each stage; those strings are not stored.
+_Avoid_: `input`/`output` as the stored spine; encoding the chain only as `" > "` inside a single string field; list-typed `input` with scalar `output`; parse-time chain split into extra YAML rows; storing opaque strings as stages
 
 **Compile field**:
 One of the four textual parts of a sound-change rule at ASCA compile time — input, output, environment, or exception — after chain expansion from **stages**. Distinct from **stages** on the corpus rule (YAML source of truth). During compile, each compile field may retain Index-raw text, a compile-time **intermediate representation**, and a compiled ASCA string; render and inventory read the compiled form.
@@ -78,7 +78,7 @@ ASCA terminology for a sound-change rule whose input or output **compile field**
 _Avoid_: calling every multi-token field a condensed rule when tokens are inside one brace set; confusing condensed rules with **optional outputs**
 
 **Slot**:
-One aligned column in a **stage** of a **`StructuredRule`** — an ordered sequence of typed segments (Index literals, class letters, sets, etc.). Zip slots by index across stages for condensed rules. In legacy YAML, the same alignment is expressed as **parallel tokens** in opaque **stages** strings.
+One aligned column in a **stage** of a **`StructuredRule`** — an ordered sequence of typed segments (Index literals, class letters, sets, etc.). Zip slots by index across stages for condensed rules. In the strings rendered for compile, the same alignment appears as **parallel tokens**.
 _Avoid_: using “slot” for a **positional slot** subscript on a class letter without context; conflating slots with **field tokens** after ASCA space-splitting at compile
 
 **Parallel tokens**:
@@ -90,24 +90,28 @@ Spaces between phoneme or grapheme units in applier syntax. Brassica requires th
 _Avoid_: parse-time SoT mutation with Brassica-style spaced strings; conflating inter-segment spaces with parallel tokens; assuming ASCA requires space-separated phonemes
 
 **Optional outputs**:
-An Index output written as a set while the matching input is **not** a set (e.g. `d → {∅,ð}`), encoding speaker variation among alternative results (including null). The YAML SoT keeps the set opaque in **stages**; compile expands members into alternative outcomes. Distinct from **Sporadic** (whether to apply the rule at all).
+An Index output written as a set while the matching input is **not** a set (e.g. `d → {∅,ð}`), encoding speaker variation among alternative results (including null). The YAML SoT keeps the set as one typed segment in **stages**; compile expands members into alternative outcomes. Distinct from **Sporadic** (whether to apply the rule at all).
 _Avoid_: calling this `sporadic`; a separate YAML field for optional outputs; treating paired input/output sets as optional outputs; conflating with **Sporadic**
 
 **Sporadic**:
 Index uncertainty glosses (`sporadic`, `sometimes`, `occasionally`, …) stripped at parse and recorded as boolean `sporadic: true` on the rule — distinct from **optional outputs** (which vary the outcome when the rule applies). Render may skip applying the rule; inventory and tests treat sporadic rules as always applied.
 _Avoid_: folding sporadic into optional-output alternatives; conflating sporadic with optional outputs
 
+**Context**:
+The typed value of a rule's **environment** or **exception** in the rule index YAML: segment patterns around the focus `_`, plus optional **position** and **dialect**. Rendered to a string or an **IndexContext** before compile.
+_Avoid_: conflating with **IndexContext** (the rendered mapping that compile reads); storing opaque strings
+
 **IndexContext**:
-Structured object for rule-level **environment** or **exception** in YAML. Optional keys: `context` (Index-shaped target string), `position` (open map of relation names to bool, string, or string list), `dialect` (bool, string, or string list). Inclusive vs exclusive scope follows field placement (`env` vs `exception`). Compile projects to env/exception strings.
+Mapping for rule-level **environment** or **exception** in the document rendered for compile; the YAML itself stores **Context**. Optional keys: `context` (Index-shaped target string), `position` (open map of relation names to bool, string, or string list), `dialect` (bool, string, or string list). Inclusive vs exclusive scope follows field placement (`env` vs `exception`). Compile projects to env/exception strings.
 _Avoid_: top-level `position: {env?, exception?}` from superseded ticket 122; rule-level `applicability` for dialect (use `dialect` on `IndexContext` only)
 
 **Environment**:
-The phonological context in which a sound change applies — the `/ … _` portion of a rule. Optional on a **corpus rule**; absent means any environment. Stored as an Index-shaped string or structured **IndexContext** (context string plus optional **position** and **dialect**). Cleaned SoT keeps Index postfix matrices on hosts and project boundary templates; applier-only env encodings (colon matrices, env-set grammar, syllable shorthands) are produced at compile, not persisted in YAML. Parse records prose qualifiers in **rule comment** and structured **position** rather than baking applier syntax into durable env strings. Bare `/ unstressed` and `/ stressed` map to segment-level `[-stress]` / `[+stress]` at the changed segment at `_`.
+The phonological context in which a sound change applies — the `/ … _` portion of a rule. Optional on a **corpus rule**; absent means any environment. Stored as a typed **Context** (segment patterns plus optional **position** and **dialect**). Cleaned SoT keeps Index postfix matrices on hosts and project boundary templates; applier-only env encodings (colon matrices, env-set grammar, syllable shorthands) are produced at compile, not persisted in YAML. Parse records prose qualifiers in **rule comment** and structured **position** rather than baking applier syntax into durable env strings. Bare `/ unstressed` and `/ stressed` map to segment-level `[-stress]` / `[+stress]` at the changed segment at `_`.
 _Avoid_: conflating with **exception**; persisting applier env shorthands as long-term SoT; `_:[+feature]`; equating **medial** with intervocalic only; parse-time colon rewrite of env
 
 
 **Exception**:
-A phonological context that blocks an otherwise applicable change — the `! …` or `| …` portion. Optional on a **corpus rule**; absent means none. Stored as string or **IndexContext**. Index `/ else` on a following rule becomes an **exception** copied from the previous rule's environment. Feature matrices in **exception** constrain the changed segment at `_` (complement of the same matrix in **env**); neighbour-host matrices qualify that host. Identity `! Host = segment` is a separate compile family.
+A phonological context that blocks an otherwise applicable change — the `! …` or `| …` portion. Optional on a **corpus rule**; absent means none. Stored as a typed **Context**. Index `/ else` on a following rule becomes an **exception** copied from the previous rule's environment. Feature matrices in **exception** constrain the changed segment at `_` (complement of the same matrix in **env**); neighbour-host matrices qualify that host. Identity `! Host = segment` is a separate compile family.
 _Avoid_: conflating with **environment**; leaving Index `else` in `env`; parse-time colon rewrite of exception
 
 
@@ -189,7 +193,7 @@ A section-scoped phonological class shorthand (e.g. Athabaskan `TŠ`, `TS`, `K`)
 _Avoid_: treating section labels as correspondence-series indices; conflating with **Class letter** without section scope
 
 **Feature matrix**:
-A distinctive-feature bundle in square brackets postfix on a segment or class (e.g. `V[+long]`, standalone `[+voice]` at segment focus). Applier-neutral in **stages**, **env**, and **exception**. Feature names inside brackets may be normalised to canonical cleaned-index names at parse; applier colon form is produced at compile only.
+A distinctive-feature bundle in square brackets postfix on a segment or class (e.g. `V[+long]`, standalone `[+voice]` at segment focus). Applier-neutral in **stages**, **env**, and **exception**. Feature names inside brackets stay as written in the Index; they are mapped when rules are rendered for compile; applier colon form is produced at compile only.
 _Avoid_: colon matrices in YAML SoT; `_:[+feature]`; confusing with phoneme-inventory dimensions
 
 

@@ -20,7 +20,7 @@ uv run compile_rules --compiler-config config/pipeline/compiler_config.yml
 
 | Flag | Default | Role |
 | --- | --- | --- |
-| `--yaml-in` | `data/diachronica/index_diachronica.yml` | Applier-neutral index |
+| `--yaml-in` | `data/diachronica/index_diachronica.yml` | Typed, applier-neutral index |
 | `--compiled-out` | `diagnostics/compile/asca_rules.yml` | Compiled rules v4 output |
 | `--compiler-config` | *(none)* | YAML package (`compiler_config.yml` + `group_mappings.yml` beside it). Omitted ⇒ Pydantic defaults only |
 | `--sample-alternatives` | from config / default | `true` = one stochastic branch; `false` = validate fan-out |
@@ -31,6 +31,10 @@ uv run compile_rules --compiler-config config/pipeline/compiler_config.yml
 **`sample_alternatives`:** when `true`, optional outputs and composed chains keep the RNG-picked branch only (pipeline). When `false`, `resolve_inventory_targets` enumerates all branches (validate inventory row counts).
 
 Compile logic lives in `inventory_targets.resolve_inventory_targets` and `DiachronicSeries` / `SoundChangeRule` ([sound-change-applier.md](./sound-change-applier.md)).
+
+## From typed rules to strings
+
+Compile works on strings (**Option A**, [ADR-0019](../adr/0019-structured-rules-typed-stages.md)). **`load_legacy_document(path)`** in [`structured/legacy_document.py`](../../src/conlanger/structured/legacy_document.py) loads the typed YAML, renders `stages` / `env` / `exception` to Index-shaped strings, applies `config/parser/feature_mappings.yml`, and flattens nested sets. `compile_rules`, `sample_asca_guess_fixtures`, and notebook 05_01 all read the index through it. Contexts with `position` or `dialect` render to an **`IndexContext`** mapping, which compile projects to strings.
 
 ## `asca_rules.yml` v4 (summary)
 

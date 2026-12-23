@@ -245,3 +245,8 @@ def test_compiled_rule_entry_no_targets():
         section=_SECTION,
     )
     assert entry["compile_error"] == "no compile targets"
+
+
+def test_multi_line_strings_dump_as_literal_blocks():
+    dumped = yaml.safe_dump({"note": "first\n  second"})
+    assert dumped == "note: |-\n  first\n  second\n"

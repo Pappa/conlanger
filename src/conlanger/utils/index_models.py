@@ -1,43 +1,18 @@
-"""Parse-time rule index models (applier-neutral YAML shape)."""
+"""Env/exception mapping shape that the rendered index hands to compile."""
 
 from __future__ import annotations
 
-from typing import Any, Self
+from typing import Any
 
 from pydantic import (
     BaseModel,
     ConfigDict,
-    Field,
-    PrivateAttr,
     SerializerFunctionWrapHandler,
-    field_validator,
     model_serializer,
 )
 
-from conlanger.utils.gloss import apply_dialects_to_context
-from conlanger.utils.parsing import (
-    extract_rule_parts,
-)
-from conlanger.utils.symbols import normalize_index_stress_marks
-
 PositionValue = bool | str | list[str]
 DialectValue = bool | str | list[str]
-
-
-def join_rule_comment(*fragments: str | None) -> str | None:
-    """Join captured prose fragments into one ``comment`` string."""
-    parts = [
-        fragment.strip() for fragment in fragments if fragment and fragment.strip()
-    ]
-    if not parts:
-        return None
-    return "; ".join(parts)
-
-
-def split_semicolon_comment(text: str) -> tuple[str, str | None]:
-    """Partition the first ``;`` on a working rule line into remainder and rule-comment tail."""
-    head, _, tail = text.partition(";")
-    return head.rstrip(), tail.strip() or None
 
 
 class IndexContext(BaseModel):
@@ -57,126 +32,5 @@ class IndexContext(BaseModel):
             return self.context if self.context else None
         return handler(self)
 
-    def with_dialects_extracted(self) -> IndexContext | None:
-        """Parse dialect prose in ``context`` into ``dialect`` (and trimmed ``context``)."""
-        result = apply_dialects_to_context(self.context or "")
-        if isinstance(result, str):
-            if not result:
-                if self.position is not None or self.dialect is not None:
-                    return self.model_copy(update={"context": None})
-                return None
-            return self.model_copy(update={"context": result})
-        merged: dict[str, Any] = dict(result)
-        if self.position is not None:
-            merged["position"] = self.position
-        return IndexContext.model_validate(merged)
-
 
 EnvExceptionInput = str | dict[str, Any] | IndexContext | None
-
-
-class IndexRule(BaseModel):
-    """Parse-time counterpart to compile-time ``SoundChangeRule``."""
-
-    model_config = ConfigDict(extra="forbid", validate_assignment=True)
-
-    rule_id: str | None = None
-    source: str
-    raw: str
-    stages: list[str] = Field(default_factory=list)
-    env: IndexContext | None = None
-    exception: IndexContext | None = None
-    comment: str | None = None
-    sporadic: bool | None = None
-    status: str | None = None
-
-    _working_line: str = PrivateAttr()
-    _initialised: bool = PrivateAttr(default=False)
-
-    def model_post_init(self, __context: Any, /) -> None:
-        self._working_line = self.raw
-
-    @field_validator("env", "exception", mode="before")
-    @classmethod
-    def coerce_env_exception(cls, value: EnvExceptionInput) -> IndexContext | None:
-        if value is None:
-            return None
-        if isinstance(value, str):
-            return IndexContext.model_validate({"context": value.strip()})
-        if isinstance(value, (IndexContext, dict)):
-            return IndexContext.model_validate(value)
-        raise ValueError(f"Invalid env/exception value: {value}")
-
-    @property
-    def text(self) -> str:
-        return self._working_line
-
-    @text.setter
-    def text(self, new_text: str) -> None:
-        self._working_line = new_text
-
-    @property
-    def contexts(self) -> tuple[IndexContext, ...]:
-        return tuple(
-            context for context in (self.env, self.exception) if context is not None
-        )
-
-    def init(self) -> Self:
-        if self._initialised:
-            raise RuntimeError("IndexRule already initialised")
-        self._working_line, rule_comment = split_semicolon_comment(self._working_line)
-        if rule_comment:
-            self.comment = join_rule_comment(self.comment, rule_comment)
-
-        self._working_line = normalize_index_stress_marks(self._working_line)
-        parts = extract_rule_parts(self._working_line)
-
-        self.stages = list(parts.get("stages") or [])
-        self.env = parts.get("env")
-        self.exception = parts.get("exception")
-        self._initialised = True
-        return self
-
-    def merge_comment(self, *fragments: str | None) -> Self:
-        """Append prose fragments to optional ``comment``."""
-        merged = join_rule_comment(self.comment, *fragments)
-        self.comment = merged
-        return self
-
-    def apply_dialects_to_env_fields(self) -> Self:
-        """Parse dialect prose in env/exception ``context`` into structured ``dialect``."""
-        rule = self.model_copy(deep=True)
-        if rule.env is not None:
-            rule.env = rule.env.with_dialects_extracted()
-        if rule.exception is not None:
-            rule.exception = rule.exception.with_dialects_extracted()
-        return rule
-
-    def to_index_dict(self) -> dict[str, Any]:
-        """Serialize for cleaned-index YAML (omit false defaults and nulls)."""
-        return self.model_dump(exclude_none=True, mode="python")
-
-
-class IndexSection(BaseModel):
-    """One sound-change section in a parsed Index Diachronica document."""
-
-    model_config = ConfigDict(extra="forbid", validate_assignment=True)
-
-    section: str
-    index: str
-    citation: str | None = None
-    comments: list[str] | None = None
-    rules: list[IndexRule] | None = None
-    status: str | None = None
-
-
-class Index(BaseModel):
-    """Parsed Index Diachronica document (cleaned-index YAML root)."""
-
-    model_config = ConfigDict(extra="forbid", validate_assignment=True)
-
-    name: str
-    sections: list[IndexSection] = Field(default_factory=list)
-
-    def add_section(self, section: IndexSection) -> None:
-        self.sections.append(section)

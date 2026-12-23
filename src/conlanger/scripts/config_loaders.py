@@ -8,17 +8,11 @@ from typing import Any
 import yaml
 
 from conlanger.compile.models.config import CompilerConfig
-from conlanger.utils.mappings import (
-    FeatureMapping,
-    IpaMapping,
-    ManualMapping,
-    ParserConfig,
-)
+from conlanger.utils.mappings import FeatureMapping
 
 _REPO_ROOT = Path(__file__).resolve().parents[3]
 _CONFIG_ROOT = _REPO_ROOT / "config"
 
-_DEFAULT_PARSER_CONFIG = _CONFIG_ROOT / "parser" / "parser_config.yml"
 _DEFAULT_COMPILER_CONFIG = _CONFIG_ROOT / "compile" / "asca" / "compiler_config.yml"
 
 _SUPPORTED_FEATURE_MAPPING_KINDS = frozenset(
@@ -26,75 +20,11 @@ _SUPPORTED_FEATURE_MAPPING_KINDS = frozenset(
 )
 
 
-def _load_yaml_list(path: Path) -> list[dict[str, Any]]:
-    loaded = yaml.safe_load(path.read_text(encoding="utf-8")) or []
-    if not isinstance(loaded, list):
-        raise TypeError("Data is not the expected type: list")
-    return loaded
-
-
 def _load_yaml_dict(path: Path) -> dict[str, Any]:
     loaded = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
     if not isinstance(loaded, dict):
         raise TypeError("Data is not the expected type: dict")
     return loaded
-
-
-def _load_manual_mappings(path: Path) -> list[ManualMapping]:
-    if not path.is_file():
-        return []
-    raw = _load_yaml_list(path)
-    seen: set[str] = set()
-    out: list[ManualMapping] = []
-    for entry in raw:
-        if not isinstance(entry, dict):
-            continue
-        targets: list[str] = [str(target) for target in entry.get("targets", [])] or [
-            str(entry.get("from", ""))
-        ]
-        for target in targets:
-            if target in seen:
-                raise ValueError(f"duplicate manual mapping target: {target!r}")
-            seen.add(target)
-
-            count = entry.get("count", None)
-            comment = entry.get("comment", False)
-            reason = str(entry.get("reason", "comment" if comment else ""))
-            to_text = str(entry.get("to", ""))
-
-            if not to_text and comment:
-                to_text = f" ; {target.lstrip()}"
-
-            out.append(
-                ManualMapping(
-                    from_text=target,
-                    to_text=to_text,
-                    reason=reason,
-                    use_regex=bool(entry.get("use_regex", False)),
-                    count=int(count) if count is not None else None,
-                )
-            )
-    return out
-
-
-def _load_ipa_mappings(path: Path) -> tuple[IpaMapping, ...]:
-    if not path.is_file():
-        return ()
-    raw = _load_yaml_dict(path)
-    out: list[IpaMapping] = []
-    for index_feature, entry in raw.items():
-        if isinstance(entry, str):
-            out.append(IpaMapping(index_feature=str(index_feature), ipa_target=entry))
-        elif isinstance(entry, dict):
-            out.append(
-                IpaMapping(
-                    index_feature=str(index_feature),
-                    ipa_target=str(entry.get("ipa_target", "")),
-                    confidence=entry.get("confidence", None),
-                    notes=str(entry.get("notes", "")),
-                )
-            )
-    return tuple(out)
 
 
 def _load_feature_mappings(path: Path) -> dict[str, FeatureMapping]:
@@ -120,31 +50,6 @@ def _load_feature_mappings(path: Path) -> dict[str, FeatureMapping]:
             confidence=str(entry.get("confidence", "")),
             notes=str(entry.get("notes", "")),
         )
-    return out
-
-
-def _load_corrections(path: Path) -> dict[str, str]:
-    if not path.is_file():
-        return {}
-    raw = _load_yaml_dict(path)
-    rules_list = raw.get("rules")
-    if not isinstance(rules_list, list):
-        return {}
-    out: dict[str, str] = {}
-    for entry in rules_list:
-        if not isinstance(entry, dict):
-            continue
-        rule = entry.get("rule")
-        if not isinstance(rule, dict):
-            continue
-        rule_id = rule.get("id")
-        content = rule.get("content")
-        if rule_id is None or content is None:
-            continue
-        content_str = str(content).strip()
-        if not content_str:
-            continue
-        out[str(rule_id)] = content_str
     return out
 
 
@@ -187,31 +92,6 @@ def _load_compiler_series(
         }
         sections[section_key] = token_map
     return global_map, sections
-
-
-def load_parser_config(path: Path | None = None) -> ParserConfig:
-    """Load a fat ``ParserConfig`` from ``config/parser/`` YAML fragments."""
-    config_root = _CONFIG_ROOT / "parser" if path is None else Path(path).parent
-    parser_yaml = _DEFAULT_PARSER_CONFIG if path is None else Path(path)
-
-    raw = _load_yaml_dict(parser_yaml)
-
-    manual_path = config_root / "manual_mappings.yml"
-    ipa_path = config_root / "ipa_mappings.yml"
-    feature_path = config_root / "feature_mappings.yml"
-    corrections_path = config_root / "index_corrections.yml"
-
-    return ParserConfig(
-        manual_mappings=_load_manual_mappings(manual_path),
-        ipa_mappings=_load_ipa_mappings(ipa_path),
-        ipa_mappings_confidence=frozenset(raw.get("ipa_mappings_confidence", [])),
-        feature_mappings=_load_feature_mappings(feature_path),
-        corrections=_load_corrections(corrections_path),
-        series_expansions=raw.get("series_expansions", {}),
-        section_mappings_sections=raw.get("section_mappings", {}),
-        skip_sections=raw.get("skip_sections", []),
-        skip_rules=raw.get("skip_rules", []),
-    )
 
 
 def apply_compiler_config_cli_overrides(

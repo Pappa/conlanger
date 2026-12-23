@@ -21,5 +21,5 @@ Grill and audit: ticket 139.
 ## Consequences
 
 - [ADR-0012](0012-index-diachronica-corrections-overlay.md) is amended: correction content applies to the **working line**, not to **`raw`**.
-- Parser doc Phase A½ table and `IndexDiachronicaParser.parse_rule_string` must match this order: corrections → manual mappings → section mappings.
+- The parser doc per-rule table and `parse_html_tree` (`structured/parse/html_source.py`) must match this order: corrections → manual mappings → section mappings.
 - Regenerated index YAML may show HTML `raw` where corrections previously overwrote `raw`; parsed fields stay correction-shaped when overlays exist.

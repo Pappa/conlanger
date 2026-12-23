@@ -4958,6 +4958,7 @@ section_index,section_name,rule_id,alt_idx,source,rule,whole_ok,failure_class,in
 17.12.1.1.3,Latin to French,French-V_2,,index_diachronica.html:7501,"{V,-a} > ∅ / $[+str]_$[+str]",OK,,,,,,,,,,,,,,none
 17.12.1.1.3,Latin to French,French-a,,index_diachronica.html:7502,a > ə / $[+str]_$[+str],OK,,,,,,,,,,,,,,none
 17.12.1.1.3,Latin to French,French-∅_2,,index_diachronica.html:7503,"∅ > b / m_{r,l}",OK,,,,,,,,,,,,,,none
+17.12.1.1.3,Latin to French,French-∅_3,,index_diachronica.html:7504,"∅ > d / {n,l,ɲ,z}_r",OK,,,,,,,,,,,,,,none
 17.12.1.1.3,Latin to French,French-∅_4,,index_diachronica.html:7505,∅ > t / s_r,OK,,,,,,,,,,,,,,none
 17.12.1.1.3,Latin to French,French-k-ɡ_2,,index_diachronica.html:7506,"k ɡ > t d / {n,r}_r",OK,,,,,,,,,,,,,,none
 17.12.1.1.3,Latin to French,French-n,,index_diachronica.html:7507,"n > r / {ɡ,p}_",OK,,,,,,,,,,,,,,none
@@ -4981,7 +4982,7 @@ section_index,section_name,rule_id,alt_idx,source,rule,whole_ok,failure_class,in
 17.12.1.1.3,Latin to French,French-—-pj,,index_diachronica.html:7527,pj > tʃ,OK,,,,,,,,,,,,,,none
 17.12.1.1.3,Latin to French,"French-—-b,vj",,index_diachronica.html:7528,"{b,v}j > dʒ",OK,,,,,,,,,,,,,,none
 17.12.1.1.3,Latin to French,"French-—-mɲ,j",,index_diachronica.html:7529,"m{ɲ,j} > ndʒ",OK,,,,,,,,,,,,,,none
-17.12.1.1.3,Latin to French,French-V”e,,index_diachronica.html:7530,Ve:[+stress] > Vi:[+stress],OK,,,,,,,,,,,,,,none
+17.12.1.1.3,Latin to French,French-V”e,,index_diachronica.html:7530,Ve:[+stress] > V:[+stress]i,OK,,,,,,,,,,,,,,none
 17.12.1.1.3,Latin to French,French-V0V0,,index_diachronica.html:7531,V=0 0 > 0,OK,,,,,,,,,,,,,,none
 17.12.1.1.3,Latin to French,French-∅_5,,index_diachronica.html:7532,∅ > e / #_sC,OK,,,,,,,,,,,,,,none
 17.12.1.1.3,Latin to French,French-k-ɡ_3,,index_diachronica.html:7533,k ɡ > tʃ dʒ / _a,OK,,,,,,,,,,,,,,none
@@ -5062,6 +5063,7 @@ section_index,section_name,rule_id,alt_idx,source,rule,whole_ok,failure_class,in
 17.12.1.1.5,Latin to Portuguese,Portuguese-w_2,,index_diachronica.html:7630,w > ∅ / _V,OK,,,,,,,,,,,,,,none
 17.12.1.1.5,Latin to Portuguese,Portuguese-au,,index_diachronica.html:7631,au > a / _$u:[+stress],OK,,,,,,,,,,,,,,none
 17.12.1.1.5,Latin to Portuguese,Portuguese-au_2,,index_diachronica.html:7632,au > o,OK,,,,,,,,,,,,,,none
+17.12.1.1.5,Latin to Portuguese,Portuguese-e,,index_diachronica.html:7633,e > i:[+long] / _$ɪ:[+long]#,OK,,,,,,,,,,,,,,none
 17.12.1.1.5,Latin to Portuguese,"Portuguese-iː-i,eː-e",,index_diachronica.html:7634,"i:[+long, +stress] {i:[+stress],e:[+long, +stress]} e:[+stress] > i e ɛ / _",OK,,,,,,,,,,,,,,none
 17.12.1.1.5,Latin to Portuguese,"Portuguese-iː-i,eː",,index_diachronica.html:7635,"i:[+long] {i,e} > i e / _$V:[+stress]",OK,,,,,,,,,,,,,,none
 17.12.1.1.5,Latin to Portuguese,Portuguese-iː,,index_diachronica.html:7636,"i:[+long] > ∅ / {k,s}_#",OK,,,,,,,,,,,,,,none
@@ -5607,7 +5609,7 @@ section_index,section_name,rule_id,alt_idx,source,rule,whole_ok,failure_class,in
 17.12.1.1.10,Vulgar Latin to Spanish,Spanish-—-a,,index_diachronica.html:8146,a > e / _j,OK,,,,,,,,,,,,,,none
 17.12.1.1.10,Vulgar Latin to Spanish,Spanish-oj,,index_diachronica.html:8147,oj > we,OK,,,,,,,,,,,,,,none
 17.12.1.1.10,Vulgar Latin to Spanish,Spanish-ɛ-ɔ,,index_diachronica.html:8148,ɛ ɔ > je we,OK,,,,,,,,,,,,,,none
-17.12.1.1.10,Vulgar Latin to Spanish,Spanish-”je.o-”je.a,,index_diachronica.html:8149,"je:[+stress]o je:[+stress]a > {i:[+stress]o,j:[+stress]o} i:[+stress]a",OK,,,,,,,,,,,,,,none
+17.12.1.1.10,Vulgar Latin to Spanish,Spanish-”je.o-”je.a,,index_diachronica.html:8149,"je:[+stress]o je:[+stress]a > {i:[+stress]o,jo:[+stress]} i:[+stress]a",OK,,,,,,,,,,,,,,none
 17.12.1.1.10,Vulgar Latin to Spanish,Spanish-jt-js,,index_diachronica.html:8150,jt js > tʃ ʃ,OK,,,,,,,,,,,,,,none
 17.12.1.1.10,Vulgar Latin to Spanish,Spanish-f,,index_diachronica.html:8151,"f > h // _{ue,L}",OK,,,,,,,,,,,,,,none
 17.12.1.1.10,Vulgar Latin to Spanish,Spanish-ɾj-pj,,index_diachronica.html:8152,ɾj pj > jɾ jp / V_,OK,,,,,,,,,,,,,,none

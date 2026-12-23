@@ -7,7 +7,6 @@ from typing import Any, Protocol
 
 import yaml
 
-import conlanger.tools.index_io as _index_io  # noqa: F401 — registers YAML string representer
 from conlanger.compile.models.config import CompilerConfig
 from conlanger.compile.models.rules import DiachronicSeries, SoundChangeRule
 from conlanger.compile.utils.rng import rng_for_compile_config
@@ -24,6 +23,18 @@ from conlanger.tools.inventory_targets import InventoryTarget, mini_section
 COMPILED_RULES_YAML_NAME = "asca_rules.yml"
 COMPILED_RULES_SCHEMA_VERSION = 4
 SUPPORTED_COMPILED_RULES_SCHEMA_VERSIONS = frozenset({1, 2, 3, 4})
+
+
+def yaml_string_representer(dumper: yaml.Dumper, data: str) -> yaml.nodes.ScalarNode:
+    """Dump multi-line strings as ``|`` blocks."""
+    style = None
+    if "\n" in data:
+        style = "|"
+        data = "\n".join([line.strip() for line in data.splitlines()])
+    return dumper.represent_scalar("tag:yaml.org,2002:str", data, style=style)
+
+
+yaml.add_representer(str, yaml_string_representer, Dumper=yaml.SafeDumper)
 
 
 class _CompiledRuleInput(Protocol):

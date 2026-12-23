@@ -13,3 +13,4 @@ The cleaned rule index represents each Index Diachronica rule line as one index 
 - One-shot schema cutover: parse, compile, inventory, and docs must move together; no dual-read of legacy `input`/`output`.
 - Ticket 03 schema answer and ADR-0005 “opaque strings only / no steps array” guidance need syncing to this ADR.
 - Field-isolation and any tooling that blames `input`/`output` must blame **stage index** (or derived pair ends) instead.
+- **Amendment (2026-12-23, task 0074):** the ordered **`stages`** list stays, but its entries are now typed stages of segments, not opaque strings ([ADR-0019](0019-structured-rules-typed-stages.md)). Opaque strings exist only in the rendered document that compile reads.

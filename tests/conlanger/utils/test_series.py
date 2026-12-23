@@ -1,10 +1,9 @@
-"""Tests for subscript token classification and parse-time collective expansion."""
+"""Tests for subscript token classification."""
 
 from __future__ import annotations
 
 import pytest
 
-from conlanger.ingest.utils.corpus_apply import apply_series_expansions
 from conlanger.utils.series import (
     is_collective_subscript_token,
     is_correspondence_series_token,
@@ -69,20 +68,3 @@ def test_is_collective_subscript_token(token, expected):
 
 def test_section_index_prefixes_shortest_first():
     assert section_index_prefixes("6.1.2.1") == ["6", "6.1", "6.1.2", "6.1.2.1"]
-
-
-@pytest.mark.parametrize(
-    ("rule", "expected"),
-    [
-        ("sₓ → ʃ", "{s₁,s₂,s₃} → ʃ"),
-        ("{Hₓ,m̩,n̩} → a", "{h₁,h₂,h₃,m̩,n̩} → a"),
-        ("sₓ → ʃ / _sₓ", "{s₁,s₂,s₃} → ʃ / _{s₁,s₂,s₃}"),
-        ("sₓ → ʃ / _sₓ ! Hₓ_", "{s₁,s₂,s₃} → ʃ / _{s₁,s₂,s₃} ! {h₁,h₂,h₃}_"),
-    ],
-)
-def test_apply_series_expansions(rule, expected):
-    expansions = {
-        "sₓ": ("s₁", "s₂", "s₃"),
-        "Hₓ": ("h₁", "h₂", "h₃"),
-    }
-    assert apply_series_expansions(rule, expansions) == expected

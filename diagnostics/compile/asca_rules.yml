@@ -29009,8 +29009,8 @@ sections:
   - rule_id: French-V”e
     source: index_diachronica.html:7530
     input: Ve:[+stress]
-    output: Vi:[+stress]
-    rule: Ve:[+stress] > Vi:[+stress]
+    output: V:[+stress]i
+    rule: Ve:[+stress] > V:[+stress]i
   - rule_id: French-V0V0
     source: index_diachronica.html:7531
     input: V=0 0
@@ -29555,8 +29555,8 @@ sections:
     source: index_diachronica.html:7633
     input: e
     output: i:[+long]
-    env: ”_$ɪ:[+long]#
-    rule: e > i:[+long] / ”_$ɪ:[+long]#
+    env: _$ɪ:[+long]#
+    rule: e > i:[+long] / _$ɪ:[+long]#
   - rule_id: Portuguese-iː-i,eː-e
     source: index_diachronica.html:7634
     input: i:[+long, +stress] {i:[+stress],e:[+long, +stress]} e:[+stress]
@@ -32623,8 +32623,8 @@ sections:
   - rule_id: Spanish-”je.o-”je.a
     source: index_diachronica.html:8149
     input: je:[+stress]o je:[+stress]a
-    output: '{i:[+stress]o,j:[+stress]o} i:[+stress]a'
-    rule: je:[+stress]o je:[+stress]a > {i:[+stress]o,j:[+stress]o} i:[+stress]a
+    output: '{i:[+stress]o,jo:[+stress]} i:[+stress]a'
+    rule: je:[+stress]o je:[+stress]a > {i:[+stress]o,jo:[+stress]} i:[+stress]a
   - rule_id: Spanish-jt-js
     source: index_diachronica.html:8150
     input: jt js
@@ -46125,9 +46125,9 @@ sections:
   - rule_id: Cayuga-”VCCCaCV
     source: index_diachronica.html:12394
     input: '{V:[+stress](C)CaCV,VC:[+stress](C)CaCV}'
-    output: '{V:[+stress]((C)CaCV,VC:[+stress]((C)CaCV}'
+    output: '{V(C:[+stress])CaCV,VC(C:[+stress])CaCV}'
     env: _#
-    rule: '{V:[+stress](C)CaCV,VC:[+stress](C)CaCV} > {V:[+stress]((C)CaCV,VC:[+stress]((C)CaCV}
+    rule: '{V:[+stress](C)CaCV,VC:[+stress](C)CaCV} > {V(C:[+stress])CaCV,VC(C:[+stress])CaCV}
       / _#'
   - rule_id: Cayuga-h
     source: index_diachronica.html:12395
@@ -46670,9 +46670,9 @@ sections:
   - rule_id: Onondaga-”VːCCVː
     source: index_diachronica.html:12508
     input: '{V:[+stress](C)V:[+long],VC:[+stress](C)V:[+long]}'
-    output: V:[-long](C):[+stress]((C)CV:[-long]
+    output: V:[-long](C)(C:[+stress])CV:[-long]
     env: _#
-    rule: '{V:[+stress](C)V:[+long],VC:[+stress](C)V:[+long]} > V:[-long](C):[+stress]((C)CV:[-long]
+    rule: '{V:[+stress](C)V:[+long],VC:[+stress](C)V:[+long]} > V:[-long](C)(C:[+stress])CV:[-long]
       / _#'
   - rule_id: Onondaga-ara
     source: index_diachronica.html:12509
@@ -46693,9 +46693,9 @@ sections:
   - rule_id: Onondaga-”VCCCaCV
     source: index_diachronica.html:12512
     input: '{V:[+stress](C)CaCV,VC:[+stress](C)CaCV}'
-    output: '{V:[+stress]((C)CaCV,VC:[+stress]((C)CaCV}'
+    output: '{V(C:[+stress])CaCV,VC(C:[+stress])CaCV}'
     env: _#
-    rule: '{V:[+stress](C)CaCV,VC:[+stress](C)CaCV} > {V:[+stress]((C)CaCV,VC:[+stress]((C)CaCV}
+    rule: '{V:[+stress](C)CaCV,VC:[+stress](C)CaCV} > {V(C:[+stress])CaCV,VC(C:[+stress])CaCV}
       / _#'
   - rule_id: Onondaga-ʃ
     source: index_diachronica.html:12513

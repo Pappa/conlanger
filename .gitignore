@@ -1,4 +1,4 @@
-# Ephemeral pytest smoke outputs (see test_compile_structured_rules)
+# Ephemeral pytest smoke outputs (see test_compile_rules_golden)
 tests/tmp/
 
 # Byte-compiled / optimized / DLL files

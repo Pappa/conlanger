@@ -1,4 +1,4 @@
-"""Pure string normalizers for env/exception fields (no ``IndexRule`` / parse-pass imports)."""
+"""Pure string normalizers for env/exception fields (no parse-model imports)."""
 
 from __future__ import annotations
 

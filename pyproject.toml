@@ -23,9 +23,6 @@ validate_rules = "conlanger.scripts.validate_rules:main"
 sample_asca_guess_fixtures = "conlanger.scripts.sample_asca_guess_fixtures:main"
 per_file_coverage_gate = "conlanger.scripts.per_file_coverage_gate:main"
 check = "conlanger.scripts.check:main"
-compare_structured_parity = "conlanger.scripts.compare_structured_parity:main"
-create_structured_index = "conlanger.scripts.create_structured_index:main"
-compile_structured_rules = "conlanger.scripts.compile_structured_rules:main"
 
 [tool.setuptools.dynamic]
 version = { attr = "conlanger.__VERSION__" }
@@ -99,32 +96,11 @@ exclude = [
 [tool.importlinter]
 root_packages = ["conlanger"]
 
-[[tool.importlinter.contracts]]
-name = "Conlanger module independence contract"
-type = "independence"
-modules = [
-    "conlanger.ingest",
-    "conlanger.compile",
-]
-
-# ``conlanger.structured`` is isolated from legacy parse/compile (ADR-0019, spike 0058 Q3).
-[[tool.importlinter.contracts]]
-name = "Structured and ingest independence"
-type = "independence"
-modules = [
-    "conlanger.structured",
-    "conlanger.ingest",
-]
-
+# ``conlanger.structured`` (parse) and ``conlanger.compile`` never import each other (ADR-0019).
 [[tool.importlinter.contracts]]
 name = "Structured and compile independence"
 type = "independence"
 modules = [
     "conlanger.structured",
     "conlanger.compile",
-]
-# Transitional: parity gates compare against legacy output until legacy deletion (0074).
-ignore_imports = [
-    "conlanger.structured.parity.gates -> conlanger.tools.compiled_rules_yaml",
-    "conlanger.structured.parity.inventory -> conlanger.tools.index_inventory",
 ]

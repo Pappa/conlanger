@@ -1,4 +1,4 @@
-"""Structured rule rendering (legacy string projection for phase-1 compile)."""
+"""Structured rule rendering (typed rules → Index-shaped strings for compile)."""
 
 from conlanger.structured.render.legacy_strings import (
     Tier1RenderError,

@@ -1,5 +1,7 @@
 # Structured rules: typed `stages`, compact YAML, and phase-1 parity gates
 
+**Status (2026-12-23):** cutover is done ([0074](../../.backlog/items/0074-task-structured-sot-cutover-and-delete-legacy-parse.md)). The typed index is now `data/diachronica/index_diachronica.yml`, written by `create_index` and compiled by `compile_rules`. The legacy `conlanger.ingest` parser and the parity tooling are deleted. The deviation ledger is kept at [`diagnostics/parity-deviation-ledger.yml`](../../diagnostics/parity-deviation-ledger.yml). The text below records the phase-1 decision, so its file and script names are historical.
+
 Side-by-side implementation adds **`index_diachronica_structured.yml`** whose corpus rules are **`StructuredRule`** objects: an ordered **`stages`** list of **typed segments**, not opaque Index strings ([ADR-0011](./0011-index-rule-stages.md) remains authoritative for the legacy file until cutover). Phase 1 compile stays **Option A** — `structured.render.legacy_strings` then existing `compile_rules` ([0057](../../.backlog/items/0057-decision-structured-rules-side-by-side.md), [0058](../../.backlog/spikes/0058-structured-rules-migration.md)). Cutover and native structured compile (Option C) are out of phase 1 ([0059](../../.backlog/items/0059-decision-structured-rules-phase1-gates.md)).
 
 ## Segment model

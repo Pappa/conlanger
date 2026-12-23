@@ -1,8 +1,4 @@
-"""Pure Index env/exception prose normalizers (no parse-model imports).
-
-Structured parse and legacy ingest both call these. The ingest wrappers stay
-next to ``IndexRule``; this module is the shared string behaviour.
-"""
+"""Pure Index env/exception prose normalizers (no parse-model imports)."""
 
 from __future__ import annotations
 

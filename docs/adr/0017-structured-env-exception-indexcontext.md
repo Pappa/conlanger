@@ -47,3 +47,4 @@ Supersedes paused ticket 122 top-level `position` map plus opaque env strings fo
 - Schema docs and `CONTEXT.md` describe `env` / `exception` as `str` **or** `IndexContext` during migration; existing corpus rows may keep string form until regen.
 - Loader and compile accept both shapes during transition where implemented ([142](142-implement-indexrule-pydantic-and-yaml-schema.md), [144](144-implement-indexcontext-compile-resolution.md)).
 - Terminology: YAML key **`position`** on `IndexContext`, not a separate top-level `position: {env?, exception?}` map from ticket 122.
+- **Amendment (2026-12-23, task 0074):** the index YAML now stores **`Context`** (typed patterns plus `position` / `dialect`, [ADR-0019](0019-structured-rules-typed-stages.md)). **`IndexContext`** remains the mapping shape that the rendered document hands to compile. The parse-time `IndexRule` model is removed.

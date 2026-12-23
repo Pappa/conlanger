@@ -192,7 +192,7 @@ def write_structured_parse_diagnostics(
     parse_result: HtmlParseResult,
     parse_dir: Path,
 ) -> None:
-    """Write structured parse debug artifacts under ``diagnostics/structured/parse/``."""
+    """Write structured parse debug artifacts under ``diagnostics/parse/``."""
     parse_dir.mkdir(parents=True, exist_ok=True)
     rows = [match.model_dump() for match in parse_result.manual_mapping_matches]
     write_csv_rows(

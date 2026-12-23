@@ -17,9 +17,8 @@ from conlanger.compile.tools.asca.syllable_position import (
     project_syllable_stress_compiled_env,
     strip_editorial_in_before_syllable_position,
 )
-from conlanger.ingest.utils.transforms import apply_syllable_position_editorial_strip
 from conlanger.scripts.config_loaders import load_compiler_config
-from conlanger.utils.index_models import IndexContext, IndexRule
+from conlanger.utils.index_models import IndexContext
 
 
 @pytest.mark.parametrize(
@@ -280,16 +279,3 @@ def test_compile_asca_rule_fields_segment_context_in_hash_u(
         )
         == expected_env
     )
-
-
-def test_apply_syllable_position_editorial_strip_on_rule_parts():
-    rule = IndexRule(
-        raw="x",
-        source="t",
-        env=IndexContext(context="in #U"),
-        exception=IndexContext(context="in U#"),
-    )
-    result = apply_syllable_position_editorial_strip(rule)
-    dumped = result.to_index_dict()
-    assert dumped["env"] == "#U"
-    assert dumped["exception"] == "U#"

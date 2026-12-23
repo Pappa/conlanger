@@ -42,11 +42,14 @@ def test_compile_rules_cli_passes_seed_override_to_config_builder(
     yaml_in = tmp_path / "index.yml"
     yaml_in.write_text(
         """
+name: Index Diachronica
 sections:
 - index: "1.0"
   section: Test
   rules:
   - rule_id: r0
+    source: test:1
+    raw: a → b
     stages: [a, b]
 """.strip(),
         encoding="utf-8",
@@ -75,12 +78,14 @@ def test_compile_rules_smoke_writes_v4_yaml(tmp_path: Path):
     yaml_in = tmp_path / "index.yml"
     yaml_in.write_text(
         """
+name: Index Diachronica
 sections:
 - index: "1.0"
   section: Test
   rules:
   - rule_id: r0
     source: test:1
+    raw: a → b
     stages: [a, b]
 """.strip(),
         encoding="utf-8",
@@ -125,13 +130,18 @@ def test_compile_rules_limit(tmp_path: Path):
     yaml_in = tmp_path / "index.yml"
     yaml_in.write_text(
         """
+name: Index Diachronica
 sections:
 - index: "1.0"
   section: Test
   rules:
   - rule_id: r0
+    source: test:1
+    raw: a → b
     stages: [a, b]
   - rule_id: r1
+    source: test:1
+    raw: c → d
     stages: [c, d]
 """.strip(),
         encoding="utf-8",
@@ -168,12 +178,14 @@ def test_compile_rules_smoke_custom_outside_repo_root(tmp_path: Path, capsys):
     yaml_in = tmp_path / "index.yml"
     yaml_in.write_text(
         """
+name: Index Diachronica
 sections:
 - index: "1.0"
   section: Test
   rules:
   - rule_id: r0
     source: test:1
+    raw: a → b
     stages: [a, b]
 """.strip(),
         encoding="utf-8",

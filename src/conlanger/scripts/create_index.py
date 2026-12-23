@@ -1,30 +1,27 @@
-"""Parse Index Diachronica HTML into applier-neutral YAML and parse diagnostics.
+"""Parse Index Diachronica HTML into the typed, applier-neutral rule index YAML.
 
-Parse-only: writes cleaned YAML and parse-time artifacts under
-``diagnostics/parse/``. For compile validation and inventory,
-run ``compile_rules`` then ``validate_rules`` on the parsed YAML.
+Parse-only: writes ``index_diachronica.yml`` and parse-time artifacts under
+``diagnostics/parse/``. For compile validation and inventory, run
+``compile_rules`` then ``validate_rules``.
 """
 
+from __future__ import annotations
+
 import argparse
-import logging
 import sys
 from pathlib import Path
 
-logger = logging.getLogger(__name__)
-logger.setLevel(logging.INFO)
-
-from conlanger.ingest.parser import IndexDiachronicaParser
-from conlanger.scripts.config_loaders import load_parser_config
 from conlanger.scripts.pipeline_defaults import (
     DEFAULT_HTML,
     DEFAULT_PARSE_DIR,
     DEFAULT_YAML,
-    ROOT,
+    path_for_operator_message,
 )
-from conlanger.tools.index_io import write_cleaned_index
-from conlanger.utils.file_io import (
-    MANUAL_MAPPINGS_MATCHED_CSV_NAME,
-    write_manual_mappings_matched_csv,
+from conlanger.structured.config.loaders import load_parser_config
+from conlanger.structured.io import dump_structured_index
+from conlanger.structured.parse.html_source import (
+    parse_html_tree,
+    write_structured_parse_diagnostics,
 )
 from conlanger.utils.parsing import load_html_document
 
@@ -37,7 +34,7 @@ def main() -> int:
         "--parse-dir",
         type=Path,
         default=DEFAULT_PARSE_DIR,
-        help="writes manual_mappings_matched_rules.csv",
+        help="writes unparsed_rules.csv and manual mapping diagnostics",
     )
     args = ap.parse_args()
 
@@ -45,40 +42,34 @@ def main() -> int:
         print(f"ERROR: HTML not found at {args.html}", file=sys.stderr)
         return 1
 
-    parser_config = load_parser_config()
-    parser = IndexDiachronicaParser(parser_config)
+    config = load_parser_config()
     html_root = load_html_document(args.html)
-    doc = parser.parse(html_root, source_file=args.html.name)
-    write_cleaned_index(doc, args.yaml_out)
-    args.parse_dir.mkdir(parents=True, exist_ok=True)
+    parse_result = parse_html_tree(html_root, config, source_file=args.html.name)
+    write_structured_parse_diagnostics(parse_result, args.parse_dir)
 
-    matched_path = args.parse_dir / MANUAL_MAPPINGS_MATCHED_CSV_NAME
-    write_manual_mappings_matched_csv(parser.manual_mapping_matches, matched_path)
-    for unused in parser.unmatched_manual_mappings:
-        print(
-            f"WARNING: unmatched manual mapping from={unused.from_text!r}",
-            file=sys.stderr,
-        )
-    for unused_id in parser.unmatched_corrections:
+    args.yaml_out.parent.mkdir(parents=True, exist_ok=True)
+    args.yaml_out.write_text(
+        dump_structured_index(parse_result.document),
+        encoding="utf-8",
+    )
+
+    for unused in parse_result.unmatched_manual_mappings:
+        print(f"WARNING: unmatched manual mapping from={unused!r}", file=sys.stderr)
+    for unused_id in parse_result.unmatched_corrections:
         print(
             f"WARNING: unmatched correction rule_id={unused_id!r}",
             file=sys.stderr,
         )
 
-    n_sections = len(doc["sections"])
-    n_rules = sum(len(s.get("rules") or []) for s in doc["sections"])
-    n_skipped = sum(
-        1
-        for section in doc["sections"]
-        for rule in section.get("rules") or []
-        if rule.get("status") == "skipped"
+    total_rules = sum(
+        len(section.rules)
+        for section in parse_result.document.sections
+        if section.rules
     )
     print(
-        f"wrote {args.yaml_out.relative_to(ROOT)} sections={n_sections} rules={n_rules} "
-        f"parse_skipped={n_skipped}"
-    )
-    print(
-        f"wrote {matched_path.relative_to(ROOT)} matches={len(parser.manual_mapping_matches)}"
+        f"wrote {path_for_operator_message(args.yaml_out)} rules={total_rules} "
+        f"typed_stages={parse_result.typed_stages_rule_count} "
+        f"surface_unparsed={len(parse_result.unparsed_rules)}"
     )
     return 0
 

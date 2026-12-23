@@ -1,17 +1,25 @@
-"""End-to-end tests for the cleaned rule index pipeline.
+"""End-to-end tests for the rule index parse.
 
-Primary seam (spec): HTML → IndexDiachronicaParser → index document →
-DiachronicSeries compile → validate_asca per index rule.
+Seam: HTML → ``parse_html_tree`` → typed index YAML → string document for compile.
 """
 
 from __future__ import annotations
 
 import pytest
-from fixtures.minimal_mappings import minimal_parser_feature_mappings
 from lxml import html
 
-from conlanger.ingest.parser import IndexDiachronicaParser
-from conlanger.utils.mappings import ParserConfig
+from conlanger.structured.config.models import FeatureMapping, ParserConfig
+from conlanger.structured.io import dump_structured_index, load_structured_index
+from conlanger.structured.parse.html_source import parse_html_tree
+from conlanger.structured.render.legacy_strings import (
+    structured_index_to_legacy_document,
+)
+
+_VOICED = {
+    "voiced": FeatureMapping(
+        index_feature="voiced", mapping_kind="rename", asca_target="voice"
+    )
+}
 
 _INDEX_HTML = """\
 <!doctype html>
@@ -66,8 +74,9 @@ def _parse_section(
     root = html.document_fromstring(
         _INDEX_HTML.format(section_id=section_id, section_body=section_body)
     )
-    config = ParserConfig(feature_mappings=minimal_parser_feature_mappings())
-    doc = IndexDiachronicaParser(config).parse(doc=root, source_file=source_file)
+    parsed = parse_html_tree(root, ParserConfig(), source_file=source_file)
+    reloaded = load_structured_index(dump_structured_index(parsed.document))
+    doc = structured_index_to_legacy_document(reloaded, feature_mappings=_VOICED)
     assert len(doc["sections"]) == 1
     return doc["sections"][0]
 
@@ -75,10 +84,6 @@ def _parse_section(
 def _assert_index_rule_shape(rule: dict) -> None:
     for key in ("stages", "raw", "source"):
         assert key in rule
-    if not rule.get("env"):
-        assert "env" not in rule
-    if not rule.get("exception"):
-        assert "exception" not in rule
 
 
 def test_e2e_minimal_html_fixture_shape_and_raw_preservation():
@@ -112,7 +117,8 @@ def test_e2e_minimal_html_fixture_shape_and_raw_preservation():
     assert feature_rule["env"] == "_#"
     assert "voiced" in feature_rule["raw"]
 
-    assert bad_rule["stages"] == ["no arrow here"]
+    assert bad_rule["stages"] == []
+    assert bad_rule["raw"] == "no arrow here"
     assert "status" not in bad_rule
 
 

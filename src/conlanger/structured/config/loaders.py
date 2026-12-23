@@ -1,4 +1,4 @@
-"""Load shared ``config/`` YAML without ``ingest`` or ``compile`` imports."""
+"""Load shared ``config/`` YAML without ``compile`` imports."""
 
 from __future__ import annotations
 

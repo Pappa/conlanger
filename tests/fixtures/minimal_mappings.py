@@ -6,7 +6,7 @@ Owned by tests only — not read from production ``config/`` paths.
 from __future__ import annotations
 
 from conlanger.compile.models.config import CompilerConfig
-from conlanger.utils.mappings import FeatureMapping, ManualMapping
+from conlanger.utils.mappings import FeatureMapping
 
 MINIMAL_GROUP_MAPPINGS: dict[str, str] = {
     "A": "O:[+delrel]",
@@ -92,29 +92,3 @@ def minimal_compiler_config() -> CompilerConfig:
             "6": {"s₁": "F", "s₂": "F", "s₃": "F"},
         },
     )
-
-
-def minimal_manual_mappings() -> list[ManualMapping]:
-    return [
-        ManualMapping(from_text="ATR", to_text="atr", reason="Lowercase feature name"),
-    ]
-
-
-def minimal_ipa_mappings() -> dict[str, str]:
-    """Resolved IPA dict for tests that still pass explicit mapping overrides."""
-    return {
-        "Š": "ʃ",
-        "ḱ": "kʲ",
-        "è": "ɛ",
-        "é": "e",
-        "ı": "j",
-        "ṽ": "v\u0303",
-        "Ṽ": "v\u0303",
-        "û": "u",
-        "î": "i",
-        "oı̃": "oj\u0303",
-        "iı̃": "ij\u0303",
-        "eı̃": "ej\u0303",
-        "ɛ̃": "ɛ\u0303",
-        "wɛ̃": "wɛ\u0303",
-    }

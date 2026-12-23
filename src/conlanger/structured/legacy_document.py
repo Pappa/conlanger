@@ -1,7 +1,7 @@
-"""Load structured index YAML as a legacy-shaped document (string ``stages``).
+"""Load the typed index YAML as a legacy-shaped document (string ``stages``).
 
-Consumers that still expect the legacy ``index_diachronica.yml`` shape (compile,
-fixture sampling, notebooks) read the structured source of truth through this.
+Consumers that expect string ``stages`` (compile, fixture sampling, notebooks)
+read ``index_diachronica.yml`` through this.
 """
 
 from __future__ import annotations

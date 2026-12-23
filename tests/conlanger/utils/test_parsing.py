@@ -2,7 +2,6 @@ import pytest
 from lxml import html
 
 from conlanger.utils.parsing import (
-    extract_rule_parts,
     normalize_sub_tags,
     parse_section_heading,
     split_env_exception,
@@ -95,22 +94,6 @@ def test_parse_section_heading_without_index(heading, expected):
 def test_normalize_sub_tags(html_text, expected):
     el = html.fragment_fromstring(html_text)
     assert normalize_sub_tags(el).text == expected
-
-
-@pytest.mark.parametrize(
-    "input, expected",
-    [
-        ("a → b / _#", {"stages": ["a", "b"], "env": "_#"}),
-        ("a → b / _# ! V_", {"stages": ["a", "b"], "env": "_#", "exception": "V_"}),
-        ("no arrow here", {"stages": ["no arrow here"]}),
-        ("a to b / _#", {"stages": ["a to b"], "env": "_#"}),
-        ("a to b / _# ! V_", {"stages": ["a to b"], "env": "_#", "exception": "V_"}),
-        ("dʒ → tʃ → ʃ", {"stages": ["dʒ", "tʃ", "ʃ"]}),
-        ("— j w → i u / #_CV", {"stages": ["j w", "i u"], "env": "#_CV"}),
-    ],
-)
-def test_extract_rule_parts(input, expected):
-    assert extract_rule_parts(input) == expected
 
 
 @pytest.mark.parametrize(

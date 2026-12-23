@@ -1,10 +1,9 @@
-"""Rule-string splitting and HTML text extraction shared across ingest modules."""
+"""Rule-string splitting and HTML text extraction for the index parse."""
 
 from __future__ import annotations
 
 import re
 from pathlib import Path
-from typing import Any
 
 from lxml import etree, html
 
@@ -58,26 +57,6 @@ def _strip_leading_index_list_marker(text: str) -> str:
     if not text:
         return text
     return _LEADING_INDEX_LIST_MARKER_RE.sub("", text, count=1)
-
-
-# TODO: rename to something sensible
-def _build_stages_from_spine(inp: str, out: str) -> list[str]:
-    """Split a change spine into ordered opaque stage strings."""
-    stages = [inp.strip()]
-    if ARROW in out:
-        stages.extend(
-            segment.strip() for segment in out.split(ARROW) if segment.strip()
-        )
-    elif out.strip():
-        stages.append(out.strip())
-    return stages
-
-
-def normalize_rule_arrows(text: str) -> str:
-    """Map Index rule arrow ``→`` to ASCA ``>`` in one field value."""
-    if not text or ARROW not in text:
-        return text
-    return text.replace(ARROW, ">")
 
 
 def to_subscript(text: str) -> str:
@@ -204,63 +183,6 @@ def split_post_arrow(post_arrow: str) -> tuple[str, str | None, str | None]:
         return out, None, None
     env, exception = split_env_exception(rest)
     return out, env, exception
-
-
-def _rule_parts_from_spine_text(
-    spine_text: str,
-    *,
-    rest: str | None,
-) -> dict[str, Any]:
-    """Build index rule parts from pre-env spine text and optional env/exception tail."""
-    stage_text = spine_text.strip()
-    if rest is None:
-        trail = TRAILING_EXCEPTION_RE.search(stage_text)
-        if trail:
-            stage_text = stage_text[: trail.start()].rstrip()
-            env, exception = None, trail.group(1).strip() or None
-        else:
-            env, exception = None, None
-    else:
-        env, exception = split_env_exception(rest)
-
-    stages = [normalize_rule_arrows(stage_text)] if stage_text else []
-    parts: dict[str, Any] = {"stages": stages}
-    if env is not None:
-        parts["env"] = normalize_rule_arrows(env)
-    if exception is not None:
-        parts["exception"] = normalize_rule_arrows(exception)
-    return parts
-
-
-def _extract_missing_arrow_rule_parts(raw: str) -> dict[str, Any]:
-    """Split a no-arrow rule string into a single input stage plus optional env/exception."""
-    stage_text, rest = split_output_rest(raw.strip())
-    return _rule_parts_from_spine_text(stage_text, rest=rest)
-
-
-def extract_rule_parts(raw: str) -> dict[str, Any]:
-    """Split a raw rule string into ``stages`` and optional env/exception.
-
-    Optional keys are omitted when absent.
-    """
-    raw = _strip_leading_index_list_marker(raw)
-    split = split_input_output(raw)
-    if split is None:
-        return _extract_missing_arrow_rule_parts(raw)
-    inp, post_arrow = split
-    out, env, exception = split_post_arrow(post_arrow)
-    stages = _build_stages_from_spine(inp, out)
-    parts: dict[str, Any] = {"stages": stages}
-    if env is not None:
-        parts["env"] = env
-    if exception is not None:
-        parts["exception"] = exception
-    parts["stages"] = [normalize_rule_arrows(stage) for stage in parts["stages"]]
-    if env is not None:
-        parts["env"] = normalize_rule_arrows(parts["env"])
-    if exception is not None:
-        parts["exception"] = normalize_rule_arrows(parts["exception"])
-    return parts
 
 
 def parse_section_heading(h2_text: str) -> tuple[str, str]:

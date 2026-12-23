@@ -28,7 +28,7 @@ uv run create_index && \
 ```mermaid
 flowchart TD
   HTML[index_diachronica.html]
-  Parse[IndexDiachronicaParser.parse]
+  Parse[create_index]
   YAML[index_diachronica.yml]
   Compile[compile_rules]
   ASCA_Y[asca_rules.yml]
@@ -78,7 +78,7 @@ flowchart TD
 
 | Step | What happens | Code / artifact |
 | --- | --- | --- |
-| 1 | Parse HTML → applier-neutral YAML | `IndexDiachronicaParser` → `data/diachronica/index_diachronica.yml` |
+| 1 | Parse HTML → applier-neutral YAML | `parse_html_tree` → `data/diachronica/index_diachronica.yml` |
 | 2 | For each index rule in each section | `iter_inventory_with_field_isolation()` in `index_inventory.py` |
 | 3 | Build mini-section (one rule) | `mini_section()` |
 | 4 | Compile | `DiachronicSeries(mini, compiler_config=…)` |
@@ -245,7 +245,7 @@ Corpus `status: skipped` → `#\t{raw}` in ASCA output. `_active_rule_changes` e
 
 | Layer | Module | Examples (tickets 14–25) |
 | --- | --- | --- |
-| Parse-time | `IndexDiachronicaParser` / `ingest/parser.py` | em dash 16, arrow 17, sporadic 19, glosses 21, stress env prose → comment + input `[±stress]` (22 / D3), smart quotes 24 |
+| Parse-time | `structured/parse/` | em dash 16, arrow 17, sporadic 19, glosses 21, stress env prose → comment + input `[±stress]` (22 / D3), smart quotes 24 |
 | Compile-time | `SoundChangeRule` in `rules.py` | class letters 14, length marks 15, 25, ejectives 20, labialized letters 23, chain expansion [compile-time chains](../../src/conlanger/compile/tools/asca/chains.py) |
 
 **Policy highlights:**
@@ -270,12 +270,13 @@ Corpus `status: skipped` → `#\t{raw}` in ASCA output. `_active_rule_changes` e
 | [`validate_rules.py`](../../src/conlanger/scripts/validate_rules.py) | Load compiled YAML → inventory |
 | [`validation_cli.py`](../../src/conlanger/scripts/validation_cli.py) | Shared ASCA fork/PATH resolution and `--version` probe |
 | [`index_inventory.py`](../../src/conlanger/tools/index_inventory.py) | Per-rule validation, CSV/changelog/summary |
-| [`index_io.py`](../../src/conlanger/tools/index_io.py) | Read/write cleaned YAML |
-| [`parser.py`](../../src/conlanger/ingest/parser.py) | `IndexDiachronicaParser` |
+| [`structured/io.py`](../../src/conlanger/structured/io.py) | Read/write typed index YAML |
+| [`html_source.py`](../../src/conlanger/structured/parse/html_source.py) | HTML → typed index (`parse_html_tree`) |
+| [`legacy_document.py`](../../src/conlanger/structured/legacy_document.py) | Typed index → string document for compile |
 | [`rules.py`](../../src/conlanger/compile/models/rules.py) | Section compile (`DiachronicSeries`) |
 | [`asca.py`](../../src/conlanger/appliers/asca.py) | `validate_asca` |
 
-**Primary integration seam (tests):** `tests/conlanger/tools/test_index_pipeline.py` — HTML → parse → `DiachronicSeries` → `validate_asca`.
+**Primary integration seam (tests):** `tests/conlanger/tools/test_index_pipeline.py` — HTML → typed index → rendered strings. Compile and validate goldens: `tests/conlanger/scripts/test_compile_rules_golden.py`.
 
 ---
 

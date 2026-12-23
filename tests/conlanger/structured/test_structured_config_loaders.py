@@ -17,15 +17,21 @@ from conlanger.structured.config.loaders import (
     load_manual_mappings,
     load_parser_config,
 )
-from conlanger.structured.config.models import ManualMapping, SkipRule, SkipSection
+from conlanger.structured.config.models import (
+    IpaMapping,
+    ManualMapping,
+    ParserConfig,
+    SkipRule,
+    SkipSection,
+)
 
 _REPO_ROOT = Path(__file__).resolve().parents[3]
 _CONFIG_PARSER = _REPO_ROOT / "config" / "parser"
 
 
-def test_structured_config_package_has_no_ingest_or_compile_imports():
+def test_structured_config_package_has_no_compile_imports():
     root = _REPO_ROOT / "src" / "conlanger" / "structured" / "config"
-    forbidden = ("conlanger.ingest", "conlanger.compile")
+    forbidden = ("conlanger.compile",)
     for path in root.rglob("*.py"):
         tree = ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
         for node in ast.walk(tree):
@@ -167,15 +173,6 @@ def test_load_ipa_mappings_dict_form(tmp_path: Path):
     assert row.notes == "test-note"
 
 
-def test_load_corrections_empty_when_rules_not_list(tmp_path: Path):
-    path = _write_parser_fragments(
-        tmp_path,
-        parser_config="{}",
-        corrections="rules: not-a-list\n",
-    )
-    assert load_parser_config(path).corrections == {}
-
-
 def test_load_corrections_skips_blank_content(tmp_path: Path):
     path = _write_parser_fragments(
         tmp_path,
@@ -212,15 +209,6 @@ def test_load_index_corrections_from_parser_config_parent(tmp_path: Path):
         corrections=("rules:\n  - rule:\n      id: x\n      content: p → q\n"),
     )
     assert load_index_corrections(path) == {"x": "p → q"}
-
-
-def test_load_parser_config_series_expansions_error(tmp_path: Path):
-    path = _write_parser_fragments(
-        tmp_path,
-        parser_config="series_expansions:\n  Hₓ: not-a-list\n",
-    )
-    with pytest.raises(ValueError, match="series_expansions"):
-        load_parser_config(path)
 
 
 def test_load_manual_mappings_comment_and_missing_files(tmp_path: Path):
@@ -339,3 +327,185 @@ def test_load_compiler_config_stub_from_tmp_path(tmp_path: Path):
     assert config.group_mappings == {"C": "K"}
     assert config.sample_sporadic is False
     assert config.series_mappings_global == {"s": "S"}
+
+
+def test_load_parser_config_high_only_override(tmp_path: Path):
+    path = _write_parser_fragments(
+        tmp_path,
+        parser_config="ipa_mappings_confidence:\n    - high\n",
+    )
+    config = load_parser_config(path)
+    assert config.ipa_mappings_confidence == frozenset({"high"})
+
+
+@pytest.mark.parametrize(
+    ("yaml_content, error_message, error_type"),
+    [
+        (
+            "series_expansions:\n  Hₓ: not-a-list\n",
+            "series_expansions must be a dict of series expansion objects",
+            ValueError,
+        ),
+        (
+            "skip_sections: [not-a-mapping]\n",
+            "SkipSection",
+            TypeError,
+        ),
+        (
+            "skip_rules: [not-a-mapping]\n",
+            "SkipRule",
+            TypeError,
+        ),
+    ],
+)
+def test_load_parser_config_errors(
+    yaml_content: str,
+    error_message: str,
+    error_type: Exception,
+    tmp_path: Path,
+):
+    path = _write_parser_fragments(
+        tmp_path,
+        parser_config=yaml_content,
+    )
+    with pytest.raises(error_type, match=error_message):
+        load_parser_config(path)
+
+
+def test_load_parser_config_omitted_confidence_is_empty(tmp_path: Path):
+    path = _write_parser_fragments(tmp_path, parser_config="{}")
+    config = load_parser_config(path)
+    assert config.ipa_mappings_confidence == frozenset()
+
+
+def test_load_parser_config_section_mappings(tmp_path: Path):
+    path = _write_parser_fragments(
+        tmp_path,
+        parser_config=(
+            "section_mappings:\n"
+            '  "10.1":\n'
+            '    "*D": "D"\n'
+            '    "*R": "R"\n'
+            '    "*T": "T"\n'
+        ),
+    )
+    config = load_parser_config(path)
+    assert config.section_mappings_sections == {
+        "10.1": {"*D": "D", "*R": "R", "*T": "T"},
+    }
+
+
+def test_load_parser_config_section_mappings_empty_or_absent(tmp_path: Path):
+    path = _write_parser_fragments(
+        tmp_path,
+        parser_config="ipa_mappings_confidence: [high]\n",
+    )
+    config = load_parser_config(path)
+    assert config.section_mappings_sections == {}
+
+
+def test_resolved_ipa_mappings_high_only_config_excludes_medium(tmp_path: Path):
+    path = _write_parser_fragments(
+        tmp_path,
+        parser_config="ipa_mappings_confidence:\n    - high\n",
+        ipa_mappings=(
+            "ḱ:\n  ipa_target: kʲ\n  confidence: high\n"
+            "è:\n  ipa_target: ɛ\n  confidence: high\n"
+            "é:\n  ipa_target: e\n  confidence: medium\n"
+        ),
+    )
+    config = load_parser_config(path)
+    mappings = config.resolved_ipa_mappings()
+    assert mappings["ḱ"] == "kʲ"
+    assert mappings["è"] == "ɛ"
+    assert "é" not in mappings
+
+
+def test_resolved_ipa_mappings_none_confidence_includes_all(tmp_path: Path):
+    config = ParserConfig(
+        ipa_mappings=(
+            IpaMapping(index_feature="ḱ", ipa_target="kʲ", confidence="high"),
+            IpaMapping(index_feature="é", ipa_target="e", confidence="medium"),
+            IpaMapping(index_feature="x", ipa_target="", confidence="low"),
+        ),
+        ipa_mappings_confidence=frozenset(),
+    )
+    mappings = config.resolved_ipa_mappings()
+    assert mappings == {"ḱ": "kʲ", "é": "e"}
+
+
+def test_load_manual_mappings_preserves_use_regex(tmp_path: Path):
+    path = _write_parser_fragments(
+        tmp_path,
+        parser_config="ipa_mappings_confidence: [high]\n",
+        manual_mappings="- from: foo\n  to: bar\n  use_regex: true\n",
+    )
+    config = load_parser_config(path)
+    assert config.manual_mappings == [
+        ManualMapping(from_text="foo", to_text="bar", use_regex=True),
+    ]
+
+
+def test_load_manual_mappings_handles_targets_list(tmp_path: Path):
+    path = _write_parser_fragments(
+        tmp_path,
+        parser_config="ipa_mappings_confidence: [high]\n",
+        manual_mappings="- targets:\n    - a → b\n    - b → a\n  to: a → c\n",
+    )
+    config = load_parser_config(path)
+    assert config.manual_mappings == [
+        ManualMapping(from_text="a → b", to_text="a → c", use_regex=False),
+        ManualMapping(from_text="b → a", to_text="a → c", use_regex=False),
+    ]
+
+
+@pytest.mark.parametrize(
+    ("yaml_content"),
+    [
+        pytest.param("rules:\n  - rule: not-a-dict\n", id="non_dict_rule_block"),
+        pytest.param(
+            "rules:\n  - rule:\n      content: a → b\n      reason: no id\n",
+            id="entry_without_id",
+        ),
+        pytest.param(
+            (
+                "rules:\n"
+                "  - rule:\n"
+                "      id: blank\n"
+                "      content: '   '\n"
+                "      reason: skip\n"
+            ),
+            id="whitespace_only_content",
+        ),
+        pytest.param("rules: not-a-list\n", id="rules_not_a_list"),
+        pytest.param("rules:\n  - not-a-dict\n", id="non_dict_entry"),
+    ],
+)
+def test_load_corrections_returns_empty(yaml_content: str, tmp_path: Path):
+    path = _write_parser_fragments(
+        tmp_path,
+        parser_config="ipa_mappings_confidence: [high]\n",
+        corrections=yaml_content,
+    )
+    config = load_parser_config(path)
+    assert config.corrections == {}
+
+
+def test_load_corrections_skips_empty_content(tmp_path: Path):
+    path = _write_parser_fragments(
+        tmp_path,
+        parser_config="ipa_mappings_confidence: [high]\n",
+        corrections=(
+            "rules:\n"
+            "  - rule:\n"
+            "      id: good\n"
+            "      content: a → b\n"
+            "      reason: ok\n"
+            "  - rule:\n"
+            "      id: empty\n"
+            "      content:\n"
+            "      reason: skip\n"
+        ),
+    )
+    config = load_parser_config(path)
+    assert config.corrections == {"good": "a → b"}

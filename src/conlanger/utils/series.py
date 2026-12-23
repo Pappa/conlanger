@@ -1,4 +1,4 @@
-"""Subscript token classification and parse-time collective expansion."""
+"""Subscript token classification."""
 
 from __future__ import annotations
 
@@ -39,61 +39,3 @@ def is_correspondence_series_token(token: str) -> bool:
 def section_index_prefixes(section_index: str) -> list[str]:
     parts = [part for part in section_index.split(".") if part]
     return [".".join(parts[:index]) for index in range(1, len(parts) + 1)]
-
-
-def expand_collectives_in_field(
-    text: str,
-    expansions: list[tuple[str, tuple[str, ...]]],
-) -> str:
-    """Fan out collective ``Xₓ`` tokens per ``parser_config`` ``series_expansions``."""
-    if not text or not expansions:
-        return text
-    parts: list[str] = []
-    index = 0
-    while index < len(text):
-        if text[index] == "{":
-            close = text.find("}", index)
-            if close == -1:
-                parts.append(
-                    _expand_collectives_outside_braces(text[index:], expansions)
-                )
-                break
-            inner = text[index + 1 : close]
-            parts.append(
-                "{" + _expand_collectives_inside_braces(inner, expansions) + "}"
-            )
-            index = close + 1
-        else:
-            next_brace = text.find("{", index)
-            if next_brace == -1:
-                parts.append(
-                    _expand_collectives_outside_braces(text[index:], expansions)
-                )
-                break
-            parts.append(
-                _expand_collectives_outside_braces(text[index:next_brace], expansions)
-            )
-            index = next_brace
-    return "".join(parts)
-
-
-def _expand_collectives_inside_braces(
-    inner: str,
-    expansions: list[tuple[str, tuple[str, ...]]],
-) -> str:
-    result = inner
-    for token, members in expansions:
-        if token in result:
-            result = result.replace(token, ",".join(members))
-    return result
-
-
-def _expand_collectives_outside_braces(
-    segment: str,
-    expansions: list[tuple[str, tuple[str, ...]]],
-) -> str:
-    result = segment
-    for token, members in expansions:
-        if token in result:
-            result = result.replace(token, "{" + ",".join(members) + "}")
-    return result

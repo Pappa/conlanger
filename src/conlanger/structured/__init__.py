@@ -1,4 +1,4 @@
-"""Structured rule index (typed stages); isolated from ingest and compile."""
+"""Structured rule index (typed stages); isolated from compile."""
 
 from conlanger.structured.io import (
     dump_structured_index,

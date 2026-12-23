@@ -6,8 +6,8 @@
 - Rows: **9483** (one per compile-expanded validation target; optional outputs use `alt_idx`, multi-stage chains use `step_idx`)
 
 ## Rules
-- OK: **9236** (97.4%)
-- Fail: **185** (2.0%)
+- OK: **9237** (97.4%)
+- Fail: **184** (1.9%)
 - Skipped: **62** (0.7%)
 
 
@@ -33,13 +33,13 @@ Fail: **1/144**
 |------:|---------------|
 | 38 | `syntax_other` |
 | 28 | `expected_underscore` |
-| 23 | `expected_ipa` |
-| 18 | `unknown_character` |
+| 26 | `expected_ipa` |
+| 17 | `unknown_character` |
 | 12 | `missing_slash_output_env` |
-| 11 | `nested_brackets` |
 | 10 | `expected_number` |
 | 9 | `unknown_feature` |
 | 8 | `empty_io_panic` |
+| 8 | `nested_brackets` |
 | 5 | `stuff_after_word_bound` |
 | 4 | `prose_or_expected_arrow` |
 | 3 | `panic_other` |
@@ -93,7 +93,6 @@ Fail: **1/144**
 | 3 | `͡` |
 | 2 | `ʝ` |
 | 1 | `ð` |
-| 1 | `”` |
 | 1 | `̣` |
 | 1 | `ḭ` |
 | 1 | `̺` |
@@ -149,7 +148,7 @@ Fail: **1/144**
 
 | count | description |
 |------:|-------------|
-| 11 | `Cannot have nested brackets of the same type` |
+| 8 | `Cannot have nested brackets of the same type` |
 
 ### unknown_feature (error_token)
 
@@ -206,7 +205,7 @@ Fail: **1/144**
 
 | count | error_token |
 |------:|-------------|
-| 7 | `(` |
+| 10 | `(` |
 | 3 | `ʷ` |
 | 3 | `…` |
 | 2 | `*` |
@@ -359,6 +358,13 @@ Fail: **1/144**
 | count | description |
 |------:|-------------|
 | — | _(none)_ |
+
+
+## Field isolation blame (error rows)
+
+| count | blame |
+|------:|-------|
+| 184 | `multi` |
 
 ## Notes
 

@@ -1,4 +1,7 @@
-"""Compile applier-neutral index YAML to ``asca_rules.yml`` (compile stage only)."""
+"""Compile the typed rule index YAML to ``asca_rules.yml`` (compile stage only).
+
+Typed rules are rendered to Index-shaped strings, then compiled (ADR-0019, Option A).
+"""
 
 import argparse
 import sys
@@ -10,13 +13,13 @@ from conlanger.scripts.pipeline_defaults import (
     DEFAULT_YAML,
     path_for_operator_message,
 )
+from conlanger.structured.legacy_document import load_legacy_document
 from conlanger.tools.compiled_rules_yaml import (
     COMPILED_RULES_YAML_NAME,
     build_asca_rules_document,
     write_compiled_rules_yaml,
 )
 from conlanger.tools.index_inventory import iter_compiled_index_rules
-from conlanger.tools.index_io import read_cleaned_index
 
 
 def main() -> int:
@@ -65,7 +68,7 @@ def main() -> int:
         print(f"ERROR: parsed YAML not found at {args.yaml_in}", file=sys.stderr)
         return 1
 
-    doc = read_cleaned_index(args.yaml_in)
+    doc = load_legacy_document(args.yaml_in)
     compiler_config = compiler_config_for_compile(
         args.compiler_config,
         sample_sporadic=args.sample_sporadic,

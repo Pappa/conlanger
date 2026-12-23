@@ -1,8 +1,6 @@
-"""Pydantic models for structured HTML parse and parity checks."""
+"""Pydantic models for structured HTML parse."""
 
 from __future__ import annotations
-
-from typing import Any
 
 from pydantic import Field
 
@@ -24,22 +22,6 @@ class StructuredManualMappingMatch(FrozenStrictModel):
     source: str
     from_text: str
     to_text: str
-
-
-class RuleIdentity(FrozenStrictModel):
-    rule_id: str
-    section_index: str
-    section_name: str
-    raw: str
-    source: str
-    status: str | None
-
-
-class IdentityMismatch(FrozenStrictModel):
-    rule_id: str
-    field: str
-    legacy: Any
-    structured: Any
 
 
 class UnparsedRuleDiagnostic(FrozenStrictModel):

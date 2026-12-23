@@ -5,10 +5,11 @@ from __future__ import annotations
 from collections.abc import Iterator
 
 import pytest
+import yaml
 from lxml import html
 
 from conlanger.structured.config.loaders import load_parser_config
-from conlanger.structured.config.models import ParserConfig
+from conlanger.structured.config.models import ManualMapping, ParserConfig
 from conlanger.structured.io import rule_to_structure
 from conlanger.structured.models.document import StructuredIndex
 from conlanger.structured.models.rule import StructuredRule
@@ -18,17 +19,12 @@ from conlanger.structured.parse.html_source import (
     parse_html_tree,
     write_structured_parse_diagnostics,
 )
-from conlanger.structured.parse.identity import (
-    collect_legacy_identities,
-    collect_structured_identities,
-    compare_rule_identities,
-)
 from conlanger.structured.parse.models import (
     HtmlParseResult,
     StructuredManualMappingMatch,
     UnparsedRuleDiagnostic,
 )
-from conlanger.tools.index_io import read_cleaned_index
+from conlanger.structured.render import render_legacy_rule_fields
 from conlanger.utils.file_io import MANUAL_MAPPINGS_MATCHED_CSV_NAME
 from conlanger.utils.parsing import load_html_document
 from tests.conlanger.structured_fixture_paths import (
@@ -122,16 +118,34 @@ def test_write_structured_parse_diagnostics_emits_manual_mapping_csv(tmp_path) -
     assert result.unmatched_corrections == ["other"]
 
 
-def test_parse_html_tree_matches_legacy_identity_fields(
+def test_parse_html_tree_keeps_section_and_provenance_fields(
     render_golden_slice_parse_result,
 ) -> None:
-    legacy = read_cleaned_index(RENDER_GOLDEN_SLICE_LEGACY_YAML)
-    mismatches = compare_rule_identities(
-        collect_legacy_identities(legacy),
-        collect_structured_identities(render_golden_slice_parse_result.document),
-    )
-    assert mismatches == []
-    assert len(collect_legacy_identities(legacy)) == 11
+    """Section identity, ``raw``, ``source`` and ``status`` match the golden slice."""
+
+    def identity(index: str, section: str, rule: dict) -> tuple:
+        return (
+            rule["rule_id"],
+            index,
+            section,
+            rule["raw"],
+            rule["source"],
+            rule.get("status"),
+        )
+
+    golden = yaml.safe_load(RENDER_GOLDEN_SLICE_LEGACY_YAML.read_text(encoding="utf-8"))
+    expected = [
+        identity(section["index"], section["section"], rule)
+        for section in golden["sections"]
+        for rule in section.get("rules") or []
+    ]
+    parsed = [
+        identity(section.index, section.section, rule.model_dump())
+        for section in render_golden_slice_parse_result.document.sections
+        for rule in section.rules or []
+    ]
+    assert len(expected) == 11
+    assert sorted(parsed) == sorted(expected)
 
 
 def test_typed_stages_rule_count_matches_staged_rules(
@@ -143,20 +157,6 @@ def test_typed_stages_rule_count_matches_staged_rules(
         if rule.stages
     )
     assert render_golden_slice_parse_result.typed_stages_rule_count == staged
-
-
-def test_parse_html_tree_skipped_status_matches_legacy(
-    render_golden_slice_parse_result,
-) -> None:
-    legacy = read_cleaned_index(RENDER_GOLDEN_SLICE_LEGACY_YAML)
-    legacy_rows = collect_legacy_identities(legacy)
-    structured_rows = collect_structured_identities(
-        render_golden_slice_parse_result.document
-    )
-    for rule_id, legacy_row in legacy_rows.items():
-        if legacy_row.status != "skipped":
-            continue
-        assert structured_rows[rule_id].status == "skipped", rule_id
 
 
 def test_parsed_rules_use_typed_stages_not_legacy_opaque_strings(
@@ -174,3 +174,61 @@ def test_parsed_rules_use_typed_stages_not_legacy_opaque_strings(
                 assert " " not in stage_value, (
                     f"{rule.rule_id}: legacy-style opaque stage string {stage_value!r}"
                 )
+
+
+def _parse_section(*lines: str, config: ParserConfig | None = None) -> HtmlParseResult:
+    paragraphs = "".join(
+        f'<p class="schg" id="r{number}">{line}</p>'
+        for number, line in enumerate(lines, start=1)
+    )
+    fragment = (
+        f'<html><body><section id="s"><h2>9.9 Sample</h2>{paragraphs}'
+        "</section></body></html>"
+    )
+    return parse_html_tree(html.fromstring(fragment), config or ParserConfig())
+
+
+def test_overlays_apply_correction_then_manual_then_section() -> None:
+    """The manual mapping only matches corrected text whose ``*D`` is still unmapped."""
+    config = ParserConfig(
+        corrections={"r1": "*D → mapped"},
+        manual_mappings=[ManualMapping(from_text="*D → mapped", to_text="*D → t")],
+        section_mappings_sections={"9.9": {"*D": "D"}},
+    )
+    result = _parse_section("*D → d", config=config)
+    (rule,) = _structured_rules(result.document)
+    assert rule.raw == "*D → d"
+    assert render_legacy_rule_fields(rule)["stages"] == ["D", "t"]
+    assert result.unmatched_manual_mappings == []
+    assert result.unmatched_corrections == []
+
+
+def test_else_copies_only_the_immediately_preceding_environment() -> None:
+    result = _parse_section("a → b / _#", "c → d / #_", "e → f / else")
+    rules = list(_structured_rules(result.document))
+    assert rules[2].env is None
+    assert rules[2].exception == rules[1].env
+
+
+def test_else_after_else_keeps_its_environment() -> None:
+    """The first ``else`` has no ``env`` left for the second one to copy."""
+    result = _parse_section("a → b / _#", "c → d / else", "e → f / else")
+    rules = list(_structured_rules(result.document))
+    assert rules[1].exception == rules[0].env
+    assert rules[2].exception is None
+    assert render_legacy_rule_fields(rules[2])["env"] == "else"
+
+
+def test_else_copies_position_only_environment() -> None:
+    result = _parse_section("a → b / medially", "c → d / else")
+    rules = list(_structured_rules(result.document))
+    assert rules[1].env is None
+    assert rules[1].exception is not None
+    assert rules[1].exception.position == rules[0].env.position
+
+
+def test_else_after_other_environment_text_is_not_catch_all() -> None:
+    result = _parse_section("a → b / #_", "c → d / _# else")
+    rules = list(_structured_rules(result.document))
+    assert rules[1].exception is None
+    assert rules[1].env is not None or rules[1].comment

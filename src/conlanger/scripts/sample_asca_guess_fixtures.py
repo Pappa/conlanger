@@ -1,6 +1,6 @@
 """Sample structured index rules and append heuristic ASCA-guess fixture rows.
 
-Rules come from ``index_diachronica_structured.yml`` rendered to legacy-shaped
+Rules come from ``index_diachronica.yml`` rendered to Index-shaped
 strings (``--yaml-in`` overrides the path). RNG seed is fixed (default 20260802)
 and recorded beside the fixture.
 """
@@ -27,9 +27,8 @@ from conlanger.compile.models.rules import (
     SoundChangeRule,
 )
 from conlanger.scripts.config_loaders import load_compiler_config
-from conlanger.scripts.pipeline_defaults import ROOT
+from conlanger.scripts.pipeline_defaults import DEFAULT_YAML, ROOT
 from conlanger.structured.legacy_document import load_legacy_document
-from conlanger.structured.paths import DEFAULT_STRUCTURED_YAML
 
 DEFAULT_CSV = ROOT / "tests/fixtures/sound_change_rules.csv"
 DEFAULT_SEED = 20260802
@@ -281,7 +280,7 @@ def collect_schg_rules(yaml_path: Path) -> list[dict]:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--yaml-in", type=Path, default=DEFAULT_STRUCTURED_YAML)
+    parser.add_argument("--yaml-in", type=Path, default=DEFAULT_YAML)
     parser.add_argument("--csv", type=Path, default=DEFAULT_CSV)
     parser.add_argument("--seed", type=int, default=DEFAULT_SEED)
     parser.add_argument("-n", type=int, default=DEFAULT_N)

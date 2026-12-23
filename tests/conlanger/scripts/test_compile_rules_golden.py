@@ -1,4 +1,4 @@
-"""Tests for ``compile_structured_rules`` CLI."""
+"""Golden tests: typed index YAML → ``compile_rules`` (validate profile) → inventory."""
 
 from __future__ import annotations
 
@@ -9,8 +9,8 @@ from unittest.mock import patch
 
 import pytest
 
-from conlanger.scripts import compile_structured_rules as mod
-from conlanger.scripts import create_structured_index as create_mod
+from conlanger.scripts import compile_rules as mod
+from conlanger.scripts import create_index as create_mod
 from conlanger.scripts import validate_rules as validate_mod
 from conlanger.tools.compiled_rule_shape import compiled_rule_validation_specs
 from conlanger.tools.compiled_rules_yaml import read_compiled_rules_yaml
@@ -21,8 +21,9 @@ from tests.conlanger.structured_fixture_paths import (
 )
 
 _REPO_ROOT = Path(__file__).resolve().parents[3]
-_LEGACY_COMPILED_YAML = _REPO_ROOT / "diagnostics" / "compile" / "asca_rules.yml"
-_LEGACY_INVENTORY_DIR = _REPO_ROOT / "diagnostics" / "inventory"
+_VALIDATE_PROFILE = _REPO_ROOT / "config" / "compile" / "asca" / "compiler_config.yml"
+_COMMITTED_COMPILED_YAML = _REPO_ROOT / "diagnostics" / "compile" / "asca_rules.yml"
+_COMMITTED_INVENTORY_DIR = _REPO_ROOT / "diagnostics" / "inventory"
 _INVENTORY_SPLITS = (
     "rule-inventory-success.csv",
     "rule-inventory-error.csv",
@@ -83,10 +84,10 @@ def _fanout_index_pairs(entry: dict) -> list[tuple[str, str]]:
     )
 
 
-def _legacy_inventory_index_pairs(rule_id: str) -> list[tuple[str, str]]:
+def _committed_inventory_index_pairs(rule_id: str) -> list[tuple[str, str]]:
     pairs: list[tuple[str, str]] = []
     for name in _INVENTORY_SPLITS:
-        with (_LEGACY_INVENTORY_DIR / name).open(
+        with (_COMMITTED_INVENTORY_DIR / name).open(
             encoding="utf-8", newline=""
         ) as handle:
             for row in csv.DictReader(handle):
@@ -106,11 +107,13 @@ def fanout_compiled_by_id(tmp_path_factory: pytest.TempPathFactory) -> dict[str,
     compiled_out = tmp_path_factory.mktemp("fanout") / "asca_rules.yml"
     previous = sys.argv
     sys.argv = [
-        "compile_structured_rules",
+        "compile_rules",
         "--yaml-in",
         str(COMPILE_FANOUT_GOLDEN_STRUCTURED_YAML),
         "--compiled-out",
         str(compiled_out),
+        "--compiler-config",
+        str(_VALIDATE_PROFILE),
     ]
     try:
         assert mod.main() == 0
@@ -120,56 +123,46 @@ def fanout_compiled_by_id(tmp_path_factory: pytest.TempPathFactory) -> dict[str,
 
 
 @pytest.fixture(scope="module")
-def legacy_compiled_by_id() -> dict[str, dict]:
-    return _compiled_rules_by_id(_LEGACY_COMPILED_YAML)
+def committed_compiled_by_id() -> dict[str, dict]:
+    return _compiled_rules_by_id(_COMMITTED_COMPILED_YAML)
 
 
 @pytest.mark.parametrize("rule_id", _FANOUT_RULE_IDS)
-def test_default_compile_matches_legacy_fanout_shape(
+def test_validate_profile_compile_matches_committed_fanout_shape(
     rule_id: str,
     fanout_compiled_by_id: dict[str, dict],
-    legacy_compiled_by_id: dict[str, dict],
+    committed_compiled_by_id: dict[str, dict],
 ) -> None:
-    """Validate-profile default: v4 steps/alternatives match committed asca_rules.yml."""
+    """Validate profile: v4 steps/alternatives match committed asca_rules.yml."""
     assert _fanout_fields(fanout_compiled_by_id[rule_id]) == _fanout_fields(
-        legacy_compiled_by_id[rule_id]
+        committed_compiled_by_id[rule_id]
     )
 
 
 @pytest.mark.parametrize("rule_id", _FANOUT_RULE_IDS)
-def test_golden_inventory_indices_match_legacy_validate_run(
+def test_golden_inventory_indices_match_committed_validate_run(
     rule_id: str,
     fanout_compiled_by_id: dict[str, dict],
 ) -> None:
-    """Same (step_idx, alt_idx) rows as the committed legacy validate inventory."""
+    """Same (step_idx, alt_idx) rows as the committed validate inventory."""
     assert _fanout_index_pairs(fanout_compiled_by_id[rule_id]) == (
-        _legacy_inventory_index_pairs(rule_id)
+        _committed_inventory_index_pairs(rule_id)
     )
 
 
-def test_compile_structured_rules_missing_yaml(tmp_path: Path, monkeypatch) -> None:
-    missing = tmp_path / "missing.yml"
-    monkeypatch.setattr(
-        sys,
-        "argv",
-        ["compile_structured_rules", "--yaml-in", str(missing)],
-    )
-    assert mod.main() == 1
-
-
-def test_compile_structured_rules_writes_compiled_yaml(
-    tmp_path: Path, monkeypatch
-) -> None:
+def test_compile_rules_writes_compiled_yaml(tmp_path: Path, monkeypatch) -> None:
     compiled_out = tmp_path / "asca_rules.yml"
     monkeypatch.setattr(
         sys,
         "argv",
         [
-            "compile_structured_rules",
+            "compile_rules",
             "--yaml-in",
             str(RENDER_GOLDEN_SLICE_STRUCTURED_YAML),
             "--compiled-out",
             str(compiled_out),
+            "--compiler-config",
+            str(_VALIDATE_PROFILE),
         ],
     )
     assert mod.main() == 0
@@ -179,23 +172,23 @@ def test_compile_structured_rules_writes_compiled_yaml(
     assert "rules:" in text
 
 
-def test_structured_pipeline_smoke_no_legacy_inventory_writes(
+def test_pipeline_smoke_leaves_committed_inventory_alone(
     tmp_path: Path, monkeypatch
 ) -> None:
-    """Small HTML slice → structured YAML → compile → validate (isolated inventory)."""
+    """Small HTML slice → index YAML → compile → validate (isolated inventory)."""
     repo_root = Path(__file__).resolve().parents[3]
     work = repo_root / "tests" / "tmp" / tmp_path.name
     work.mkdir(parents=True, exist_ok=True)
-    yaml_out = work / "structured.yml"
+    yaml_out = work / "index.yml"
     parse_dir = work / "parse"
     compiled_out = work / "compile" / "asca_rules.yml"
-    inventory_dir = work / "structured-inventory"
+    inventory_dir = work / "inventory"
 
     monkeypatch.setattr(
         sys,
         "argv",
         [
-            "create_structured_index",
+            "create_index",
             "--html",
             str(RENDER_GOLDEN_SLICE_HTML),
             "--yaml-out",
@@ -210,21 +203,19 @@ def test_structured_pipeline_smoke_no_legacy_inventory_writes(
         sys,
         "argv",
         [
-            "compile_structured_rules",
+            "compile_rules",
             "--yaml-in",
             str(yaml_out),
             "--compiled-out",
             str(compiled_out),
+            "--compiler-config",
+            str(_VALIDATE_PROFILE),
         ],
     )
     assert mod.main() == 0
 
-    legacy_inventory = Path("diagnostics/inventory")
-    changelog_before = (
-        (legacy_inventory / "rule-inventory-changelog.csv").read_text(encoding="utf-8")
-        if (legacy_inventory / "rule-inventory-changelog.csv").is_file()
-        else ""
-    )
+    changelog = _COMMITTED_INVENTORY_DIR / "rule-inventory-changelog.csv"
+    changelog_before = changelog.read_text(encoding="utf-8")
 
     fake_asca = work / "fake-asca"
     fake_asca.write_text("", encoding="utf-8")
@@ -255,8 +246,4 @@ def test_structured_pipeline_smoke_no_legacy_inventory_writes(
         )
         assert validate_mod.main() == 0
 
-    if (legacy_inventory / "rule-inventory-changelog.csv").is_file():
-        changelog_after = (legacy_inventory / "rule-inventory-changelog.csv").read_text(
-            encoding="utf-8"
-        )
-        assert changelog_after == changelog_before
+    assert changelog.read_text(encoding="utf-8") == changelog_before

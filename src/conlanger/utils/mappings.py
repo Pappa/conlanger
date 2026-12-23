@@ -1,79 +1,10 @@
-"""Index→ASCA mapping models and in-memory apply/normalize helpers."""
+"""Feature-mapping model and matrix rename helper for compile-time fields."""
 
 from __future__ import annotations
 
 import re
-from typing import Any
 
-from pydantic import (
-    BaseModel,
-    ConfigDict,
-    Field,
-    field_validator,
-    model_validator,
-)
-
-from conlanger.utils.series import section_index_prefixes
-from conlanger.utils.skip_models import SkipRule, SkipSection
-
-
-class GroupMapping(BaseModel):
-    model_config = ConfigDict(frozen=True)
-    grouping: str
-    mapping: str
-    comment: str = ""
-
-
-class IpaMapping(BaseModel):
-    model_config = ConfigDict(frozen=True)
-    index_feature: str
-    ipa_target: str
-    confidence: str | None = None
-    notes: str = ""
-
-
-class ManualMapping(BaseModel):
-    model_config = ConfigDict(frozen=True)
-    """One owner-authored substring rewrite from ``manual_mappings``."""
-
-    from_text: str
-    to_text: str
-    reason: str = ""
-    use_regex: bool = False
-    comment: bool = False
-    count: int
-
-    @model_validator(mode="before")
-    @classmethod
-    def set_default_count(cls, values: dict[str, Any]) -> dict[str, Any]:
-        if values.get("count", None) is not None:
-            return values
-        if values.get("use_regex", False):
-            values["count"] = 0  # 0 replace all matches
-        else:
-            values["count"] = -1  # -1 replace all matches
-
-        return values
-
-
-class ManualMappingHit(BaseModel):
-    model_config = ConfigDict(frozen=True)
-    """A single substring replace performed by ``apply_manual_mappings``."""
-
-    from_text: str
-    to_text: str
-
-
-class ManualMappingMatch(BaseModel):
-    model_config = ConfigDict(frozen=True)
-    """Debug row for a manual mapping applied during ingest."""
-
-    section_index: str
-    section_name: str
-    rule_id: str
-    source: str
-    from_text: str
-    to_text: str
+from pydantic import BaseModel, ConfigDict
 
 
 class FeatureMapping(BaseModel):
@@ -84,70 +15,6 @@ class FeatureMapping(BaseModel):
     host: str = ""
     confidence: str = ""
     notes: str = ""
-
-
-class ParserConfig(BaseModel):
-    """Fat parse-time config: mapping tables plus runtime parser settings."""
-
-    model_config = ConfigDict(frozen=True, arbitrary_types_allowed=True)
-
-    manual_mappings: list[ManualMapping] = Field(default_factory=list)
-    ipa_mappings: tuple[IpaMapping, ...] = Field(default_factory=tuple)
-    ipa_mappings_confidence: frozenset[str] = frozenset()
-    feature_mappings: dict[str, FeatureMapping] = Field(default_factory=dict)
-    corrections: dict[str, str] = Field(default_factory=dict)
-    series_expansions: dict[str, tuple[str, ...]] = Field(default_factory=dict)
-    section_mappings_sections: dict[str, dict[str, str]] = Field(default_factory=dict)
-    skip_sections: list[SkipSection] = Field(default_factory=list)
-    skip_rules: list[SkipRule] = Field(default_factory=list)
-
-    @field_validator("skip_sections", mode="before")
-    @classmethod
-    def set_skip_sections(cls, values: Any) -> list[SkipSection]:
-        if isinstance(values, list):
-            return [SkipSection(**value) for value in values]
-        raise ValueError("skip_sections must be a list of SkipSection objects")
-
-    @field_validator("skip_rules", mode="before")
-    @classmethod
-    def set_skip_rules(cls, values: Any) -> list[SkipRule]:
-        if isinstance(values, list):
-            return [SkipRule(**value) for value in values]
-        raise ValueError("skip_rules must be a list of SkipRule objects")
-
-    @field_validator("series_expansions", mode="before")
-    @classmethod
-    def set_series_expansions(cls, values: Any) -> dict[str, tuple[str, ...]]:
-        if isinstance(values, dict) and all(
-            isinstance(value, list) for value in values.values()
-        ):
-            return {str(key): tuple(value) for key, value in values.items()}
-        raise ValueError("series_expansions must be a dict of series expansion objects")
-
-    def resolved_ipa_mappings(self) -> dict[str, str]:
-        """Return IPA char → target map, optionally filtered by confidence."""
-        if not self.ipa_mappings_confidence:
-            return {
-                row.index_feature: row.ipa_target
-                for row in self.ipa_mappings
-                if row.ipa_target
-            }
-        return {
-            row.index_feature: row.ipa_target
-            for row in self.ipa_mappings
-            if row.confidence in self.ipa_mappings_confidence and row.ipa_target
-        }
-
-    def resolved_section_mappings(self, section_index: str) -> dict[str, str]:
-        """Merge section rows via longest-prefix ancestry; child overrides parent."""
-        result: dict[str, str] = {}
-        if not section_index:
-            return result
-        for prefix in section_index_prefixes(section_index):
-            section_map = self.section_mappings_sections.get(prefix)
-            if section_map:
-                result.update(section_map)
-        return result
 
 
 def normalize_feature_matrices_in_field(
@@ -184,58 +51,3 @@ def normalize_feature_matrices_in_field(
         return f"[{inner}]"
 
     return re.sub(r"\[([^\]]*)\]", replace_bracket_inner, text)
-
-
-def normalize_ipa_in_field(text: str, mappings: dict[str, str]) -> str:
-    """Replace Index IPA characters in one rule field with ASCA targets."""
-    if not text or not mappings:
-        return text
-    for source in sorted(mappings.keys(), key=len, reverse=True):
-        text = text.replace(source, mappings[source])
-    return text
-
-
-def apply_section_mappings(
-    text: str,
-    section_mappings: dict[str, str],
-) -> str:
-    """Replace section-scoped tokens on the working line (``raw`` unchanged upstream)."""
-    if not text or not section_mappings:
-        return text
-    ordered = sorted(
-        section_mappings.items(), key=lambda pair: len(pair[0]), reverse=True
-    )
-    working = text
-    for from_text, to_text in ordered:
-        if from_text and from_text in working:
-            working = working.replace(from_text, to_text)
-    return working
-
-
-def apply_manual_mappings(
-    text: str,
-    mappings: list[ManualMapping],
-) -> tuple[str, list[ManualMappingHit]]:
-    """Replace ``from_text`` substrings with ``to_text`` (all occurrences).
-    If ``use_regex`` is True, the replacement is performed using a regular expression.
-
-    Mappings are applied in the order they are provided.
-    """
-    if not text or not mappings:
-        return text, []
-    working = text
-    hits: list[ManualMappingHit] = []
-    for row in mappings:
-        if row.use_regex and re.search(row.from_text, working) is not None:
-            try:
-                working = re.sub(row.from_text, row.to_text, working, count=row.count)
-            except Exception as e:
-                print(
-                    f"Error applying manual mapping: {row.from_text} -> {row.to_text}: {e}"
-                )
-                raise
-            hits.append(ManualMappingHit(from_text=row.from_text, to_text=row.to_text))
-        elif row.from_text and row.from_text in working:
-            working = working.replace(row.from_text, row.to_text, row.count)
-            hits.append(ManualMappingHit(from_text=row.from_text, to_text=row.to_text))
-    return working, hits

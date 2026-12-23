@@ -1,170 +1,86 @@
 # Index Diachronica parse
 
-**Legacy parse.** The replacement typed-stage parse is in development under `conlanger.structured`: see [structured-rules-parse.md](./structured-rules-parse.md) and [structured-rules-overview.md](./structured-rules-overview.md) ([ADR-0019](../adr/0019-structured-rules-typed-stages.md)). This page documents the current `conlanger.ingest` pipeline until legacy deletion (task 0074).
+Stage 1 of the pipeline **parse → compile → validate** ([ADR-0013](../adr/0013-parse-compile-validate.md)). `uv run create_index` turns Index Diachronica HTML into the typed, **applier-neutral** rule index `data/diachronica/index_diachronica.yml`.
 
-Parse-time transforms turn Index Diachronica HTML into an **applier-neutral** rule index YAML. Each **corpus rule** carries **`stages`** (ordered opaque spine strings), optional **`env`** / **`exception`** (string or **`IndexContext`**), **`raw`**, **`rule id`**, and **`source`** — not YAML `input`/`output` keys ([ADR-0011](../adr/0011-index-rule-stages.md)). Parse normalizes Index surface and project phonology in those fields; applier-specific syntax is deferred to [compile](./sound-change-applier.md). The HTML line is preserved in **`raw`** for audit ([ADR-0006](../adr/0006-html-source-of-truth-yaml-successor.md), [ADR-0010](../adr/0010-historical-fidelity-class-first-status.md), [ADR-0016](../adr/0016-parse-pipeline-order-and-raw-semantics.md)).
+Each **corpus rule** is a **`StructuredRule`**: typed **`stages`**, optional **`env`** / **`exception`** (**`Context`**), **`raw`**, **`rule_id`**, and **`source`** ([ADR-0019](../adr/0019-structured-rules-typed-stages.md); field reference in [structured-rules-schema.md](./structured-rules-schema.md)). The HTML line is preserved in **`raw`** for audit ([ADR-0006](../adr/0006-html-source-of-truth-yaml-successor.md), [ADR-0016](../adr/0016-parse-pipeline-order-and-raw-semantics.md)).
 
-**Primary code:** [src/conlanger/ingest/parser.py](../../src/conlanger/ingest/parser.py) (`IndexDiachronicaParser(parser_config)`); parse output is assembled as pydantic `Index` / `IndexSection` / `IndexRule` / `IndexContext` ([index_models.py](../../src/conlanger/utils/index_models.py), [ADR-0017](../adr/0017-structured-env-exception-indexcontext.md)). `parse()` returns one document mapping with top-level `name` (`"Index Diachronica"`) and `sections`; serialization uses `Index.model_dump(exclude_none=True, mode="python")` at that boundary only. **Bracket-aware scanning** (nested `{…}`, optional `(…)`, matrices `[…]`, comma/space splits): [src/conlanger/utils/bracket_scanner.py](../../src/conlanger/utils/bracket_scanner.py) (`BracketScanner`, `split_outside_brackets`). **Nested set flatten** (env / exception / stages): [flatten_nested_sets.py](../../src/conlanger/ingest/utils/flatten_nested_sets.py). **Collective subscript expansion:** [src/conlanger/utils/series.py](../../src/conlanger/utils/series.py) (`apply_series_expansions` from `ParserConfig.series_expansions`). **Correspondence-series indices** stay Index-shaped at parse and expand at [compile](./sound-change-applier.md) via `CompilerConfig`. **Config I/O:** [config_loaders.py](../../src/conlanger/scripts/config_loaders.py) reads `config/parser/`; **orchestration:** `uv run create_index` → [create_index.py](../../src/conlanger/scripts/create_index.py).
+**Scope:** parse-time only. Index feature names, class letters, length marks, nested sets, and chains stay as written in the Index. Applier syntax is produced at [compile](./compile-rules.md).
 
-**Scope:** parse-time only. Class-letter expansion, length marks, ejectives, laryngeal aliases, and multi-step **chain expansion** run at [applier compile](./sound-change-applier.md). Compile validation runs in [validate](./validate.md) ([ADR-0003](../adr/0003-validate-after-applier-compile.md)).
+**Related:** [ADR-0004](../adr/0004-series-indices-per-section-maps.md) (series indices), [GLOSSARY.md](../../GLOSSARY.md).
 
-**Related:** [ADR-0004](../adr/0004-series-indices-per-section-maps.md) (correspondence-series indices), [GLOSSARY.md](../../GLOSSARY.md).
+## Package imports
 
-**Package imports:** `ingest` may import `utils` only (not `compile`); shared helpers such as [`bracket_scanner.py`](../../src/conlanger/utils/bracket_scanner.py) live under `utils`. Parse-side position extraction into `IndexContext`: [`index_context_position.py`](../../src/conlanger/ingest/utils/index_context_position.py). Position projection of `IndexContext` to env/exception strings is compile-time: [`project_index_context.py`](../../src/conlanger/compile/project_index_context.py). The `ingest` ↔ `compile` independence contract and the `structured` isolation contracts are enforced by `uv run lint-imports` (see [coding-standards.md](../agents/coding-standards.md#imports-and-package-layers)).
+| Package | Role | May import |
+| --- | --- | --- |
+| [`conlanger.structured`](../../src/conlanger/structured/) | Parse, typed models, YAML I/O, rendering to strings | `utils` |
+| [`conlanger.compile`](../../src/conlanger/compile/) | Applier compile | `utils` |
+| [`conlanger.utils`](../../src/conlanger/utils/) | Shared string helpers | — |
 
-### Feature name mappings (parse vs compile)
+`structured` and `compile` never import each other; `uv run lint-imports` enforces it ([coding-standards.md](../agents/coding-standards.md#imports-and-package-layers)). Scripts and `tools` join the two.
 
-Distinctive-feature **names** inside postfix `[...]` matrices are a **two-tier** policy. **Parse** applies `config/parser/feature_mappings.yml` only: Index synonym renames, polarity inverts on cleaned-index names, and tone row ids (`tone` → `tone:N` on the spine). **Compile** applies `config/compile/asca/feature_mappings.yml`: ASCA target renames, multi-feature **bundles**, and polarity inverts that project to ASCA geometry (e.g. place rows). Bracket syntax stays applier-neutral in YAML; colon host matrices are compile-only. Index `%` / `$` and stress marks follow the same tier policy (Index symbols in SoT; atomic `%`/`$` compile migration in ticket 153).
+## Document-level steps
 
----
+`parse_html_tree` in [`structured/parse/html_source.py`](../../src/conlanger/structured/parse/html_source.py):
 
+1. Load the HTML with lxml and turn `<sub>` into Unicode subscripts (`load_html_document`, `normalize_sub_tags`).
+2. Make one section per `//section[@id]` with an `<h2>`; split the heading into dotted `index` and title.
+3. Take the first non-`schg` `<p>` as the section `citation`, and later ones as `comments`.
+4. Parse each `<p class="schg">` as one rule.
+5. Rewrite a bare `/ else` rule: the previous rule's `env` becomes this rule's `exception` ([`section_policy.py`](../../src/conlanger/structured/parse/section_policy.py)).
+6. Set `status: skipped` on sections listed in `skip_sections`.
 
+## Per-rule steps
 
-## Document-level pipeline
+`raw` is stored first and never rewritten. The other steps act on a **working copy** of the line, in this order:
 
+| Order | Step | Code |
+| --- | --- | --- |
+| 1 | Rule listed in `skip_rules` → `status: skipped`, no further parsing | `section_policy.py` |
+| 2 | **Index Diachronica correction** by rule id (`index_corrections.yml`) | `html_source.py` |
+| 3 | **Manual mappings**, in definition order (`manual_mappings.yml`) | [`overlays.py`](../../src/conlanger/structured/parse/overlays.py) |
+| 4 | Whole-line quoted prose → empty `stages` plus `comment` | `utils/gloss.py` |
+| 5 | **Section mappings**, merged by section ancestry | `overlays.py` |
+| 6 | Collective subscripts (`Xₓ`) fan out per `series_expansions` | `overlays.py` |
+| 7 | Prose: first-`;` comment, `sporadic` glosses, editorial glosses, stress prose, `position`, `dialect`, `//` tails | [`prose.py`](../../src/conlanger/structured/parse/prose.py) |
+| 8 | Surface grammar → typed segments: matrices, subscripts, stress mark `”`, variation `~`, gaps `…`, nested sets, identity bindings | [`lexer.py`](../../src/conlanger/structured/parse/lexer.py), [`grammar.py`](../../src/conlanger/structured/parse/grammar.py) |
+| 9 | IPA character mappings on typed segments (`ipa_mappings.yml`) | [`build.py`](../../src/conlanger/structured/parse/build.py) |
 
-| Step                                                        | Status      | Order | Rationale                                                                                                          | Code                                                |
-| ----------------------------------------------------------- | ----------- | ----- | ------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------- |
-| HTML load + `<sub>` normalisation (lxml, non-strict)        | implemented | 1     | Real-world Index markup has quirks; lxml tolerates them; disk I/O stays in scripts.                                | `load_html_document`, `create_index`                |
-| DOM → index document                                        | implemented | 2     | Walk loaded tree; `source_file` names provenance in rule `source`.                                                 | `IndexDiachronicaParser.parse`                      |
-| Section discovery (`//section[@id]`, first `<h2>`)          | implemented | 3     | One sound-change section per HTML `<h2>` block.                                                                    | `IndexDiachronicaParser.parse`                      |
-| Section heading split (`index`, section title)              | implemented | 4     | Dotted ancestry key drives hierarchical series lookup ([ADR-0004](../adr/0004-series-indices-per-section-maps.md)). | `parse_section_heading`                             |
-| Citation extraction (first `<p>` after `<h2>`, non-`schg`)  | implemented | 5     | Bibliographic provenance per section.                                                                              | `IndexDiachronicaParser.parse`                      |
-| Rule extraction (`<p class="schg">` → `parse_rule_element`) | implemented | 6     | Sound-change rules are the index payload.                                                                          | `IndexDiachronicaParser.parse`                      |
+Notation details:
 
+- `position` keys are `medial`, `in`, `near`, `adjacent_to`, and `penult`.
+- The stress mark `”` is stored as `stressed: true` on the segment.
+- A lone `*` immediately before `”` and a segment is Index spelling and is not stored. Reconstruction `*`, `&`, and `<…>` otherwise stay in the literal's spelling.
+- Correspondence-series indices (`h₁`, `s₁`) stay literal; compile maps them.
 
----
+## Lines the grammar cannot parse
 
+The rule is kept with its `raw` and empty `stages`, and is listed in `diagnostics/parse/unparsed_rules.csv`. This includes lines with no `→`. If only the environment fails, it moves to `comment` and the reason is `env_fallback:…`.
 
+## Feature name mappings (render vs compile)
 
-## Per-rule pipeline
+The YAML keeps **Index** feature names. Two tables apply later:
 
-Deterministic order is fixed in `parse_rule_string` (`ingest/parser.py`).
+1. `config/parser/feature_mappings.yml` applies when typed rules are rendered to strings for compile: Index synonyms, polarity inverts, and tone rows.
+2. `config/compile/asca/feature_mappings.yml` applies during ASCA compile: ASCA renames, feature **bundles**, and place geometry.
 
-### Phase A — HTML text extraction
+Nested sets are also flattened at render. See [compile-rules.md](./compile-rules.md#from-typed-rules-to-strings).
 
+## Outputs
 
-| Step                                                  | Status      | Order | Rationale                                                                                                                                                                                                                                                                                                                                                                                                    | Code                                                                  |
-| ----------------------------------------------------- | ----------- | ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------- |
-| `<sub>` → Unicode subscripts                          | implemented | A1    | HTML `<sub>1</sub>` must become `₁` before token recognition.                                                                                                                                                                                                                                                                                                                                                | `extract_element_text`, `to_subscript`                              |
-| Whitespace collapse                                   | implemented | A2    | Normalize inter-element whitespace on the rule line.                                                                                                                                                                                                                                                                                                                                                         | `strip_whitespace` (via `extract_element_text`)                     |
-| Section skip (`skip_sections` in `parser_config.yml`) | implemented | F3    | Owner-curated hold-out when Index misrepresents source material; parse extracts rules normally, sets `status: skipped` on the section object; compile and inventory validation bypass those rules (ticket 78). Distinct from per-rule `status: skipped` (ticket 89). | `IndexDiachronicaParser.parse`, `DiachronicSeries`, `index_inventory` |
-| Rule skip (`skip_rules` in `parser_config.yml`)       | implemented | F4    | Owner-curated hold-out for individual **rule id**s; sets `status: skipped` on the index rule.                                                                                                                                                                                                                                                                                                                | `IndexDiachronicaParser.parse_rule_element`                           |
+| Output | Path |
+| --- | --- |
+| Rule index | `data/diachronica/index_diachronica.yml` |
+| Manual mapping hits | `diagnostics/parse/manual_mappings_matched_rules.csv` |
+| Unparsed rules | `diagnostics/parse/unparsed_rules.csv` |
 
-
-
-
-### Phase A½ — Working-line overlays (before structural split)
-
-Applied to a **working copy** of the extracted line; `raw` **is stored before any of this** and is never rewritten.
-
-
-| Step                                              | Status      | Order | Rationale                                                                                                                                                                                                                                                  | Code                             |
-| ------------------------------------------------- | ----------- | ----- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------- |
-| Index Diachronica correction overlay (by rule id) | implemented | A½1   | Owner-authored Unicode line fixes from `config/parser/index_corrections.yml` on the **working line** when the HTML **rule id** matches; `raw` stays HTML-only ([ADR-0016](../adr/0016-parse-pipeline-order-and-raw-semantics.md)).              | `IndexRule.update_rule` in `parse_rule_string` |
-| Manual mapping (`manual_mappings.yml`)            | implemented | A½2   | Owner-authored substring rewrites on the working line; **definition order** (not longest-match).                                                                                                                                                             | `apply_manual_mappings`          |
-| Section mapping (`section_mappings`)              | implemented | A½3   | Section-scoped token rewrites from `config/parser/parser_config.yml` (e.g. Austronesian `*D` → class letter `D`); ancestry merge via `section_index_prefixes` (ticket 97). | `apply_section_mappings`         |
-| Collective subscript expansion (`series_expansions`)                  | implemented | A½4    | Fan out `Xₓ` collectives from `config/parser/parser_config.yml` (grill 73). Runs first after `apply_section_mappings()` (before `init()`). Correspondence-series indices (`h₁`, `s₁`, …) stay literal until compile.                                                                                                                                                                              | `apply_series_expansions`  |
-| Quoted-prose detection                            | implemented | A½5   | Whole-line editorial prose → empty `stages` + `comment`; no further transforms.                                                                                                                                                                            | `is_quoted_prose_paragraph`      |
-
-
----
-
-
-
-## Per-rule pipeline (continued)
-
-
-
-### Phase B — Symbol normalization (before field split)
-
-Applied to the **remainder** after the first-`;` comment partition (see Phase B½); `raw` **is stored before any of this** (see `parse_rule_element`).
-
-
-| Step                                                 | Status      | Order | Rationale                                                                                                                           | Code                                               |
-| ---------------------------------------------------- | ----------- | ----- | ----------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
-| Index `%` / stem `$` in SoT                          | implemented | B1–B2 | Syllable boundary `%` and stem `$` stay Index-shaped in parsed YAML; ASCA `$` projection runs at compile ([sound-change-applier.md](./sound-change-applier.md)). | —                                                  |
-| Index stress mark `"` (U+201D) → `segment:[+stress]` | implemented | B3    | Index stress notation is phonological, not prose quotes; must become ASCA feature syntax. Prose curly quotes in env are left alone. | `normalize_index_stress_marks` (via `normalize_symbols`) |
-
-
-
-
-### Phase B½ — First-`;` rule comment partition (before structural split)
-
-After Phase A½ overlays (correction → manual mapping → section mapping) and quoted-prose detection; **before** symbol normalization and structural split inside **`IndexRule.init()`**. The tail is stored as index **rule comment** as-is (no symbol/feature/IPA/series transforms). Detectors (`sporadic`, trailing glosses, stress, medial) run on the remainder only — not on **rule comment**. Field-level env/exception `;` capture (`apply_semicolon_field_comments`) is retired in favour of this whole-line cut (ticket 77).
-
-
-| Step                                                      | Status      | Order | Rationale                                                                                                                                                                    | Code                           |
-| --------------------------------------------------------- | ----------- | ----- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------ |
-| Partition first `;` on working line                            | implemented | B½1   | Editorial tails (including arrows inside gloss) must not become spurious chain stages. Naive first-`;` anywhere; owner **Manual mapping** rows plant the intended delimiter. | `IndexRule.build` (`split_semicolon_comment`) |
-| No `→` in remainder → empty `stages` + optional `comment` | implemented | B½2   | Prose-only or mapping-shaped lines with no rule spine stay in the index; compile validation may fail.                                                                        | `parse_rule_element`           |
-
-
-
-
-### Phase C — Structural field split
-
-
-| Step                                     | Status      | Order | Rationale                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | Code                                                     |
-| ---------------------------------------- | ----------- | ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
-| Leading em-dash list marker strip (`—` ) | implemented | C1    | Index list formatting, not phonology (correction pass 16).                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | `IndexRule.build` (internal `extract_rule_parts`) |
-| Primary I/O split (first `→`)            | implemented | C2    | Core rule shape: `input → output [/ env] [! exception]`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | `split_input_output`                                     |
-| Output / env / exception split           | implemented | C3    | ASCA env uses `/`; exception via `!`, word `except`, or second `/`. A slash glued to output (`∅/ _#`) is the same delimiter without the preceding space (pass 82); symmetrically, env glued after a spaced slash (`∅ /{a,E}_`) splits when the character after `/` is env-start (pass 132). Lines that omit `/` entirely are Index errata — overlay in `index_corrections.yml`, not a parse partition. | `split_post_arrow`, `split_env_exception`                |
-| Remaining `→` → `>` in field values      | implemented | C4    | Chained outputs and embedded arrows must use ASCA `>` (correction pass 17).                                                                                                                                                                                                                                                                                                                                                                                                                                                          | `normalize_rule_arrows` (via `IndexRule.build`)   |
-
-
-**Missing** `→`**:** still a index rule (spine shape is ticket 90); no `status: skipped` unless the **rule id** is listed in `parser_config.yml` `skip_rules`. Boolean `skip` / `skipped` are not index fields.
-
-### Phase D — Class-first field transforms (post-split)
-
-
-| Step                                                                  | Status      | Order | Rationale                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | Code                       |
-| --------------------------------------------------------------------- | ----------- | ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------- |
-| Uncertainty gloss → `sporadic: true` + `comment`                      | implemented | D1    | `sporadic`/`sometimes`/`occasionally` are editorial qualifiers, not ASCA syntax (pass 19); a trailing `?` / `?` on env or exception is the same uncertainty marker (pass 132). Stripped prose captured, not discarded. Runs on remainder only (not **rule comment** seeded at B½).           | `apply_sporadic_qualifier` |
-| Trailing / embedded editorial gloss strip → `comment`                 | implemented | D2    | Prose in quotes, parens, semicolon tails breaks ASCA; capture-not-discard (passes 21, 24, 31, 82). Internal order: embedded quotes → trailing quotes → trailing parens (including unclosed `(prose…` and `= /ə/` pronunciation glosses; set/matrix parentheticals stay in stages) → semicolon prose. Field-level `;` capture retired (B½). Unclosed strip is stages-only so env/exception can still pair a gloss Index split across `!`. | `apply_trailing_glosses`   |
-| Env stress phrase normalization (`when stressed` / `when unstressed`) | implemented | D3    | Strip trailing stress prose from env/exception `context` into **rule comment**; attach `[+stress]` / `[-stress]` on the rule input (merge with existing postfix matrices). Exception: `when neither vowel is stressed` → comment only (pass 22 / ticket 56). Whole-env bare stress-only strings are out of scope here.                                                                                                                                                                                                                              | `apply_stress_conditions`  |
-| Prose conditional env phrases                                         | implemented | D3½   | Index conditional prose → project env strings (pass 134); runs before prose position and `//` split (165).                                                                                                                                                                                                       | `apply_prose_conditional_env_conditions` |
-| Prose position env phrases                                          | implemented | D3¾   | Bare position prose → Index env strings (`U#`, `U[±stress]`, …); no Tier C ASCA literals at parse (107, 163).                                                                                                                                                                                                  | `apply_prose_position_env_conditions` |
-| Index ` // ` env shorthand + prose exception tails                   | implemented | D3⅞   | Split into structured `IndexContext` env/exception; compile emits ASCA `//` grammar (108, 164).                                                                                                                                                                                                           | `apply_double_slash_env_conditions` |
-| Editorial `in` before mechanical `#U` / `U#`                        | implemented | D3⅞+  | Parse-only strip on env/exception `context` after 107/108, before feature/IPA (pass 98); helper in `ingest/utils/transforms.py` (150).                                                                                                                                                                  | `apply_syllable_position_editorial_strip` |
-| Feature matrix synonym replacement (inside `[...]` only)              | implemented | D4    | **Parse tier** only: `config/parser/feature_mappings.yml` (`rename`, `rename_invert`, `tone` → `tone:N`; pass 62). Bundles and ASCA-place geometry run at [compile](./sound-change-applier.md) via `config/compile/asca/feature_mappings.yml`. Unmapped names stay literal for `unknown_feature` clustering. Runs on env/exception **`context`** (not `position`) **before** neighbour/medial extraction so prose like `near [+emphatic]` is normalized first (143). | `apply_feature_mappings`   |
-| IPA character substitution                                          | implemented | D4½   | `config/parser/ipa_mappings.yml` on stages and env/exception **`context`**; same ordering constraint as D4 (before `apply_index_context_position_extraction`).                                                                                                                                                                                                                                                          | `apply_ipa_mappings`       |
-| Env medial / neighbour position extraction                          | implemented | D6    | Post-split `IndexContext.position` for `medial`, `adjacent_to`, `near`, `in` (143); compile projects to ASCA (144). Runs **after** D4/D4½.                                                                                          | `apply_index_context_position_extraction` |
-| Dialect prose in env/exception `context`                            | implemented | D7    | Structured `dialect` on `IndexContext`; `context` trimmed when fully parsed.                                                                                                                                                                                                                                                                                                                              | `IndexRule.apply_dialects_to_env_fields` |
-
-
-
-
-### Phase E — Rule assembly (post-transform)
-
-
-| Step                                                     | Status       | Order | Rationale                                                                                                                                                                                                                                 | Code                                 |
-| -------------------------------------------------------- | ------------ | ----- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------ |
-| Multi-step chains (`a > b > c`)                          | compile-time | —     | One index row per HTML line; adjacent **stages** expand at compile ([expand_chained_index_rule](../../src/conlanger/compile/tools/asca/chains.py)). Chains **with** env/exception stay one row; env/exception attach to each emitted step. | `SoundChangeRule` / compile pipeline |
-| Attach provenance (`raw`, `source`, optional `sporadic`) | implemented  | E1    | Every emitted rule carries HTML line ref and original Index text.                                                                                                                                                                         | `parse_rule_element`                 |
-
-
-
-
-### Phase F — Section post-pass (after per-line extract)
-
-
-| Step                                                    | Status      | Order | Rationale                                                                                                                                                                                                                                                                                 | Code                                        |
-| ------------------------------------------------------- | ----------- | ----- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
-| Catch-all `/ else` → complementary `exception`          | implemented | F1    | Index default branch is not an env; when the previous rule has `env` and no `exception`, omit `env` and set `exception` to that env (pass 53). Deferred: prev with both env+exception, neither, or else-after-else. | `resolve_catch_all_else_rules` (in `parse`) |
-| Nested `{…}` set flatten (env / exception / stages)     | implemented | F1½   | ASCA rejects same-type nested braces; union + parenthetical-in-set rewrite via `BracketScanner` (passes 69–70). `raw` unchanged. Runs immediately after F1.                                                                                              | `flatten_nested_sets_in_section_rules`      |
-
-
----
-
-
+`create_index` also prints a warning for each manual mapping or correction that matched no line.
 
 ## `config/parser/parser_config.yml`
 
 
 | Key                       | Purpose                                                                                                                                                                                                                                                     |
 | ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `ipa_mappings.confidence` | Which `config/parser/ipa_mappings.yml` confidence levels apply at parse (`None` = all rows)                                                                                                                                                                 |
+| `ipa_mappings_confidence` | Which `config/parser/ipa_mappings.yml` confidence levels apply at parse (empty = all rows)                                                                                                                                                                 |
 | `series_expansions`       | Collective subscript fan-out (`Hₓ` → `h₁, h₂, h₃`, …)                                                                                                                                                                                                       |
 | `section_mappings`        | Section-scoped token rewrites (`"10.1": {"*D": "D", …}`); applies to matching section and all descendants; child row overrides ancestor for the same `from` key (ticket 97) |
 | `skip_sections`           | List of `{id, reason}` — `id` matches section `index`; `reason` is operator documentation only. Listed sections gain `status: skipped` in parsed YAML.                                                                                                      |
@@ -188,7 +104,7 @@ After Phase A½ overlays (correction → manual mapping → section mapping) and
 | Meta-notation (`X0`, `Xn`, retroflex marks, repetition groups)    | deferred (cluster-driven)             | TBD   | No evidence-based ASCA expansion without inventory clustering.                                                                                                                                             |
 | Section-local abbreviations (`TŠ`, uppercase `S₁`)                | partial (cluster-driven)              | TBD   | Owner-curated `section_mappings` rows at parse (ticket 97); bulk authoring inventory-driven.                               |
 | Global abbreviation table authorship                              | removed                               | —     | Document-level `abbreviations` key dropped from parse output; section mappings are config-driven, not stored tables.                                                                                       |
-| Edge-split / parse-time auto-skip for unrepresentable lines       | removed                               | —     | `status: skipped` is config-only (ticket 89); missing-arrow / gloss-only lines stay in parse → compile → validate.                             |
+| Edge-split / parse-time auto-skip for unrepresentable lines       | removed                               | —     | `status: skipped` is config-only (ticket 89); gloss-only lines keep empty `stages`; lines the grammar rejects are listed in `unparsed_rules.csv`.                             |
 | Prose-environment mapping (comment paragraphs → structured `env`) | planned (spike)                       | TBD   | `comment` field captures qualifiers; structured env from prose not specified.                                                                                                                              |
 | Dedicated smart-quote normalizer                                  | partial                               | TBD   | Embedded/trailing `"`/`"` stripped as glosses at parse (pass 24); typographic apostrophe `'` → ejective at **compile**.                |
 | Correspondence-series index mappings                              | compile-time                          | TBD   | Section-scoped rows authored in `config/compile/asca/compiler_config.yml` (ticket 75); PIE laryngeals seeded in `global`. |
