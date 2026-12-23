@@ -52475,13 +52475,8 @@ sections:
     rule: ɾ > ∅ / V_V
   - rule_id: Basque-*L
     source: index_diachronica.html:14134
-    steps:
-    - input: L
-      output: l (or *lh
-      rule: L > l (or *lh
-    - input: l (or *lh
-      output: l:[+long], which then lost gemination?)
-      rule: l (or *lh > l:[+long], which then lost gemination?)
+    status: skipped
+    rule: "#\t*L (fortis) → l (or *lh → lː, which then lost gemination?)"
   - rule_id: Basque-ð
     source: index_diachronica.html:14135
     input: ð

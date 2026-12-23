@@ -3,12 +3,12 @@
 - Source YAML: `diagnostics/compile/asca_rules.yml`
 - Probe words: `tests/fixtures/asca_probe_words.wsca`
 - Checker: `validate_asca` / asca **asca 0.10.3**
-- Rows: **9484** (one per compile-expanded validation target; optional outputs use `alt_idx`, multi-stage chains use `step_idx`)
+- Rows: **9483** (one per compile-expanded validation target; optional outputs use `alt_idx`, multi-stage chains use `step_idx`)
 
 ## Rules
 - OK: **9236** (97.4%)
-- Fail: **187** (2.0%)
-- Skipped: **61** (0.6%)
+- Fail: **185** (2.0%)
+- Skipped: **62** (0.7%)
 
 
 ## Corrections
@@ -33,9 +33,9 @@ Fail: **1/144**
 |------:|---------------|
 | 38 | `syntax_other` |
 | 28 | `expected_underscore` |
-| 24 | `expected_ipa` |
+| 23 | `expected_ipa` |
 | 18 | `unknown_character` |
-| 13 | `missing_slash_output_env` |
+| 12 | `missing_slash_output_env` |
 | 11 | `nested_brackets` |
 | 10 | `expected_number` |
 | 9 | `unknown_feature` |
@@ -207,9 +207,9 @@ Fail: **1/144**
 | count | error_token |
 |------:|-------------|
 | 7 | `(` |
-| 3 | `*` |
 | 3 | `ʷ` |
 | 3 | `…` |
+| 2 | `*` |
 | 2 | `{` |
 | 2 | `ʲ` |
 | 1 | `ʱ` |
@@ -237,7 +237,7 @@ Fail: **1/144**
 
 | count | error_token |
 |------:|-------------|
-| 4 | `(` |
+| 3 | `(` |
 | 3 | `ʲ` |
 | 3 | `)` |
 | 1 | `*` |

@@ -7,8 +7,8 @@
 
 ## Rules
 - OK: **9237** (97.4%)
-- Fail: **185** (2.0%)
-- Skipped: **61** (0.6%)
+- Fail: **184** (1.9%)
+- Skipped: **62** (0.7%)
 
 
 ## Corrections
@@ -44,8 +44,8 @@ Fail: **1/144**
 | 4 | `prose_or_expected_arrow` |
 | 3 | `panic_other` |
 | 3 | `segments_before_word` |
-| 3 | `format_error` |
 | 2 | `grouped_env_insertion` |
+| 2 | `format_error` |
 | 2 | `runtime_delete_only_segment` |
 | 2 | `multiple_underlines_env` |
 | 2 | `unknown_grouping` |

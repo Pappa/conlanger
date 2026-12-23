@@ -183,6 +183,8 @@ skip_sections:
 skip_rules:
   - id: Pre-Slavic-Vowel-Changes-i
     reason: chained optional multi-output; structurally unrepresentable in ASCA (ticket 84)
+  - id: Basque-*L
+    reason: "Unresolvable prose: *L (fortis) → l (or *lh → lː, which then lost gemination?)"
   - id: Old-Low-German-F-voice
     reason: "No idea what X means"
   - id: North-Omotic-Vː_2

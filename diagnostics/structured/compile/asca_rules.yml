@@ -52475,7 +52475,8 @@ sections:
     rule: ɾ > ∅ / V_V
   - rule_id: Basque-*L
     source: index_diachronica.html:14134
-    compile_error: no compile steps from stages
+    status: skipped
+    rule: "#\t*L (fortis) → l (or *lh → lː, which then lost gemination?)"
   - rule_id: Basque-ð
     source: index_diachronica.html:14135
     input: ð

@@ -628,3 +628,4 @@ section_index,rule_id,alt_idx,step_idx,source,ok,timestamp
 29.1.1.1.21,"Kiowa-Apache-d,j",,,index_diachronica.html:10178,OK,2026-12-18T19:17:02Z
 33.3.3,Palewyami-i,,,index_diachronica.html:11148,OK,2026-12-18T19:17:02Z
 17.12.1.1.3,French-∅_3,,,index_diachronica.html:7504,OK,2026-12-23T13:28:20Z
+44.2,Basque-*L,,,index_diachronica.html:14134,SKIPPED,2026-12-23T13:32:48Z

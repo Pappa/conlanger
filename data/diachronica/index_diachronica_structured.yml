@@ -129147,6 +129147,8 @@ sections:
     source: index_diachronica.html:14134
     raw: '*L (fortis) → l (or *lh → lː, which then lost gemination?)'
     stages: []
+    comment: 'Unresolvable prose: *L (fortis) → l (or *lh → lː, which then lost gemination?)'
+    status: skipped
   - rule_id: Basque-ð
     source: index_diachronica.html:14135
     raw: ð → some sort of tap distinct from ɾ (Biscayan, Guipuscoan, High Navarrese)

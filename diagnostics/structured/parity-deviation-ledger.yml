@@ -5,12 +5,6 @@
 owner_approved: false
 approval_note: ""
 entries:
-- rule_id: Basque-*L
-  reason: >-
-    Prose line ("l (or *lh → lː, which then lost gemination?)") fails in both
-    pipelines. Legacy splits it into two failing alternatives (alt_idx 0 and 1);
-    structured emits one format_error row ("no compile steps from stages").
-    Legacy emits junk steps (`l (or *lh`); structured emits none.
 - rule_id: Portuguese-e
   reason: >-
     Legacy keeps a stray `”` in the env (`/ ”_$ɪ:[+long]#`) and fails ASCA
