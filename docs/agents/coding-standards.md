@@ -21,4 +21,4 @@ Use **Pydantic** (`StrictModel` / `FrozenStrictModel` from `conlanger.utils.mode
 
 ## Mechanical gates
 
-Python style and coverage: [DEV.md](../DEV.md), `.cursor/rules/python-quality-gates.mdc`.
+Python style and coverage: [DEV.md](../DEV.md).
