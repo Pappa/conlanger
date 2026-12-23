@@ -359,13 +359,6 @@ Fail: **1/144**
 |------:|-------------|
 | — | _(none)_ |
 
-
-## Field isolation blame (error rows)
-
-| count | blame |
-|------:|-------|
-| 184 | `multi` |
-
 ## Notes
 
 - Each compiled target in `asca_rules.yml` is validated.
