@@ -32,7 +32,7 @@ Should Option C be implemented? Reasons to go ahead would be:
 - a second sound-change applier, such as Brassica
 - a compile feature that strings cannot express cleanly
 
-If yes, start with a small spike: compile only the simple rules natively, send the rest through the current path, and compare the output with the committed `asca_rules.yml`. Use the result to re-estimate the work and split this ticket. If no, set this ticket to `wontfix`.
+If yes, start with a small spike: compile only the simple rules natively, send the rest through the current path, and compare the output with the committed `asca_rules.yml`. Use the result to re-estimate the work and split this ticket. If no, rename the string renderer's `legacy` and `Tier1` names (0079–0081 leave them unchanged), then set this ticket to `wontfix`.
 
 ## Acceptance Criteria
 

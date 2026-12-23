@@ -12,6 +12,7 @@ Split out of the cleaned rule index epic [0003](0003-plan-cleaned-rule-index.md)
 - **Agent entry:** [GLOSSARY.md](../../GLOSSARY.md), [docs/SYSTEM.md](../../docs/SYSTEM.md), [ADR-0019](../../docs/adr/0019-structured-rules-typed-stages.md), [index-diachronica-parser.md](../../docs/system/index-diachronica-parser.md).
 - Sizing spike: [0058](../spikes/0058-structured-rules-migration.md) (verdict: go with staged plan).
 - Phase 1 stops at Option A parity (legacy-string render + existing compile).
+- After cutover, clean up in this order: [0079](0079-task-structured-package-refactoring.md) (remove code), [0080](0080-task-package-layout-and-names.md) (move and rename), [0081](0081-task-docs-and-adr-cleanup.md) (docs). The string renderer keeps its `legacy` names until [0078](0078-task-native-structured-compile.md) is decided.
 
 ## Decisions so far
 
@@ -53,7 +54,9 @@ _(none)_ — native structured compile (Option C) is tracked as [0078](0078-task
 | [0074-task-structured-sot-cutover-and-delete-legacy-parse.md](0074-task-structured-sot-cutover-and-delete-legacy-parse.md) | Promote structured SoT; delete legacy ingest parser. | resolved |
 | [0075-task-docs-and-import-lint-hygiene.md](0075-task-docs-and-import-lint-hygiene.md) | Doc and lint drift from spike 0058 open question 8. | resolved |
 | [0076-task-structured-parity-residual-diffs.md](0076-task-structured-parity-residual-diffs.md) | Fix or ledger residual legacy-vs-structured parity diffs before cutover. | resolved |
-| [0079-task-structured-package-refactoring.md](0079-task-structured-package-refactoring.md) | Refactor the structured implementation after cutover; no output changes. | needs-detail |
+| [0079-task-structured-package-refactoring.md](0079-task-structured-package-refactoring.md) | Remove unused code, duplicate code, and old format readers; no output changes. | ready |
+| [0080-task-package-layout-and-names.md](0080-task-package-layout-and-names.md) | Lay packages out as parse, compile, and validate; drop "structured" from names; no output changes. | ready |
+| [0081-task-docs-and-adr-cleanup.md](0081-task-docs-and-adr-cleanup.md) | Make docs, ADRs, the glossary, and comments describe the current system. | ready |
 
 ## Spikes
 
