@@ -15,7 +15,7 @@ E:
   comment: |
     Index front vowel; V host avoids matching palatal consonants
 H:
-  mapping: "[-place]"
+  mapping: "C:[+laryngeal]"
   comment: |
     Index laryngeal ≈ glottals (h ɦ ʔ); pharyngeals need cluster override
 J:
@@ -23,9 +23,9 @@ J:
   comment: |
     Index approximant ≈ liquids + glides; 
     avoids bare [+approximant] matching vowels
-K:
-  mapping: C:[-front,+back,+hi,-lo]
-  comment: Index velar consonant (matches crate TODO K matrix with C host)
+Kʷ:
+  mapping: K:[+labial]
+  comment: Index labialized velar consonant
 Ḱ:
   mapping: C:[+front,+hi,-lo]
   comment: Index palatovelar approx; overlaps palatals — medium fidelity
@@ -38,13 +38,9 @@ N̩:
 P:
   mapping: C:[+labial]
   comment: Index labial/bilabial; not ASCA P (plosive)
-Q:
-  mapping: "{C:[-front,+back,-hi,-lo],[+click]}"
-  comment: |
-    Index uvular OR click; dual meaning — cluster disambiguation often required
 R:
-  mapping: "[+son,-syl]"
-  comment: Index resonant/sonorant ≈ ASCA S ∪ G (not ASCA S alone)
+  mapping: "C:[+son]"
+  comment: Index resonant/sonorant ≈ ASCA S = [+cons, -syll, +son]
 R̊:
   mapping: "C:[+syl]"
   comment: syllabic (vocalic) liquid or nasal

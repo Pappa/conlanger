@@ -21,8 +21,10 @@ section_mappings:
     # "*J": "J"
   "17":
     "*H": "H"
-  "17.10.1":
-    "H": "C[+laryngeal]"
+  # "17.10.1":
+  #   "H": "C[+laryngeal]"
+  "20":
+    "Q": "C[+click]"
   "32.2":
     "Y": "C[+palatal]"
   "35":

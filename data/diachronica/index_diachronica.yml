@@ -58860,24 +58860,14 @@ sections:
         index: 2
       kind: literal
       value: h
-    - features:
-      - name: laryngeal
-        value: +
-      matrix_text: +laryngeal
-      kind: class
-      value: C
+    - H
   - rule_id: Proto-Indo-Aryan-VH
     source: index_diachronica.html:6847
     raw: VH → Vː / _{C,#}
     stages:
     - - kind: class
         value: V
-      - features:
-        - name: laryngeal
-          value: +
-        matrix_text: +laryngeal
-        kind: class
-        value: C
+      - H
     - - kind: class
         value: V
       - ː
@@ -58895,13 +58885,7 @@ sections:
     stages:
     - - kind: class
         value: R
-      - ̊
-      - features:
-        - name: laryngeal
-          value: +
-        matrix_text: +laryngeal
-        kind: class
-        value: C
+      - ̊H
     - - kind: set
         members:
         - - u
@@ -58921,13 +58905,7 @@ sections:
     stages:
     - - kind: class
         value: R
-      - ̊
-      - features:
-        - name: laryngeal
-          value: +
-        matrix_text: +laryngeal
-        kind: class
-        value: C
+      - ̊H
     - - kind: set
         members:
         - - u
@@ -60588,12 +60566,7 @@ sections:
     source: index_diachronica.html:6975
     raw: H → ∅
     stages:
-    - features:
-      - name: laryngeal
-        value: +
-      matrix_text: +laryngeal
-      kind: class
-      value: C
+    - H
     - null
   - rule_id: Classical-Sanskrit-au-aːu-ai-aːi
     source: index_diachronica.html:6976
@@ -76312,12 +76285,14 @@ sections:
           - - o
           - - a
     exception:
-      bindings:
-      - host:
+      patterns:
+      - - _
+        - features:
+          - name: syl
+            value: +
+          matrix_text: +syl
           kind: class
           value: C
-        equals:
-        - - syllabic
   - rule_id: Proto-Tocharian-Kʷ_2
     source: index_diachronica.html:8255
     raw: Kʷ → ɕ / _e(ː)
@@ -76480,18 +76455,12 @@ sections:
     env:
       patterns:
       - - _
-        - kind: class
+        - features:
+          - name: syl
+            value: +
+          matrix_text: +syl
+          kind: class
           value: R
-        - ','
-        - ' '
-        - when
-        - ' '
-        - kind: class
-          value: R
-        - ' '
-        - '='
-        - ' '
-        - syllabic
   - rule_id: Proto-Tocharian-H_2
     source: index_diachronica.html:8265
     raw: H → ∅ / V_V
@@ -81245,11 +81214,35 @@ sections:
     raw: ⁿQʰ Q͡ɢ → Qʰ Q
     stages:
     - slots:
-      - - ⁿQʰ
-      - - Q͡ɢ
+      - - ⁿ
+        - features:
+          - name: click
+            value: +
+          matrix_text: +click
+          kind: class
+          value: C
+        - ʰ
+      - - features:
+          - name: click
+            value: +
+          matrix_text: +click
+          kind: class
+          value: C
+        - ͡ɢ
     - slots:
-      - - Qʰ
-      - - Q
+      - - features:
+          - name: click
+            value: +
+          matrix_text: +click
+          kind: class
+          value: C
+        - ʰ
+      - - features:
+          - name: click
+            value: +
+          matrix_text: +click
+          kind: class
+          value: C
 - section: Proto-Kx’a to Northwestern !Xun
   index: 20.2.2
   citation: 'Pogostick Man, from Heine, Bernd and Henry Honken (2010), “The Kx’a family:
@@ -81554,31 +81547,60 @@ sections:
     env:
       patterns:
       - - _
-        - nQ
+        - n
+        - features:
+          - name: click
+            value: +
+          matrix_text: +click
+          kind: class
+          value: C
   - rule_id: Southeastern-!Xun-ⁿQʰ-ǀʰ͜q,ǀʰ͜ɢ-Q͡q
     source: index_diachronica.html:8875
     raw: ⁿQʰ {ǀʰ͜q,ǀʰ͜ɢ} Q͡q → ⁿQ(ʰ) ⁿǀʰ Q[+voiced]
     stages:
     - slots:
-      - - ⁿQʰ
+      - - ⁿ
+        - features:
+          - name: click
+            value: +
+          matrix_text: +click
+          kind: class
+          value: C
+        - ʰ
       - - kind: set
           members:
           - - ǀʰ͜q
           - - ǀʰ͜ɢ
-      - - Q͡q
+      - - features:
+          - name: click
+            value: +
+          matrix_text: +click
+          kind: class
+          value: C
+        - ͡q
     - slots:
-      - - modifiers:
+      - - ⁿ
+        - modifiers:
           - value: ʰ
             optional: true
-          kind: literal
-          value: ⁿQ
+          features:
+          - name: click
+            value: +
+          matrix_text: +click
+          kind: class
+          value: C
       - - ⁿǀʰ
       - - features:
+          - name: click
+            value: +
+          matrix_text: +click
+          kind: class
+          value: C
+        - kind: matrix
+          features:
           - name: voiced
             value: +
           matrix_text: +voiced
-          kind: literal
-          value: Q
 - section: Lakes Plain
   index: '21'
   citation: 'Clouse (1993) reconstructs the following phonological inventory for Proto-Lakes

@@ -157,8 +157,8 @@ sections:
     source: index_diachronica.html:985
     input: V:[+long]
     output: V
-    env: '#C:[-front,+back,+hi,-lo, -voice]_C'
-    rule: 'V:[+long] > V / #C:[-front,+back,+hi,-lo, -voice]_C'
+    env: '#K:[-voice]_C'
+    rule: 'V:[+long] > V / #K:[-voice]_C'
   - rule_id: North-Omotic-u
     source: index_diachronica.html:986
     input: u
@@ -1357,9 +1357,9 @@ sections:
     rule: xV > k / _h
   - rule_id: Egypto-Berber-Kʷ
     source: index_diachronica.html:1271
-    input: C:[-front,+back,+hi,-lo,+round]
-    output: C:[-front,+back,+hi,-lo]
-    rule: C:[-front,+back,+hi,-lo,+round] > C:[-front,+back,+hi,-lo]
+    input: K:[+labial]
+    output: K
+    rule: K:[+labial] > K
   - rule_id: Egypto-Berber-q
     source: index_diachronica.html:1272
     input: q
@@ -1376,8 +1376,8 @@ sections:
     source: index_diachronica.html:1274
     input: ʕ
     output: i
-    env: '#_V:[+son,-syl]'
-    rule: 'ʕ > i / #_V:[+son,-syl]'
+    env: '#_VC:[+son]'
+    rule: 'ʕ > i / #_VC:[+son]'
   - rule_id: Egypto-Berber-qu
     source: index_diachronica.html:1275
     input: qu
@@ -1406,8 +1406,8 @@ sections:
     source: index_diachronica.html:1279
     input: '{h,ħ}'
     output: ʔ
-    env: C:[-front,+back,+hi,-lo]V_
-    rule: '{h,ħ} > ʔ / C:[-front,+back,+hi,-lo]V_'
+    env: KV_
+    rule: '{h,ħ} > ʔ / KV_'
   - rule_id: Egypto-Berber-q_4
     source: index_diachronica.html:1280
     input: q
@@ -1540,8 +1540,8 @@ sections:
     source: index_diachronica.html:1309
     input: ɣ
     output: ɡ
-    env: '#_VC:[-place]'
-    rule: 'ɣ > ɡ / #_VC:[-place]'
+    env: '#_VCC:[+laryngeal]'
+    rule: 'ɣ > ɡ / #_VCC:[+laryngeal]'
   - rule_id: Proto-Semitic-ɣw
     source: index_diachronica.html:1310
     input: '{ɣ,ɣʷ}'
@@ -1564,8 +1564,8 @@ sections:
     source: index_diachronica.html:1313
     input: ʔ
     output: ʕ
-    env: '#C:[-front,+back,+hi,-lo]_r#'
-    rule: 'ʔ > ʕ / #C:[-front,+back,+hi,-lo]_r#'
+    env: '#K_r#'
+    rule: 'ʔ > ʕ / #K_r#'
 - section: Proto-Semitic to Classical Arabic
   index: 6.2.2.1.5
   rules:
@@ -1643,14 +1643,14 @@ sections:
     source: index_diachronica.html:1335
     input: P
     output: '[+ voice]'
-    env: '{V,[+son,-syl]}_V'
-    rule: P > [+ voice] / {V,[+son,-syl]}_V
+    env: '{V,C:[+son]}_V'
+    rule: P > [+ voice] / {V,C:[+son]}_V
   - rule_id: Cypriot-Arabic-S_2
     source: index_diachronica.html:1336
     input: P
     output: '[+ voice]'
-    env: V_[+son,-syl]
-    rule: P > [+ voice] / V_[+son,-syl]
+    env: V_C:[+son]
+    rule: P > [+ voice] / V_C:[+son]
   - rule_id: Cypriot-Arabic-S_3
     source: index_diachronica.html:1338
     input: P
@@ -2410,8 +2410,8 @@ sections:
     source: index_diachronica.html:1519
     input: i i:[+long] u u:[+long]
     output: eə i:[+long]ə oə u:[+long]ə
-    env: _[+son,-syl]
-    rule: i i:[+long] u u:[+long] > eə i:[+long]ə oə u:[+long]ə / _[+son,-syl]
+    env: _C:[+son]
+    rule: i i:[+long] u u:[+long] > eə i:[+long]ə oə u:[+long]ə / _C:[+son]
   - rule_id: Biblical-Hebrew-—-iː
     source: index_diachronica.html:1520
     input: i:[+long]
@@ -2437,8 +2437,8 @@ sections:
     source: index_diachronica.html:1523
     input: i u
     output: e a
-    env: _[+son,-syl]{$,#}
-    rule: i u > e a / _[+son,-syl]{$,#}
+    env: _C:[+son]{$,#}
+    rule: i u > e a / _C:[+son]{$,#}
   - rule_id: Biblical-Hebrew-—-i-u_2
     source: index_diachronica.html:1524
     input: i u
@@ -2493,50 +2493,50 @@ sections:
     source: index_diachronica.html:1534
     input: a
     output: ə
-    env: _[+son,-syl]
-    rule: a > ə / _[+son,-syl]
+    env: _C:[+son]
+    rule: a > ə / _C:[+son]
   - rule_id: Biblical-Hebrew-—-a_6
     source: index_diachronica.html:1535
     input: a
     output: ə
-    env: '[+son,-syl]_'
-    rule: a > ə / [+son,-syl]_
+    env: C:[+son]_
+    rule: a > ə / C:[+son]_
   - rule_id: Biblical-Hebrew-—-i_2
     source: index_diachronica.html:1536
     input: i
     output: ə
-    env: _[+son,-syl]
-    rule: i > ə / _[+son,-syl]
+    env: _C:[+son]
+    rule: i > ə / _C:[+son]
   - rule_id: Biblical-Hebrew-—-i_3
     source: index_diachronica.html:1537
     input: i
     output: ə
-    env: '[+son,-syl]_'
-    rule: i > ə / [+son,-syl]_
+    env: C:[+son]_
+    rule: i > ə / C:[+son]_
   - rule_id: Biblical-Hebrew-—-u
     source: index_diachronica.html:1538
     input: u
     output: ə
-    env: _[+son,-syl]
-    rule: u > ə / _[+son,-syl]
+    env: _C:[+son]
+    rule: u > ə / _C:[+son]
   - rule_id: Biblical-Hebrew-—-u_2
     source: index_diachronica.html:1539
     input: u
     output: ə
-    env: '[+son,-syl]_'
-    rule: u > ə / [+son,-syl]_
+    env: C:[+son]_
+    rule: u > ə / C:[+son]_
   - rule_id: Biblical-Hebrew-—-i_4
     source: index_diachronica.html:1540
     input: i
     output: a
-    env: _[+son,-syl]
-    rule: i > a / _[+son,-syl]
+    env: _C:[+son]
+    rule: i > a / _C:[+son]
   - rule_id: Biblical-Hebrew-—-i_5
     source: index_diachronica.html:1541
     input: i
     output: a
-    env: '[+son,-syl]_'
-    rule: i > a / [+son,-syl]_
+    env: C:[+son]_
+    rule: i > a / C:[+son]_
   - rule_id: Biblical-Hebrew-—-a-i
     source: index_diachronica.html:1542
     input: a i
@@ -2606,17 +2606,17 @@ sections:
     source: index_diachronica.html:1558
     input: ə
     output: ɛ
-    env: '#[+son,-syl]_C or when breaking up what would otherwise be a three-consonant
+    env: '#C:[+son]_C or when breaking up what would otherwise be a three-consonant
       cluster'
-    rule: 'ə > ɛ / #[+son,-syl]_C or when breaking up what would otherwise be a three-consonant
+    rule: 'ə > ɛ / #C:[+son]_C or when breaking up what would otherwise be a three-consonant
       cluster'
   - rule_id: Modern-Israeli-Hebrew-ə_3
     source: index_diachronica.html:1559
     input: ə
     output: ∅
-    exception: '#[+son,-syl]_C or when breaking up what would otherwise be a three-consonant
+    exception: '#C:[+son]_C or when breaking up what would otherwise be a three-consonant
       cluster'
-    rule: 'ə > ∅ // #[+son,-syl]_C or when breaking up what would otherwise be a three-consonant
+    rule: 'ə > ∅ // #C:[+son]_C or when breaking up what would otherwise be a three-consonant
       cluster'
   - rule_id: Modern-Israeli-Hebrew-w-θ-ð-ɣ
     source: index_diachronica.html:1560
@@ -2743,8 +2743,8 @@ sections:
     input: w
     output: ∅
     env: C_
-    exception: C:[-front,+back,+hi,-lo]_
-    rule: w > ∅ / C_ // C:[-front,+back,+hi,-lo]_
+    exception: K_
+    rule: w > ∅ / C_ // K_
   - rule_id: Kennebec-River-Abenaki-j_2
     source: index_diachronica.html:1607
     input: j
@@ -2818,8 +2818,8 @@ sections:
     source: index_diachronica.html:1623
     input: N
     output: ∅
-    env: _[+son,-syl]O
-    rule: N > ∅ / _[+son,-syl]O
+    env: _C:[+son]O
+    rule: N > ∅ / _C:[+son]O
   - rule_id: St.-Francis-Abenaki-aː
     source: index_diachronica.html:1624
     input: a:[+long]
@@ -2874,8 +2874,8 @@ sections:
     input: w
     output: ∅
     env: C_
-    exception: C:[-front,+back,+hi,-lo]_
-    rule: w > ∅ / C_ // C:[-front,+back,+hi,-lo]_
+    exception: K_
+    rule: w > ∅ / C_ // K_
   - rule_id: St.-Francis-Abenaki-j_2
     source: index_diachronica.html:1633
     input: j
@@ -2884,10 +2884,10 @@ sections:
     rule: j > ∅ / C_
   - rule_id: St.-Francis-Abenaki-R,h
     source: index_diachronica.html:1634
-    input: '{[+son,-syl],h}'
+    input: '{C:[+son],h}'
     output: ∅
     env: V_V
-    rule: '{[+son,-syl],h} > ∅ / V_V'
+    rule: '{C:[+son],h} > ∅ / V_V'
   - rule_id: St.-Francis-Abenaki-θ
     source: index_diachronica.html:1635
     input: θ
@@ -2936,8 +2936,8 @@ sections:
     source: index_diachronica.html:1643
     input: i
     output: e
-    env: _[+son,-syl]
-    rule: i > e / _[+son,-syl]
+    env: _C:[+son]
+    rule: i > e / _C:[+son]
   - rule_id: St.-Francis-Abenaki-oː-eː-iː
     source: index_diachronica.html:1644
     input: o:[+long] e:[+long] i:[+long]
@@ -4386,10 +4386,10 @@ sections:
     rule: ∅ > h / V:[-long]_#
   - rule_id: Menominee-H
     source: index_diachronica.html:1941
-    input: '[-place]'
+    input: C:[+laryngeal]
     output: ∅
     env: _m
-    rule: '[-place] > ∅ / _m'
+    rule: C:[+laryngeal] > ∅ / _m
   - rule_id: Menominee-s,r
     source: index_diachronica.html:1942
     input: '{s,r}'
@@ -4418,8 +4418,8 @@ sections:
     input: e
     output: i
     env: V:[+long]$_
-    exception: _[-place]
-    rule: e > i / V:[+long]$_ // _[-place]
+    exception: _C:[+laryngeal]
+    rule: e > i / V:[+long]$_ // _C:[+laryngeal]
   - rule_id: Menominee-N
     source: index_diachronica.html:1947
     input: N
@@ -4431,8 +4431,8 @@ sections:
     input: e
     output: i
     env: '#(C)_'
-    exception: _[-place]
-    rule: 'e > i / #(C)_ // _[-place]'
+    exception: _C:[+laryngeal]
+    rule: 'e > i / #(C)_ // _C:[+laryngeal]'
   - rule_id: Menominee-e_3
     source: index_diachronica.html:1949
     input: e
@@ -4502,8 +4502,8 @@ sections:
     input: æ
     output: e
     env: _
-    exception: _{w,j,[-place]}
-    rule: æ > e / _ // _{w,j,[-place]}
+    exception: _{w,j,C:[+laryngeal]}
+    rule: æ > e / _ // _{w,j,C:[+laryngeal]}
   - rule_id: Menominee-r
     source: index_diachronica.html:1961
     input: r
@@ -4781,10 +4781,10 @@ sections:
     rule: '{n,r} > ∅ / _r'
   - rule_id: Ojibwe-H
     source: index_diachronica.html:2019
-    input: '[-place]'
+    input: C:[+laryngeal]
     output: ∅
     env: _m
-    rule: '[-place] > ∅ / _m'
+    rule: C:[+laryngeal] > ∅ / _m
   - rule_id: Ojibwe-r
     source: index_diachronica.html:2020
     input: r
@@ -4868,8 +4868,8 @@ sections:
     source: index_diachronica.html:2044
     input: r
     output: s
-    env: '[-place]_'
-    rule: r > s / [-place]_
+    env: C:[+laryngeal]_
+    rule: r > s / C:[+laryngeal]_
   - rule_id: Shawnee-r_2
     source: index_diachronica.html:2045
     input: r
@@ -6549,8 +6549,8 @@ sections:
     source: index_diachronica.html:2485
     input: ə ɛ
     output: ɨ ɛə
-    env: _C:[-front,+back,+hi,-lo]
-    rule: ə ɛ > ɨ ɛə / _C:[-front,+back,+hi,-lo]
+    env: _K
+    rule: ə ɛ > ɨ ɛə / _K
   - rule_id: Saigon-Vietnamese-ɛ
     source: index_diachronica.html:2486
     input: ɛ
@@ -6604,9 +6604,9 @@ sections:
     rule: 'w > ∅ / #_'
   - rule_id: Proto-Bali-Sasak-Sumbawan-R
     source: index_diachronica.html:2531
-    input: '[+son,-syl]'
+    input: C:[+son]
     output: r
-    rule: '[+son,-syl] > r'
+    rule: C:[+son] > r
   - rule_id: Proto-Bali-Sasak-Sumbawan-q
     source: index_diachronica.html:2532
     input: q
@@ -6644,10 +6644,10 @@ sections:
     rule: C:[+ voice] > C:[- voice] / _#
   - rule_id: Proto-Bali-Sasak-Sumbawan-HəS
     source: index_diachronica.html:2540
-    input: '[-place]əP'
+    input: C:[+laryngeal]əP
     output: '{hə(N)P,ə(N)P}'
     env: '#_'
-    rule: '[-place]əP > {hə(N)P,ə(N)P} / #_'
+    rule: 'C:[+laryngeal]əP > {hə(N)P,ə(N)P} / #_'
 - section: Proto-Bali-Sasak-Sumbawan to Balinese
   index: 10.1.1.1
   rules:
@@ -6862,21 +6862,21 @@ sections:
     rule: P:[+voice] > d / _#
   - rule_id: Proto-Philippine-*R
     source: index_diachronica.html:2598
-    input: '[+son,-syl]'
+    input: C:[+son]
     output: ɡ
     env: '#_'
-    rule: '[+son,-syl] > ɡ / #_'
+    rule: 'C:[+son] > ɡ / #_'
   - rule_id: Proto-Philippine-*R_2
     source: index_diachronica.html:2599
     alternatives:
-    - input: '[+son,-syl]'
+    - input: C:[+son]
       output: l
       env: _#
-      rule: '[+son,-syl] > l / _#'
-    - input: '[+son,-syl]'
+      rule: C:[+son] > l / _#
+    - input: C:[+son]
       output: ɡ
       env: _#
-      rule: '[+son,-syl] > ɡ / _#'
+      rule: C:[+son] > ɡ / _#
   - rule_id: Proto-Philippine-ɲ
     source: index_diachronica.html:2600
     input: ɲ
@@ -6922,9 +6922,9 @@ sections:
     rule: h j > d / _#
   - rule_id: Bicol-*R
     source: index_diachronica.html:2611
-    input: '[+son,-syl]'
+    input: C:[+son]
     output: ɡ
-    rule: '[+son,-syl] > ɡ'
+    rule: C:[+son] > ɡ
   - rule_id: Bicol-q
     source: index_diachronica.html:2612
     input: q
@@ -6969,9 +6969,9 @@ sections:
     rule: h j > d / _#
   - rule_id: Cebuano-*R
     source: index_diachronica.html:2623
-    input: '[+son,-syl]'
+    input: C:[+son]
     output: ɡ
-    rule: '[+son,-syl] > ɡ'
+    rule: C:[+son] > ɡ
   - rule_id: Cebuano-q
     source: index_diachronica.html:2624
     input: q
@@ -7066,9 +7066,9 @@ sections:
     rule: z > r / V_V
   - rule_id: Ibanag-*R
     source: index_diachronica.html:2649
-    input: '[+son,-syl]'
+    input: C:[+son]
     output: ɡ
-    rule: '[+son,-syl] > ɡ'
+    rule: C:[+son] > ɡ
   - rule_id: Ibanag-r
     source: index_diachronica.html:2650
     input: r
@@ -7158,19 +7158,19 @@ sections:
   - rule_id: Ilocano-R
     source: index_diachronica.html:2674
     alternatives:
-    - input: '[+son,-syl]'
+    - input: C:[+son]
       output: ɡ
       env: _#
-      rule: '[+son,-syl] > ɡ / _#'
-    - input: '[+son,-syl]'
+      rule: C:[+son] > ɡ / _#
+    - input: C:[+son]
       output: r
       env: _#
-      rule: '[+son,-syl] > r / _#'
+      rule: C:[+son] > r / _#
   - rule_id: Ilocano-R_2
     source: index_diachronica.html:2675
-    input: '[+son,-syl]'
+    input: C:[+son]
     output: r
-    rule: '[+son,-syl] > r'
+    rule: C:[+son] > r
   - rule_id: Ilocano-q,h
     source: index_diachronica.html:2676
     input: '{q,h}'
@@ -7196,9 +7196,9 @@ sections:
     rule: '{z,j} > d'
   - rule_id: Proto-Kalamian-*R-ɲ
     source: index_diachronica.html:2684
-    input: '[+son,-syl] ɲ'
+    input: C:[+son] ɲ
     output: l n
-    rule: '[+son,-syl] ɲ > l n'
+    rule: C:[+son] ɲ > l n
   - rule_id: Proto-Kalamian-e
     source: index_diachronica.html:2685
     input: e
@@ -7481,9 +7481,9 @@ sections:
     rule: h j > d / _#
   - rule_id: Tagalog-*R
     source: index_diachronica.html:2754
-    input: '[+son,-syl]'
+    input: C:[+son]
     output: ɡ
-    rule: '[+son,-syl] > ɡ'
+    rule: C:[+son] > ɡ
   - rule_id: Tagalog-q
     source: index_diachronica.html:2755
     input: q
@@ -7538,9 +7538,9 @@ sections:
     rule: j > d
   - rule_id: Waray-*R
     source: index_diachronica.html:2768
-    input: '[+son,-syl]'
+    input: C:[+son]
     output: ɡ
-    rule: '[+son,-syl] > ɡ'
+    rule: C:[+son] > ɡ
   - rule_id: Waray-r
     source: index_diachronica.html:2769
     input: r
@@ -7621,9 +7621,9 @@ sections:
     rule: 'w > ∅ / #_'
   - rule_id: Proto-Chamic-R-q
     source: index_diachronica.html:2791
-    input: '[+son,-syl] q'
+    input: C:[+son] q
     output: r h
-    rule: '[+son,-syl] q > r h'
+    rule: C:[+son] q > r h
   - rule_id: Proto-Chamic-i-iw-u
     source: index_diachronica.html:2792
     input: i iw u
@@ -7831,9 +7831,9 @@ sections:
     rule: 'w > ∅ / #_'
   - rule_id: Proto-Malayic-R
     source: index_diachronica.html:2837
-    input: '[+son,-syl]'
+    input: C:[+son]
     output: r
-    rule: '[+son,-syl] > r'
+    rule: C:[+son] > r
   - rule_id: Proto-Malayic-h
     source: index_diachronica.html:2838
     input: h
@@ -7883,16 +7883,16 @@ sections:
   - rule_id: Proto-Malayic-H
     source: index_diachronica.html:2848
     alternatives:
-    - input: '[-place]'
+    - input: C:[+laryngeal]
       output: ∅
       env: _əNP
       exception: '#_'
-      rule: '[-place] > ∅ / _əNP // #_'
-    - input: '[-place]'
+      rule: 'C:[+laryngeal] > ∅ / _əNP // #_'
+    - input: C:[+laryngeal]
       output: h
       env: _əNP
       exception: '#_'
-      rule: '[-place] > h / _əNP // #_'
+      rule: 'C:[+laryngeal] > h / _əNP // #_'
 - section: Proto-Malayic to (Standard) Malay
   index: 10.2.3.1
   rules:
@@ -7966,9 +7966,9 @@ sections:
     rule: ə > u / _h#
   - rule_id: Javanese-R
     source: index_diachronica.html:2874
-    input: '[+son,-syl]'
+    input: C:[+son]
     output: ∅
-    rule: '[+son,-syl] > ∅'
+    rule: C:[+son] > ∅
   - rule_id: Javanese-h
     source: index_diachronica.html:2875
     input: h
@@ -8015,9 +8015,9 @@ sections:
     rule: C=1 C=2 > 2
   - rule_id: Javanese-HəS
     source: index_diachronica.html:2884
-    input: '[-place]əP'
+    input: C:[+laryngeal]əP
     output: '{həNP,əNP}'
-    rule: '[-place]əP > {həNP,əNP}'
+    rule: C:[+laryngeal]əP > {həNP,əNP}
 - section: Proto-Malayo-Polynesian to Madurese
   index: 10.2.4.2
   rules:
@@ -8050,15 +8050,15 @@ sections:
       rule: 'b > ∅ / #_'
   - rule_id: Madurese-R
     source: index_diachronica.html:2894
-    input: '[+son,-syl]'
+    input: C:[+son]
     output: ʔ
     env: _#
-    rule: '[+son,-syl] > ʔ / _#'
+    rule: C:[+son] > ʔ / _#
   - rule_id: Madurese-R_2
     source: index_diachronica.html:2895
-    input: '[+son,-syl]'
+    input: C:[+son]
     output: r
-    rule: '[+son,-syl] > r'
+    rule: C:[+son] > r
   - rule_id: Madurese-h
     source: index_diachronica.html:2896
     input: h
@@ -8096,10 +8096,10 @@ sections:
     rule: C:[+ voice] > C:[- voice] / _#
   - rule_id: Madurese-HəS
     source: index_diachronica.html:2903
-    input: '[-place]əP'
+    input: C:[+laryngeal]əP
     output: '{həNP,əNP}'
     env: '#_'
-    rule: '[-place]əP > {həNP,əNP} / #_'
+    rule: 'C:[+laryngeal]əP > {həNP,əNP} / #_'
 - section: Proto-Malayo-Javanic to Sundanese
   index: 10.2.4.3
   rules:
@@ -8122,15 +8122,15 @@ sections:
   - rule_id: Sundanese-R
     source: index_diachronica.html:2910
     alternatives:
-    - input: '[+son,-syl]'
+    - input: C:[+son]
       output: ∅
-      rule: '[+son,-syl] > ∅'
-    - input: '[+son,-syl]'
+      rule: C:[+son] > ∅
+    - input: C:[+son]
       output: r
-      rule: '[+son,-syl] > r'
-    - input: '[+son,-syl]'
+      rule: C:[+son] > r
+    - input: C:[+son]
       output: j
-      rule: '[+son,-syl] > j'
+      rule: C:[+son] > j
   - rule_id: Sundanese-iw-uj
     source: index_diachronica.html:2911
     input: iw uj
@@ -9190,9 +9190,9 @@ sections:
     rule: VV > V
   - rule_id: Lemerig-ndr-*R
     source: index_diachronica.html:3138
-    input: ndr [+son,-syl]
+    input: ndr C:[+son]
     output: d r
-    rule: ndr [+son,-syl] > d r
+    rule: ndr C:[+son] > d r
   - rule_id: Lemerig-c,*j-ɲ
     source: index_diachronica.html:3139
     input: '{c,j} ɲ'
@@ -9305,9 +9305,9 @@ sections:
     rule: ndr > d
   - rule_id: Mwotlap-R
     source: index_diachronica.html:3165
-    input: '[+son,-syl]'
+    input: C:[+son]
     output: r
-    rule: '[+son,-syl] > r'
+    rule: C:[+son] > r
   - rule_id: Mwotlap-d
     source: index_diachronica.html:3166
     input: d
@@ -9417,9 +9417,9 @@ sections:
     rule: '{l,ɲ} > n'
   - rule_id: Proto-New-Caledonia-*R
     source: index_diachronica.html:3192
-    input: '[+son,-syl]'
+    input: C:[+son]
     output: ∅
-    rule: '[+son,-syl] > ∅'
+    rule: C:[+son] > ∅
   - rule_id: Proto-New-Caledonia-r
     source: index_diachronica.html:3193
     input: r
@@ -10174,9 +10174,9 @@ sections:
       rule: q > ∅
   - rule_id: Äiwoo-*R
     source: index_diachronica.html:3371
-    input: '[+son,-syl]'
+    input: C:[+son]
     output: l
-    rule: '[+son,-syl] > l'
+    rule: C:[+son] > l
 - section: Proto-Reefs/Santa Cruz to Nagu
   index: 10.3.6.2
   rules:
@@ -10211,12 +10211,12 @@ sections:
   - rule_id: Nagu-q-*R
     source: index_diachronica.html:3380
     alternatives:
-    - input: q [+son,-syl]
+    - input: q C:[+son]
       output: l
-      rule: q [+son,-syl] > l
-    - input: q [+son,-syl]
+      rule: q C:[+son] > l
+    - input: q C:[+son]
       output: ∅
-      rule: q [+son,-syl] > ∅
+      rule: q C:[+son] > ∅
 - section: Proto-Reefs/Santa Cruz to Natügu
   index: 10.3.6.3
   rules:
@@ -10263,12 +10263,12 @@ sections:
   - rule_id: Natügu-q-*R
     source: index_diachronica.html:3391
     alternatives:
-    - input: q [+son,-syl]
+    - input: q C:[+son]
       output: l
-      rule: q [+son,-syl] > l
-    - input: q [+son,-syl]
+      rule: q C:[+son] > l
+    - input: q C:[+son]
       output: ∅
-      rule: q [+son,-syl] > ∅
+      rule: q C:[+son] > ∅
 - section: Proto-Oceanic to Shark Bay
   index: 10.3.7
   rules:
@@ -10286,12 +10286,12 @@ sections:
   - rule_id: Shark-Bay-*R
     source: index_diachronica.html:3398
     alternatives:
-    - input: '[+son,-syl]'
+    - input: C:[+son]
       output: ∅
-      rule: '[+son,-syl] > ∅'
-    - input: '[+son,-syl]'
+      rule: C:[+son] > ∅
+    - input: C:[+son]
       output: r
-      rule: '[+son,-syl] > r'
+      rule: C:[+son] > r
   - rule_id: Shark-Bay-ɲ-c-*j
     source: index_diachronica.html:3399
     input: ɲ c j
@@ -10402,12 +10402,12 @@ sections:
   - rule_id: Tolomako-*R
     source: index_diachronica.html:3422
     alternatives:
-    - input: '[+son,-syl]'
+    - input: C:[+son]
       output: ∅
-      rule: '[+son,-syl] > ∅'
-    - input: '[+son,-syl]'
+      rule: C:[+son] > ∅
+    - input: C:[+son]
       output: r
-      rule: '[+son,-syl] > r'
+      rule: C:[+son] > r
   - rule_id: Tolomako-ɲ-c-*j
     source: index_diachronica.html:3423
     input: ɲ c j
@@ -10555,12 +10555,12 @@ sections:
   - rule_id: Asuboa-*R
     source: index_diachronica.html:3452
     alternatives:
-    - input: '[+son,-syl]'
+    - input: C:[+son]
       output: l
-      rule: '[+son,-syl] > l'
-    - input: '[+son,-syl]'
+      rule: C:[+son] > l
+    - input: C:[+son]
       output: ∅
-      rule: '[+son,-syl] > ∅'
+      rule: C:[+son] > ∅
 - section: Proto-Utupua to Nebao
   index: 10.3.9.2
   rules:
@@ -10610,9 +10610,9 @@ sections:
       rule: r > ∅ / _u
   - rule_id: Nebao-r-*R
     source: index_diachronica.html:3463
-    input: r [+son,-syl]
+    input: r C:[+son]
     output: l
-    rule: r [+son,-syl] > l
+    rule: r C:[+son] > l
   - rule_id: Nebao-l
     source: index_diachronica.html:3464
     input: l
@@ -10634,9 +10634,9 @@ sections:
   rules:
   - rule_id: Tanibili-s,*R
     source: index_diachronica.html:3472
-    input: '{s,[+son,-syl]}'
+    input: '{s,C:[+son]}'
     output: ∅
-    rule: '{s,[+son,-syl]} > ∅'
+    rule: '{s,C:[+son]} > ∅'
   - rule_id: Tanibili-p-t-r,l
     source: index_diachronica.html:3473
     input: p t {r,l}
@@ -10756,10 +10756,10 @@ sections:
     rule: k > ∅ / V_V
   - rule_id: Proto-Vanikoro-s,*R
     source: index_diachronica.html:3490
-    input: '{s,[+son,-syl]}'
+    input: '{s,C:[+son]}'
     output: r
     env: _#
-    rule: '{s,[+son,-syl]} > r / _#'
+    rule: '{s,C:[+son]} > r / _#'
 - section: Proto-Vanikoro to Buma
   index: 10.3.10.1
   rules:
@@ -10795,12 +10795,12 @@ sections:
   - rule_id: Buma-c-*R
     source: index_diachronica.html:3500
     alternatives:
-    - input: c [+son,-syl]
+    - input: c C:[+son]
       output: l
-      rule: c [+son,-syl] > l
-    - input: c [+son,-syl]
+      rule: c C:[+son] > l
+    - input: c C:[+son]
       output: ∅
-      rule: c [+son,-syl] > ∅
+      rule: c C:[+son] > ∅
   - rule_id: Buma-ŋ
     source: index_diachronica.html:3501
     alternatives:
@@ -10850,12 +10850,12 @@ sections:
   - rule_id: Tanema-c-*R
     source: index_diachronica.html:3511
     alternatives:
-    - input: c [+son,-syl]
+    - input: c C:[+son]
       output: l
-      rule: c [+son,-syl] > l
-    - input: c [+son,-syl]
+      rule: c C:[+son] > l
+    - input: c C:[+son]
       output: ∅
-      rule: c [+son,-syl] > ∅
+      rule: c C:[+son] > ∅
   - rule_id: Tanema-s
     source: index_diachronica.html:3512
     alternatives:
@@ -10918,12 +10918,12 @@ sections:
   - rule_id: Vano-c-*R
     source: index_diachronica.html:3524
     alternatives:
-    - input: c [+son,-syl]
+    - input: c C:[+son]
       output: j l
-      rule: c [+son,-syl] > j l
-    - input: c [+son,-syl]
+      rule: c C:[+son] > j l
+    - input: c C:[+son]
       output: l
-      rule: c [+son,-syl] > l
+      rule: c C:[+son] > l
 - section: Proto-Oceanic to Proto-Southern Vanuatu
   index: 10.3.11
   rules:
@@ -10951,14 +10951,14 @@ sections:
     rule: p > v
   - rule_id: Proto-Southern-Vanuatu-k-*R
     source: index_diachronica.html:3533
-    input: k [+son,-syl]
+    input: k C:[+son]
     output: ɣ r
-    rule: k [+son,-syl] > ɣ r
+    rule: k C:[+son] > ɣ r
   - rule_id: Proto-Southern-Vanuatu-*R
     source: index_diachronica.html:3534
-    input: '[+son,-syl]'
+    input: C:[+son]
     output: ∅
-    rule: '[+son,-syl] > ∅'
+    rule: C:[+son] > ∅
   - rule_id: Proto-Southern-Vanuatu-dr
     source: index_diachronica.html:3535
     alternatives:
@@ -11303,14 +11303,14 @@ sections:
     source: index_diachronica.html:3606
     input: e
     output: o
-    env: C:[-front,+back,+hi,-lo]_
-    rule: e > o / C:[-front,+back,+hi,-lo]_
+    env: K_
+    rule: e > o / K_
   - rule_id: Sye-e_2
     source: index_diachronica.html:3607
     input: e
     output: o
-    env: _C:[-front,+back,+hi,-lo]
-    rule: e > o / _C:[-front,+back,+hi,-lo]
+    env: _K
+    rule: e > o / _K
   - rule_id: Sye-a
     source: index_diachronica.html:3608
     input: a
@@ -11816,9 +11816,9 @@ sections:
     rule: VV > V
   - rule_id: Vera’a-ndr-*R
     source: index_diachronica.html:3725
-    input: ndr [+son,-syl]
+    input: ndr C:[+son]
     output: d r
-    rule: ndr [+son,-syl] > d r
+    rule: ndr C:[+son] > d r
   - rule_id: Vera’a-c,*j-ɲ
     source: index_diachronica.html:3726
     input: '{c,j} ɲ'
@@ -11934,10 +11934,10 @@ sections:
   rules:
   - rule_id: Marshallese-K
     source: index_diachronica.html:3755
-    input: C:[-front,+back,+hi,-lo]
-    output: C:[-front,+back,+hi,-lo,+round]
+    input: K
+    output: K:[+labial]
     env: _{C:[+round],V:[+round]}
-    rule: C:[-front,+back,+hi,-lo] > C:[-front,+back,+hi,-lo,+round] / _{C:[+round],V:[+round]}
+    rule: K > K:[+labial] / _{C:[+round],V:[+round]}
   - rule_id: Marshallese-V+high
     source: index_diachronica.html:3756
     input: V:[+high]
@@ -12072,9 +12072,9 @@ sections:
     rule: u a ə > {u,o} {a,e} e
   - rule_id: Proto-Ongan-ɟ-ɡ-*N-*R
     source: index_diachronica.html:3785
-    input: ɟ ɡ *N [+son,-syl]
+    input: ɟ ɡ *N C:[+son]
     output: '{ɟ,j} {ɟ,ɡ} {l,j} {l,r}'
-    rule: ɟ ɡ *N [+son,-syl] > {ɟ,j} {ɟ,ɡ} {l,j} {l,r}
+    rule: ɟ ɡ *N C:[+son] > {ɟ,j} {ɟ,ɡ} {l,j} {l,r}
   - rule_id: Proto-Ongan-z
     source: index_diachronica.html:3786
     input: z
@@ -12280,9 +12280,9 @@ sections:
   rules:
   - rule_id: Proto-Tsouic-*C,d-j-*R
     source: index_diachronica.html:3863
-    input: '{C,d} j [+son,-syl]'
+    input: '{C,d} j C:[+son]'
     output: c z r
-    rule: '{C,d} j [+son,-syl] > c z r'
+    rule: '{C,d} j C:[+son] > c z r'
 - section: Proto-Northeast Caucasian to Proto-Avar-Andic
   index: '11.1'
   rules:
@@ -15723,8 +15723,8 @@ sections:
     source: index_diachronica.html:4854
     input: e
     output: æ
-    env: '{C:[+labial],C:[-front,+back,+hi,-lo]}_'
-    rule: e > æ / {C:[+labial],C:[-front,+back,+hi,-lo]}_
+    env: '{C:[+labial],K}_'
+    rule: e > æ / {C:[+labial],K}_
   - rule_id: Nafri-e_3
     source: index_diachronica.html:4855
     input: e
@@ -15753,8 +15753,8 @@ sections:
     source: index_diachronica.html:4859
     input: ə
     output: æ
-    exception: _{V:[+back],C:[-front,+back,+hi,-lo],[-place]}
-    rule: ə > æ // _{V:[+back],C:[-front,+back,+hi,-lo],[-place]}
+    exception: _{V:[+back],K,C:[+laryngeal]}
+    rule: ə > æ // _{V:[+back],K,C:[+laryngeal]}
   - rule_id: Nafri-a
     source: index_diachronica.html:4860
     input: a
@@ -15810,8 +15810,8 @@ sections:
     source: index_diachronica.html:4872
     input: e
     output: æ
-    env: '{C:[+labial],C:[-front,+back,+hi,-lo]}_'
-    rule: e > æ / {C:[+labial],C:[-front,+back,+hi,-lo]}_
+    env: '{C:[+labial],K}_'
+    rule: e > æ / {C:[+labial],K}_
   - rule_id: Central-Sentani-e_3
     source: index_diachronica.html:4873
     input: e
@@ -15840,8 +15840,8 @@ sections:
     source: index_diachronica.html:4877
     input: ə
     output: æ
-    exception: _{V:[+back],C:[-front,+back,+hi,-lo],[-place]}
-    rule: ə > æ // _{V:[+back],C:[-front,+back,+hi,-lo],[-place]}
+    exception: _{V:[+back],K,C:[+laryngeal]}
+    rule: ə > æ // _{V:[+back],K,C:[+laryngeal]}
   - rule_id: Central-Sentani-a
     source: index_diachronica.html:4878
     input: a
@@ -15897,8 +15897,8 @@ sections:
     source: index_diachronica.html:4890
     input: e
     output: æ
-    env: '{C:[+labial],C:[-front,+back,+hi,-lo]}_'
-    rule: e > æ / {C:[+labial],C:[-front,+back,+hi,-lo]}_
+    env: '{C:[+labial],K}_'
+    rule: e > æ / {C:[+labial],K}_
   - rule_id: Eastern-Sentani-e_3
     source: index_diachronica.html:4891
     input: e
@@ -15927,8 +15927,8 @@ sections:
     source: index_diachronica.html:4895
     input: ə
     output: æ
-    exception: _{V:[+back],C:[-front,+back,+hi,-lo],[-place]}
-    rule: ə > æ // _{V:[+back],C:[-front,+back,+hi,-lo],[-place]}
+    exception: _{V:[+back],K,C:[+laryngeal]}
+    rule: ə > æ // _{V:[+back],K,C:[+laryngeal]}
   - rule_id: Eastern-Sentani-a
     source: index_diachronica.html:4896
     input: a
@@ -15977,8 +15977,8 @@ sections:
     source: index_diachronica.html:4907
     input: e
     output: æ
-    env: '{C:[+labial],C:[-front,+back,+hi,-lo]}_'
-    rule: e > æ / {C:[+labial],C:[-front,+back,+hi,-lo]}_
+    env: '{C:[+labial],K}_'
+    rule: e > æ / {C:[+labial],K}_
   - rule_id: Western-Sentani-e_3
     source: index_diachronica.html:4908
     input: e
@@ -16007,8 +16007,8 @@ sections:
     source: index_diachronica.html:4912
     input: ə
     output: æ
-    exception: _{V:[+back],C:[-front,+back,+hi,-lo],[-place]}
-    rule: ə > æ // _{V:[+back],C:[-front,+back,+hi,-lo],[-place]}
+    exception: _{V:[+back],K,C:[+laryngeal]}
+    rule: ə > æ // _{V:[+back],K,C:[+laryngeal]}
   - rule_id: Western-Sentani-a
     source: index_diachronica.html:4913
     input: a
@@ -16089,8 +16089,8 @@ sections:
     source: index_diachronica.html:4961
     input: kʲ
     output: k
-    env: _[+son,-syl]
-    rule: kʲ > k / _[+son,-syl]
+    env: _C:[+son]
+    rule: kʲ > k / _C:[+son]
   - rule_id: Gheg-Albanian-ḱ_3
     source: index_diachronica.html:4962
     alternatives:
@@ -16290,8 +16290,8 @@ sections:
     source: index_diachronica.html:5000
     input: kʲ
     output: k
-    env: _[+son,-syl]
-    rule: kʲ > k / _[+son,-syl]
+    env: _C:[+son]
+    rule: kʲ > k / _C:[+son]
   - rule_id: Tosk-Albanian-ḱ_3
     source: index_diachronica.html:5001
     alternatives:
@@ -16485,10 +16485,10 @@ sections:
     rule: C:[+labial, +voice,+spread] > P:[+voice]
   - rule_id: Common-Anatolian-H
     source: index_diachronica.html:5038
-    input: '[-place]'
-    output: '[+son,-syl]'
-    env: V:[+son,-syl]_V
-    rule: '[-place] > [+son,-syl] / V:[+son,-syl]_V'
+    input: C:[+laryngeal]
+    output: C:[+son]
+    env: VC:[+son]_V
+    rule: C:[+laryngeal] > C:[+son] / VC:[+son]_V
   - rule_id: Common-Anatolian-h1
     source: index_diachronica.html:5039
     input: h
@@ -16562,8 +16562,8 @@ sections:
   - rule_id: Hittite-Ḱ
     source: index_diachronica.html:5056
     input: C:[+front,+hi,-lo]
-    output: C:[-front,+back,+hi,-lo]
-    rule: C:[+front,+hi,-lo] > C:[-front,+back,+hi,-lo]
+    output: K
+    rule: C:[+front,+hi,-lo] > K
   - rule_id: Hittite-V
     source: index_diachronica.html:5057
     input: V
@@ -16760,10 +16760,10 @@ sections:
     rule: hh > ∅ / _{w,m,n,r,l}
   - rule_id: Luwian-D-R
     source: index_diachronica.html:5094
-    input: P:[+voice] [+son,-syl]
-    output: P:[+voice, +long] [+son,-syl, +long]
+    input: P:[+voice] C:[+son]
+    output: P:[+voice, +long] C:[+son, +long]
     env: ':{e:[+stress]_, <(..)_(..)>:[+lo]}:'
-    rule: 'P:[+voice] [+son,-syl] > P:[+voice, +long] [+son,-syl, +long] / :{e:[+stress]_,
+    rule: 'P:[+voice] C:[+son] > P:[+voice, +long] C:[+son, +long] / :{e:[+stress]_,
       <(..)_(..)>:[+lo]}:'
   - rule_id: Luwian-ɛ,eː-æː
     source: index_diachronica.html:5095
@@ -16835,8 +16835,8 @@ sections:
     source: index_diachronica.html:5110
     input: s
     output: z
-    env: _{[+son,-syl],j,w}
-    rule: s > z / _{[+son,-syl],j,w}
+    env: _{C:[+son],j,w}
+    rule: s > z / _{C:[+son],j,w}
   - rule_id: Lycian-s_2
     source: index_diachronica.html:5111
     input: s
@@ -16939,14 +16939,14 @@ sections:
   - rule_id: Lydian-Ḱ
     source: index_diachronica.html:5133
     input: C:[+front,+hi,-lo]
-    output: C:[-front,+back,+hi,-lo]
-    rule: C:[+front,+hi,-lo] > C:[-front,+back,+hi,-lo]
+    output: K
+    rule: C:[+front,+hi,-lo] > K
   - rule_id: Lydian-Kʷ
     source: index_diachronica.html:5134
-    input: C:[-front,+back,+hi,-lo,+round]
-    output: C:[-front,+back,+hi,-lo]
+    input: K:[+labial]
+    output: K
     env: _V:[+round]
-    rule: C:[-front,+back,+hi,-lo,+round] > C:[-front,+back,+hi,-lo] / _V:[+round]
+    rule: K:[+labial] > K / _V:[+round]
   - rule_id: Lydian-ʃ
     source: index_diachronica.html:5135
     input: ʃ
@@ -17072,8 +17072,8 @@ sections:
   - rule_id: Palaic-Ḱ
     source: index_diachronica.html:5160
     input: C:[+front,+hi,-lo]
-    output: C:[-front,+back,+hi,-lo]
-    rule: C:[+front,+hi,-lo] > C:[-front,+back,+hi,-lo]
+    output: K
+    rule: C:[+front,+hi,-lo] > K
   - rule_id: Palaic-V
     source: index_diachronica.html:5161
     input: V
@@ -18528,11 +18528,11 @@ sections:
     rule: eh ex eɣʷ > e:[+long] a:[+long] o:[+long]
   - rule_id: Proto-Celtic-—-H
     source: index_diachronica.html:5468
-    input: '[-place]'
+    input: C:[+laryngeal]
     output: a
     env: C_C
     exception: '#_'
-    rule: '[-place] > a / C_C // #_'
+    rule: 'C:[+laryngeal] > a / C_C // #_'
   - rule_id: Proto-Celtic-—-SS
     source: index_diachronica.html:5469
     input: PP
@@ -18542,25 +18542,25 @@ sections:
     source: index_diachronica.html:5470
     input: ∅
     output: a
-    env: C:[+son,-syl]_[-place]C
-    rule: ∅ > a / C:[+son,-syl]_[-place]C
+    env: CC:[+son]_C:[+laryngeal]C
+    rule: ∅ > a / CC:[+son]_C:[+laryngeal]C
   - rule_id: Proto-Celtic-—-H_2
     source: index_diachronica.html:5471
-    input: '[-place]'
+    input: C:[+laryngeal]
     output: ∅
     env: V_C when pretonic
-    rule: '[-place] > ∅ / V_C when pretonic'
+    rule: C:[+laryngeal] > ∅ / V_C when pretonic
   - rule_id: Proto-Celtic-—-H_3
     source: index_diachronica.html:5472
-    input: '[-place]'
+    input: C:[+laryngeal]
     output: a
-    env: '#[+son,-syl]_C'
-    rule: '[-place] > a / #[+son,-syl]_C'
+    env: '#C:[+son]_C'
+    rule: 'C:[+laryngeal] > a / #C:[+son]_C'
   - rule_id: Proto-Celtic-—-Ḱ
     source: index_diachronica.html:5473
     input: C:[+front,+hi,-lo]
-    output: C:[-front,+back,+hi,-lo]
-    rule: C:[+front,+hi,-lo] > C:[-front,+back,+hi,-lo]
+    output: K
+    rule: C:[+front,+hi,-lo] > K
   - rule_id: Proto-Celtic-—-ɡʷ
     source: index_diachronica.html:5475
     input: ɡʷ
@@ -18582,19 +18582,19 @@ sections:
     source: index_diachronica.html:5478
     input: e
     output: a
-    env: _[+son,-syl]a:[-long]
-    rule: e > a / _[+son,-syl]a:[-long]
+    env: _C:[+son]a:[-long]
+    rule: e > a / _C:[+son]a:[-long]
   - rule_id: Proto-Celtic-—-∅_3
     source: index_diachronica.html:5479
     input: ∅
     output: a
-    env: C_[+son,-syl]C
-    rule: ∅ > a / C_[+son,-syl]C
+    env: C_C:[+son]C
+    rule: ∅ > a / C_C:[+son]C
   - rule_id: Proto-Celtic-—-H_4
     source: index_diachronica.html:5480
-    input: '[-place]'
+    input: C:[+laryngeal]
     output: ∅
-    rule: '[-place] > ∅'
+    rule: C:[+laryngeal] > ∅
   - rule_id: Proto-Celtic-—-p…kʷ
     source: index_diachronica.html:5481
     input: p…kʷ
@@ -18615,8 +18615,8 @@ sections:
     source: index_diachronica.html:5484
     input: V:[+long]
     output: V:[-long]
-    env: _[+son,-syl]C
-    rule: V:[+long] > V:[-long] / _[+son,-syl]C
+    env: _C:[+son]C
+    rule: V:[+long] > V:[-long] / _C:[+son]C
   - rule_id: Proto-Celtic-—-C1C2
     source: index_diachronica.html:5485
     input: C{P,s}
@@ -18661,9 +18661,9 @@ sections:
   rules:
   - rule_id: Old-Irish-Kʷ
     source: index_diachronica.html:5498
-    input: C:[-front,+back,+hi,-lo,+round]
-    output: C:[-front,+back,+hi,-lo]
-    rule: C:[-front,+back,+hi,-lo,+round] > C:[-front,+back,+hi,-lo]
+    input: K:[+labial]
+    output: K
+    rule: K:[+labial] > K
   - rule_id: Old-Irish-s
     source: index_diachronica.html:5499
     input: s
@@ -18708,8 +18708,8 @@ sections:
     source: index_diachronica.html:5507
     input: r̩ l̩
     output: '{ri,ra} {li,la}'
-    env: _{P,[+son,-syl]}
-    rule: r̩ l̩ > {ri,ra} {li,la} / _{P,[+son,-syl]}
+    env: _{P,C:[+son]}
+    rule: r̩ l̩ > {ri,ra} {li,la} / _{P,C:[+son]}
   - rule_id: Old-Irish-r̩-l̩_2
     source: index_diachronica.html:5508
     input: r̩ l̩
@@ -18755,9 +18755,9 @@ sections:
   - rule_id: Old-Irish-p-t-k-kʷ-b-d-ɡ-m-n-l-r-s
     source: index_diachronica.html:5521
     input: p t k kʷ b d ɡ m n l r s
-    output: f θ x xʷ v ð ɣ G N L [+son,-syl] h
-    env: V(#)_{[+son,-syl],V}
-    rule: p t k kʷ b d ɡ m n l r s > f θ x xʷ v ð ɣ G N L [+son,-syl] h / V(#)_{[+son,-syl],V}
+    output: f θ x xʷ v ð ɣ G N L C:[+son] h
+    env: V(#)_{C:[+son],V}
+    rule: p t k kʷ b d ɡ m n l r s > f θ x xʷ v ð ɣ G N L C:[+son] h / V(#)_{C:[+son],V}
   - rule_id: Old-Irish-k
     source: index_diachronica.html:5522
     input: k
@@ -18804,8 +18804,8 @@ sections:
     source: index_diachronica.html:5529
     input: V:[+long]
     output: V:[-long]
-    env: _[-place]
-    rule: V:[+long] > V:[-long] / _[-place]
+    env: _C:[+laryngeal]
+    rule: V:[+long] > V:[-long] / _C:[+laryngeal]
   - rule_id: Old-Irish-—-e
     source: index_diachronica.html:5531
     input: e
@@ -18834,8 +18834,8 @@ sections:
     source: index_diachronica.html:5536
     input: e o
     output: i u
-    env: _C(..)C{[-place],j}
-    rule: e o > i u / _C(..)C{[-place],j}
+    env: _C(..)C{C:[+laryngeal],j}
+    rule: e o > i u / _C(..)C{C:[+laryngeal],j}
   - rule_id: Old-Irish-C
     source: index_diachronica.html:5537
     input: C
@@ -18850,9 +18850,9 @@ sections:
     rule: C > C:[+round] / _{V:[+back],w}
   - rule_id: Old-Irish-Kʷ_2
     source: index_diachronica.html:5539
-    input: C:[-front,+back,+hi,-lo,+round]
-    output: C:[-front,+back,+hi,-lo]
-    rule: C:[-front,+back,+hi,-lo,+round] > C:[-front,+back,+hi,-lo]
+    input: K:[+labial]
+    output: K
+    rule: K:[+labial] > K
   - rule_id: Old-Irish-—-n
     source: index_diachronica.html:5541
     input: n
@@ -19001,9 +19001,9 @@ sections:
     rule: V:[+stress] > V:[+long] / _#
   - rule_id: Old-Irish-VOR
     source: index_diachronica.html:5569
-    input: VO:[+son,-syl]
-    output: V:[+long, +son,-syl]
-    rule: VO:[+son,-syl] > V:[+long, +son,-syl]
+    input: VOC:[+son]
+    output: V:[+long]C:[+son]
+    rule: VOC:[+son] > V:[+long]C:[+son]
   - rule_id: Old-Irish-V_3
     source: index_diachronica.html:5570
     status: skipped
@@ -20068,8 +20068,8 @@ sections:
     source: index_diachronica.html:5799
     input: ɒ
     output: ɔ
-    env: _C:[-front,+back,+hi,-lo]
-    rule: ɒ > ɔ / _C:[-front,+back,+hi,-lo]
+    env: _K
+    rule: ɒ > ɔ / _K
   - rule_id: American-English-æ_3
     source: index_diachronica.html:5800
     input: æ
@@ -20647,8 +20647,8 @@ sections:
     source: index_diachronica.html:5920
     input: o:[+long]
     output: iu
-    env: _C:[-front,+back,+hi,-lo]
-    rule: o:[+long] > iu / _C:[-front,+back,+hi,-lo]
+    env: _K
+    rule: o:[+long] > iu / _K
   - rule_id: Scots_2-oː_3
     source: index_diachronica.html:5921
     input: o:[+long]
@@ -20700,8 +20700,8 @@ sections:
     source: index_diachronica.html:5929
     input: ɪ
     output: ɜ
-    env: _{C:[-front,+back,+hi,-lo],r}
-    rule: ɪ > ɜ / _{C:[-front,+back,+hi,-lo],r}
+    env: _{K,r}
+    rule: ɪ > ɜ / _{K,r}
   - rule_id: Scots_2-eo
     source: index_diachronica.html:5930
     input: '{e,eo}'
@@ -23108,8 +23108,8 @@ sections:
     source: index_diachronica.html:6407
     input: p t k
     output: b d ɡ
-    env: '{V,[+son,-syl]}_{V,[+son,-syl]}'
-    rule: p t k > b d ɡ / {V,[+son,-syl]}_{V,[+son,-syl]}
+    env: '{V,C:[+son]}_{V,C:[+son]}'
+    rule: p t k > b d ɡ / {V,C:[+son]}_{V,C:[+son]}
   - rule_id: Orkney-Norn-t,dj
     source: index_diachronica.html:6408
     input: '{t,d}j'
@@ -23801,14 +23801,14 @@ sections:
     alternatives:
     - input: a
       output: o
-      env: _{C:[-front,+back,+hi,-lo],r}
+      env: _{K,r}
       exception: _w
-      rule: a > o / _{C:[-front,+back,+hi,-lo],r} // _w
+      rule: a > o / _{K,r} // _w
     - input: a
       output: ɔ
-      env: _{C:[-front,+back,+hi,-lo],r}
+      env: _{K,r}
       exception: _w
-      rule: a > ɔ / _{C:[-front,+back,+hi,-lo],r} // _w
+      rule: a > ɔ / _{K,r} // _w
   - rule_id: Shetland-Norn-aː
     source: index_diachronica.html:6523
     input: a:[+long]
@@ -25162,8 +25162,8 @@ sections:
     source: index_diachronica.html:6814
     input: e
     output: a
-    env: _[+son,-syl]
-    rule: e > a / _[+son,-syl]
+    env: _C:[+son]
+    rule: e > a / _C:[+son]
   - rule_id: Hittite_2-—-eː_2
     source: index_diachronica.html:6815
     input: e
@@ -25192,9 +25192,9 @@ sections:
     rule: p > b / _ɣʷ
   - rule_id: Proto-Indo-Iranian-H
     source: index_diachronica.html:6823
-    input: '[-place]'
+    input: C:[+laryngeal]
     output: ə
-    rule: '[-place] > ə'
+    rule: C:[+laryngeal] > ə
   - rule_id: Proto-Indo-Iranian-ə
     source: index_diachronica.html:6824
     input: ə
@@ -25204,25 +25204,25 @@ sections:
   - rule_id: Proto-Indo-Iranian-h1,h3
     source: index_diachronica.html:6825
     input: '{h,ɣʷ}'
-    output: '[-place]'
-    rule: '{h,ɣʷ} > [-place]'
+    output: C:[+laryngeal]
+    rule: '{h,ɣʷ} > C:[+laryngeal]'
   - rule_id: Proto-Indo-Iranian-*H
     source: index_diachronica.html:6826
-    input: '[-place]'
+    input: C:[+laryngeal]
     output: ∅
     env: P_
-    rule: '[-place] > ∅ / P_'
+    rule: C:[+laryngeal] > ∅ / P_
   - rule_id: Proto-Indo-Iranian-Kʷ
     source: index_diachronica.html:6827
-    input: C:[-front,+back,+hi,-lo,+round]
-    output: C:[-front,+back,+hi,-lo]
-    rule: C:[-front,+back,+hi,-lo,+round] > C:[-front,+back,+hi,-lo]
+    input: K:[+labial]
+    output: K
+    rule: K:[+labial] > K
   - rule_id: Proto-Indo-Iranian-s
     source: index_diachronica.html:6828
     input: s
     output: ʃ
-    env: '{u,i,l,r,C:[-front,+back,+hi,-lo],C:[+front,+hi,-lo]}_'
-    rule: s > ʃ / {u,i,l,r,C:[-front,+back,+hi,-lo],C:[+front,+hi,-lo]}_
+    env: '{u,i,l,r,K,C:[+front,+hi,-lo]}_'
+    rule: s > ʃ / {u,i,l,r,K,C:[+front,+hi,-lo]}_
   - rule_id: Proto-Indo-Iranian-Ḱ
     source: index_diachronica.html:6829
     input: C:[+front,+hi,-lo]
@@ -25305,16 +25305,16 @@ sections:
     rule: VC:[+laryngeal] > V:[+long] / _{C,#}
   - rule_id: Proto-Indo-Aryan-R̊H
     source: index_diachronica.html:6848
-    input: C:[+syl]C:[+laryngeal]
-    output: '{u,i}[+son,-syl]'
+    input: C:[+syl]H
+    output: '{u,i}C:[+son]'
     env: _V
-    rule: C:[+syl]C:[+laryngeal] > {u,i}[+son,-syl] / _V
+    rule: C:[+syl]H > {u,i}C:[+son] / _V
   - rule_id: Proto-Indo-Aryan-R̊H_2
     source: index_diachronica.html:6849
-    input: C:[+syl]C:[+laryngeal]
-    output: '{u,i}:[+long, +son,-syl]'
+    input: C:[+syl]H
+    output: '{u,i}:[+long]C:[+son]'
     env: _C
-    rule: C:[+syl]C:[+laryngeal] > {u,i}:[+long, +son,-syl] / _C
+    rule: C:[+syl]H > {u,i}:[+long]C:[+son] / _C
   - rule_id: Proto-Indo-Aryan-ʃ-ʒ
     source: index_diachronica.html:6850
     input: ʃ ʒ
@@ -25324,8 +25324,8 @@ sections:
     source: index_diachronica.html:6851
     input: n
     output: ɳ
-    env: '[+son,-syl](V)_'
-    rule: n > ɳ / [+son,-syl](V)_
+    env: '{C:[+son],CV:[+son]}_'
+    rule: n > ɳ / {C:[+son],CV:[+son]}_
   - rule_id: Proto-Indo-Aryan-t-dʱ-n
     source: index_diachronica.html:6852
     input: t {d,dʱ} n
@@ -25955,9 +25955,9 @@ sections:
     rule: bʱ dʱ ɡʱ ɡʷʱ > b d ɡ ɡʷ
   - rule_id: Proto-Slavic-Kʷ-ḱ-ɡ́
     source: index_diachronica.html:6984
-    input: C:[-front,+back,+hi,-lo,+round] kʲ g
-    output: C:[-front,+back,+hi,-lo] s z
-    rule: C:[-front,+back,+hi,-lo,+round] kʲ g > C:[-front,+back,+hi,-lo] s z
+    input: K:[+labial] kʲ g
+    output: K s z
+    rule: K:[+labial] kʲ g > K s z
   - rule_id: Proto-Slavic-s
     source: index_diachronica.html:6985
     input: s
@@ -26187,14 +26187,14 @@ sections:
     source: index_diachronica.html:7032
     input: ɤl
     output: ɛɫ
-    env: C:[-front,+back,+hi,-lo]_
-    rule: ɤl > ɛɫ / C:[-front,+back,+hi,-lo]_
+    env: K_
+    rule: ɤl > ɛɫ / K_
   - rule_id: Polish-ъl_3
     source: index_diachronica.html:7033
     input: ɤl
     output: ɫu
-    exception: C:[-front,+back,+hi,-lo]_
-    rule: ɤl > ɫu // C:[-front,+back,+hi,-lo]_
+    exception: K_
+    rule: ɤl > ɫu // K_
   - rule_id: Polish-ьl
     source: index_diachronica.html:7034
     input: ɪl
@@ -26564,16 +26564,16 @@ sections:
     rule: j > ∅ / _ɛ
   - rule_id: Polish-OR
     source: index_diachronica.html:7106
-    input: O:[+son,-syl]
-    output: '[+son,-syl]O'
+    input: OC:[+son]
+    output: C:[+son]O
     env: V_C
-    rule: O:[+son,-syl] > [+son,-syl]O / V_C
+    rule: OC:[+son] > C:[+son]O / V_C
   - rule_id: Polish-RO
     source: index_diachronica.html:7107
-    input: '[+son,-syl]O'
-    output: O:[+son,-syl]
+    input: C:[+son]O
+    output: OC:[+son]
     env: C_V
-    rule: '[+son,-syl]O > O:[+son,-syl] / C_V'
+    rule: C:[+son]O > OC:[+son] / C_V
   - rule_id: Polish-vC
     source: index_diachronica.html:7108
     input: vC
@@ -30427,9 +30427,9 @@ sections:
     rule: V > ∅
   - rule_id: Old-Provençal-—-CVK
     source: index_diachronica.html:7779
-    input: CVC:[-front,+back,+hi,-lo]
+    input: CVK
     output: CVj
-    rule: CVC:[-front,+back,+hi,-lo] > CVj
+    rule: CVK > CVj
   - rule_id: Old-Provençal-—-V_5
     source: index_diachronica.html:7780
     input: V
@@ -30446,8 +30446,8 @@ sections:
     source: index_diachronica.html:7784
     input: V
     output: ∅
-    env: '[+son,-syl]_(C,0)'
-    rule: V > ∅ / [+son,-syl]_(C,0)
+    env: C:[+son]_(C,0)
+    rule: V > ∅ / C:[+son]_(C,0)
   - rule_id: Old-Provençal-—-a_4
     source: index_diachronica.html:7786
     input: a
@@ -30472,10 +30472,10 @@ sections:
     rule: V > e
   - rule_id: Old-Provençal-K
     source: index_diachronica.html:7798
-    input: C:[-front,+back,+hi,-lo]
+    input: K
     output: ∅
     env: _l
-    rule: C:[-front,+back,+hi,-lo] > ∅ / _l
+    rule: K > ∅ / _l
   - rule_id: Old-Provençal-v
     source: index_diachronica.html:7799
     input: v
@@ -30825,8 +30825,8 @@ sections:
     source: index_diachronica.html:7858
     input: '{p,b}'
     output: ∅
-    env: '[+son,-syl]_s#'
-    rule: '{p,b} > ∅ / [+son,-syl]_s#'
+    env: C:[+son]_s#
+    rule: '{p,b} > ∅ / C:[+son]_s#'
   - rule_id: Old-Provençal-ts_2
     source: index_diachronica.html:7859
     input: ts
@@ -32255,8 +32255,8 @@ sections:
     input: Ci
     output: C:[+cor,+dist]
     env: _#
-    exception: '[+son,-syl]…[+son,-syl]_#'
-    rule: Ci > C:[+cor,+dist] / _# // [+son,-syl]…[+son,-syl]_#
+    exception: C:[+son]…C:[+son]_#
+    rule: Ci > C:[+cor,+dist] / _# // C:[+son]…C:[+son]_#
 - section: Latin to Sardinian
   index: 17.12.1.1.9
   rules:
@@ -33090,8 +33090,8 @@ sections:
   - rule_id: Proto-Tocharian-Ḱ
     source: index_diachronica.html:8249
     input: C:[+front,+hi,-lo]
-    output: C:[-front,+back,+hi,-lo]
-    rule: C:[+front,+hi,-lo] > C:[-front,+back,+hi,-lo]
+    output: K
+    rule: C:[+front,+hi,-lo] > K
   - rule_id: Proto-Tocharian-Ch
     source: index_diachronica.html:8250
     input: Ch
@@ -33117,23 +33117,22 @@ sections:
     rule: dz > ts
   - rule_id: Proto-Tocharian-Kʷ
     source: index_diachronica.html:8254
-    input: '{C:[-front,+back,+hi,-lo,+round],-syllabic}'
-    output: C:[-front,+back,+hi,-lo]
+    input: K:[+labial]
+    output: K
     env: _{C,o,a}
-    exception: C = syllabic
-    rule: '{C:[-front,+back,+hi,-lo,+round],-syllabic} > C:[-front,+back,+hi,-lo]
-      / _{C,o,a}'
+    exception: _C:[+syl]
+    rule: K:[+labial] > K / _{C,o,a} // _C:[+syl]
   - rule_id: Proto-Tocharian-Kʷ_2
     source: index_diachronica.html:8255
-    input: C:[-front,+back,+hi,-lo,+round]
+    input: K:[+labial]
     output: ɕ
     env: _e
-    rule: C:[-front,+back,+hi,-lo,+round] > ɕ / _e
+    rule: K:[+labial] > ɕ / _e
   - rule_id: Proto-Tocharian-Kʷy
     source: index_diachronica.html:8256
-    input: C:[-front,+back,+hi,-lo,+round]y
+    input: K:[+labial]y
     output: ɕ
-    rule: C:[-front,+back,+hi,-lo,+round]y > ɕ
+    rule: K:[+labial]y > ɕ
   - rule_id: Proto-Tocharian-p-ts,kʷ-m-n-l-r-y
     source: index_diachronica.html:8257
     input: p {ts,k,kʷ} m n l r y
@@ -33170,28 +33169,28 @@ sections:
       rule: ə > ∅ / C_#
   - rule_id: Proto-Tocharian-R-H
     source: index_diachronica.html:8262
-    input: '[+son,-syl] [-place]'
-    output: u:[+son,-syl] ɨ
+    input: C:[+son] C:[+laryngeal]
+    output: uC:[+son] ɨ
     env: C_{C,#} when syllabic
-    rule: '[+son,-syl] [-place] > u:[+son,-syl] ɨ / C_{C,#} when syllabic'
+    rule: C:[+son] C:[+laryngeal] > uC:[+son] ɨ / C_{C,#} when syllabic
   - rule_id: Proto-Tocharian-R-Hn̩
     source: index_diachronica.html:8263
-    input: '[+son,-syl] [-place]n̩'
-    output: ɛ:[+son,-syl] ɨn
+    input: C:[+son] C:[+laryngeal]n̩
+    output: ɛC:[+son] ɨn
     env: '#_C'
-    rule: '[+son,-syl] [-place]n̩ > ɛ:[+son,-syl] ɨn / #_C'
+    rule: 'C:[+son] C:[+laryngeal]n̩ > ɛC:[+son] ɨn / #_C'
   - rule_id: Proto-Tocharian-H
     source: index_diachronica.html:8264
-    input: '[-place]'
+    input: C:[+laryngeal]
     output: ɛ
-    env: _[+son,-syl], when [+son,-syl] = syllabic
-    rule: '[-place] > ɛ / _[+son,-syl], when [+son,-syl] = syllabic'
+    env: _C:[+son, +syl]
+    rule: C:[+laryngeal] > ɛ / _C:[+son, +syl]
   - rule_id: Proto-Tocharian-H_2
     source: index_diachronica.html:8265
-    input: '[-place]'
+    input: C:[+laryngeal]
     output: ∅
     env: V_V
-    rule: '[-place] > ∅ / V_V'
+    rule: C:[+laryngeal] > ∅ / V_V
   - rule_id: Proto-Tocharian-h2e
     source: index_diachronica.html:8266
     input: xe
@@ -33205,9 +33204,9 @@ sections:
     rule: xe a > a ɨ
   - rule_id: Proto-Tocharian-eh2,aH-aː
     source: index_diachronica.html:8268
-    input: '{ex,a:[-place]} a:[+long]'
+    input: '{ex,aC:[+laryngeal]} a:[+long]'
     output: a:[+long] ɔ
-    rule: '{ex,a:[-place]} a:[+long] > a:[+long] ɔ'
+    rule: '{ex,aC:[+laryngeal]} a:[+long] > a:[+long] ɔ'
   - rule_id: Proto-Tocharian-h3e-o
     source: index_diachronica.html:8269
     input: ɣʷe o
@@ -33215,9 +33214,9 @@ sections:
     rule: ɣʷe o > o ɛ
   - rule_id: Proto-Tocharian-eh3,oH
     source: index_diachronica.html:8270
-    input: '{eɣʷ,o:[-place]}'
+    input: '{eɣʷ,oC:[+laryngeal]}'
     output: o:[+long]
-    rule: '{eɣʷ,o:[-place]} > o:[+long]'
+    rule: '{eɣʷ,oC:[+laryngeal]} > o:[+long]'
   - rule_id: Proto-Tocharian-oːs,y-oːn
     source: index_diachronica.html:8271
     input: '{o:[+long],oy:[+long],os:[+long],osy:[+long]} o:[+long]n'
@@ -33256,8 +33255,8 @@ sections:
     source: index_diachronica.html:8277
     input: i
     output: ə
-    env: '{C:[+labial],C:[-front,+back,+hi,-lo,+round],C:[-front,+back,+hi,-lo],s}_'
-    rule: i > ə / {C:[+labial],C:[-front,+back,+hi,-lo,+round],C:[-front,+back,+hi,-lo],s}_
+    env: '{C:[+labial],K,Kʷ,s}_'
+    rule: i > ə / {C:[+labial],K,Kʷ,s}_
   - rule_id: Proto-Tocharian-Ci
     source: index_diachronica.html:8278
     input: Ci
@@ -33287,9 +33286,9 @@ sections:
     rule: Ce Ce:[+long] > C:[+cor,+dist]ə C:[+cor,+dist]ɛ
   - rule_id: Proto-Tocharian-eH
     source: index_diachronica.html:8283
-    input: e:[-place]
+    input: eC:[+laryngeal]
     output: e:[+long]
-    rule: e:[-place] > e:[+long]
+    rule: eC:[+laryngeal] > e:[+long]
   - rule_id: Proto-Tocharian-ow-aw-ew
     source: index_diachronica.html:8284
     input: ow aw ew
@@ -33376,8 +33375,8 @@ sections:
     source: index_diachronica.html:8302
     input: V
     output: '[+ round]'
-    env: C:[-front,+back,+hi,-lo,+round]_
-    rule: V > [+ round] / C:[-front,+back,+hi,-lo,+round]_
+    env: K:[+labial]_
+    rule: V > [+ round] / K:[+labial]_
   - rule_id: Tocharian-A-kʷ,kw
     source: index_diachronica.html:8303
     input: '{kʷ,kw}'
@@ -35459,11 +35458,9 @@ sections:
     rule: k! k! > kǁ
   - rule_id: "Ç\x82Hoan-ⁿQʰ-Q͡ɢ"
     source: index_diachronica.html:8838
-    input: N Q:[+spread,+voice] Q͡ɢ
-    output: '{C:[-front:[+spread],+back:[+spread],-hi:[+spread],-lo]:[+spread],[+click]:[+spread]}
-      {C:[-front,+back,-hi,-lo],[+click]}'
-    rule: N Q:[+spread,+voice] Q͡ɢ > {C:[-front:[+spread],+back:[+spread],-hi:[+spread],-lo]:[+spread],[+click]:[+spread]}
-      {C:[-front,+back,-hi,-lo],[+click]}
+    input: N C:[+click]ʰ C:[+click]͡ɢ
+    output: C:[+click]ʰ C:[+click]
+    rule: N C:[+click]ʰ C:[+click]͡ɢ > C:[+click]ʰ C:[+click]
 - section: Proto-Kx’a to Northwestern !Xun
   index: 20.2.2
   rules:
@@ -35619,14 +35616,14 @@ sections:
     source: index_diachronica.html:8874
     input: ʔ
     output: ∅
-    env: _n{C:[-front,+back,-hi,-lo],[+click]}
-    rule: ʔ > ∅ / _n{C:[-front,+back,-hi,-lo],[+click]}
+    env: _nC:[+click]
+    rule: ʔ > ∅ / _nC:[+click]
   - rule_id: Southeastern-!Xun-ⁿQʰ-ǀʰ͜q,ǀʰ͜ɢ-Q͡q
     source: index_diachronica.html:8875
-    input: N Q:[+spread,+voice] {ǀ:[+spread,+voice]͡q,ǀ:[+spread,+voice]͡ɢ} Q͡q
-    output: ⁿ{C:[-front,+back,-hi,-lo],[+click]}(ʰ) ⁿǀ:[+spread,+voice] {C:[-front,+back,-hi,-lo],[+click]}[+voice]
-    rule: N Q:[+spread,+voice] {ǀ:[+spread,+voice]͡q,ǀ:[+spread,+voice]͡ɢ} Q͡q > ⁿ{C:[-front,+back,-hi,-lo],[+click]}(ʰ)
-      ⁿǀ:[+spread,+voice] {C:[-front,+back,-hi,-lo],[+click]}[+voice]
+    input: N C:[+click]ʰ {ǀ:[+spread,+voice]͡q,ǀ:[+spread,+voice]͡ɢ} C:[+click]͡q
+    output: N {C:[+click],Cʰ[+click]} ⁿǀ:[+spread,+voice] C:[+click, +voice]
+    rule: N C:[+click]ʰ {ǀ:[+spread,+voice]͡q,ǀ:[+spread,+voice]͡ɢ} C:[+click]͡q >
+      N {C:[+click],Cʰ[+click]} ⁿǀ:[+spread,+voice] C:[+click, +voice]
 - section: Proto-Lakes Plain to Proto-Far West
   index: '21.1'
   rules:
@@ -39556,12 +39553,12 @@ sections:
   - rule_id: Proto-Athabaskan-Qʷ
     source: index_diachronica.html:9939
     steps:
-    - input: '{C:[-front,+back,-hi,-lo,+round],[+click,+round]}'
-      output: '{C:[-front,+back,-hi,-lo,+round],[+click,+round]}'
-      rule: '{C:[-front,+back,-hi,-lo,+round],[+click,+round]} > {C:[-front,+back,-hi,-lo,+round],[+click,+round]}'
-    - input: '{C:[-front,+back,-hi,-lo,+round],[+click,+round]}'
-      output: '{C:[-front,+back,-hi,-lo],[+click]}'
-      rule: '{C:[-front,+back,-hi,-lo,+round],[+click,+round]} > {C:[-front,+back,-hi,-lo],[+click]}'
+    - input: Qʷ
+      output: Qʷ
+      rule: Qʷ > Qʷ
+    - input: Qʷ
+      output: Q
+      rule: Qʷ > Q
   - rule_id: Proto-Athabaskan-χʷ
     source: index_diachronica.html:9940
     alternatives:
@@ -39970,9 +39967,9 @@ sections:
     rule: C:[+cg] > C / _$
   - rule_id: Tahltan-Kaska-Tagish-Q
     source: index_diachronica.html:10293
-    input: '{C:[-front,+back,-hi,-lo],[+click]}'
-    output: C:[-front,+back,+hi,-lo]
-    rule: '{C:[-front,+back,-hi,-lo],[+click]} > C:[-front,+back,+hi,-lo]'
+    input: Q
+    output: K
+    rule: Q > K
 - section: Proto-Athabaskan-Eyak to Eyak
   index: 29.1.2
   rules:
@@ -39983,9 +39980,9 @@ sections:
     rule: kʲ kʲ:[+cg] ɡʲ xʲ > ts ts:[+cg] dz {s,ʃ}
   - rule_id: Eyak-Kʷ
     source: index_diachronica.html:10392
-    input: C:[-front,+back,+hi,-lo,+round]
-    output: C:[-front,+back,+hi,-lo]
-    rule: C:[-front,+back,+hi,-lo,+round] > C:[-front,+back,+hi,-lo]
+    input: K:[+labial]
+    output: K
+    rule: K:[+labial] > K
   - rule_id: Eyak-qʷ-qʷʼ-ɢʷ
     source: index_diachronica.html:10393
     input: qʷ qʷ:[+cg] ɢʷ
@@ -40033,8 +40030,8 @@ sections:
     source: index_diachronica.html:10445
     input: u ũ
     output: i j̃
-    env: '#[+son,-syl, -labial]_'
-    rule: 'u ũ > i j̃ / #[+son,-syl, -labial]_'
+    env: '#C:[+son, -labial]_'
+    rule: 'u ũ > i j̃ / #C:[+son, -labial]_'
   - rule_id: Proto-Bantu-ʋ̃-ɪ̃
     source: index_diachronica.html:10446
     input: ʋ̃ ɪ̃
@@ -40051,14 +40048,14 @@ sections:
     source: index_diachronica.html:10448
     input: ʋ̃
     output: ʋ
-    env: '#[+son,-syl, -labial]_'
-    rule: 'ʋ̃ > ʋ / #[+son,-syl, -labial]_'
+    env: '#C:[+son, -labial]_'
+    rule: 'ʋ̃ > ʋ / #C:[+son, -labial]_'
   - rule_id: Proto-Bantu-ʄ-C
     source: index_diachronica.html:10449
     input: ʄ C
-    output: c [+son,-syl]
+    output: c C:[+son]
     env: '#_'
-    rule: 'ʄ C > c [+son,-syl] / #_'
+    rule: 'ʄ C > c C:[+son] / #_'
   - rule_id: Proto-Bantu-ɠʷ
     source: index_diachronica.html:10450
     input: ɠʷ
@@ -40379,11 +40376,10 @@ sections:
     rule: 'ɛ > ia / #(C)_'
   - rule_id: Proto-Akanic-R-voiced-R+voiced-W
     source: index_diachronica.html:10566
-    input: '[+son,-syl, -voice] [+son,-syl, +voice] G'
+    input: C:[+son, -voice] C:[+son, +voice] G
     output: '[+cont, -voice] O:[-voice] F'
     env: '#_'
-    rule: '[+son,-syl, -voice] [+son,-syl, +voice] G > [+cont, -voice] O:[-voice]
-      F / #_'
+    rule: 'C:[+son, -voice] C:[+son, +voice] G > [+cont, -voice] O:[-voice] F / #_'
   - rule_id: Proto-Akanic-ɰ-ɰ̃-w̃
     source: index_diachronica.html:10567
     input: ɰ ɰ̃ w̃
@@ -41506,9 +41502,10 @@ sections:
     rule: '{in,en} an > a u'
   - rule_id: Tlapanec-iHn,eHn,aHn-uHn
     source: index_diachronica.html:10884
-    input: '{i:[-place]n,e:[-place]n,a:[-place]n} u:[-place]n'
+    input: '{iC:[+laryngeal]n,eC:[+laryngeal]n,aC:[+laryngeal]n} uC:[+laryngeal]n'
     output: ã ũ
-    rule: '{i:[-place]n,e:[-place]n,a:[-place]n} u:[-place]n > ã ũ'
+    rule: '{iC:[+laryngeal]n,eC:[+laryngeal]n,aC:[+laryngeal]n} uC:[+laryngeal]n >
+      ã ũ'
   - rule_id: Tlapanec-e
     source: index_diachronica.html:10886
     input: e
@@ -42133,8 +42130,8 @@ sections:
     input: i:[+stress]
     output: e
     env: _CVC#
-    exception: _[-place]
-    rule: i:[+stress] > e / _CVC# // _[-place]
+    exception: _C:[+laryngeal]
+    rule: i:[+stress] > e / _CVC# // _C:[+laryngeal]
   - rule_id: Palewyami-V
     source: index_diachronica.html:11149
     input: V
@@ -42193,8 +42190,8 @@ sections:
     source: index_diachronica.html:11181
     input: ʈʂ
     output: s
-    env: _C:[-front,+back,+hi,-lo]
-    rule: ʈʂ > s / _C:[-front,+back,+hi,-lo]
+    env: _K
+    rule: ʈʂ > s / _K
   - rule_id: Ayachuco-ʈʂ_2
     source: index_diachronica.html:11182
     input: ʈʂ
@@ -42256,8 +42253,8 @@ sections:
     source: index_diachronica.html:11196
     input: ʈʂ
     output: s
-    env: _C:[-front,+back,+hi,-lo]
-    rule: ʈʂ > s / _C:[-front,+back,+hi,-lo]
+    env: _K
+    rule: ʈʂ > s / _K
   - rule_id: Bolivia-ʈʂ_2
     source: index_diachronica.html:11197
     input: ʈʂ
@@ -42402,8 +42399,8 @@ sections:
     source: index_diachronica.html:11225
     input: ʈʂ
     output: s
-    env: _C:[-front,+back,+hi,-lo]
-    rule: ʈʂ > s / _C:[-front,+back,+hi,-lo]
+    env: _K
+    rule: ʈʂ > s / _K
   - rule_id: Cuzco-ʈʂ_2
     source: index_diachronica.html:11226
     input: ʈʂ
@@ -42476,8 +42473,8 @@ sections:
     source: index_diachronica.html:11242
     input: ʈʂ
     output: s
-    env: _C:[-front,+back,+hi,-lo]
-    rule: ʈʂ > s / _C:[-front,+back,+hi,-lo]
+    env: _K
+    rule: ʈʂ > s / _K
   - rule_id: Huarás-ʈʂ_2
     source: index_diachronica.html:11243
     input: ʈʂ
@@ -42674,8 +42671,8 @@ sections:
     source: index_diachronica.html:11284
     input: ʈʂ
     output: ʃ
-    env: _C:[-front,+back,+hi,-lo]
-    rule: ʈʂ > ʃ / _C:[-front,+back,+hi,-lo]
+    env: _K
+    rule: ʈʂ > ʃ / _K
   - rule_id: Quito-ʈʂ_2
     source: index_diachronica.html:11285
     input: ʈʂ
@@ -42796,8 +42793,8 @@ sections:
     source: index_diachronica.html:11309
     input: ʈʂ
     output: s
-    env: _C:[-front,+back,+hi,-lo]
-    rule: ʈʂ > s / _C:[-front,+back,+hi,-lo]
+    env: _K
+    rule: ʈʂ > s / _K
   - rule_id: Riobamba-ʈʂ_2
     source: index_diachronica.html:11310
     input: ʈʂ
@@ -42891,8 +42888,8 @@ sections:
     source: index_diachronica.html:11329
     input: ʈʂ
     output: ʃ
-    env: _C:[-front,+back,+hi,-lo]
-    rule: ʈʂ > ʃ / _C:[-front,+back,+hi,-lo]
+    env: _K
+    rule: ʈʂ > ʃ / _K
   - rule_id: Santiago-ʈʂ_2
     source: index_diachronica.html:11330
     input: ʈʂ
@@ -43026,8 +43023,8 @@ sections:
     source: index_diachronica.html:11356
     input: ʈʂ
     output: ʃ
-    env: _C:[-front,+back,+hi,-lo]
-    rule: ʈʂ > ʃ / _C:[-front,+back,+hi,-lo]
+    env: _K
+    rule: ʈʂ > ʃ / _K
   - rule_id: Tena-ʈʂ_2
     source: index_diachronica.html:11357
     input: ʈʂ
@@ -43129,15 +43126,15 @@ sections:
     rule: ∅ > 0 / V:[+stress]=0:[tone:55]_
   - rule_id: Chilliwack-Halkomelem-V3ʔR
     source: index_diachronica.html:11421
-    input: V:[tone:55]ʔ:[+son,-syl]
-    output: V:[tone:55, +long, +son,-syl]
-    rule: V:[tone:55]ʔ:[+son,-syl] > V:[tone:55, +long, +son,-syl]
+    input: V:[tone:55]ʔC:[+son]
+    output: V:[tone:55, +long]C:[+son]
+    rule: V:[tone:55]ʔC:[+son] > V:[tone:55, +long]C:[+son]
   - rule_id: Chilliwack-Halkomelem-ʔ_2
     source: index_diachronica.html:11422
     input: ʔ
     output: ∅
-    env: V:[+son,-syl]_V:[tone:55]
-    rule: ʔ > ∅ / V:[+son,-syl]_V:[tone:55]
+    env: VC:[+son]_V:[tone:55]
+    rule: ʔ > ∅ / VC:[+son]_V:[tone:55]
   - rule_id: Chilliwack-Halkomelem-lʔn
     source: index_diachronica.html:11423
     input: lʔn
@@ -43240,10 +43237,10 @@ sections:
     rule: V:[tone:55]ʔ > {V:[tone:55],Vʔ:[tone:55]} / _O
   - rule_id: Lushootseed-Rʔ
     source: index_diachronica.html:11503
-    input: '[+son,-syl]ʔ'
-    output: ʔ:[+son,-syl]
+    input: C:[+son]ʔ
+    output: ʔC:[+son]
     env: V:[tone:55]C
-    rule: '[+son,-syl]ʔ > ʔ:[+son,-syl] / V:[tone:55]C'
+    rule: C:[+son]ʔ > ʔC:[+son] / V:[tone:55]C
   - rule_id: Lushootseed-i1
     source: index_diachronica.html:11504
     alternatives:
@@ -43328,32 +43325,32 @@ sections:
   - rule_id: Nooksack-ʔR
     source: index_diachronica.html:11521
     alternatives:
-    - input: ʔ:[+son,-syl]
+    - input: ʔC:[+son]
       output: ʔP
       env: V:[tone:55]_V
-      rule: ʔ:[+son,-syl] > ʔP / V:[tone:55]_V
-    - input: ʔ:[+son,-syl]
-      output: '[+son,-syl]'
+      rule: ʔC:[+son] > ʔP / V:[tone:55]_V
+    - input: ʔC:[+son]
+      output: C:[+son]
       env: V:[tone:55]_V
-      rule: ʔ:[+son,-syl] > [+son,-syl] / V:[tone:55]_V
+      rule: ʔC:[+son] > C:[+son] / V:[tone:55]_V
   - rule_id: Nooksack-ʔ
     source: index_diachronica.html:11522
     input: ʔ
     output: ∅
-    env: V:[+son,-syl]_V:[tone:55]
-    rule: ʔ > ∅ / V:[+son,-syl]_V:[tone:55]
+    env: VC:[+son]_V:[tone:55]
+    rule: ʔ > ∅ / VC:[+son]_V:[tone:55]
   - rule_id: Nooksack-ʔ_2
     source: index_diachronica.html:11523
     input: ʔ
     output: ∅
-    env: V:[tone:55, +son,-syl]_{C,#}
-    rule: ʔ > ∅ / V:[tone:55, +son,-syl]_{C,#}
+    env: V:[tone:55]C:[+son]_{C,#}
+    rule: ʔ > ∅ / V:[tone:55]C:[+son]_{C,#}
   - rule_id: Nooksack-ʔ_3
     source: index_diachronica.html:11524
     input: ʔ
     output: ∅
-    env: V:[tone:11, +son,-syl]_#
-    rule: ʔ > ∅ / V:[tone:11, +son,-syl]_#
+    env: V:[tone:11]C:[+son]_#
+    rule: ʔ > ∅ / V:[tone:11]C:[+son]_#
   - rule_id: Nooksack-ʔ_4
     source: index_diachronica.html:11525
     input: ʔ
@@ -43484,10 +43481,10 @@ sections:
     rule: V:[tone:55]h > V:[tone:55] / _C
   - rule_id: Saanich-Northern-Straits-ʔR
     source: index_diachronica.html:11577
-    input: ʔ:[+son,-syl]
-    output: '[+son,-syl]ʔ'
+    input: ʔC:[+son]
+    output: C:[+son]ʔ
     env: V:[tone:55]_V
-    rule: ʔ:[+son,-syl] > [+son,-syl]ʔ / V:[tone:55]_V
+    rule: ʔC:[+son] > C:[+son]ʔ / V:[tone:55]_V
   - rule_id: Saanich-Northern-Straits-u3-u1
     source: index_diachronica.html:11578
     input: u:[tone:55] u:[tone:11]
@@ -43497,9 +43494,8 @@ sections:
     source: index_diachronica.html:11579
     input: a:[tone:55]
     output: e:[tone:55]
-    exception: '{C:[-fr,+bk,-hi,-lo]ʷ,C:[-front,+back,+hi,-lo,+round],w}_, _{Cu,C:[-fr,+bk,-hi,-lo]ʷ,w}'
-    rule: a:[tone:55] > e:[tone:55] // {C:[-fr,+bk,-hi,-lo]ʷ,C:[-front,+back,+hi,-lo,+round],w}_,
-      _{Cu,C:[-fr,+bk,-hi,-lo]ʷ,w}
+    exception: '{C:[-fr,+bk,-hi,-lo]ʷ,K:[+labial],w}_, _{Cu,C:[-fr,+bk,-hi,-lo]ʷ,w}'
+    rule: a:[tone:55] > e:[tone:55] // {C:[-fr,+bk,-hi,-lo]ʷ,K:[+labial],w}_, _{Cu,C:[-fr,+bk,-hi,-lo]ʷ,w}
   - rule_id: Saanich-Northern-Straits-a1
     source: index_diachronica.html:11580
     input: a:[tone:11]
@@ -43563,8 +43559,8 @@ sections:
     source: index_diachronica.html:11642
     input: ʔ
     output: ∅
-    env: V:[tone:55, +son,-syl]_{V,#}
-    rule: ʔ > ∅ / V:[tone:55, +son,-syl]_{V,#}
+    env: V:[tone:55]C:[+son]_{V,#}
+    rule: ʔ > ∅ / V:[tone:55]C:[+son]_{V,#}
   - rule_id: Pentlatch-i1
     source: index_diachronica.html:11643
     input: i:[tone:11]
@@ -43715,28 +43711,28 @@ sections:
     rule: xʲ > ʃ
   - rule_id: Twana-ʔR
     source: index_diachronica.html:11690
-    input: ʔ:[+son,-syl]
-    output: ʔ{[+son,-syl],b}
+    input: ʔC:[+son]
+    output: ʔ{C:[+son],b}
     env: V:[tone:55]_V
-    rule: ʔ:[+son,-syl] > ʔ{[+son,-syl],b} / V:[tone:55]_V
+    rule: ʔC:[+son] > ʔ{C:[+son],b} / V:[tone:55]_V
   - rule_id: Twana-Rʔ
     source: index_diachronica.html:11691
-    input: '[+son,-syl]ʔ'
-    output: ʔ:[+son,-syl]
+    input: C:[+son]ʔ
+    output: ʔC:[+son]
     env: V:[tone:55]_#
-    rule: '[+son,-syl]ʔ > ʔ:[+son,-syl] / V:[tone:55]_#'
+    rule: C:[+son]ʔ > ʔC:[+son] / V:[tone:55]_#
   - rule_id: Twana-ʔ
     source: index_diachronica.html:11692
     input: ʔ
     output: ∅
-    env: V:[tone:11, +son,-syl]_#
-    rule: ʔ > ∅ / V:[tone:11, +son,-syl]_#
+    env: V:[tone:11]C:[+son]_#
+    rule: ʔ > ∅ / V:[tone:11]C:[+son]_#
   - rule_id: Twana-ʔ_2
     source: index_diachronica.html:11693
     input: ʔ
     output: ∅
-    env: V:[tone:55, +son,-syl]_C
-    rule: ʔ > ∅ / V:[tone:55, +son,-syl]_C
+    env: V:[tone:55]C:[+son]_C
+    rule: ʔ > ∅ / V:[tone:55]C:[+son]_C
   - rule_id: Twana-u3-u1
     source: index_diachronica.html:11694
     input: u:[tone:55] u:[tone:11]
@@ -43945,15 +43941,15 @@ sections:
     source: index_diachronica.html:11771
     input: C
     output: C:[+cor,+dist]
-    env: '{C:[-front,+back,+hi,-lo],C:[+pharyngeal]}_{a,a,ach}'
-    rule: C > C:[+cor,+dist] / {C:[-front,+back,+hi,-lo],C:[+pharyngeal]}_{a,a,ach}
+    env: '{K,C:[+pharyngeal]}_{a,a,ach}'
+    rule: C > C:[+cor,+dist] / {K,C:[+pharyngeal]}_{a,a,ach}
   - rule_id: Old-Mandarin-o
     source: index_diachronica.html:11772
     input: o
     output: a
     env: C_w
-    exception: '{C:[-front,+back,+hi,-lo],C:[+pharyngeal]}_w'
-    rule: o > a / C_w // {C:[-front,+back,+hi,-lo],C:[+pharyngeal]}_w
+    exception: '{K,C:[+pharyngeal]}_w'
+    rule: o > a / C_w // {K,C:[+pharyngeal]}_w
   - rule_id: Old-Mandarin-ŋ
     source: index_diachronica.html:11773
     input: ŋ
@@ -44038,8 +44034,8 @@ sections:
     input: ∅
     output: w
     env: C_o#
-    exception: '{C:[-front,+back,+hi,-lo],C:[+pharyngeal]}_o#'
-    rule: ∅ > w / C_o# // {C:[-front,+back,+hi,-lo],C:[+pharyngeal]}_o#
+    exception: '{K,C:[+pharyngeal]}_o#'
+    rule: ∅ > w / C_o# // {K,C:[+pharyngeal]}_o#
   - rule_id: Old-Mandarin-w_2
     source: index_diachronica.html:11786
     input: w
@@ -44198,20 +44194,20 @@ sections:
     source: index_diachronica.html:11913
     input: a
     output: wɤ
-    env: '{C:[-front,+back,+hi,-lo],ŋ}w_$'
-    rule: a > wɤ / {C:[-front,+back,+hi,-lo],ŋ}w_$
+    env: '{K,ŋ}w_$'
+    rule: a > wɤ / {K,ŋ}w_$
   - rule_id: Laze-a,i
     source: index_diachronica.html:11914
     input: '{a,i}'
     output: ɯ
-    env: '[+son,-syl]_$'
-    rule: '{a,i} > ɯ / [+son,-syl]_$'
+    env: C:[+son]_$
+    rule: '{a,i} > ɯ / C:[+son]_$'
   - rule_id: Laze-a_3
     source: index_diachronica.html:11915
     input: a
     output: ie
-    exception: C:[-front,+back,+hi,-lo]_$
-    rule: a > ie // C:[-front,+back,+hi,-lo]_$
+    exception: K_$
+    rule: a > ie // K_$
   - rule_id: Laze-a-aS
     source: index_diachronica.html:11916
     input: a aP
@@ -44311,20 +44307,20 @@ sections:
     source: index_diachronica.html:11957
     input: a
     output: ɯ
-    env: '{[+son,-syl],w}_$'
-    rule: a > ɯ / {[+son,-syl],w}_$
+    env: '{C:[+son],w}_$'
+    rule: a > ɯ / {C:[+son],w}_$
   - rule_id: Naxi-a_3
     source: index_diachronica.html:11958
     input: a
     output: wa
-    env: '{C:[-front,+back,+hi,-lo],ŋ}w_$'
-    rule: a > wa / {C:[-front,+back,+hi,-lo],ŋ}w_$
+    env: '{K,ŋ}w_$'
+    rule: a > wa / {K,ŋ}w_$
   - rule_id: Naxi-a_4
     source: index_diachronica.html:11959
     input: a
     output: e
-    exception: C:[-front,+back,+hi,-lo]_$
-    rule: a > e // C:[-front,+back,+hi,-lo]_$
+    exception: K_$
+    rule: a > e // K_$
   - rule_id: Naxi-a-aS
     source: index_diachronica.html:11960
     input: a aP
@@ -44341,8 +44337,8 @@ sections:
     source: index_diachronica.html:11962
     input: i
     output: ɯ
-    env: '{[+son,-syl],kr}_$'
-    rule: i > ɯ / {[+son,-syl],kr}_$
+    env: '{C:[+son],kr}_$'
+    rule: i > ɯ / {C:[+son],kr}_$
   - rule_id: Naxi-u
     source: index_diachronica.html:11963
     input: u
@@ -44442,17 +44438,16 @@ sections:
     rule: C:[+labial] > p / l_
   - rule_id: bTshan-La-t-d-Nt-Nd-st-sd-çT-tr-çdr-KT
     source: index_diachronica.html:11985
-    input: t d Nt Nd st sd çP:[-voice] tr dr C:[-front,+back,+hi,-lo]P:[-voice]
+    input: t d Nt Nd st sd çP:[-voice] tr dr KP:[-voice]
     output: tʰ t Nt:[+spread,+voice] md zd st çtj trh tr kt
-    rule: t d Nt Nd st sd çP:[-voice] tr dr C:[-front,+back,+hi,-lo]P:[-voice] > tʰ
-      t Nt:[+spread,+voice] md zd st çtj trh tr kt
+    rule: t d Nt Nd st sd çP:[-voice] tr dr KP:[-voice] > tʰ t Nt:[+spread,+voice]
+      md zd st çtj trh tr kt
   - rule_id: bTshan-La-k-sk-kr-ɡ-Pɡ-sɡ-Nɡ-sɡr-çK-rK-Kç
     source: index_diachronica.html:11986
-    input: k sk kr ɡ C:[+labial]ɡ sɡ Nɡ {sɡr,ɡr} çC:[-front,+back,+hi,-lo] rC:[-front,+back,+hi,-lo]
-      C:[-front,+back,+hi,-lo]ç
+    input: k sk kr ɡ C:[+labial]ɡ sɡ Nɡ {sɡr,ɡr} çK rK Kç
     output: kʰ zɡw dr Nɡ pk sk mk {skr,kr} çk rɡj ɡçkr
-    rule: k sk kr ɡ C:[+labial]ɡ sɡ Nɡ {sɡr,ɡr} çC:[-front,+back,+hi,-lo] rC:[-front,+back,+hi,-lo]
-      C:[-front,+back,+hi,-lo]ç > kʰ zɡw dr Nɡ pk sk mk {skr,kr} çk rɡj ɡçkr
+    rule: k sk kr ɡ C:[+labial]ɡ sɡ Nɡ {sɡr,ɡr} çK rK Kç > kʰ zɡw dr Nɡ pk sk mk {skr,kr}
+      çk rɡj ɡçkr
   - rule_id: bTshan-La-ʔkj-sɡj-Nkj
     source: index_diachronica.html:11987
     input: '{ʔkj,kj} {sɡj,ɡj} Nkj'
@@ -44465,16 +44460,16 @@ sections:
     rule: çr Nç > dr mkʰj
   - rule_id: bTshan-La-K
     source: index_diachronica.html:11989
-    input: C:[-front,+back,+hi,-lo]
+    input: K
     output: ʔ
     env: _s
-    rule: C:[-front,+back,+hi,-lo] > ʔ / _s
+    rule: K > ʔ / _s
   - rule_id: bTshan-La-K_2
     source: index_diachronica.html:11990
-    input: C:[-front,+back,+hi,-lo]
+    input: K
     output: k
     env: _ç
-    rule: C:[-front,+back,+hi,-lo] > k / _ç
+    rule: K > k / _ç
   - rule_id: bTshan-La-C+-sibilant
     source: index_diachronica.html:11991
     input: C:[+strident]
@@ -44494,11 +44489,10 @@ sections:
     rule: P:[-voice]P > dʒ / l_
   - rule_id: bTshan-La-NTS-PTS-KTS-sTS-çTS
     source: index_diachronica.html:11994
-    input: NP:[-voice]P C:[+labial]P:[-voice]P C:[-front,+back,+hi,-lo]P:[-voice]P
-      sP:[-voice]P çP:[-voice]P
+    input: NP:[-voice]P C:[+labial]P:[-voice]P KP:[-voice]P sP:[-voice]P çP:[-voice]P
     output: '{Ndz,mts} {kts,ktsʰ} ptsʰ sts {sts,rj}'
-    rule: NP:[-voice]P C:[+labial]P:[-voice]P C:[-front,+back,+hi,-lo]P:[-voice]P
-      sP:[-voice]P çP:[-voice]P > {Ndz,mts} {kts,ktsʰ} ptsʰ sts {sts,rj}
+    rule: NP:[-voice]P C:[+labial]P:[-voice]P KP:[-voice]P sP:[-voice]P çP:[-voice]P
+      > {Ndz,mts} {kts,ktsʰ} ptsʰ sts {sts,rj}
   - rule_id: bTshan-La-rts-rdz
     source: index_diachronica.html:11995
     input: '{rts,ts} {rdz,dz}'
@@ -44601,10 +44595,9 @@ sections:
     rule: C:[+labial] > p / l_
   - rule_id: Chos-Kia-t-st-tr-d-sd-çdr-Nt-çT-KT
     source: index_diachronica.html:12018
-    input: t st tr d sd dr Nt çP:[-voice] C:[-front,+back,+hi,-lo]P:[-voice]
+    input: t st tr d sd dr Nt çP:[-voice] KP:[-voice]
     output: t sd tr t st (ç)tr mt ndr ɡt
-    rule: t st tr d sd dr Nt çP:[-voice] C:[-front,+back,+hi,-lo]P:[-voice] > t sd
-      tr t st (ç)tr mt ndr ɡt
+    rule: t st tr d sd dr Nt çP:[-voice] KP:[-voice] > t sd tr t st (ç)tr mt ndr ɡt
   - rule_id: Chos-Kia-r
     source: index_diachronica.html:12019
     input: r
@@ -44613,9 +44606,9 @@ sections:
     rule: r > ∅ / _t
   - rule_id: Chos-Kia-çK
     source: index_diachronica.html:12020
-    input: çC:[-front,+back,+hi,-lo]
+    input: çK
     output: çk
-    rule: çC:[-front,+back,+hi,-lo] > çk
+    rule: çK > çk
   - rule_id: Chos-Kia-N
     source: index_diachronica.html:12021
     input: N
@@ -44624,9 +44617,9 @@ sections:
     rule: N > ∅ / _ɡ
   - rule_id: Chos-Kia-sk-rK
     source: index_diachronica.html:12022
-    input: sk rC:[-front,+back,+hi,-lo]
+    input: sk rK
     output: j sɡ
-    rule: sk rC:[-front,+back,+hi,-lo] > j sɡ
+    rule: sk rK > j sɡ
   - rule_id: Chos-Kia-kj-Nkj-ʔkj-ɡj-sɡj
     source: index_diachronica.html:12023
     input: kj Nkj ʔkj ɡj sɡj
@@ -44645,10 +44638,10 @@ sections:
     rule: C:[+strident] > s / _w
   - rule_id: Chos-Kia-K
     source: index_diachronica.html:12026
-    input: C:[-front,+back,+hi,-lo]
+    input: K
     output: ɡ
     env: _ç
-    rule: C:[-front,+back,+hi,-lo] > ɡ / _ç
+    rule: K > ɡ / _ç
   - rule_id: Chos-Kia-Nç
     source: index_diachronica.html:12027
     input: Nç
@@ -44661,9 +44654,9 @@ sections:
     rule: çl > sj
   - rule_id: Chos-Kia-Kts
     source: index_diachronica.html:12029
-    input: C:[-front,+back,+hi,-lo]ts
+    input: Kts
     output: ɡtsʰ
-    rule: C:[-front,+back,+hi,-lo]ts > ɡtsʰ
+    rule: Kts > ɡtsʰ
   - rule_id: Chos-Kia-lTS
     source: index_diachronica.html:12030
     input: lP:[-voice]P
@@ -44671,11 +44664,10 @@ sections:
     rule: lP:[-voice]P > ldz
   - rule_id: Chos-Kia-ts-rdz-dʒ-PTS-KTS-sTS-çTS
     source: index_diachronica.html:12031
-    input: ts {rdz,dz} dʒ C:[+labial]P:[-voice]P C:[-front,+back,+hi,-lo]P:[-voice]P
-      sP:[-voice]P çP:[-voice]P
+    input: ts {rdz,dz} dʒ C:[+labial]P:[-voice]P KP:[-voice]P sP:[-voice]P çP:[-voice]P
     output: '{tsʰ,s} {rts,ts} tsʰ ɡts s{ts,pj} {sts,br}'
-    rule: ts {rdz,dz} dʒ C:[+labial]P:[-voice]P C:[-front,+back,+hi,-lo]P:[-voice]P
-      sP:[-voice]P çP:[-voice]P > {tsʰ,s} {rts,ts} tsʰ ɡts s{ts,pj} {sts,br}
+    rule: ts {rdz,dz} dʒ C:[+labial]P:[-voice]P KP:[-voice]P sP:[-voice]P çP:[-voice]P
+      > {tsʰ,s} {rts,ts} tsʰ ɡts s{ts,pj} {sts,br}
   - rule_id: Chos-Kia-rm-rn
     source: index_diachronica.html:12032
     input: rm rn
@@ -44931,10 +44923,9 @@ sections:
     rule: C:[+strident]w ç C:[+labial]ç Nç çl > s ʂ ʃ mʃ ʃl
   - rule_id: Kham-To-ts-dz,KTS-NTS-rdz-dzl-dʒ
     source: index_diachronica.html:12095
-    input: ts {dz,C:[-front,+back,+hi,-lo]P:[-voice]P} NP:[-voice]P rdz dzl dʒ
+    input: ts {dz,KP:[-voice]P} NP:[-voice]P rdz dzl dʒ
     output: s ts {dz,mtʃ} rts tsl tʃ
-    rule: ts {dz,C:[-front,+back,+hi,-lo]P:[-voice]P} NP:[-voice]P rdz dzl dʒ > s
-      ts {dz,mtʃ} rts tsl tʃ
+    rule: ts {dz,KP:[-voice]P} NP:[-voice]P rdz dzl dʒ > s ts {dz,mtʃ} rts tsl tʃ
   - rule_id: Kham-To-ç
     source: index_diachronica.html:12096
     input: ç
@@ -45035,29 +45026,27 @@ sections:
       pʰj pʰj'
   - rule_id: lCog-Rtse-Nt-Nd-st-sd-KT-çT-tr-dr-çtr
     source: index_diachronica.html:12118
-    input: '{Nt,t} {Nd,d} st sd C:[-front,+back,+hi,-lo]P:[-voice] çP:[-voice] tr
-      dr çtr'
+    input: '{Nt,t} {Nd,d} st sd KP:[-voice] çP:[-voice] tr dr çtr'
     output: '{Ntʰ,tʰ} mt zd st kt {çt,çtj} trh tr çtr'
-    rule: '{Nt,t} {Nd,d} st sd C:[-front,+back,+hi,-lo]P:[-voice] çP:[-voice] tr dr
-      çtr > {Ntʰ,tʰ} mt zd st kt {çt,çtj} trh tr çtr'
+    rule: '{Nt,t} {Nd,d} st sd KP:[-voice] çP:[-voice] tr dr çtr > {Ntʰ,tʰ} mt zd
+      st kt {çt,çtj} trh tr çtr'
   - rule_id: lCog-Rtse-Pɡ-sɡ-çK-Nɡ-k-sk-rk-sɡj-ʔkj
     source: index_diachronica.html:12119
-    input: '{C:[+labial]ɡ,ɡ} sɡ çC:[-front,+back,+hi,-lo] Nɡ k sk rk {sɡj,ɡj} {ʔkj,kj}'
+    input: '{C:[+labial]ɡ,ɡ} sɡ çK Nɡ k sk rk {sɡj,ɡj} {ʔkj,kj}'
     output: '{pk,k} sk çk mk kʰ zɡ Nɡ {skj,kj} {ʔkʰj,kʰj}'
-    rule: '{C:[+labial]ɡ,ɡ} sɡ çC:[-front,+back,+hi,-lo] Nɡ k sk rk {sɡj,ɡj} {ʔkj,kj}
-      > {pk,k} sk çk mk kʰ zɡ Nɡ {skj,kj} {ʔkʰj,kʰj}'
+    rule: '{C:[+labial]ɡ,ɡ} sɡ çK Nɡ k sk rk {sɡj,ɡj} {ʔkj,kj} > {pk,k} sk çk mk kʰ
+      zɡ Nɡ {skj,kj} {ʔkʰj,kʰj}'
   - rule_id: lCog-Rtse-Nkj-sɡr-Kç-kr-skr-ɡr
     source: index_diachronica.html:12120
-    input: Nkj {sɡr,ɡr} C:[-front,+back,+hi,-lo]ç kr skr ɡr
+    input: Nkj {sɡr,ɡr} Kç kr skr ɡr
     output: mɡj {skr,kr} ɡçkr kʰr zɡr Nɡr
-    rule: Nkj {sɡr,ɡr} C:[-front,+back,+hi,-lo]ç kr skr ɡr > mɡj {skr,kr} ɡçkr kʰr
-      zɡr Nɡr
+    rule: Nkj {sɡr,ɡr} Kç kr skr ɡr > mɡj {skr,kr} ɡçkr kʰr zɡr Nɡr
   - rule_id: lCog-Rtse-K
     source: index_diachronica.html:12121
-    input: C:[-front,+back,+hi,-lo]
+    input: K
     output: ʔ
     env: _s
-    rule: C:[-front,+back,+hi,-lo] > ʔ / _s
+    rule: K > ʔ / _s
   - rule_id: lCog-Rtse-C+-sibilant
     source: index_diachronica.html:12122
     input: C:[+strident]
@@ -45066,10 +45055,10 @@ sections:
     rule: C:[+strident] > s / _w
   - rule_id: lCog-Rtse-N-P-K
     source: index_diachronica.html:12123
-    input: N C:[+labial] C:[-front,+back,+hi,-lo]
+    input: N C:[+labial] K
     output: m p k
     env: _ç
-    rule: N C:[+labial] C:[-front,+back,+hi,-lo] > m p k / _ç
+    rule: N C:[+labial] K > m p k / _ç
   - rule_id: lCog-Rtse-l
     source: index_diachronica.html:12124
     input: l
@@ -45078,12 +45067,11 @@ sections:
     rule: 'l > ∅ / #ç_'
   - rule_id: lCog-Rtse-ts-rdz-dzl-dʒ-NTS-PTS-Kts-KTS-sTS-çTS
     source: index_diachronica.html:12125
-    input: ts {rdz,dz} dzl dʒ NP:[-voice]P C:[+labial]P:[-voice]P C:[-front,+back,+hi,-lo]ts
-      C:[-front,+back,+hi,-lo]P:[-voice]P sP:[-voice]P çP:[-voice]P
+    input: ts {rdz,dz} dzl dʒ NP:[-voice]P C:[+labial]P:[-voice]P Kts KP:[-voice]P
+      sP:[-voice]P çP:[-voice]P
     output: tsʰ {rts,ts} Ndz tsl ts ptç ktç kts sts {s,ç}ts
-    rule: ts {rdz,dz} dzl dʒ NP:[-voice]P C:[+labial]P:[-voice]P C:[-front,+back,+hi,-lo]ts
-      C:[-front,+back,+hi,-lo]P:[-voice]P sP:[-voice]P çP:[-voice]P > tsʰ {rts,ts}
-      Ndz tsl ts ptç ktç kts sts {s,ç}ts
+    rule: ts {rdz,dz} dzl dʒ NP:[-voice]P C:[+labial]P:[-voice]P Kts KP:[-voice]P
+      sP:[-voice]P çP:[-voice]P > tsʰ {rts,ts} Ndz tsl ts ptç ktç kts sts {s,ç}ts
   - rule_id: lCog-Rtse-LTS
     source: index_diachronica.html:12126
     input: LP:[-voice]P
@@ -45161,15 +45149,14 @@ sections:
     rule: '{p,b} Np pr {s,r}C:[+labial] çb Nb > p mp mbr sp ʃp ps'
   - rule_id: Suo-Mo-Nt-tr-d-KT-çT
     source: index_diachronica.html:12152
-    input: Nt tr d C:[-front,+back,+hi,-lo]P:[-voice] çP:[-voice]
+    input: Nt tr d KP:[-voice] çP:[-voice]
     output: mt tʂ t kt ʃt
-    rule: Nt tr d C:[-front,+back,+hi,-lo]P:[-voice] çP:[-voice] > mt tʂ t kt ʃt
+    rule: Nt tr d KP:[-voice] çP:[-voice] > mt tʂ t kt ʃt
   - rule_id: Suo-Mo-kr-rk-rK,Pɡ-ɡ-Pɡ-sɡ
     source: index_diachronica.html:12153
-    input: kr rk {rC:[-front,+back,+hi,-lo],C:[+labial]ɡ} ɡ C:[+labial]ɡ sɡ
+    input: kr rk {rK,C:[+labial]ɡ} ɡ C:[+labial]ɡ sɡ
     output: kr rk pk k sk
-    rule: kr rk {rC:[-front,+back,+hi,-lo],C:[+labial]ɡ} ɡ C:[+labial]ɡ sɡ > kr rk
-      pk k sk
+    rule: kr rk {rK,C:[+labial]ɡ} ɡ C:[+labial]ɡ sɡ > kr rk pk k sk
   - rule_id: Suo-Mo-ɡj
     source: index_diachronica.html:12154
     steps:
@@ -45357,10 +45344,9 @@ sections:
     rule: '{d,dr} çP:[-voice] > t ʃt'
   - rule_id: Tsa-Ku-Nao-k-sɡ,çK-Nɡ-rK
     source: index_diachronica.html:12199
-    input: k {sɡ,çC:[-front,+back,+hi,-lo]} Nɡ rC:[-front,+back,+hi,-lo]
+    input: k {sɡ,çK} Nɡ rK
     output: k sk mɡ nk
-    rule: k {sɡ,çC:[-front,+back,+hi,-lo]} Nɡ rC:[-front,+back,+hi,-lo] > k sk mɡ
-      nk
+    rule: k {sɡ,çK} Nɡ rK > k sk mɡ nk
   - rule_id: Tsa-Ku-Nao-kj
     source: index_diachronica.html:12200
     input: kj
@@ -45384,10 +45370,9 @@ sections:
     rule: '{C:[+labial]ç,ç} Nç çl > {bɕ,ɕ} npj ʂl'
   - rule_id: Tsa-Ku-Nao-ts-dz-NTS-KTS-sTS
     source: index_diachronica.html:12204
-    input: ts dz NP:[-voice]P C:[-front,+back,+hi,-lo]P:[-voice]P sP:[-voice]P
+    input: ts dz NP:[-voice]P KP:[-voice]P sP:[-voice]P
     output: tʃ ts {ts,m} ɡts sp
-    rule: ts dz NP:[-voice]P C:[-front,+back,+hi,-lo]P:[-voice]P sP:[-voice]P > tʃ
-      ts {ts,m} ɡts sp
+    rule: ts dz NP:[-voice]P KP:[-voice]P sP:[-voice]P > tʃ ts {ts,m} ɡts sp
   - rule_id: Tsa-Ku-Nao-s
     source: index_diachronica.html:12205
     input: s
@@ -45500,9 +45485,9 @@ sections:
     rule: p > b / _r
   - rule_id: Tzu-Ta-d,KT-st
     source: index_diachronica.html:12230
-    input: '{d,C:[-front,+back,+hi,-lo]P:[-voice]} st'
+    input: '{d,KP:[-voice]} st'
     output: tʃ zdʒ
-    rule: '{d,C:[-front,+back,+hi,-lo]P:[-voice]} st > tʃ zdʒ'
+    rule: '{d,KP:[-voice]} st > tʃ zdʒ'
   - rule_id: Tzu-Ta-dr-çdr
     source: index_diachronica.html:12231
     input: dr çdr
@@ -45510,9 +45495,9 @@ sections:
     rule: dr çdr > ʈ ʂʈdz
   - rule_id: Tzu-Ta-çK
     source: index_diachronica.html:12232
-    input: çC:[-front,+back,+hi,-lo]
+    input: çK
     output: ʂk
-    rule: çC:[-front,+back,+hi,-lo] > ʂk
+    rule: çK > ʂk
   - rule_id: Tzu-Ta-k-rk-kr-kj-Nkj-ɡr
     source: index_diachronica.html:12233
     input: k rk kr kj Nkj ɡr
@@ -45541,10 +45526,9 @@ sections:
     rule: C:[+strident]w ç > swdz sdz
   - rule_id: Tzu-Ta-NTS-KTS-lTS
     source: index_diachronica.html:12238
-    input: NP:[-voice]P C:[-front,+back,+hi,-lo]P:[-voice]P lP:[-voice]P
+    input: NP:[-voice]P KP:[-voice]P lP:[-voice]P
     output: mʈʂ {kts,ʈʂʰ} bɖʐ
-    rule: NP:[-voice]P C:[-front,+back,+hi,-lo]P:[-voice]P lP:[-voice]P > mʈʂ {kts,ʈʂʰ}
-      bɖʐ
+    rule: NP:[-voice]P KP:[-voice]P lP:[-voice]P > mʈʂ {kts,ʈʂʰ} bɖʐ
   - rule_id: Tzu-Ta-ts-dz-rdz-dʒ
     source: index_diachronica.html:12239
     input: ts dz rdz dʒ
@@ -45638,9 +45622,9 @@ sections:
     rule: pr b > br p
   - rule_id: Wassu-d-KT
     source: index_diachronica.html:12261
-    input: d C:[-front,+back,+hi,-lo]P:[-voice]
+    input: d KP:[-voice]
     output: l kt
-    rule: d C:[-front,+back,+hi,-lo]P:[-voice] > l kt
+    rule: d KP:[-voice] > l kt
   - rule_id: Wassu-k-kr-kj-ɡ
     source: index_diachronica.html:12262
     input: k kr kj ɡ
@@ -46007,8 +45991,8 @@ sections:
     source: index_diachronica.html:12364
     input: ∅
     output: i
-    env: C_[+son,-syl]
-    rule: ∅ > i / C_[+son,-syl]
+    env: C_C:[+son]
+    rule: ∅ > i / C_C:[+son]
   - rule_id: Cherokee-s
     source: index_diachronica.html:12365
     input: s
@@ -46211,14 +46195,14 @@ sections:
     source: index_diachronica.html:12410
     input: r
     output: ∅
-    env: V:[-place]_
-    rule: r > ∅ / V:[-place]_
+    env: VC:[+laryngeal]_
+    rule: r > ∅ / VC:[+laryngeal]_
   - rule_id: Cayuga-r_5
     source: index_diachronica.html:12411
     input: r
     output: ∅
-    env: _[-place]
-    rule: r > ∅ / _[-place]
+    env: _C:[+laryngeal]
+    rule: r > ∅ / _C:[+laryngeal]
   - rule_id: Cayuga-r_6
     source: index_diachronica.html:12412
     input: r
@@ -46255,10 +46239,10 @@ sections:
     rule: V:[+stress]=0 0 > 0:[+long, -accent]
   - rule_id: Cayuga-R
     source: index_diachronica.html:12418
-    input: '[+son,-syl]'
+    input: C:[+son]
     output: ∅
     env: ʔ_#
-    rule: '[+son,-syl] > ∅ / ʔ_#'
+    rule: C:[+son] > ∅ / ʔ_#
   - rule_id: Cayuga-C
     source: index_diachronica.html:12419
     input: C
@@ -46319,8 +46303,8 @@ sections:
     source: index_diachronica.html:12433
     input: t k kʷ
     output: d ɡ ɡʷ
-    env: _{V,[+son,-syl]}
-    rule: t k kʷ > d ɡ ɡʷ / _{V,[+son,-syl]}
+    env: _{V,C:[+son]}
+    rule: t k kʷ > d ɡ ɡʷ / _{V,C:[+son]}
 - section: Cayuga to Lower Cayuga
   index: 37.1.2.1.2
   rules:
@@ -46357,9 +46341,9 @@ sections:
     source: index_diachronica.html:12444
     input: t k kʷ
     output: d ɡ ɡʷ
-    env: _{V,[+son,-syl]}
+    env: _{V,C:[+son]}
     exception: _V:[-voice]
-    rule: t k kʷ > d ɡ ɡʷ / _{V,[+son,-syl]} // _V:[-voice]
+    rule: t k kʷ > d ɡ ɡʷ / _{V,C:[+son]} // _V:[-voice]
 - section: Proto-Northern Iroquoian to Huron
   index: 37.1.2.2
   rules:
@@ -46427,8 +46411,8 @@ sections:
     source: index_diachronica.html:12459
     input: k
     output: x
-    env: '{#,[+son,-syl],ʔ,V}_{V,ʔ,[+son,-syl],#}'
-    rule: k > x / {#,[+son,-syl],ʔ,V}_{V,ʔ,[+son,-syl],#}
+    env: '{#,C:[+son],ʔ,V}_{V,ʔ,C:[+son],#}'
+    rule: k > x / {#,C:[+son],ʔ,V}_{V,ʔ,C:[+son],#}
   - rule_id: Huron-kʷ
     source: index_diachronica.html:12460
     input: kʷ
@@ -46555,8 +46539,8 @@ sections:
     source: index_diachronica.html:12485
     input: Vh
     output: V:[+long]
-    env: _[+son,-syl]
-    rule: Vh > V:[+long] / _[+son,-syl]
+    env: _C:[+son]
+    rule: Vh > V:[+long] / _C:[+son]
   - rule_id: Wyandot-∅
     source: index_diachronica.html:12486
     input: ∅
@@ -46724,8 +46708,8 @@ sections:
     source: index_diachronica.html:12517
     input: V:[+stress]
     output: V:[+stress, +long]
-    env: _C([+son,-syl])V
-    rule: V:[+stress] > V:[+stress, +long] / _C([+son,-syl])V
+    env: _C(C:[+son])V
+    rule: V:[+stress] > V:[+stress, +long] / _C(C:[+son])V
   - rule_id: Onondaga-hs
     source: index_diachronica.html:12518
     input: hs
@@ -46742,14 +46726,15 @@ sections:
     source: index_diachronica.html:12520
     input: V
     output: V:[+long]
-    env: _C:[+stress, +place]([+son,-syl])V{V:[+long],[-place]} in
-    rule: V > V:[+long] / _C:[+stress, +place]([+son,-syl])V{V:[+long],[-place]} in
+    env: _C:[+stress, +place](C:[+son])V{V:[+long],C:[+laryngeal]} in
+    rule: V > V:[+long] / _C:[+stress, +place](C:[+son])V{V:[+long],C:[+laryngeal]}
+      in
   - rule_id: Onondaga-V_2
     source: index_diachronica.html:12521
     input: V
     output: V:[+long]
-    env: _C:[-front,+back,+hi,-lo, +son,-syl]V
-    rule: V > V:[+long] / _C:[-front,+back,+hi,-lo, +son,-syl]V
+    env: _KC:[+son]V
+    rule: V > V:[+long] / _KC:[+son]V
   - rule_id: Onondaga-V_3
     source: index_diachronica.html:12522
     input: V
@@ -46830,8 +46815,8 @@ sections:
     source: index_diachronica.html:12536
     input: t tʃ {k,kʷ}
     output: d dʒ {ɡ,ɡʷ}
-    env: _{V,[+son,-syl]}
-    rule: t tʃ {k,kʷ} > d dʒ {ɡ,ɡʷ} / _{V,[+son,-syl]}
+    env: _{V,C:[+son]}
+    rule: t tʃ {k,kʷ} > d dʒ {ɡ,ɡʷ} / _{V,C:[+son]}
 - section: Proto-Northern Iroquoian to Proto-Mohawk-Oneida
   index: 37.1.2.4
   rules:
@@ -46868,8 +46853,8 @@ sections:
     source: index_diachronica.html:12546
     input: V:[+stress]
     output: V:[+stress, +long, tone:51]
-    env: _{ʔ,h:[+son,-syl]}
-    rule: V:[+stress] > V:[+stress, +long, tone:51] / _{ʔ,h:[+son,-syl]}
+    env: _{ʔ,hC:[+son]}
+    rule: V:[+stress] > V:[+stress, +long, tone:51] / _{ʔ,hC:[+son]}
   - rule_id: Proto-Mohawk-Oneida-ʔ
     source: index_diachronica.html:12547
     input: ʔ
@@ -46880,8 +46865,8 @@ sections:
     source: index_diachronica.html:12548
     input: h
     output: ∅
-    env: V:[+stress, +long, tone:51]_[+son,-syl]
-    rule: h > ∅ / V:[+stress, +long, tone:51]_[+son,-syl]
+    env: V:[+stress, +long, tone:51]_C:[+son]
+    rule: h > ∅ / V:[+stress, +long, tone:51]_C:[+son]
   - rule_id: Proto-Mohawk-Oneida-h_2
     source: index_diachronica.html:12549
     input: h
@@ -47029,8 +47014,8 @@ sections:
     source: index_diachronica.html:12579
     input: t tʃ {k,kʷ}
     output: d dʒ {ɡ,ɡʷ}
-    env: _{V,[+son,-syl]}
-    rule: t tʃ {k,kʷ} > d dʒ {ɡ,ɡʷ} / _{V,[+son,-syl]}
+    env: _{V,C:[+son]}
+    rule: t tʃ {k,kʷ} > d dʒ {ɡ,ɡʷ} / _{V,C:[+son]}
   - rule_id: Mohawk-—-s
     source: index_diachronica.html:12580
     input: s
@@ -47041,9 +47026,9 @@ sections:
     source: index_diachronica.html:12581
     input: s
     output: z
-    env: '{#,V}_{V,[+son,-syl]}'
-    exception: j_{V,[+son,-syl]}
-    rule: s > z / {#,V}_{V,[+son,-syl]} // j_{V,[+son,-syl]}
+    env: '{#,V}_{V,C:[+son]}'
+    exception: j_{V,C:[+son]}
+    rule: s > z / {#,V}_{V,C:[+son]} // j_{V,C:[+son]}
 - section: Proto-Northern Iroquoian to Seneca
   index: 37.1.2.5
   rules:
@@ -47227,10 +47212,10 @@ sections:
     rule: n > t / ʔ_#
   - rule_id: Seneca-R
     source: index_diachronica.html:12661
-    input: '[+son,-syl]'
+    input: C:[+son]
     output: ∅
     env: _h
-    rule: '[+son,-syl] > ∅ / _h'
+    rule: C:[+son] > ∅ / _h
   - rule_id: Seneca-C
     source: index_diachronica.html:12662
     input: C
@@ -47276,8 +47261,8 @@ sections:
     source: index_diachronica.html:12669
     input: a
     output: õ
-    env: V:[+nas, -place]_
-    rule: a > õ / V:[+nas, -place]_
+    env: V:[+nas]C:[+laryngeal]_
+    rule: a > õ / V:[+nas]C:[+laryngeal]_
   - rule_id: Seneca-aː_4
     source: index_diachronica.html:12670
     input: a
@@ -47299,8 +47284,8 @@ sections:
     source: index_diachronica.html:12674
     input: t {k,kʷ}
     output: d {ɡ,ɡʷ}
-    env: _{V,[+son,-syl]}
-    rule: t {k,kʷ} > d {ɡ,ɡʷ} / _{V,[+son,-syl]}
+    env: _{V,C:[+son]}
+    rule: t {k,kʷ} > d {ɡ,ɡʷ} / _{V,C:[+son]}
   - rule_id: Seneca-—-s
     source: index_diachronica.html:12675
     input: s
@@ -47353,14 +47338,14 @@ sections:
     source: index_diachronica.html:12687
     input: V:[+stress]
     output: V:[+stress, +long]
-    env: _{k,kʷ,ʔt,t}{s,[+son,-syl],[-place]}
-    rule: V:[+stress] > V:[+stress, +long] / _{k,kʷ,ʔt,t}{s,[+son,-syl],[-place]}
+    env: _{k,kʷ,ʔt,t}{s,C:[+son],C:[+laryngeal]}
+    rule: V:[+stress] > V:[+stress, +long] / _{k,kʷ,ʔt,t}{s,C:[+son],C:[+laryngeal]}
   - rule_id: Tuscarora-”V_3
     source: index_diachronica.html:12688
     input: V:[+stress]
     output: V:[+stress, +long]
-    env: _[+son,-syl, +son,-syl]
-    rule: V:[+stress] > V:[+stress, +long] / _[+son,-syl, +son,-syl]
+    env: _C:[+son]C:[+son]
+    rule: V:[+stress] > V:[+stress, +long] / _C:[+son]C:[+son]
   - rule_id: Tuscarora-ẽː,õː
     source: index_diachronica.html:12689
     input: '{ẽ,õ}'
@@ -47464,8 +47449,8 @@ sections:
     source: index_diachronica.html:12709
     input: t {k,kʷ}
     output: d {ɡ,ɡʷ}
-    env: _{V,[+son,-syl]}
-    rule: t {k,kʷ} > d {ɡ,ɡʷ} / _{V,[+son,-syl]}
+    env: _{V,C:[+son]}
+    rule: t {k,kʷ} > d {ɡ,ɡʷ} / _{V,C:[+son]}
   - rule_id: Tuscarora-n-r-w-j
     source: index_diachronica.html:12710
     input: n r w j
@@ -49130,8 +49115,8 @@ sections:
     source: index_diachronica.html:13086
     input: r
     output: l
-    env: C:[-front,+back,+hi,-lo]_
-    rule: r > l / C:[-front,+back,+hi,-lo]_
+    env: K_
+    rule: r > l / K_
   - rule_id: Ahom-k
     source: index_diachronica.html:13087
     input: k
@@ -49140,9 +49125,9 @@ sections:
     rule: k > kʰ / _r
   - rule_id: Ahom-xʷ-Kʷ
     source: index_diachronica.html:13088
-    input: xʷ C:[-front,+back,+hi,-lo,+round]
-    output: '{kʰ,x} {C:[-front,+back,+hi,-lo,+round],C:[-front,+back,+hi,-lo]}'
-    rule: xʷ C:[-front,+back,+hi,-lo,+round] > {kʰ,x} {C:[-front,+back,+hi,-lo,+round],C:[-front,+back,+hi,-lo]}
+    input: xʷ K:[+labial]
+    output: '{kʰ,x} {K,Kʷ}'
+    rule: xʷ K:[+labial] > {kʰ,x} {K,Kʷ}
   - rule_id: Ahom-V
     source: index_diachronica.html:13089
     input: V
@@ -49762,8 +49747,8 @@ sections:
     source: index_diachronica.html:13229
     input: ɨ
     output: a
-    env: _C:[-front,+back,+hi,-lo]
-    rule: ɨ > a / _C:[-front,+back,+hi,-lo]
+    env: _K
+    rule: ɨ > a / _K
   - rule_id: North-Tai-uo
     source: index_diachronica.html:13230
     input: uo
@@ -49902,8 +49887,8 @@ sections:
     source: index_diachronica.html:13259
     input: ɨ
     output: a
-    env: _C:[-front,+back,+hi,-lo]
-    rule: ɨ > a / _C:[-front,+back,+hi,-lo]
+    env: _K
+    rule: ɨ > a / _K
   - rule_id: Po-Ai-ɨ̆_2
     source: index_diachronica.html:13260
     input: ɨ
@@ -51832,8 +51817,8 @@ sections:
     source: index_diachronica.html:13931
     input: V
     output: V:[+long]
-    env: _[+son,-syl]C(C)ɑ
-    rule: V > V:[+long] / _[+son,-syl]C(C)ɑ
+    env: _C:[+son]C(C)ɑ
+    rule: V > V:[+long] / _C:[+son]C(C)ɑ
   - rule_id: Livonian-a
     source: index_diachronica.html:13932
     input: a
@@ -51850,8 +51835,8 @@ sections:
     source: index_diachronica.html:13934
     input: o
     output: o:[+long]
-    env: _{[+son,-syl]C#,i}
-    rule: o > o:[+long] / _{[+son,-syl]C#,i}
+    env: _{C:[+son]C#,i}
+    rule: o > o:[+long] / _{C:[+son]C#,i}
   - rule_id: Livonian-eː-oː
     source: index_diachronica.html:13935
     input: e:[+long] o:[+long]
@@ -53140,8 +53125,8 @@ sections:
     source: index_diachronica.html:14279
     input: u
     output: o
-    env: _C:[-front,+back,+hi,-lo]
-    rule: u > o / _C:[-front,+back,+hi,-lo]
+    env: _K
+    rule: u > o / _K
   - rule_id: Tipai-t
     source: index_diachronica.html:14280
     input: t

@@ -1,3 +1,5 @@
 section_index,rule_id,error_token,rule
+17.10.1,Proto-Indo-Aryan-R̊H,H,"C:[+syl]H > {u,i}C:[+son] / _V | ^ @ Rule 1, Line 1"
+17.10.1,Proto-Indo-Aryan-R̊H_2,H,"C:[+syl]H > {u,i}:[+long]C:[+son] / _C | ^ @ Rule 1, Line 1"
 41.5.2.3,"Gadsup-D,Y",Y,"{P:[+voice],Y} > ∅ / _n | ^ @ Rule 1, Line 1"
 41.5.2.3,Gadsup-YO+-voice-YO-voice,Y,"YO:[+ voice] YO:[- voice] > Y t | ^ @ Rule 1, Line 1"

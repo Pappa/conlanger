@@ -5,7 +5,7 @@ section_index,rule_id,error_token,rule
 17.2.1,Hittite-V,,"V > V:[+long] / <(..)_(..)>:[+stress, +lo] | ^^^ @ Rule 1, Line 1"
 17.2.1,Hittite-e,,"e > i / :{_{m,ŋ} when posttonic, <(..)_(..)>:[+hi] or when pretonic}: | ^^^ @ Rule 1, Line 1"
 17.2.2,Luwian-V,,"V > V:[+long] / <(..)_(..)>:[+stress, +lo] | ^^^ @ Rule 1, Line 1"
-17.2.2,Luwian-D-R,,"P:[+voice] [+son,-syl] > P:[+voice, +long] [+son,-syl, +long] / :{e:[+stress]_, <(..)_(..)>:[+lo]}: | ^^^ @ Rule 1, Line 1"
+17.2.2,Luwian-D-R,,"P:[+voice] C:[+son] > P:[+voice, +long] C:[+son, +long] / :{e:[+stress]_, <(..)_(..)>:[+lo]}: | ^^^ @ Rule 1, Line 1"
 17.2.3,Lycian-e_2,",","e > a / _%[+u,a] | ^ @ Rule 1, Line 1"
 17.2.3,Lycian-a,",","a > e / _%[+e,i] | ^ @ Rule 1, Line 1"
 17.2.4,"Lydian-e,a,o",,"{e,a,o} > e:[+long] / :{_N, <(..)_(..)>:[+stress, +hi]}: | ^^^ @ Rule 1, Line 1"

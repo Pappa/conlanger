@@ -6,15 +6,15 @@
 - Rows: **9483** (one per compile-expanded validation target; optional outputs use `alt_idx`, multi-stage chains use `step_idx`)
 
 ## Rules
-- OK: **9237** (97.4%)
-- Fail: **184** (1.9%)
+- OK: **9232** (97.4%)
+- Fail: **189** (2.0%)
 - Skipped: **62** (0.7%)
 
 
 ## Corrections
 
-OK: **143/144**
-Fail: **1/144**
+OK: **145/146**
+Fail: **1/146**
 
 ### Failed corrections
 
@@ -22,8 +22,8 @@ Fail: **1/144**
 
 ## Sections
 
-- All OK: **534 / 656** (81.4%)
-- Some OK: **121 / 656** (18.4%)
+- All OK: **531 / 656** (80.9%)
+- Some OK: **124 / 656** (18.9%)
 - None OK: **1 / 656** (0.2%)
 - Sections skipped: **0 / 656** (0.0%)
 
@@ -32,23 +32,23 @@ Fail: **1/144**
 | count | failure_class |
 |------:|---------------|
 | 38 | `syntax_other` |
+| 28 | `expected_ipa` |
 | 28 | `expected_underscore` |
-| 26 | `expected_ipa` |
 | 17 | `unknown_character` |
 | 12 | `missing_slash_output_env` |
-| 10 | `expected_number` |
 | 9 | `unknown_feature` |
+| 9 | `expected_number` |
 | 8 | `empty_io_panic` |
 | 8 | `nested_brackets` |
+| 6 | `prose_or_expected_arrow` |
 | 5 | `stuff_after_word_bound` |
-| 4 | `prose_or_expected_arrow` |
+| 4 | `unknown_grouping` |
 | 3 | `panic_other` |
 | 3 | `segments_before_word` |
 | 2 | `grouped_env_insertion` |
 | 2 | `format_error` |
 | 2 | `runtime_delete_only_segment` |
 | 2 | `multiple_underlines_env` |
-| 2 | `unknown_grouping` |
 | 1 | `incomplete_matrix` |
 | 1 | `invalid_ipa` |
 | 1 | `uneven_parallel_sets` |
@@ -107,6 +107,7 @@ Fail: **1/144**
 
 | count | error_token |
 |------:|-------------|
+| 2 | `H` |
 | 2 | `Y` |
 ### unknown_grouping (description)
 
@@ -170,7 +171,6 @@ Fail: **1/144**
 | 1 | `N` |
 | 1 | `P` |
 | 1 | `i` |
-| 1 | `s` |
 ### expected_number (description)
 
 | count | description |
@@ -186,8 +186,8 @@ Fail: **1/144**
 
 | count | description |
 |------:|-------------|
+| 3 | `Expected '>', '->' or '=>', but received 'ʷ'` |
 | 2 | `Expected '>', '->' or '=>', but received '*'` |
-| 1 | `Expected '>', '->' or '=>', but received 'ʷ'` |
 | 1 | `Expected '>', '->' or '=>', but received '/'` |
 
 ### invalid_ipa (error_token)
@@ -206,7 +206,7 @@ Fail: **1/144**
 | count | error_token |
 |------:|-------------|
 | 10 | `(` |
-| 3 | `ʷ` |
+| 5 | `ʷ` |
 | 3 | `…` |
 | 2 | `*` |
 | 2 | `{` |

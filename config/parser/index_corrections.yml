@@ -717,3 +717,13 @@ rules:
                   reason: |
                           Corrected from original source
                            i u → e o / CC# (sporadic)
+        - rule:
+                  id: Proto-Tocharian-H
+                  content: "H → ɛ / _R[+syl]"
+                  reason: |
+                          H → ɛ / _R, when R = syllabic
+        - rule:
+                  id: Proto-Tocharian-Kʷ
+                  content: "Kʷ → K / _{C,o,a} ! _C[+syl]"
+                  reason: |
+                          Kʷ → K / _{C,o,a} ! C = syllabic
