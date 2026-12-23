@@ -39,7 +39,7 @@ _(none)_
 ## Out of scope
 
 - Generative conlang modeling and PHOIBLE/WALS pipelines (separate feature plans **0004** and **0005**).
-- Structured rules migration (epic **0077**).
+- Structured rules migration (epic **0077**), except native structured compile ([0078](0078-task-native-structured-compile.md)).
 
 ## Decisions
 
@@ -83,6 +83,7 @@ _(none)_
 | [0056-task-env-stress-phrase-input-matrix.md](0056-task-env-stress-phrase-input-matrix.md) | Pass D3: env stress prose → comment + input `[±stress]`. | resolved |
 | [0060-task-split-feature-mappings-parse-compile.md](0060-task-split-feature-mappings-parse-compile.md) | Split feature mappings: parse vs compile paths; blocks structured parser work. | resolved |
 | [0061-task-length-mark-plus-long-feature.md](0061-task-length-mark-plus-long-feature.md) | Length `ː` → `+long` on legacy path before structured parser (after **0060**). | wontfix |
+| [0078-task-native-structured-compile.md](0078-task-native-structured-compile.md) | Option C: compile typed rules straight to ASCA; maintainer undecided. | needs-triage |
 
 ## Spikes
 

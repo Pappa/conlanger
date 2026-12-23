@@ -9,7 +9,7 @@ Split out of the cleaned rule index epic [0003](0003-plan-cleaned-rule-index.md)
 
 ## Notes
 
-- **Agent entry:** [GLOSSARY.md](../../GLOSSARY.md), [docs/SYSTEM.md](../../docs/SYSTEM.md), [ADR-0019](../../docs/adr/0019-structured-rules-typed-stages.md), [structured-rules-overview.md](../../docs/system/structured-rules-overview.md).
+- **Agent entry:** [GLOSSARY.md](../../GLOSSARY.md), [docs/SYSTEM.md](../../docs/SYSTEM.md), [ADR-0019](../../docs/adr/0019-structured-rules-typed-stages.md), [index-diachronica-parser.md](../../docs/system/index-diachronica-parser.md).
 - Sizing spike: [0058](../spikes/0058-structured-rules-migration.md) (verdict: go with staged plan).
 - Phase 1 stops at Option A parity (legacy-string render + existing compile).
 
@@ -21,8 +21,7 @@ Split out of the cleaned rule index epic [0003](0003-plan-cleaned-rule-index.md)
 
 ## Not yet specified
 
-- **Post-parity compiler:** Option C native structured compile, retiring legacy `compile_rules`, and related refactors (after cutover task 0074).
-- **Glossary / ADR fold at cutover:** amend ADR-0011 and primary docs when 0074 promotes structured SoT (spike 0058 Q7 step 15).
+_(none)_ — native structured compile (Option C) is tracked as [0078](0078-task-native-structured-compile.md) on epic [0003](0003-plan-cleaned-rule-index.md).
 
 ## Out of scope
 
@@ -51,9 +50,10 @@ Split out of the cleaned rule index epic [0003](0003-plan-cleaned-rule-index.md)
 | [0071-task-structured-parity-burn-down-and-deviation-ledger.md](0071-task-structured-parity-burn-down-and-deviation-ledger.md) | 0059 parity gates; deviation ledger. | resolved |
 | [0072-task-structured-consumer-updates.md](0072-task-structured-consumer-updates.md) | Notebooks and `sample_asca_guess_fixtures` on structured path. | resolved |
 | [0073-task-neutral-extract-compile-ingest-shared-code.md](0073-task-neutral-extract-compile-ingest-shared-code.md) | Neutral shared modules; end `compile`→`ingest` imports. | resolved |
-| [0074-task-structured-sot-cutover-and-delete-legacy-parse.md](0074-task-structured-sot-cutover-and-delete-legacy-parse.md) | Promote structured SoT; delete legacy ingest parser. | ready |
+| [0074-task-structured-sot-cutover-and-delete-legacy-parse.md](0074-task-structured-sot-cutover-and-delete-legacy-parse.md) | Promote structured SoT; delete legacy ingest parser. | resolved |
 | [0075-task-docs-and-import-lint-hygiene.md](0075-task-docs-and-import-lint-hygiene.md) | Doc and lint drift from spike 0058 open question 8. | resolved |
 | [0076-task-structured-parity-residual-diffs.md](0076-task-structured-parity-residual-diffs.md) | Fix or ledger residual legacy-vs-structured parity diffs before cutover. | resolved |
+| [0079-task-structured-package-refactoring.md](0079-task-structured-package-refactoring.md) | Refactor the structured implementation after cutover; no output changes. | needs-detail |
 
 ## Spikes
 
