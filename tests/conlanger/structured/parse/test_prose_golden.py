@@ -332,3 +332,39 @@ def test_short_only_exception_tail_moves_to_comment() -> None:
     assert fields["exception"] == "_H"
     assert fields["comment"] is not None
     assert "short only" in fields["comment"]
+
+
+def test_semicolon_inside_parenthetical_keeps_env() -> None:
+    """``;`` splits the parenthetical; the dangling ``(Souletin`` must not clear env."""
+    fields = _fields("o → u / _n{C,#} (Souletin; some raising occurred elsewhere)")
+    assert fields["env"] == "_n{C,#}"
+    assert "Souletin" in fields["comment"]
+    assert "some raising occurred elsewhere" in fields["comment"]
+
+
+def test_bare_wildcard_matrix_env_is_kept() -> None:
+    fields = _fields("— s → ∅ / []{l,r}_O")
+    assert fields["env"] == "[]{l,r}_O"
+    assert _fields("oː → ua / _[]")["env"] == "_[]"
+
+
+def test_empty_matrix_stage_is_still_rejected() -> None:
+    result = _build("a → []")
+    assert not result.parsed
+
+
+def test_bare_exception_matrix_is_not_merged_into_input() -> None:
+    fields = _fields("ə̃(ː) → ɨ̃(ː) / ! [-long, +stress]")
+    assert "[" not in fields["stages"][0]
+    assert fields["exception"] == "[-long, +stress]"
+
+
+def test_stress_after_optional_group_renders_feature() -> None:
+    fields = _fields("a → ə / #(C,0)_($,0)” in U")
+    assert ":[+stress]" in (fields["env"] or "")
+    assert "”" not in (fields["env"] or "")
+
+
+def test_stressed_literal_with_length_mark_stresses_first_segment() -> None:
+    fields = _fields("”elːa → ea / _#")
+    assert fields["stages"][0] == "e:[+stress]lːa"

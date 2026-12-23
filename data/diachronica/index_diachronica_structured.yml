@@ -26964,7 +26964,12 @@ sections:
     stages:
     - null
     - a
-    comment: this happens across the word boundary); h#_ (that’s not a typo
+    env:
+      patterns:
+      - - h
+        - '#'
+        - _
+    comment: this happens across the word boundary); that’s not a typo
   - rule_id: Jarawa-ɡ
     source: index_diachronica.html:3799
     raw: ɡ → j
@@ -44046,7 +44051,18 @@ sections:
     stages:
     - s
     - null
-    comment: '[]{l,r}_O'
+    env:
+      patterns:
+      - - kind: matrix
+          features: []
+          matrix_text: ''
+        - kind: set
+          members:
+          - - l
+          - - r
+        - _
+        - kind: class
+          value: O
   - rule_id: Old-Irish-—-hn-hm
     source: index_diachronica.html:5552
     raw: — hn hm → nː mː / [anything]_ (“[t]his change is a bit speculative”)
@@ -44057,7 +44073,13 @@ sections:
     - slots:
       - - nː
       - - mː
-    comment: (“[t]his change is a bit speculative”); []_
+    env:
+      patterns:
+      - - kind: matrix
+          features: []
+          matrix_text: ''
+        - _
+    comment: (“[t]his change is a bit speculative”)
   - rule_id: Old-Irish-—-st-zd
     source: index_diachronica.html:5554
     raw: — st zd → sː dː / [anything]_
@@ -44068,7 +44090,12 @@ sections:
     - slots:
       - - sː
       - - dː
-    comment: '[]_'
+    env:
+      patterns:
+      - - kind: matrix
+          features: []
+          matrix_text: ''
+        - _
   - rule_id: Old-Irish-—-l,hl-l,hr-lp,s,n-rp,s-ln
     source: index_diachronica.html:5555
     raw: — {l,h}l {l,h}r l{p,s,n} r{p,s} ln → lː rː lː rː (lː?) / [anything]_
@@ -44102,7 +44129,12 @@ sections:
       - - lː
       - - rː
       - - lː
-    comment: '[]_'
+    env:
+      patterns:
+      - - kind: matrix
+          features: []
+          matrix_text: ''
+        - _
   - rule_id: Old-Irish-—-Cː
     source: index_diachronica.html:5556
     raw: — Cː → C[-long]
@@ -44179,7 +44211,13 @@ sections:
       kind: literal
       value: o
     - ua
-    comment: when stressed; _[]
+    env:
+      patterns:
+      - - _
+        - kind: matrix
+          features: []
+          matrix_text: ''
+    comment: when stressed
   - rule_id: Old-Irish-eː_2
     source: index_diachronica.html:5562
     raw: eː → ia / _{#,Cʲ} when stressed; “ai and oi remain, but are written as <ae
@@ -44244,7 +44282,12 @@ sections:
       - - e
       - - o
     - a
-    comment: _[]
+    env:
+      patterns:
+      - - _
+        - kind: matrix
+          features: []
+          matrix_text: ''
   - rule_id: Old-Irish-V_2
     source: index_diachronica.html:5568
     raw: V → Vː / _#, when stressed; “[t]his remained as a phonologically conditioned
@@ -49192,8 +49235,19 @@ sections:
     - slots:
       - - ei
       - - ʏ
-    comment: in the case of [ʏ] at least this was not yet phonemic); _(C…){i,j} (short
-      only
+    env:
+      patterns:
+      - - _
+        - kind: optional
+          items:
+          - kind: class
+            value: C
+          - kind: gap
+        - kind: set
+          members:
+          - - i
+          - - j
+    comment: in the case of [ʏ] at least this was not yet phonemic); short only
   - rule_id: Old-Low-Franconian-a_2
     source: index_diachronica.html:6046
     raw: a → ɛ / _(C…){i(ː),j} (conjectured based on date from the “Germanic umlaut”
@@ -71663,8 +71717,13 @@ sections:
       members:
       - - k
       - - j
+    env:
+      patterns:
+      - - kind: class
+          value: V
+        - _
     comment: forms with k are “most persistent in the west” and more common overall);
-      V_ (if /j/ resulted, it dropped after /i/
+      if /j/ resulted, it dropped after /i/
   - rule_id: Old-Provençal-l
     source: index_diachronica.html:7856
     raw: l → w / V_s
@@ -71848,7 +71907,11 @@ sections:
     stages:
     - ɡ
     - j
-    comment: further → dʒ in the north); _a (in the north and east
+    env:
+      patterns:
+      - - _
+        - a
+    comment: further → dʒ in the north); in the north and east
   - rule_id: Old-Provençal-ɡ_5
     source: index_diachronica.html:7871
     raw: ɡ → ɡ / _{o,u/y}
@@ -82471,8 +82534,16 @@ sections:
         - kind: class
           value: C
       - - i
-    comment: I must have misread something); _{C,#} (not sure how this plays in with
-      the change mentioned earlier about extra-high vowels
+    env:
+      patterns:
+      - - _
+        - kind: set
+          members:
+          - - kind: class
+              value: C
+          - - '#'
+    comment: I must have misread something); not sure how this plays in with the change
+      mentioned earlier about extra-high vowels
 - section: Proto-East Tariku to Kai
   index: 21.2.2.4
   citation: 'Pogostick Man, from Clouse, Duane (1993), “Languages of the Western Lakes
@@ -84705,7 +84776,11 @@ sections:
     stages:
     - i
     - null
-    comment: sometimes the diphthong is retained or → aj); a_ (usually
+    env:
+      patterns:
+      - - a
+        - _
+    comment: sometimes the diphthong is retained or → aj); usually
     sporadic: true
   - rule_id: Motilón-a
     source: index_diachronica.html:9340
@@ -85246,13 +85321,16 @@ sections:
     - - kind: class
         value: C
       - a
+    env:
+      patterns:
+      - - '#'
+        - _
     exception:
       patterns:
       - - _
         - a
         - '?'
         - )
-    comment: '#_ ('
   - rule_id: "AritinÅ\x8BitiÉ£-u-i"
     source: index_diachronica.html:9414
     raw: u i → w j / a_ when this a is a result of metathesis (?)
@@ -85652,13 +85730,16 @@ sections:
     - - kind: class
         value: C
       - a
+    env:
+      patterns:
+      - - '#'
+        - _
     exception:
       patterns:
       - - _
         - a
         - '?'
         - )
-    comment: '#_ ('
   - rule_id: Mbiywom-u-i
     source: index_diachronica.html:9444
     raw: u i → w j / a_ when this a is a result of metathesis (?)
@@ -105742,8 +105823,11 @@ sections:
     stages:
     - n̩
     - e
-    comment: the paper is not being very clear here); n_ (this is admittedly a bit
-      conjectural
+    env:
+      patterns:
+      - - n
+        - _
+    comment: the paper is not being very clear here); this is admittedly a bit conjectural
 - section: Shuswap to Eastern Shuswap Nasal-to-Vowel Shifts
   index: '35.3'
   citation: Pogostick Man, from Kinkade, Dale M. “Shifts of Nasals to Vowels in Interior
@@ -116804,15 +116888,7 @@ sections:
     source: index_diachronica.html:12707
     raw: ə̃(ː) → ɨ̃(ː) / ! “when both short and stressed”
     stages:
-    - features:
-      - name: long
-        value: '-'
-      - name: stress
-        value: +
-      matrix_text: -long, +stress
-      matrix_colon: true
-      kind: literal
-      value: ə̃
+    - ə̃
     - ɨ̃
     exception:
       patterns:
@@ -129345,15 +129421,36 @@ sections:
       - - ɛ
       - - u
       - - i
-    comment: Egurtzegi transcribes it as /e/ but says it’s not as close as /e/); {i,u}(C…)_
-      (this [ɛ] is tentatively marked as such
+    env:
+      patterns:
+      - - kind: set
+          members:
+          - - i
+          - - u
+        - kind: optional
+          items:
+          - kind: class
+            value: C
+          - kind: gap
+        - _
+    comment: Egurtzegi transcribes it as /e/ but says it’s not as close as /e/); this
+      [ɛ] is tentatively marked as such
   - rule_id: Basque-o
     source: index_diachronica.html:14153
     raw: o → u / _n{C,#} (Souletin; some raising occurred elsewhere)
     stages:
     - o
     - u
-    comment: some raising occurred elsewhere); _n{C,#} (Souletin
+    env:
+      patterns:
+      - - _
+        - n
+        - kind: set
+          members:
+          - - kind: class
+              value: C
+          - - '#'
+    comment: some raising occurred elsewhere); Souletin
   - rule_id: Basque-a
     source: index_diachronica.html:14154
     raw: a → e / _$a (Biscayan, Alavese, some Guipuscoan)
@@ -129921,7 +130018,13 @@ sections:
     stages:
     - a
     - null
-    comment: happens because of reanalysis of the definite article); V_# (Guipuscoan
+    env:
+      patterns:
+      - - kind: class
+          value: V
+        - _
+        - '#'
+    comment: happens because of reanalysis of the definite article); Guipuscoan
   - rule_id: Basque-V_3
     source: index_diachronica.html:14200
     raw: V → ∅ / _#, in trisyllables

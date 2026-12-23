@@ -12139,7 +12139,8 @@ sections:
     source: index_diachronica.html:3798
     input: ∅
     output: a
-    rule: ∅ > a
+    env: h#_
+    rule: ∅ > a / h#_
   - rule_id: Jarawa-ɡ
     source: index_diachronica.html:3799
     input: ɡ
@@ -18910,23 +18911,27 @@ sections:
     source: index_diachronica.html:5551
     input: s
     output: ∅
-    rule: s > ∅
+    env: '[]{l,r}_O'
+    rule: s > ∅ / []{l,r}_O
   - rule_id: Old-Irish-—-hn-hm
     source: index_diachronica.html:5552
     input: hn hm
     output: n:[+long] m:[+long]
-    rule: hn hm > n:[+long] m:[+long]
+    env: '[]_'
+    rule: hn hm > n:[+long] m:[+long] / []_
   - rule_id: Old-Irish-—-st-zd
     source: index_diachronica.html:5554
     input: st zd
     output: s:[+long] d:[+long]
-    rule: st zd > s:[+long] d:[+long]
+    env: '[]_'
+    rule: st zd > s:[+long] d:[+long] / []_
   - rule_id: Old-Irish-—-l,hl-l,hr-lp,s,n-rp,s-ln
     source: index_diachronica.html:5555
     input: '{l,h}l {l,h}r l{p,s,n} r{p,s} ln'
     output: l:[+long] r:[+long] l:[+long] r:[+long] l:[+long]
+    env: '[]_'
     rule: '{l,h}l {l,h}r l{p,s,n} r{p,s} ln > l:[+long] r:[+long] l:[+long] r:[+long]
-      l:[+long]'
+      l:[+long] / []_'
   - rule_id: Old-Irish-—-Cː
     source: index_diachronica.html:5556
     input: C:[+long]
@@ -18958,7 +18963,8 @@ sections:
     source: index_diachronica.html:5561
     input: o:[+long, +stress]
     output: ua
-    rule: o:[+long, +stress] > ua
+    env: _[]
+    rule: o:[+long, +stress] > ua / _[]
   - rule_id: Old-Irish-eː_2
     source: index_diachronica.html:5562
     input: e:[+long, +stress]
@@ -18985,7 +18991,8 @@ sections:
     source: index_diachronica.html:5567
     input: '{e,o}'
     output: a
-    rule: '{e,o} > a'
+    env: _[]
+    rule: '{e,o} > a / _[]'
   - rule_id: Old-Irish-V_2
     source: index_diachronica.html:5568
     input: V:[+stress]
@@ -21243,7 +21250,8 @@ sections:
     source: index_diachronica.html:6045
     input: ai u
     output: ei ʏ
-    rule: ai u > ei ʏ
+    env: _(C,0){i,j}
+    rule: ai u > ei ʏ / _(C,0){i,j}
   - rule_id: Old-Low-Franconian-a_2
     source: index_diachronica.html:6046
     input: a
@@ -29120,14 +29128,14 @@ sections:
     source: index_diachronica.html:7550
     input: e
     output: ə
-    env: ':{#(C,0)_($,0)”, <(..)_(..)>:[+lo]}:'
-    rule: 'e > ə / :{#(C,0)_($,0)”, <(..)_(..)>:[+lo]}:'
+    env: ':{#(C,0)_($,0):[+stress], <(..)_(..)>:[+lo]}:'
+    rule: 'e > ə / :{#(C,0)_($,0):[+stress], <(..)_(..)>:[+lo]}:'
   - rule_id: French-e_2
     source: index_diachronica.html:7551
     input: e
     output: ɛ
-    env: ':{#(C,0)_($,0)”, <(..)_(..)>:[+hi] or _V}:'
-    rule: 'e > ɛ / :{#(C,0)_($,0)”, <(..)_(..)>:[+hi] or _V}:'
+    env: ':{#(C,0)_($,0):[+stress], <(..)_(..)>:[+hi] or _V}:'
+    rule: 'e > ɛ / :{#(C,0)_($,0):[+stress], <(..)_(..)>:[+hi] or _V}:'
   - rule_id: French-o
     source: index_diachronica.html:7552
     alternatives:
@@ -29141,8 +29149,8 @@ sections:
     source: index_diachronica.html:7553
     input: a
     output: ə
-    env: ':{#{tʃ,dʒ}_($,0)”, <(..)_(..)>:[+lo]}:'
-    rule: 'a > ə / :{#{tʃ,dʒ}_($,0)”, <(..)_(..)>:[+lo]}:'
+    env: ':{#{tʃ,dʒ}_($,0):[+stress], <(..)_(..)>:[+lo]}:'
+    rule: 'a > ə / :{#{tʃ,dʒ}_($,0):[+stress], <(..)_(..)>:[+lo]}:'
   - rule_id: French-a_3
     source: index_diachronica.html:7554
     input: a
@@ -30793,10 +30801,12 @@ sections:
     alternatives:
     - input: ɡ
       output: k
-      rule: ɡ > k
+      env: V_
+      rule: ɡ > k / V_
     - input: ɡ
       output: j
-      rule: ɡ > j
+      env: V_
+      rule: ɡ > j / V_
   - rule_id: Old-Provençal-l
     source: index_diachronica.html:7856
     input: l
@@ -30897,7 +30907,8 @@ sections:
     source: index_diachronica.html:7870
     input: ɡ
     output: j
-    rule: ɡ > j
+    env: _a
+    rule: ɡ > j / _a
   - rule_id: Old-Provençal-ɡ_5
     source: index_diachronica.html:7871
     input: ɡ
@@ -32009,10 +32020,10 @@ sections:
     rule: l:[+long] > ∅ / _i
   - rule_id: Romanian-”elːa
     source: index_diachronica.html:8047
-    input: el:[+long]a:[+stress]
+    input: e:[+stress]l:[+long]a
     output: ea:[+stress]
     env: _#
-    rule: el:[+long]a:[+stress] > ea:[+stress] / _#
+    rule: e:[+stress]l:[+long]a > ea:[+stress] / _#
   - rule_id: Romanian-b,v
     source: index_diachronica.html:8048
     input: '{b,v}'
@@ -36111,10 +36122,12 @@ sections:
     alternatives:
     - input: iC
       output: iC
-      rule: iC > iC
+      env: _{C,#}
+      rule: iC > iC / _{C,#}
     - input: iC
       output: i
-      rule: iC > i
+      env: _{C,#}
+      rule: iC > i / _{C,#}
 - section: Proto-East Tariku to Kai
   index: 21.2.2.4
   rules:
@@ -37774,7 +37787,8 @@ sections:
     source: index_diachronica.html:9339
     input: i
     output: ∅
-    rule: i > ∅
+    env: a_
+    rule: i > ∅ / a_
   - rule_id: Motilón-a
     source: index_diachronica.html:9340
     input: a
@@ -38019,8 +38033,9 @@ sections:
     source: index_diachronica.html:9413
     input: a:[-long]C
     output: Ca
+    env: '#_'
     exception: _a?)
-    rule: a:[-long]C > Ca // _a?)
+    rule: 'a:[-long]C > Ca / #_ // _a?)'
   - rule_id: "AritinÅ\x8BitiÉ£-u-i"
     source: index_diachronica.html:9414
     input: u i
@@ -38140,8 +38155,9 @@ sections:
     source: index_diachronica.html:9443
     input: a:[-long]C
     output: Ca
+    env: '#_'
     exception: _a?)
-    rule: a:[-long]C > Ca // _a?)
+    rule: 'a:[-long]C > Ca / #_ // _a?)'
   - rule_id: Mbiywom-u-i
     source: index_diachronica.html:9444
     input: u i
@@ -43775,7 +43791,8 @@ sections:
     source: index_diachronica.html:11714
     input: n̩
     output: e
-    rule: n̩ > e
+    env: n_
+    rule: n̩ > e / n_
 - section: Shuswap to Eastern Shuswap Nasal-to-Vowel Shifts
   index: '35.3'
   rules:
@@ -47430,10 +47447,10 @@ sections:
     rule: e > ɛ
   - rule_id: Tuscarora-ə̃ː
     source: index_diachronica.html:12707
-    input: ə̃:[-long, +stress, +long, -stress]
+    input: ə̃:[+long, -stress]
     output: ɨ̃
     exception: '[-long, +stress]'
-    rule: ə̃:[-long, +stress, +long, -stress] > ɨ̃
+    rule: ə̃:[+long, -stress] > ɨ̃
   - rule_id: Tuscarora-aː-oː
     source: index_diachronica.html:12708
     input: a:[+long, +stress] o:[+long, +stress]
@@ -52558,12 +52575,14 @@ sections:
     source: index_diachronica.html:14152
     input: a o e
     output: ɛ u i
-    rule: a o e > ɛ u i
+    env: '{i,iC,0,u,uC,0}_'
+    rule: a o e > ɛ u i / {i,iC,0,u,uC,0}_
   - rule_id: Basque-o
     source: index_diachronica.html:14153
     input: o
     output: u
-    rule: o > u
+    env: _n{C,#}
+    rule: o > u / _n{C,#}
   - rule_id: Basque-a
     source: index_diachronica.html:14154
     input: a
@@ -52836,7 +52855,8 @@ sections:
     source: index_diachronica.html:14199
     input: a
     output: ∅
-    rule: a > ∅
+    env: V_#
+    rule: a > ∅ / V_#
   - rule_id: Basque-V_3
     source: index_diachronica.html:14200
     input: V

@@ -70,7 +70,9 @@ def _feature_from_token(token: str) -> Feature:
     return Feature(name=token.strip(), value="")
 
 
-def _read_matrix(text: str, index: int) -> tuple[list[Feature], str, int]:
+def _read_matrix(
+    text: str, index: int, *, allow_empty: bool = False
+) -> tuple[list[Feature], str, int]:
     close = text.find("]", index)
     if close < 0:
         raise RuleSurfaceParseError("unclosed feature matrix")
@@ -82,7 +84,7 @@ def _read_matrix(text: str, index: int) -> tuple[list[Feature], str, int]:
         )
         if part.strip()
     ]
-    if not parts:
+    if not parts and not allow_empty:
         raise RuleSurfaceParseError("empty feature matrix")
     return [_feature_from_token(part) for part in parts], inner, close + 1
 
@@ -151,7 +153,11 @@ def _consume_postfixes(segment: Segment, text: str, index: int) -> int:
             segment.stressed = True
             index += 1
             continue
-        if text[index] == "[" and getattr(segment, "features", None) is None:
+        if (
+            text[index] == "["
+            and not text.startswith("[]", index)
+            and getattr(segment, "features", None) is None
+        ):
             features, inner, next_index = _read_matrix(text, index)
             if _attach_matrix(segment, features, inner):
                 index = next_index
@@ -202,7 +208,8 @@ def _parse_core(text: str, index: int) -> tuple[Segment, int]:
     if kind == CharKind.END:
         raise RuleSurfaceParseError("unexpected end of input")
     if text[index] == "[":
-        features, inner, next_index = _read_matrix(text, index)
+        # ``[]`` is the Index wildcard; stage parsing rejects it (``_parse_stage``).
+        features, inner, next_index = _read_matrix(text, index, allow_empty=True)
         return MatrixSegment(features=features, matrix_text=inner), next_index
     if text.startswith(_ELLIPSIS, index):
         return GapSegment(), index + len(_ELLIPSIS)
@@ -326,6 +333,12 @@ def _parse_stage(text: str) -> Stage:
     ]
     if not slots:
         raise RuleSurfaceParseError("stage has no slots")
+    if any(
+        isinstance(segment, MatrixSegment) and not segment.features
+        for slot in slots
+        for segment in slot
+    ):
+        raise RuleSurfaceParseError("empty feature matrix")
     return Stage(slots=slots)
 
 

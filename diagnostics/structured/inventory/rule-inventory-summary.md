@@ -31,10 +31,10 @@ Fail: **1/143**
 
 | count | failure_class |
 |------:|---------------|
-| 35 | `syntax_other` |
+| 38 | `syntax_other` |
 | 28 | `expected_underscore` |
 | 26 | `expected_ipa` |
-| 20 | `unknown_character` |
+| 17 | `unknown_character` |
 | 12 | `missing_slash_output_env` |
 | 10 | `expected_number` |
 | 9 | `unknown_feature` |
@@ -44,13 +44,12 @@ Fail: **1/143**
 | 4 | `prose_or_expected_arrow` |
 | 4 | `format_error` |
 | 3 | `panic_other` |
+| 3 | `segments_before_word` |
 | 2 | `grouped_env_insertion` |
-| 2 | `segments_before_word` |
 | 2 | `runtime_delete_only_segment` |
 | 2 | `multiple_underlines_env` |
 | 2 | `unknown_grouping` |
 | 1 | `incomplete_matrix` |
-| 1 | `runtime_other` |
 | 1 | `invalid_ipa` |
 | 1 | `uneven_parallel_sets` |
 
@@ -60,6 +59,7 @@ Fail: **1/143**
 
 | count | error_token |
 |------:|-------------|
+| 3 | `:` |
 | 2 | `,` |
 | 1 | `End Of Line` |
 | 1 | `]` |
@@ -82,7 +82,7 @@ Fail: **1/143**
 
 | count | description |
 |------:|-------------|
-| 1 | `Insertion rules must have a context` |
+| — | _(none)_ |
 
 ### unknown_character (error_token)
 
@@ -90,7 +90,6 @@ Fail: **1/143**
 |------:|-------------|
 | 4 | `ː` |
 | 3 | `₂` |
-| 3 | `”` |
 | 3 | `͡` |
 | 2 | `ʝ` |
 | 1 | `ð` |
@@ -280,7 +279,7 @@ Fail: **1/143**
 
 | count | description |
 |------:|-------------|
-| 2 | `Cannot have segments before the beginning of a word` |
+| 3 | `Cannot have segments before the beginning of a word` |
 
 ### stuff_after_word_bound (error_token)
 

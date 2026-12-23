@@ -1,22 +1,4 @@
 rule_id,section_index,reason
-Jarawa-∅,10.5.1,env_fallback:env:h#_ (that’s not a typo
-Old-Irish-—-s,17.5.1,"env_fallback:env:[]{l,r}_O"
-Old-Irish-—-hn-hm,17.5.1,env_fallback:env:[]_
-Old-Irish-—-st-zd,17.5.1,env_fallback:env:[]_
-"Old-Irish-—-l,hl-l,hr-lp,s,n-rp,s-ln",17.5.1,env_fallback:env:[]_
-Old-Irish-oː_3,17.5.1,env_fallback:env:_[]
-"Old-Irish-—-e,o",17.5.1,env_fallback:env:_[]
-Old-Low-Franconian-ai-u,17.7.2.2,"env_fallback:env:_(C…){i,j} (short only"
 French-∅_3,17.12.1.1.3,unbalanced_braces
-Old-Provençal-ɡ_3,17.12.1.1.6,"env_fallback:env:V_ (if /j/ resulted, it dropped after /i/"
-Old-Provençal-ɡ_4,17.12.1.1.6,env_fallback:env:_a (in the north and east
-Eritai-iC,21.2.2.3,"env_fallback:env:_{C,#} (not sure how this plays in with the change mentioned earlier about extra-high vowels"
-Motilón-i,23.1.1.1.5,env_fallback:env:a_ (usually
-AritinÅitiÉ£-a-longC,24.1.1,env_fallback:env:#_ (
-Mbiywom-a-longC,24.1.4,env_fallback:env:#_ (
-Vowel-Shifts_2-n̩,35.2.2,env_fallback:env:n_ (this is admittedly a bit conjectural
 Guānhuà-yʔ_2,36.2,unbalanced_braces
 Basque-*L,44.2,parse_error:unclosed optional group
-Basque-a-o-e,44.2,"env_fallback:env:{i,u}(C…)_ (this [ɛ] is tentatively marked as such"
-Basque-o,44.2,"env_fallback:env:_n{C,#} (Souletin"
-Basque-a_3,44.2,env_fallback:env:V_# (Guipuscoan

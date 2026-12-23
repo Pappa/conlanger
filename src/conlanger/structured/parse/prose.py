@@ -125,7 +125,7 @@ def prepare_prose(working_line: str) -> ProseAdjustment:
     sporadic = sporadic or head_sporadic
 
     env_field = _prose_field(env, bare_position=exception is None)
-    exc_field = _prose_field(exception, bare_position=True)
+    exc_field = _prose_field(exception, bare_position=True, is_exception=True)
     comments.extend(env_field.comments)
     comments.extend(exc_field.comments)
     sporadic = sporadic or env_field.sporadic or exc_field.sporadic
@@ -139,6 +139,10 @@ def prepare_prose(working_line: str) -> ProseAdjustment:
     exception_dialect = exc_field.dialect
 
     cleared: list[str] = []
+    env, env_tail = _strip_unclosed_paren_tail(env)
+    exception, exception_tail = _strip_unclosed_paren_tail(exception)
+    comments.extend(env_tail)
+    comments.extend(exception_tail)
     if env and not _field_parses(env):
         comments.append(env)
         cleared.append(f"env:{env}")
@@ -169,6 +173,27 @@ def prepare_prose(working_line: str) -> ProseAdjustment:
         exception_dialect=exception_dialect,
         env_fallback="; ".join(cleared) if cleared else None,
     )
+
+
+_UNCLOSED_PAREN_TAIL_RE = re.compile(r"^(?P<head>.*?)\s*\((?P<tail>[^()]*)$")
+
+
+def _strip_unclosed_paren_tail(text: str | None) -> tuple[str | None, list[str]]:
+    """Drop a dangling ``(gloss`` tail left when ``;`` split a parenthetical.
+
+    Only applies when the remaining head parses as a context; otherwise the
+    field is returned unchanged and the caller clears it.
+    """
+    if not text or _field_parses(text):
+        return text, []
+    match = _UNCLOSED_PAREN_TAIL_RE.match(text)
+    if match is None:
+        return text, []
+    head = match.group("head").strip()
+    if not head or not _field_parses(head):
+        return text, []
+    tail = match.group("tail").strip()
+    return head, [tail] if tail else []
 
 
 def _prose_env_head(text: str | None) -> tuple[str | None, list[str], bool]:
@@ -207,7 +232,9 @@ class _FieldProse(FrozenStrictModel):
     matrices: list[str] = Field(default_factory=list)
 
 
-def _prose_field(text: str | None, *, bare_position: bool) -> _FieldProse:
+def _prose_field(
+    text: str | None, *, bare_position: bool, is_exception: bool = False
+) -> _FieldProse:
     if not text:
         return _FieldProse()
     comments: list[str] = []
@@ -226,7 +253,9 @@ def _prose_field(text: str | None, *, bare_position: bool) -> _FieldProse:
         )
         comments.extend(cond_caps)
         sporadic = sporadic or bool(flags.get("sporadic"))
-        if cond_matrix:
+        # A bare exception matrix stays the exception; it is not the input's
+        # condition (legacy parity, 0076).
+        if cond_matrix and not is_exception:
             matrices.append(cond_matrix)
         text = _blank(rewritten)
 

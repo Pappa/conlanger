@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import re
+import unicodedata
 from collections.abc import Mapping
 from typing import Any
 
@@ -31,6 +33,8 @@ from conlanger.structured.models.segments import (
 )
 from conlanger.structured.render.feature_names import project_feature_inner
 from conlanger.utils.flatten_nested_sets import flatten_nested_sets
+
+_INDEX_STRESS = "\u201d"
 
 EnvExceptionValue = str | dict[str, Any] | None
 FeatureMappings = Mapping[str, FeatureMapping]
@@ -121,11 +125,47 @@ def _render_matrix(
     return f"[{_matrix_inner(features, matrix_text, feature_mappings)}]"
 
 
+_PLAIN_LETTER_RE = re.compile(r"[a-z\u0250-\u02AF\u1D00-\u1DBF\u0370-\u03FF]")
+
+
+def _stress_split_after_first_segment(
+    segment: LiteralSegment | ClassSegment,
+) -> tuple[str, str] | None:
+    """Split a bare stressed literal that mixes in a length or other modifier mark.
+
+    ``”elːa`` stresses the ``e``, not the word-final ``a``. A run of plain letters
+    keeps the single-suffix shape, and so do hosts with modifiers, a subscript or
+    a matrix.
+    """
+    value = segment.value
+    if (
+        not isinstance(segment, LiteralSegment)
+        or not segment.stressed
+        or len(value) < 2
+        or segment.modifiers
+        or segment.subscript is not None
+        or segment.features
+        or segment.matrix_text is not None
+        or all(_PLAIN_LETTER_RE.fullmatch(char) for char in value)
+    ):
+        return None
+    end = 1
+    while end < len(value) and unicodedata.category(value[end]).startswith("M"):
+        end += 1
+    if end >= len(value):
+        return None
+    return value[:end], value[end:]
+
+
 def _render_host(
     segment: LiteralSegment | ClassSegment,
     feature_mappings: FeatureMappings | None,
 ) -> str:
     text = segment.value
+    split = _stress_split_after_first_segment(segment)
+    if split is not None:
+        head, tail = split
+        return f"{head}:[+stress]{tail}"
     for modifier in segment.modifiers:
         text += _render_modifier(modifier)
     if segment.subscript is None:
@@ -201,9 +241,23 @@ def render_seq(
     feature_mappings: FeatureMappings | None = None,
 ) -> str:
     """Concatenate segments without separators (Index field convention)."""
-    return "".join(
-        render_segment(segment, feature_mappings=feature_mappings)
-        for segment in sequence
+    parts: list[str] = []
+    for position, segment in enumerate(sequence):
+        if _is_stress_after_group(sequence, position):
+            parts.append(":[+stress]")
+            continue
+        parts.append(render_segment(segment, feature_mappings=feature_mappings))
+    return "".join(parts)
+
+
+def _is_stress_after_group(sequence: Seq, position: int) -> bool:
+    """A lone ``”`` right after an optional group stresses it (legacy ``(…):[+stress]``)."""
+    segment = sequence[position]
+    return (
+        position > 0
+        and isinstance(segment, LiteralSegment)
+        and segment.value == _INDEX_STRESS
+        and isinstance(sequence[position - 1], OptionalSegment)
     )
 
 
