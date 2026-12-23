@@ -4958,6 +4958,7 @@ section_index,section_name,rule_id,alt_idx,step_idx,source,ok,rule,failure_class
 17.12.1.1.3,Latin to French,French-V_2,,,index_diachronica.html:7501,OK,"{V,-a} > ∅ / $[+str]_$[+str]",,,,,
 17.12.1.1.3,Latin to French,French-a,,,index_diachronica.html:7502,OK,a > ə / $[+str]_$[+str],,,,,
 17.12.1.1.3,Latin to French,French-∅_2,,,index_diachronica.html:7503,OK,"∅ > b / m_{r,l}",,,,,
+17.12.1.1.3,Latin to French,French-∅_3,,,index_diachronica.html:7504,OK,"∅ > d / {n,l,ɲ,z}_r",,,,,
 17.12.1.1.3,Latin to French,French-∅_4,,,index_diachronica.html:7505,OK,∅ > t / s_r,,,,,
 17.12.1.1.3,Latin to French,French-k-ɡ_2,,,index_diachronica.html:7506,OK,"k ɡ > t d / {n,r}_r",,,,,
 17.12.1.1.3,Latin to French,French-n,,,index_diachronica.html:7507,OK,"n > r / {ɡ,p}_",,,,,

@@ -11,10 +11,6 @@ entries:
     pipelines. Legacy splits it into two failing alternatives (alt_idx 0 and 1);
     structured emits one format_error row ("no compile steps from stages").
     Legacy emits junk steps (`l (or *lh`); structured emits none.
-- rule_id: French-∅_3
-  reason: >-
-    Source env `{n,l,ɲ,z_r` has an unclosed set. Legacy compiles the broken
-    string; structured emits no rule. Both fail validation.
 - rule_id: Portuguese-e
   reason: >-
     Legacy keeps a stray `”` in the env (`/ ”_$ɪ:[+long]#`) and fails ASCA

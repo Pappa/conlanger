@@ -6,15 +6,15 @@
 - Rows: **9484** (one per compile-expanded validation target; optional outputs use `alt_idx`, multi-stage chains use `step_idx`)
 
 ## Rules
-- OK: **9235** (97.4%)
-- Fail: **188** (2.0%)
+- OK: **9236** (97.4%)
+- Fail: **187** (2.0%)
 - Skipped: **61** (0.6%)
 
 
 ## Corrections
 
-OK: **142/143**
-Fail: **1/143**
+OK: **143/144**
+Fail: **1/144**
 
 ### Failed corrections
 
@@ -33,7 +33,7 @@ Fail: **1/143**
 |------:|---------------|
 | 38 | `syntax_other` |
 | 28 | `expected_underscore` |
-| 25 | `expected_ipa` |
+| 24 | `expected_ipa` |
 | 18 | `unknown_character` |
 | 13 | `missing_slash_output_env` |
 | 11 | `nested_brackets` |
@@ -211,10 +211,10 @@ Fail: **1/143**
 | 3 | `ʷ` |
 | 3 | `…` |
 | 2 | `{` |
-| 2 | `_` |
 | 2 | `ʲ` |
-| 1 | `,` |
 | 1 | `ʱ` |
+| 1 | `_` |
+| 1 | `,` |
 | 1 | `@` |
 ### expected_ipa (description)
 
@@ -359,13 +359,6 @@ Fail: **1/143**
 | count | description |
 |------:|-------------|
 | — | _(none)_ |
-
-
-## Field isolation blame (error rows)
-
-| count | blame |
-|------:|-------|
-| 188 | `multi` |
 
 ## Notes
 

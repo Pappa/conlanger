@@ -6,15 +6,15 @@
 - Rows: **9483** (one per compile-expanded validation target; optional outputs use `alt_idx`, multi-stage chains use `step_idx`)
 
 ## Rules
-- OK: **9236** (97.4%)
-- Fail: **186** (2.0%)
+- OK: **9237** (97.4%)
+- Fail: **185** (2.0%)
 - Skipped: **61** (0.6%)
 
 
 ## Corrections
 
-OK: **142/143**
-Fail: **1/143**
+OK: **143/144**
+Fail: **1/144**
 
 ### Failed corrections
 
@@ -42,9 +42,9 @@ Fail: **1/143**
 | 8 | `nested_brackets` |
 | 5 | `stuff_after_word_bound` |
 | 4 | `prose_or_expected_arrow` |
-| 4 | `format_error` |
 | 3 | `panic_other` |
 | 3 | `segments_before_word` |
+| 3 | `format_error` |
 | 2 | `grouped_env_insertion` |
 | 2 | `runtime_delete_only_segment` |
 | 2 | `multiple_underlines_env` |

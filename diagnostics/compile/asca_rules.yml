@@ -28865,8 +28865,8 @@ sections:
     source: index_diachronica.html:7504
     input: ∅
     output: d
-    env: '{n,l,ɲ,z_r'
-    rule: ∅ > d / {n,l,ɲ,z_r
+    env: '{n,l,ɲ,z}_r'
+    rule: ∅ > d / {n,l,ɲ,z}_r
   - rule_id: French-∅_4
     source: index_diachronica.html:7505
     input: ∅

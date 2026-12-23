@@ -33,6 +33,10 @@ rules:
                   content: "ẽ(ː) → e(ː) / _{e(ː),o(ː)}"
                   reason: "Bracket fix - not confirmed from original source"
         - rule:
+                  id: French-∅_3
+                  content: "∅ → d / {n,l,ɲ,z}_r"
+                  reason: "Bracket fix - closing brace missing from the env set, not confirmed from original source"
+        - rule:
                   id: Zayse-Zergulla-x3
                   content: "x₂ → ɡ / V_#"
                   reason: "x3 does not appear in the original source, x2 is a best guess"

@@ -67144,7 +67144,19 @@ sections:
   - rule_id: French-∅_3
     source: index_diachronica.html:7504
     raw: ∅ → d / {n,l,ɲ,z_r
-    stages: []
+    stages:
+    - null
+    - d
+    env:
+      patterns:
+      - - kind: set
+          members:
+          - - n
+          - - l
+          - - ɲ
+          - - z
+        - _
+        - r
   - rule_id: French-∅_4
     source: index_diachronica.html:7505
     raw: ∅ → t / s_r

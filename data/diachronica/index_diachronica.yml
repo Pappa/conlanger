@@ -35411,7 +35411,7 @@ sections:
     stages:
     - ∅
     - d
-    env: '{n,l,ɲ,z_r'
+    env: '{n,l,ɲ,z}_r'
   - rule_id: French-∅_4
     source: index_diachronica.html:7505
     raw: ∅ → t / s_r

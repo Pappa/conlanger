@@ -1,4 +1,3 @@
 rule_id,section_index,reason
-French-∅_3,17.12.1.1.3,unbalanced_braces
 Guānhuà-yʔ_2,36.2,unbalanced_braces
 Basque-*L,44.2,parse_error:unclosed optional group
