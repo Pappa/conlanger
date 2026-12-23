@@ -1,11 +1,11 @@
-"""Index superscript segment modifiers → ASCA feature matrices (ticket 50).
+"""Index superscript segment modifiers → ASCA feature matrices.
 
 Taxonomy
 --------
 
 | Pattern | Example | Expansion |
 |---------|---------|-----------|
-| Class suffix labial | ``Cʷ`` | ``C:[+round]`` (ticket 23 — ``group_mappings``) |
+| Class suffix labial | ``Cʷ`` | ``C:[+round]`` (``group_mappings``) |
 | Class suffix palatal | ``Cʲ``, ``Lʲ`` | ``C:[+cor,+dist]`` |
 | Class suffix aspirated | ``Cʰ``, ``Sʰ`` | ``C:[+spread]`` |
 | Class suffix breathy | ``Cʱ`` | ``C:[+spread,+voice]`` |

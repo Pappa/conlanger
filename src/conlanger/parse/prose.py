@@ -47,7 +47,7 @@ from conlanger.utils.transform_fields import normalize_stress_conditions
 _DOUBLE_SLASH = " // "
 
 # Prose env heads and exception tails the lenient grammar would read as
-# segments (legacy parity, 0071).
+# segments.
 _MAYBE_ENV_RE = re.compile(r"^maybe\??$", re.IGNORECASE)
 _ODD_SYLLABLES_ENV_RE = re.compile(r"^(?:in\s+)?odd\s+syllables?$", re.IGNORECASE)
 _VOID_ENV = "∅"
@@ -254,7 +254,7 @@ def _prose_field(
         comments.extend(cond_caps)
         sporadic = sporadic or bool(flags.get("sporadic"))
         # A bare exception matrix stays the exception; it is not the input's
-        # condition (legacy parity, 0076).
+        # condition.
         if cond_matrix and not is_exception:
             matrices.append(cond_matrix)
         text = _blank(rewritten)

@@ -1,4 +1,4 @@
-"""Stable inline mapping fixtures for tests (ticket 102).
+"""Stable inline mapping fixtures for tests.
 
 Owned by tests only — not read from production ``config/`` paths.
 """
@@ -78,7 +78,7 @@ def minimal_compile_feature_mappings() -> dict[str, FeatureMapping]:
 
 
 def minimal_feature_mappings() -> dict[str, FeatureMapping]:
-    """Union of parse + compile tiers (legacy helper tests)."""
+    """Union of parse + compile tiers (helper tests)."""
     merged = dict(minimal_parser_feature_mappings())
     merged.update(minimal_compile_feature_mappings())
     return merged

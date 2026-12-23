@@ -159,10 +159,10 @@ def test_typed_stages_rule_count_matches_staged_rules(
     assert render_golden_slice_parse_result.typed_stages_rule_count == staged
 
 
-def test_parsed_rules_use_typed_stages_not_legacy_opaque_strings(
+def test_parsed_rules_use_typed_stages_not_opaque_strings(
     render_golden_slice_parse_result,
 ) -> None:
-    """Legacy index uses one string per stage (e.g. ``dz ʃ tʃ``); the rule index uses slots."""
+    """Parallel tokens (e.g. ``dz ʃ tʃ``) parse to slots, not one string per stage."""
     for rule in _index_rules(render_golden_slice_parse_result.document):
         if not rule.stages:
             continue
@@ -172,7 +172,7 @@ def test_parsed_rules_use_typed_stages_not_legacy_opaque_strings(
         for stage_value in rule_to_structure(rule)["stages"]:
             if isinstance(stage_value, str) and stage_value.strip():
                 assert " " not in stage_value, (
-                    f"{rule.rule_id}: legacy-style opaque stage string {stage_value!r}"
+                    f"{rule.rule_id}: opaque stage string {stage_value!r}"
                 )
 
 

@@ -1,4 +1,4 @@
-"""Parenthesized optional length ``(ː)`` expansion (ticket 104)."""
+"""Parenthesized optional length ``(ː)`` expansion."""
 
 import pytest
 

@@ -1,4 +1,4 @@
-"""Tests for cartesian I/O optional flatten (ticket 111)."""
+"""Tests for cartesian I/O optional flatten."""
 
 import pytest
 

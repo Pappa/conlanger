@@ -58,7 +58,7 @@ U:
   mapping: "%"
   comment:
     Index syllable class letter → ASCA whole-syllable %; ``#U`` / ``U#`` word-edge
-    position markers compile via underline-structure rewrite (ticket 98), not this row
+    position markers compile via underline-structure rewrite, not this row
 W:
   mapping: G
   comment: Index semivowel ≈ ASCA glides G

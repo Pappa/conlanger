@@ -1,4 +1,4 @@
-"""Classified ``position.in`` target → ASCA env fragments (tickets 156, 174)."""
+"""Classified ``position.in`` target → ASCA env fragments."""
 
 from __future__ import annotations
 
@@ -145,7 +145,7 @@ def materialize_position_in_asca(
     *,
     structural_context: str | None,
 ) -> str:
-    """Join structural ``context`` with classified ``in`` scope (ticket 163 ``context in $…``)."""
+    """Join structural ``context`` with classified ``in`` scope (``context in $…``)."""
     if (
         structural_context
         and projection in _MECHANICAL_SYLLABLE_EDGE_PROJECTIONS

@@ -1,4 +1,4 @@
-"""Tests for compile-time ``CompilerConfig`` series mappings (ticket 75)."""
+"""Tests for compile-time ``CompilerConfig`` series mappings."""
 
 from pathlib import Path
 
@@ -6,7 +6,7 @@ from conlanger.scripts.config_loaders import load_compiler_config
 
 
 def test_overlay_path_not_supported(tmp_path: Path):
-    """``load_compiler_config`` accepts only a single YAML path (ticket 101)."""
+    """``load_compiler_config`` accepts only a single YAML path."""
     package = tmp_path / "compiler_config.yml"
     package.write_text(
         "series_mappings:\n  global:\n    h₁: h\n",

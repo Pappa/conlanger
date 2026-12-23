@@ -1,4 +1,4 @@
-"""Index prenasal ⁿ prefix → ASCA nasal + segment (ticket 117).
+"""Index prenasal ⁿ prefix → ASCA nasal + segment.
 
 Index uses Unicode superscript ``ⁿ`` (U+207F) as a prenasal prefix on class
 letters and IPA segments. ASCA does not resolve bare ``ⁿ`` but accepts the

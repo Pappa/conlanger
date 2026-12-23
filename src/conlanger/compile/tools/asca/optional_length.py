@@ -1,4 +1,4 @@
-"""Parenthesized optional length ``(ː)`` expansion (ticket 104 / ADR-0015).
+"""Parenthesized optional length ``(ː)`` expansion (ADR-0015).
 
 Expands optional-length notation to ordered alternation ``{short, long}`` before
 suffix ``length_marks`` run. Matrix and template analogues add ``+long`` inside

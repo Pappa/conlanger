@@ -26,4 +26,4 @@ Package-specific trees may re-export `StrictModel` (e.g. `conlanger.parse.models
 
 - New agents and contributors should not introduce `@dataclass` in `src/conlanger/`.
 - `docs/agents/coding-standards.md` references this ADR for review.
-- Legacy module docstrings that say “dataclass” should be updated when touched.
+- Module docstrings that say “dataclass” should be updated when touched.

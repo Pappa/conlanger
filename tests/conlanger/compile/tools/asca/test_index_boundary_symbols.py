@@ -1,4 +1,4 @@
-"""Compile-time Index ``%`` / stem ``$`` → ASCA ``$`` (ticket 153)."""
+"""Compile-time Index ``%`` / stem ``$`` → ASCA ``$``."""
 
 import pytest
 

@@ -12,7 +12,7 @@ Split out of the cleaned rule index epic [0003](0003-plan-cleaned-rule-index.md)
 - **Agent entry:** [GLOSSARY.md](../../GLOSSARY.md), [docs/SYSTEM.md](../../docs/SYSTEM.md), [ADR-0019](../../docs/adr/0019-structured-rules-typed-stages.md), [index-diachronica-parser.md](../../docs/system/index-diachronica-parser.md).
 - Sizing spike: [0058](../spikes/0058-structured-rules-migration.md) (verdict: go with staged plan).
 - Phase 1 stops at Option A parity (legacy-string render + existing compile).
-- After cutover, clean up in this order: [0079](0079-task-structured-package-refactoring.md) (remove code), [0080](0080-task-package-layout-and-names.md) (move and rename), [0081](0081-task-docs-and-adr-cleanup.md) (docs). The string renderer keeps its `legacy` names until [0078](0078-task-native-structured-compile.md) is decided.
+- After cutover, clean up in this order: [0079](0079-task-structured-package-refactoring.md) (remove code), [0080](0080-task-package-layout-and-names.md) (move and rename), [0081](0081-task-docs-and-adr-cleanup.md) (docs). [0083](0083-task-rename-string-renderer.md) renames the string renderer.
 
 ## Decisions so far
 
@@ -56,7 +56,8 @@ _(none)_ — native structured compile (Option C) is tracked as [0078](0078-task
 | [0076-task-structured-parity-residual-diffs.md](0076-task-structured-parity-residual-diffs.md) | Fix or ledger residual legacy-vs-structured parity diffs before cutover. | resolved |
 | [0079-task-structured-package-refactoring.md](0079-task-structured-package-refactoring.md) | Remove unused code, duplicate code, and old format readers; no output changes. | resolved |
 | [0080-task-package-layout-and-names.md](0080-task-package-layout-and-names.md) | Lay packages out as parse, compile, and validate; drop "structured" from names; no output changes. | resolved |
-| [0081-task-docs-and-adr-cleanup.md](0081-task-docs-and-adr-cleanup.md) | Make docs, ADRs, the glossary, and comments describe the current system. | ready |
+| [0081-task-docs-and-adr-cleanup.md](0081-task-docs-and-adr-cleanup.md) | Make docs, ADRs, the glossary, and comments describe the current system. | resolved |
+| [0083-task-rename-string-renderer.md](0083-task-rename-string-renderer.md) | Rename the string renderer's `legacy` names and delete `load_legacy_document`. | ready |
 | [0082-task-remove-asca-guess-fixtures-and-validate-asca.md](0082-task-remove-asca-guess-fixtures-and-validate-asca.md) | Delete the unused ASCA guess sampler and its data; make `validate_asca_body` the only whole-rule ASCA check. | resolved |
 
 ## Spikes

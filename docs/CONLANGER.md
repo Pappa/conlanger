@@ -189,8 +189,8 @@ Data on morphology and grammar from [WALS](https://wals.info/) was prepared in a
 
 - Phoible data preperation notebook: [01_01_prepare_phoible_data.ipynb](../notebooks/01_01_prepare_phoible_data.ipynb)
 - WALS data preperation notebook: [01_02_prepare_wals_data.ipynb](../notebooks/01_02_prepare_wals_data.ipynb)
-- Language phoneme data npz file: [language_phonemes.npz](../notebooks/data/language_phonemes.npz)
-- WALS data npz file: [language_parameters.npz](../notebooks/data/language_parameters.npz)
+- Language phoneme data npz file: `notebooks/data/language_phonemes.npz`
+- WALS data npz file: `notebooks/data/language_parameters.npz`
 
 
 ### Language prediction

@@ -1,4 +1,4 @@
-"""Index affricate tie bar (U+035C) → ASCA tie (U+0361) (ticket 135).
+"""Index affricate tie bar (U+035C) → ASCA tie (U+0361).
 
 Index and KneeQuickie often write ``t͜s`` (combining double breve below). ASCA
 expects ``t͡s`` (combining double inverted breve). Compile-only; ``raw`` unchanged.

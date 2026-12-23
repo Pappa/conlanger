@@ -1,4 +1,4 @@
-"""Compile-time ASCA tone matrix attachment (ticket 62)."""
+"""Compile-time ASCA tone matrix attachment."""
 
 import pytest
 

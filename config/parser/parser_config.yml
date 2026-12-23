@@ -136,7 +136,7 @@ skip_sections:
     reason: "Unable to map 29.1.1.1 section mappings"
   - id: "29.1.1.1.42"
     reason: "Unable to map 29.1.1.1 section mappings"
-  # Correction-pass heavy-section hold-outs (>10 rules, >=50% failing; grill 2026-09-05)
+  # Correction-pass heavy-section hold-outs (>10 rules, >=50% failing)
   - id: "29.2"
     reason: "Correction-pass skip - reassess later"
   - id: "30.1.2"

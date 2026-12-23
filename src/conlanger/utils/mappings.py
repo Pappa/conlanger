@@ -32,7 +32,7 @@ def project_feature_inner(inner: str, mappings: Mapping[str, FeatureMapping]) ->
         if mapping.mapping_kind == "bundle":
             return mapping.asca_target
         if mapping.mapping_kind == "tone":
-            # ASCA tone is `[tone:N]` only — never ± (ticket 62).
+            # ASCA tone is `[tone:N]` only — never ±.
             if polarity != "+":
                 return match.group(0)
             return f"tone:{mapping.asca_target}"

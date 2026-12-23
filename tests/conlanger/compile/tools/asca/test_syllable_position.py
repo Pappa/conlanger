@@ -1,4 +1,4 @@
-"""Compile-time ASCA syllable position #% / %# transforms (ticket 98)."""
+"""Compile-time ASCA syllable position #% / %# transforms."""
 
 import pytest
 

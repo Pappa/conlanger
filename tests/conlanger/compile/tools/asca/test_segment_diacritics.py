@@ -1,4 +1,4 @@
-"""Tests for Index segment diacritic compile transforms (ticket 135)."""
+"""Tests for Index segment diacritic compile transforms."""
 
 import pytest
 

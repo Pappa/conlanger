@@ -1,4 +1,4 @@
-"""Tier-3 prose goldens. Expected fields are the legacy parse of each line."""
+"""Tier-3 prose goldens: expected rendered fields for each line."""
 
 from __future__ import annotations
 
@@ -63,7 +63,7 @@ def test_egyptian_arabic_v_keeps_in_environment_string() -> None:
         ("a → e / C_V in U#", {"context": "C_V", "position": {"in": "U#"}}),
     ],
 )
-def test_neighbour_position_renders_legacy_mapping(raw: str, env: dict) -> None:
+def test_neighbour_position_renders_mapping(raw: str, env: dict) -> None:
     fields = _fields(raw)
     assert fields["env"] == env
     assert fields["exception"] is None
@@ -311,7 +311,7 @@ def test_not_universal_sets_sporadic_focus() -> None:
         ("r → urː / #_e / Logudorese", "#_e", None, "Logudorese", None),
     ],
 )
-def test_prose_env_heads_and_tails_match_legacy(
+def test_prose_env_heads_and_tails_are_extracted(
     raw: str,
     env: str | None,
     exception: str | None,

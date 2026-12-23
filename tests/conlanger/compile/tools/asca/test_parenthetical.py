@@ -1,4 +1,4 @@
-"""Tests for Index parenthetical segment notation (ticket 48)."""
+"""Tests for Index parenthetical segment notation."""
 
 import pytest
 
@@ -78,7 +78,7 @@ def test_expand_index_parenthetical_notation_leaves_bracket_matrices_untouched()
         ("{p:[+cg],p,m(ˀ)}", "{p:[+cg],p,m,mˀ}"),
     ],
 )
-def test_expand_paren_optional_modifiers_ticket_116(index_rule, expected):
+def test_expand_paren_optional_modifiers(index_rule, expected):
     assert expand_index_parenthetical_notation(index_rule) == expected
 
 

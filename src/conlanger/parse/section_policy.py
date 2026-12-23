@@ -56,7 +56,7 @@ def resolve_catch_all_else_rules(rules: list[IndexRule]) -> list[IndexRule]:
     """Rewrite complementary ``/ else`` rules using the immediately preceding env.
 
     When the previous rule in the same section has ``env``, the else rule omits
-    ``env`` and copies that environment onto ``exception`` (legacy F1).
+    ``env`` and copies that environment onto ``exception``.
     """
     if not rules:
         return rules

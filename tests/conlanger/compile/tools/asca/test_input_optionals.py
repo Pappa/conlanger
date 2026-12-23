@@ -1,4 +1,4 @@
-"""Tests for Index input-side optionals → ASCA structure optionals (ticket 51)."""
+"""Tests for Index input-side optionals → ASCA structure optionals."""
 
 import re
 

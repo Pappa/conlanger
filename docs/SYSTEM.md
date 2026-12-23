@@ -14,7 +14,7 @@ Sound-change rule index processing — parse → compile → validate:
 | Applier compile | [sound-change-applier.md](./system/sound-change-applier.md) · [compile-rules.md](./system/compile-rules.md) | `uv run compile_rules` → `diagnostics/compile/asca_rules.yml` |
 | Validate | [validate.md](./system/validate.md) | `uv run validate_rules` (reads compiled YAML only) |
 
-Corpus rules in YAML use an ordered list of typed **`stages`** on each rule ([ADR-0011](./adr/0011-index-rule-stages.md), [ADR-0019](./adr/0019-structured-rules-typed-stages.md); [schema](./system/rule-index-schema.md)), not `input`/`output` keys. Compile-time `input`/`output` exist only on the applier compile model after **stages** expansion.
+Index rules in YAML use an ordered list of typed **`stages`** on each rule ([ADR-0011](./adr/0011-index-rule-stages.md), [ADR-0019](./adr/0019-structured-rules-typed-stages.md); [schema](./system/rule-index-schema.md)), not `input`/`output` keys. Compile-time `input`/`output` exist only on the applier compile model after **stages** expansion.
 
 ## Pipeline stages
 
@@ -26,7 +26,7 @@ Corpus rules in YAML use an ordered list of typed **`stages`** on each rule ([AD
 | **Lexicon generation** | [03_01_word_list.ipynb](../notebooks/03_01_word_list.ipynb), [03_02_generate_lexicon.ipynb](../notebooks/03_02_generate_lexicon.ipynb); [Lexicon](../src/conlanger/lexicon/words.py), [SyllableStructure](../src/conlanger/lexicon/syllables.py) | Proto-language root lexicon from inventory + phonotactics ([ADR-0009](./adr/0009-lexicon-generate-then-evolve.md)) |
 | **Rule index (Index Diachronica)** | Parse: [`parse/`](../src/conlanger/parse/) (`parse_html_tree` in [`parse/html_source.py`](../src/conlanger/parse/html_source.py)); compile: [`compile/`](../src/conlanger/compile/) (`DiachronicSeries` in [`compile/models/rules.py`](../src/conlanger/compile/models/rules.py)); scripts: `uv run create_index`, `uv run compile_rules`, `uv run validate_rules`; planning on [plan 0003](../.backlog/items/0003-plan-cleaned-rule-index.md) | Applier-neutral **rule index** YAML → `diagnostics/compile/asca_rules.yml` ([schema](./system/asca-rules-yaml-schema.md)); see [Pipeline stages](#pipeline-stages), [ADRs 0001–0006](./adr/), [0010](./adr/0010-historical-fidelity-class-first-status.md) |
 | **Sound-change evolution** | [05_01_apply_sound_changes.ipynb](../notebooks/05_01_apply_sound_changes.ipynb) (partial); applier integration in package | Ordered **sound-change sequences** applied to lexicon (and related language state) across historical steps |
-| **Generative rule sequences** | Not started | Model-proposed sound-change sequences from the rule index ([Future Work in CONLANGER.md](./CONLANGER.md#future-work), ticket) |
+| **Generative rule sequences** | Not started | Model-proposed sound-change sequences from the rule index ([Future Work in CONLANGER.md](./CONLANGER.md#future-work)) |
 | **Outputs** | Not started | Translations at chosen historical periods; formal grammar document (HTML/PDF); sample audio (WAV) |
 
 ## Related docs

@@ -1,4 +1,4 @@
-"""Render typed index rules to legacy index YAML field shapes (Option A)."""
+"""Render typed index rules to the Index-shaped string fields that compile reads."""
 
 from __future__ import annotations
 
@@ -40,7 +40,7 @@ FeatureMappings = Mapping[str, FeatureMapping]
 
 
 class Tier1RenderError(TypeError):
-    """Segment kind is not supported by the legacy-string renderer."""
+    """Segment kind is not supported by the string renderer."""
 
 
 def _render_modifier(modifier: Modifier) -> str:
@@ -169,7 +169,7 @@ def _render_host(
         text += _render_modifier(modifier)
     if segment.subscript is None:
         return text + _render_stress_and_matrix(segment, feature_mappings)
-    # Legacy shape for a subscripted host: stress, subscript, then matrix
+    # Order for a subscripted host: stress, subscript, then matrix
     # (``V:[+stress]₁[-long]``).
     return (
         text
@@ -250,7 +250,7 @@ def render_seq(
 
 
 def _is_stress_after_group(sequence: Seq, position: int) -> bool:
-    """A lone ``”`` right after an optional group stresses it (legacy ``(…):[+stress]``)."""
+    """A lone ``”`` right after an optional group stresses it (``(…):[+stress]``)."""
     segment = sequence[position]
     return (
         position > 0
@@ -307,7 +307,7 @@ def render_env_exception(
     *,
     feature_mappings: FeatureMappings | None = None,
 ) -> EnvExceptionValue:
-    """Render typed env/exception to legacy YAML (string or IndexContext mapping)."""
+    """Render typed env/exception to a string or an IndexContext mapping."""
     if context is None:
         return None
     context_text = _render_context_patterns(context, feature_mappings)
@@ -365,7 +365,7 @@ def render_legacy_index_rule(
     *,
     feature_mappings: FeatureMappings | None = None,
 ) -> dict[str, Any]:
-    """Full legacy-shaped rule mapping for compile (preserves metadata fields)."""
+    """Full rule mapping with string fields for compile (preserves metadata)."""
     payload = rule.model_dump(mode="python", exclude_none=True)
     rendered = render_legacy_rule_fields(rule, feature_mappings=feature_mappings)
     payload["stages"] = rendered["stages"]
@@ -379,7 +379,7 @@ def structured_index_to_legacy_document(
     *,
     feature_mappings: FeatureMappings | None = None,
 ) -> dict[str, Any]:
-    """Convert a rule index into a legacy index document for ``compile_rules``."""
+    """Convert a rule index into the string-field document for ``compile_rules``."""
     sections_out: list[dict[str, Any]] = []
     for section in document.sections:
         section_data = section.model_dump(mode="python", exclude_none=True)

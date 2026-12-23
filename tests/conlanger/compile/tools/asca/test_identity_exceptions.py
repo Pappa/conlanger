@@ -1,4 +1,4 @@
-"""Compile-time Index identity exceptions ``! Host = seg`` (ticket 128)."""
+"""Compile-time Index identity exceptions ``! Host = seg``."""
 
 import pytest
 

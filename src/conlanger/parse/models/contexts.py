@@ -1,4 +1,4 @@
-"""Typed environment and exception (ADR-0017 successor for rule index YAML)."""
+"""Typed environment and exception for the rule index YAML (ADR-0017)."""
 
 from __future__ import annotations
 

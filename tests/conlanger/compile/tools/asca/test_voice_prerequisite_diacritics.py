@@ -1,4 +1,4 @@
-"""Tests for voice-prerequisite aspiration compile transforms (ticket 110)."""
+"""Tests for voice-prerequisite aspiration compile transforms."""
 
 import pytest
 

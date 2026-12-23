@@ -1,4 +1,4 @@
-"""Index dot-affricate / cluster notation → ASCA segments (ticket 118).
+"""Index dot-affricate / cluster notation → ASCA segments.
 
 Index uses a single ``.`` between segments (or after a segment) to mark
 affricate boundaries, consonant-cluster splits, or morpheme junctures. ASCA

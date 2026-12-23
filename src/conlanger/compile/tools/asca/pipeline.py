@@ -86,7 +86,7 @@ def compile_asca_field_pre_subscript(
     section_index: str = "",
     compiler_config: CompilerConfig | None = None,
 ) -> str:
-    """Run per-field transforms through group mappings (spike 38 orders 2–5)."""
+    """Run per-field transforms through group mappings."""
     if not text:
         return text
     config = _resolve_compiler_config(compiler_config)
@@ -103,7 +103,7 @@ def compile_asca_field_pre_subscript(
 
 
 def compile_asca_field_post_subscript(text: str) -> str:
-    """Run per-field transforms after cross-field subscripts (spike 38 orders 6–10)."""
+    """Run per-field transforms after cross-field subscripts."""
     if not text:
         return text
     text = expand_optional_length_in_text(text)

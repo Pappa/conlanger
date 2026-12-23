@@ -1,4 +1,4 @@
-"""Tests for Index dot-affricate / cluster notation compile transforms (ticket 118)."""
+"""Tests for Index dot-affricate / cluster notation compile transforms."""
 
 import pytest
 

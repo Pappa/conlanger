@@ -1,4 +1,4 @@
-"""Index identity exceptions ``! Host = seg`` → ASCA compile rewrite (ticket 128)."""
+"""Index identity exceptions ``! Host = seg`` → ASCA compile rewrite."""
 
 from __future__ import annotations
 

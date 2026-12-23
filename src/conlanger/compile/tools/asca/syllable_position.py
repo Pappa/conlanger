@@ -1,4 +1,4 @@
-"""Index syllable position ``#U`` / ``U#`` → ASCA underline structures (ticket 98)."""
+"""Index syllable position ``#U`` / ``U#`` → ASCA underline structures."""
 
 from __future__ import annotations
 
@@ -178,7 +178,7 @@ def _rewrite_compound_mechanical_syllable_edge_env(text: str) -> str | None:
 
 
 def project_position_in_compiled_field(text: str | None) -> str | None:
-    """Rewrite legacy string env tails with embedded ``in U…`` / ``in #U`` (ticket 174)."""
+    """Rewrite string env tails with embedded ``in U…`` / ``in #U``."""
     if text is None:
         return None
     compound = _rewrite_compound_mechanical_syllable_edge_env(text)

@@ -3,7 +3,7 @@
 The ``render_golden_slice_*`` files hold the 11 ``GOLDEN_RULE_IDS`` rules from
 ``test_surface_parse_golden`` (~7 KB total). Regenerate from the committed corpus
 with the extraction snippet in ``tests/fixtures/rule_index/README`` (if present)
-or by re-slicing ``index_diachronica`` HTML/YAML for those rule ids; keep legacy
+or by re-slicing ``index_diachronica`` HTML/YAML for those rule ids; keep the
 ``source`` fields aligned with ``render_golden_slice.html`` sourcelines.
 """
 

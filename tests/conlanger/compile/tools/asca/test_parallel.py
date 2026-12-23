@@ -1,4 +1,4 @@
-"""Tests for parallel-column null handling at ASCA compile time (tickets 60 and 81)."""
+"""Tests for parallel-column null handling at ASCA compile time."""
 
 import pytest
 
@@ -159,7 +159,7 @@ def test_expand_parallel_output_null_branches_uneven_width_counts(
     ("input_text", "output_text"),
     [
         ("d", "{∅,ð}"),  # optional-output shape — expander returns None
-        ("c ɲ", "∅ n"),  # top-level column null — ticket 60
+        ("c ɲ", "∅ n"),  # top-level column null
         ("", "{∅,a}"),  # empty input columns after split
         ("{a,b} x y", "{r,∅}"),  # uneven column count with no uneven-set expansion
         ("{a,b,c} x", "{x,y} {∅,a}"),  # mismatched correspondence set widths

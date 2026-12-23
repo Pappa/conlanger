@@ -1,4 +1,4 @@
-"""Compile-time merge of adjacent ASCA feature matrices (tickets 124, 133)."""
+"""Compile-time merge of adjacent ASCA feature matrices."""
 
 import pytest
 

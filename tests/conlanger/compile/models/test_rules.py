@@ -260,7 +260,7 @@ def test_SoundChangeRule(fields, expected):
 
 
 def test_sound_change_rule_stores_compiled_fields_after_construction():
-    """Ticket 99: field attributes hold compiled ASCA strings, not Index-raw."""
+    """Field attributes hold compiled ASCA strings, not Index-raw."""
     rule = SoundChangeRule(input="a(ː)", output="e(ː)")
     assert rule.input == "{a,a:[+long]}"
     assert rule.output == "{e,e:[+long]}"
@@ -268,7 +268,7 @@ def test_sound_change_rule_stores_compiled_fields_after_construction():
 
 
 def test_sound_change_rule_str_joins_compiled_fields():
-    """Ticket 99: render joins compiled fields; value mirrors join for compat."""
+    """Render joins compiled fields; value mirrors join for compat."""
     rule = SoundChangeRule(input="a", output="e", env="V_V")
     joined = join_asca_rule_fields(
         rule.input.compiled,

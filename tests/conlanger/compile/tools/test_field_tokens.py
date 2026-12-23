@@ -1,4 +1,4 @@
-"""Field-token IR structure tests (ticket 105 / ADR-0015)."""
+"""Field-token IR structure tests (ADR-0015)."""
 
 from __future__ import annotations
 

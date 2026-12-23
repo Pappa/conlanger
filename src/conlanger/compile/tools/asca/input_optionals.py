@@ -1,4 +1,4 @@
-"""Index input-side optionals → ASCA structure optionals (ticket 51).
+"""Index input-side optionals → ASCA structure optionals.
 
 Taxonomy
 --------

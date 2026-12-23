@@ -4,13 +4,13 @@ Transforms (compile layer only; index ``raw`` unchanged per ADR-0010):
 
 - ``segmentː`` → ``segment:[+long]`` (suffix length)
 - ``{set}ː`` / bare ``ː`` set members → set or ``V:[+long]`` member
-- ``Matrix]ː`` → ``Matrix, +long]`` (matrix-suffix length; ticket 79)
+- ``Matrix]ː`` → ``Matrix, +long]`` (matrix-suffix length)
 
 Parenthesized optional length ``(ː)`` is handled by
 ``optional_length.expand_optional_length_in_text()`` before this pass
-(tickets 104 / ADR-0015).
+(ADR-0015).
 
-Hold-outs (Iroquoian stress meta — defer to ticket 64 follow-ons):
+Hold-outs (Iroquoian stress meta, not handled):
 
 - ``ː2`` / ``1:[+stress] ː2``
 - ``Vː:[+stress]`` inside complex stressed sets

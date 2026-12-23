@@ -190,7 +190,7 @@ def test_validation_row_as_csv_dict():
 
 
 def test_series_for_sound_change_rule_wraps_compiled_rule_without_reparse():
-    """Ticket 99: inventory alternatives reuse compiled peers, not index stages."""
+    """Inventory alternatives reuse compiled peers, not index stages."""
     alternative = SoundChangeRule(
         input="d", output="∅", env="V_V", detect_alternatives=False
     )
@@ -837,7 +837,7 @@ def test_ok_flip_changelog_rows_emits_flips_by_source():
 
 
 def test_ok_flip_changelog_rows_tolerates_previous_without_alt_idx():
-    # Inventories written before ticket 66 have no ``alt_idx`` column.
+    # An inventory on disk may have no ``alt_idx`` column.
     previous = validation_rows_to_dataframe(
         [ValidationRow("1", "A", "r0", "file:1", OK_TRUE, "", "", "", "", "")]
     ).drop(columns=["alt_idx"])

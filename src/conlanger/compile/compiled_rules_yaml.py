@@ -1,4 +1,4 @@
-"""Compiled rules YAML v4 (`diagnostics/compile/asca_rules.yml`, tickets 159/161/169)."""
+"""Compiled rules YAML v4 (`diagnostics/compile/asca_rules.yml`)."""
 
 from __future__ import annotations
 

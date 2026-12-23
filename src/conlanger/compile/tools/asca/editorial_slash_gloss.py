@@ -1,4 +1,4 @@
-"""Index editorial slash glosses and prose residue in compile fields (ticket 115).
+"""Index editorial slash glosses and prose residue in compile fields.
 
 Transforms (compile layer only; index ``raw`` unchanged per ADR-0010):
 

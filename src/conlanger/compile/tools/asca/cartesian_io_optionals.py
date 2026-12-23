@@ -1,4 +1,4 @@
-"""Flatten cartesian I/O optionals after parenthetical expansion (ticket 111).
+"""Flatten cartesian I/O optionals after parenthetical expansion.
 
 Family A (optional segment prefix + parallel column): one flat ``{…}`` set.
 Family B (modifier optional + parallel column): adjacent sets ``{k,kʰ}{r,j}``.
@@ -139,7 +139,7 @@ def _flatten_pass(text: str) -> str:
 
 
 def flatten_cartesian_io_optionals(text: str) -> str:
-    """Flatten nested cartesian sets from ticket 48 into Family A/B ASCA forms."""
+    """Flatten nested cartesian sets from parenthetical expansion into Family A/B ASCA forms."""
     if not text or "{" not in text:
         return text
     previous = text

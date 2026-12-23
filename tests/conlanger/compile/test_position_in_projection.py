@@ -1,4 +1,4 @@
-"""Classified ``position.in`` target projection (ticket 174)."""
+"""Classified ``position.in`` target projection."""
 
 import pytest
 

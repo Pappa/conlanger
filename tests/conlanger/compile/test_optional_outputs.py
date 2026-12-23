@@ -1,4 +1,4 @@
-"""Optional-output alternatives + instance RNG on ``SoundChangeRule`` (ticket 66)."""
+"""Optional-output alternatives + instance RNG on ``SoundChangeRule``."""
 
 from __future__ import annotations
 
@@ -36,7 +36,7 @@ def test_optional_output_builds_alternatives(input_text, output_text, expected_m
         ("{a,b}", "{c,d}"),  # paired sets are not optional outputs
         ("d", "ð"),  # no set at all
         ("d", "a{b,c}"),  # output set is not whole-field
-        ("d", "{a,{b,c}}"),  # nested set is out of scope (ticket 67)
+        ("d", "{a,{b,c}}"),  # nested set is out of scope
         ("d", "{}"),  # empty set has no members
     ],
 )

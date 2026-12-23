@@ -206,7 +206,7 @@ class SoundChangeRule(RulePartBase):
         output_tokens: tuple[FieldToken, ...],
         env: RuleEnv | None,
     ) -> list[SoundChangeRule]:
-        """Whole-field output set with unpaired input (ticket 66)."""
+        """Whole-field output set with unpaired input."""
         if not is_optional_output_shape(self.input.tokens, output_tokens):
             return []
         members = set_token_members(output_tokens[0])
@@ -228,7 +228,7 @@ class SoundChangeRule(RulePartBase):
         output_tokens: tuple[FieldToken, ...],
         env: RuleEnv | None,
     ) -> list[SoundChangeRule]:
-        """Paired parallel columns with ``∅`` inside output sets (ticket 81)."""
+        """Paired parallel columns with ``∅`` inside output sets."""
         branches = expand_parallel_output_null_branches_from_tokens(
             self.input.tokens,
             output_tokens,

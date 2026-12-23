@@ -1,4 +1,4 @@
-"""Golden surface-parse cases from spike 0058 Q1 construct table."""
+"""Golden surface-parse cases, one per surface construct."""
 
 from __future__ import annotations
 
@@ -22,7 +22,7 @@ from conlanger.parse.models.segments import (
 )
 
 
-def _legacy_raw(rule_id: str, raw_by_rule_id: dict[str, str]) -> str:
+def _golden_raw(rule_id: str, raw_by_rule_id: dict[str, str]) -> str:
     try:
         return raw_by_rule_id[rule_id]
     except KeyError as exc:
@@ -31,7 +31,7 @@ def _legacy_raw(rule_id: str, raw_by_rule_id: dict[str, str]) -> str:
 
 
 def _parse(rule_id: str, raw_by_rule_id: dict[str, str]) -> IndexRuleBuildResult:
-    raw = _legacy_raw(rule_id, raw_by_rule_id)
+    raw = _golden_raw(rule_id, raw_by_rule_id)
     return build_index_rule_from_surface(
         rule_id=rule_id,
         source="golden",

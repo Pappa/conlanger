@@ -11,7 +11,7 @@ from conlanger.utils.models import FrozenStrictModel
 
 
 class OptionalLengthNode(FrozenStrictModel):
-    """Parenthesized optional length ``(ː)`` — expands before suffix length marks (ticket 104)."""
+    """Parenthesized optional length ``(ː)`` — expands before suffix length marks."""
 
     segment: str
     suffix: str = ""
@@ -81,7 +81,7 @@ def is_optional_output_shape(
     input_tokens: tuple[FieldToken, ...],
     output_tokens: tuple[FieldToken, ...],
 ) -> bool:
-    """Whole-field output set with unpaired input (ticket 66)."""
+    """Whole-field output set with unpaired input."""
     if not is_whole_field_set_tokens(output_tokens):
         return False
     if is_whole_field_set_tokens(input_tokens):
@@ -93,7 +93,7 @@ def is_optional_output_shape(
 def partition_embedded_output_env(
     output_tokens: tuple[FieldToken, ...],
 ) -> tuple[tuple[FieldToken, ...], str | None]:
-    """Partition a space-separated env glued after a leading output set (ticket 109).
+    """Partition a space-separated env glued after a leading output set.
 
     Index sometimes leaves env on the output stage (``{∅,n} #_ else``) when the
     rule spine has no ``/`` delimiter. Returns partitioned output tokens and env text.

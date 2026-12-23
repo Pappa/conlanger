@@ -1,4 +1,4 @@
-"""Tests for residual output/env slash-boundary compile transforms (ticket 82)."""
+"""Tests for residual output/env slash-boundary compile transforms."""
 
 import pytest
 

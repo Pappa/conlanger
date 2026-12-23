@@ -7,7 +7,7 @@ from enum import Enum, auto
 
 from conlanger.parse.models.segments import SUBSCRIPT_BY_MARK
 
-# Uppercase ASCII class letters (Index inventory; spike 0058 Q1 #18).
+# Uppercase ASCII class letters (Index inventory).
 _CLASS_LETTERS = frozenset("BCDEFKLNOPRSTUV")
 
 

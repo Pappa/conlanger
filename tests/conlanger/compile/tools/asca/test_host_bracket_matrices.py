@@ -1,4 +1,4 @@
-"""Compile-time host+bracket matrix → colon form (ticket 121)."""
+"""Compile-time host+bracket matrix → colon form."""
 
 import pytest
 

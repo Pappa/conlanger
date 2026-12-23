@@ -1,4 +1,4 @@
-"""Tests for Index affricate tie bar → ASCA tie (ticket 135)."""
+"""Tests for Index affricate tie bar → ASCA tie."""
 
 import pytest
 

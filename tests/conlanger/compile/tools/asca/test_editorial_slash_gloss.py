@@ -1,4 +1,4 @@
-"""Tests for editorial slash gloss and prose residue compile transforms (ticket 115)."""
+"""Tests for editorial slash gloss and prose residue compile transforms."""
 
 import pytest
 

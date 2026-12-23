@@ -1,4 +1,4 @@
-"""Tests for prenasal ⁿ prefix compile transforms (ticket 117)."""
+"""Tests for prenasal ⁿ prefix compile transforms."""
 
 import pytest
 

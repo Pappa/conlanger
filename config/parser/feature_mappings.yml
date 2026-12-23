@@ -22,7 +22,7 @@ short:
   mapping_kind: rename_invert
   asca_target: long
   confidence: medium
-  notes: Index [+short] = ASCA [-long]; polarity inverted per spike 29
+  notes: Index [+short] = ASCA [-long]; polarity inverted
 glottalized:
   mapping_kind: rename
   asca_target: glottal

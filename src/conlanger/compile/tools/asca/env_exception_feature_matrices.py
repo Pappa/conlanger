@@ -1,4 +1,4 @@
-"""Cross-field env/exception feature-matrix compile transforms (ticket 131)."""
+"""Cross-field env/exception feature-matrix compile transforms."""
 
 from __future__ import annotations
 

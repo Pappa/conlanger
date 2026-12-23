@@ -1,4 +1,4 @@
-"""Attach and merge ASCA feature matrices (tickets 62, 124, 133)."""
+"""Attach and merge ASCA feature matrices."""
 
 from __future__ import annotations
 
@@ -48,7 +48,7 @@ def merge_adjacent_feature_matrices(text: str) -> str:
 
 
 def normalize_asca_adjacent_feature_matrices(text: str) -> str:
-    """Compile pass: merge adjacent / colon-chained matrices (tickets 124, 133)."""
+    """Compile pass: merge adjacent / colon-chained matrices."""
     return merge_adjacent_feature_matrices(text)
 
 

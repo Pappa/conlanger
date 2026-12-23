@@ -1,4 +1,4 @@
-"""Tests for compile-time positional/identity subscript expansion (ticket 40)."""
+"""Tests for compile-time positional/identity subscript expansion."""
 
 from __future__ import annotations
 

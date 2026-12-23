@@ -1,4 +1,4 @@
-"""Compile target resolution shared by compile_rules and inventory (tickets 158/161)."""
+"""Compile target resolution shared by compile_rules and inventory."""
 
 from __future__ import annotations
 

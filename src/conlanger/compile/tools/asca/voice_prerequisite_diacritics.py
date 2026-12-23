@@ -1,4 +1,4 @@
-"""Index aspiration diacritics that violate ASCA voice prerequisites (ticket 110).
+"""Index aspiration diacritics that violate ASCA voice prerequisites.
 
 ASCA accepts literal ``ʰ`` (U+02B0) only on voiceless segments. Index rules
 often use ``ʰ`` on voiced stops, glides, and sonorants, or on stop+``w`` clusters
@@ -13,8 +13,8 @@ Transforms (compile layer only; index ``raw`` unchanged per ADR-0010):
 | Voiceless stop + ``w`` + ``ʰ`` | ``pwʰ``, ``twʰ`` | ``stopʷʰ`` |
 | Voiced stop + ``w`` + ``ʰ`` | ``bwʰ`` | ``stopw:[+spread,+voice]`` |
 
-Literal ``tʰ``, ``pʰ``, ``cʰ``, etc. on voiceless segments are left unchanged
-(ticket 50 policy). Input lengthening ``pː`` → ``p:[+long]`` remains in
+Literal ``tʰ``, ``pʰ``, ``cʰ``, etc. on voiceless segments are left unchanged.
+Input lengthening ``pː`` → ``p:[+long]`` remains in
 ``length_marks``.
 """
 

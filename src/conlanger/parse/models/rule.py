@@ -1,4 +1,4 @@
-"""Single corpus rule with typed ``stages``."""
+"""Single index rule with typed ``stages``."""
 
 from __future__ import annotations
 

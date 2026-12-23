@@ -1,4 +1,4 @@
-"""Rendered legacy fields match legacy YAML oracle for golden render slice."""
+"""Rendered fields match the ``legacy_strings`` golden for the render slice."""
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ from tests.conlanger.parse.test_surface_parse_golden import GOLDEN_RULE_IDS
 
 
 @pytest.mark.parametrize("rule_id", GOLDEN_RULE_IDS)
-def test_golden_render_matches_legacy_parse_output(
+def test_golden_render_matches_expected_fields(
     rule_id: str,
     render_golden_slice_legacy_rules: dict[str, dict],
     render_golden_slice_index_rules: dict,

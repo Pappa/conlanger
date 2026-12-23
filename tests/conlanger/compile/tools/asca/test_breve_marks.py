@@ -1,4 +1,4 @@
-"""Tests for Index breve vowel notation → ASCA compile transform (ticket 84)."""
+"""Tests for Index breve vowel notation → ASCA compile transform."""
 
 import pytest
 

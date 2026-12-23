@@ -1,6 +1,6 @@
 """Compile the typed rule index YAML to ``asca_rules.yml`` (compile stage only).
 
-Typed rules are rendered to Index-shaped strings, then compiled (ADR-0019, Option A).
+Typed rules are rendered to Index-shaped strings, then compiled (ADR-0019).
 """
 
 import argparse

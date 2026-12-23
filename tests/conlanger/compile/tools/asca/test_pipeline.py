@@ -1,4 +1,4 @@
-"""Tests for the documented ASCA per-rule compile pipeline (ticket 39)."""
+"""Tests for the documented ASCA per-rule compile pipeline."""
 
 import pytest
 

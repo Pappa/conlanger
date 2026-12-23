@@ -1,4 +1,4 @@
-"""Compile-time env/exception feature matrices (ticket 131)."""
+"""Compile-time env/exception feature matrices."""
 
 import pytest
 

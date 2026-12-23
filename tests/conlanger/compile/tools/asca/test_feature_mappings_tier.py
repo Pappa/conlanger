@@ -1,4 +1,4 @@
-"""Parse vs compile feature-mapping tiers (ticket 0060)."""
+"""Parse vs compile feature-mapping tiers."""
 
 from __future__ import annotations
 
@@ -40,7 +40,7 @@ def test_compile_mappings_apply_to_classified_position_in_env():
     assert "<(..)_(..)>:[+hi]" in rule
 
 
-def test_two_tier_glottalized_matches_legacy_polarity():
+def test_two_tier_glottalized_keeps_index_polarity():
     text = normalize_feature_matrices_in_field(
         "k[- glottalized]", minimal_parser_feature_mappings()
     )

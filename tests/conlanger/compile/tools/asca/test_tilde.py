@@ -1,4 +1,4 @@
-"""Tests for Index tilde notation compile expansion (ticket 47)."""
+"""Tests for Index tilde notation compile expansion."""
 
 import pytest
 

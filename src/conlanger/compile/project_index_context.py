@@ -30,7 +30,7 @@ def _position_target_value(value: PositionValue) -> str | None:
 
 
 def _project_double_slash_position(ctx: IndexContext) -> str | None:
-    """Project ticket-108 ``position`` keys to ASCA exception/env tails."""
+    """Project ``position`` keys to ASCA exception/env tails."""
     if not ctx.position:
         return None
     if ctx.position.get("penult"):
@@ -108,7 +108,7 @@ def _coerce_optional_index_context(
 
 
 def merge_medial_boundary_exception(exc_str: str | None) -> str:
-    """Combine compile exception text with medial boundary ``#_, _#`` (ticket 149 Q5)."""
+    """Combine compile exception text with medial boundary ``#_, _#``."""
     if not exc_str:
         return MEDIAL_BOUNDARY_EXCEPTION
     if MEDIAL_BOUNDARY_EXCEPTION in exc_str:
@@ -122,7 +122,7 @@ def resolve_rule_env_exception_for_compile(
     *,
     position_templates: dict[str, str] | None = None,
 ) -> tuple[str | None, str | None]:
-    """Project rule-level ``env`` / ``exception`` to compile strings (ticket 144)."""
+    """Project rule-level ``env`` / ``exception`` to compile strings."""
     env_ctx = _coerce_optional_index_context(env)
     exc_ctx = _coerce_optional_index_context(exception)
 

@@ -1,4 +1,4 @@
-"""Load the typed index YAML as a legacy-shaped document (string ``stages``).
+"""Load the typed index YAML as a document with string ``stages``.
 
 Consumers that expect string ``stages`` (compile, fixture sampling, notebooks)
 read ``index_diachronica.yml`` through this.
@@ -17,7 +17,7 @@ from conlanger.parse.render.legacy_strings import (
 
 
 def load_legacy_document(path: Path) -> dict[str, Any]:
-    """Read rule index YAML at ``path`` and render it to the legacy document shape.
+    """Read rule index YAML at ``path`` and render its rules to string fields.
 
     Feature names are projected with the shared parser config mappings.
     """

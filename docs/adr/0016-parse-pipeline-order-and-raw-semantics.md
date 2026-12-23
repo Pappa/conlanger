@@ -9,17 +9,15 @@ Per-rule parse applies overlays to a **working copy** of the extracted Index lin
 3. **Section mapping** (`parser_config.yml` `section_mappings`, ancestry merge).
 4. Quoted-prose short-circuit, then first-`;` comment partition, symbol normalisation, structural split, and class-first field transforms (detail in [index-diachronica-parser](../system/index-diachronica-parser.md)).
 
-Structured **`IndexContext.position`** extraction (ticket 143) runs **after** structural split, not on the whole working line.
-
-Grill and audit: ticket 139.
+Structured **`IndexContext.position`** extraction runs **after** structural split, not on the whole working line.
 
 ## Considered Options
 
-- **Corrections replace `raw` (previous, [ADR-0012](0012-index-diachronica-corrections-overlay.md))** — conflates maintainer overlay with HTML audit trail; inventory diffs could not see HTML vs corrected claim side by side in one field.
+- **Corrections replace `raw`** — conflates maintainer overlay with HTML audit trail; inventory diffs could not see HTML vs corrected claim side by side in one field.
 - **HTML-only `raw` + corrections on working line (chosen)** — `raw` matches published Index text; corrections still drive parsed `stages` / `env` / `exception`; `source` still points at the HTML `<p>`.
 
 ## Consequences
 
-- [ADR-0012](0012-index-diachronica-corrections-overlay.md) is amended: correction content applies to the **working line**, not to **`raw`**.
+- Correction content ([ADR-0012](0012-index-diachronica-corrections-overlay.md)) applies to the **working line**, not to **`raw`**.
 - The parser doc per-rule table and `parse_html_tree` (`parse/html_source.py`) must match this order: corrections → manual mappings → section mappings.
-- Regenerated index YAML may show HTML `raw` where corrections previously overwrote `raw`; parsed fields stay correction-shaped when overlays exist.
+- When an overlay exists, `raw` shows the HTML line and the parsed fields follow the correction.

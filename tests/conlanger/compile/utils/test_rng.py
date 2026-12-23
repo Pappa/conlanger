@@ -1,4 +1,4 @@
-"""Compile RNG helper from ``CompilerConfig.seed`` (ticket 0055)."""
+"""Compile RNG helper from ``CompilerConfig.seed``."""
 
 from conlanger.compile.models.config import CompilerConfig
 from conlanger.compile.models.rules import DiachronicSeries

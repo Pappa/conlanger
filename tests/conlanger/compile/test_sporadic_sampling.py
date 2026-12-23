@@ -1,4 +1,4 @@
-"""Sporadic apply/skip sampling on ``SoundChangeRule`` (ticket 68)."""
+"""Sporadic apply/skip sampling on ``SoundChangeRule``."""
 
 from __future__ import annotations
 

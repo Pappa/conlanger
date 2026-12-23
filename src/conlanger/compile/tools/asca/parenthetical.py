@@ -1,7 +1,7 @@
 """Index parenthetical segment notation → ASCA alternation sets.
 
-Taxonomy (ticket 48)
---------------------
+Taxonomy
+--------
 
 | Pattern | Example | Compile expansion |
 |---------|---------|-------------------|

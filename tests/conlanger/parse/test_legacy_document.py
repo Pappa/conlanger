@@ -1,4 +1,4 @@
-"""Tests for loading rule index YAML as a legacy-shaped index document."""
+"""Tests for loading rule index YAML with string ``stages``."""
 
 from __future__ import annotations
 

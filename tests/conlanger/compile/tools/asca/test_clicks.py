@@ -1,4 +1,4 @@
-"""Tests for Index Khoisan click compile transforms (ticket 136)."""
+"""Tests for Index Khoisan click compile transforms."""
 
 import pytest
 

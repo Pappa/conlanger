@@ -1,4 +1,4 @@
-"""Parallel-column null handling for ASCA compile (tickets 60, 81, and 109).
+"""Parallel-column null handling for ASCA compile.
 
 Index multi-segment rules may use ``∅``, ``*``, ``Ø``, or ``0`` as a parallel-column null alongside
 other segments (e.g. ``c ɲ > ∅ n``). ASCA treats bare ``∅``/``*`` as pure
@@ -14,11 +14,12 @@ into concrete input/output pairs (one branch per alternative index) so
 Pure deletion/insertion (``x > ∅``, ``∅ > x``) is unchanged. Null inside sets
 (e.g. ``{j,∅}``) is not stripped — only space-separated top-level tokens.
 
-Whole-field unpaired optional outputs (``d > {∅,ð}``) remain ticket 66.
+Whole-field unpaired optional outputs (``d > {∅,ð}``) are handled in
+``SoundChangeRule``.
 
 When parallel columns have **uneven** branch counts (e.g. ``k b r > {ŋ,∅} {w,m}
-{n,r,t}``), expand via Cartesian product across columns (ticket 109). Uniform
-widths still zip by branch index (ticket 81).
+{n,r,t}``), expand via Cartesian product across columns. Uniform
+widths still zip by branch index.
 """
 
 from __future__ import annotations
@@ -237,7 +238,7 @@ def expand_parallel_output_null_branches_from_tokens(
     if not input_tokens or not output_tokens:
         return None
 
-    # Whole-field unpaired optional outputs are handled in ``SoundChangeRule`` (ticket 66).
+    # Whole-field unpaired optional outputs are handled in ``SoundChangeRule``.
     if (
         len(input_tokens) == 1
         and not is_set_token(input_tokens[0])

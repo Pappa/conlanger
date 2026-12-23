@@ -1,5 +1,5 @@
 Type: task
-Status: ready
+Status: resolved
 Plan: [0077-plan-structured-rules-migration.md](0077-plan-structured-rules-migration.md)
 Overview: Make docs, ADRs, the glossary, and code comments describe the current system, not the migration.
 
@@ -60,3 +60,13 @@ In `src`, `tests`, `config`, and `docs`:
 
 - Code changes other than comments and docstrings.
 - Changing any decision recorded in an ADR, apart from the source-of-truth position above.
+
+## Comments
+
+Closed 2026-12-23.
+
+- Remaining `legacy` hits are all string renderer names: `legacy_strings`, `legacy_document`, `load_legacy_document`, `render_legacy_*`, `structured_index_to_legacy_document`, the `render_golden_slice_legacy` fixture and its helpers, `_LEGACY_FIELDS`, and the `legacy` local variables that hold the renderer's output in tests. There are no unrelated uses of the other search terms.
+- Some test functions and one helper were renamed so that their names no longer compare with the old parser or cite a ticket. This goes beyond comments and docstrings.
+- Ticket numbers remain only in `reason:` values under `config/parser/`.
+- Documentation that described `status: needs-validation` or `section_abbreviations.yml` was corrected, because neither exists.
+

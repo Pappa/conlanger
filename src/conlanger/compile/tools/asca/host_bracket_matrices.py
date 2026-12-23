@@ -1,4 +1,4 @@
-"""Rewrite Index host+bracket matrices to ASCA colon form (ticket 121)."""
+"""Rewrite Index host+bracket matrices to ASCA colon form."""
 
 from __future__ import annotations
 

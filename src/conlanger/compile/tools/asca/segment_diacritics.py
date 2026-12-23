@@ -1,4 +1,4 @@
-"""Index segment-level combining diacritics → ASCA segments (ticket 135)."""
+"""Index segment-level combining diacritics → ASCA segments."""
 
 from __future__ import annotations
 

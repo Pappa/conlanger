@@ -1,4 +1,4 @@
-"""Tests for compile-time chain expansion (ADR-0005 ticket 03)."""
+"""Tests for compile-time chain expansion (ADR-0005)."""
 
 from conlanger.compile.models.rules import DiachronicSeries, SoundChangeRule
 from conlanger.compile.tools.asca.chains import expand_chained_index_rule

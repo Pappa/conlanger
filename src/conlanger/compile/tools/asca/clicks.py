@@ -1,4 +1,4 @@
-"""Index bare Khoisan click glyphs → ASCA inventory clusters (ticket 136).
+"""Index bare Khoisan click glyphs → ASCA inventory clusters.
 
 Index uses bare click letters (``!`` / ``ǃ`` / ``ǀ`` / ``ǁ`` / ``ǂ`` / ``ʘ``).
 ASCA accepts clicks only with an explicit rear onset (``kǃ``, ``ɡǂ``, …) or

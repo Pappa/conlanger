@@ -32,7 +32,7 @@ from conlanger.utils.mappings import FeatureMapping
 
 _FEATURE_MAPPINGS = load_parser_config().feature_mappings
 
-# Legacy YAML field shape for the same surface string (corrections not applied).
+# Expected rendered fields for each surface string (corrections not applied).
 _LEGACY_FIELDS: dict[str, tuple[list[str], str | None, str | None]] = {
     "Proto-Omotic-VNC": (["VNC", "VːC[+voice]"], None, None),
     "Proto-Omotic-dz-ʃ-tʃ": (["dz ʃ tʃ", "ʒ s₁ s₂"], None, None),
@@ -153,7 +153,7 @@ def _render_surface(rule_id: str, raw_by_rule_id: dict[str, str]) -> dict:
 
 
 @pytest.mark.parametrize("rule_id", sorted(_LEGACY_FIELDS))
-def test_rendered_fields_match_legacy_parse(
+def test_rendered_fields_match_expected(
     rule_id: str, surface_parse_golden_raw_by_rule_id: dict[str, str]
 ) -> None:
     stages, env, exception = _LEGACY_FIELDS[rule_id]
@@ -254,7 +254,7 @@ def test_environment_keeps_spaces_outside_brackets() -> None:
         ("”{a,b} → ə", ["{a:[+stress],b:[+stress]}", "ə"], None),
     ],
 )
-def test_stress_shapes_match_legacy_normalization(
+def test_stress_shapes_are_normalized(
     surface: str, stages: list[str], env: str | None
 ) -> None:
     parsed = parse_rule_surface(surface)
@@ -342,5 +342,5 @@ def test_render_segment_synthesizes_matrices_and_rejects_unknown_kinds() -> None
 def test_render_segment_places_stress_before_subscript(
     segment: ClassSegment, expected: str
 ) -> None:
-    """Legacy shape: stress mark, then subscript, then any feature matrix."""
+    """Order: stress mark, then subscript, then any feature matrix."""
     assert render_segment(segment) == expected

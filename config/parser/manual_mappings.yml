@@ -167,7 +167,7 @@
 #   reason: replace prose
 #endregion
 
-# #region near replacements — commented out: parse extracts IndexContext.position (ticket 143)
+# #region near replacements — commented out: parse extracts IndexContext.position
 # - from: " (/|!) near ([A-Z])"
 #   to: " \\1  \\2_, _\\2"
 #   use_regex: True

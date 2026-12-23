@@ -1,4 +1,4 @@
-"""Compile-time Index length mark → ASCA ``:[+long]`` (tickets 15, 25, 79)."""
+"""Compile-time Index length mark → ASCA ``:[+long]``."""
 
 import pytest
 

@@ -13,7 +13,7 @@ from conlanger.utils.models import FrozenStrictModel
 
 
 class CompiledIndexRule(FrozenStrictModel):
-    """Per index rule: compile targets (ticket 159)."""
+    """Per index rule: compile targets."""
 
     section: dict[str, Any]
     rule: dict[str, Any]

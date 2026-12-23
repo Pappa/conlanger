@@ -1,4 +1,4 @@
-"""Tests for scripts-only YAML config loaders (ticket 101)."""
+"""Tests for scripts-only YAML config loaders."""
 
 from pathlib import Path
 

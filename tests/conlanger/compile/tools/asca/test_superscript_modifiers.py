@@ -1,4 +1,4 @@
-"""Tests for superscript segment modifier compile transforms (ticket 50)."""
+"""Tests for superscript segment modifier compile transforms."""
 
 import pytest
 

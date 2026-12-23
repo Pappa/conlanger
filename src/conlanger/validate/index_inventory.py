@@ -1,10 +1,10 @@
-"""Validation inventory for cleaned rule index (ticket 12).
+"""Validation inventory for cleaned rule index.
 
 Whole-rule ``ok`` uses ``validate_asca_body`` (syntax + baseline probe run). Per-field
-checks (ticket 36) use ``validate_asca_part`` on compiled ``SoundChangeRule``
+checks use ``validate_asca_part`` on compiled ``SoundChangeRule``
 field strings — Tier 1–2 / field-local syntax only. ``blame=multi`` means the
 whole rule failed while every present field passed in isolation (uneven sets,
-cross-field coupling, Tier-4 runtime, etc.); ticket 10 probe synthesis is out
+cross-field coupling, Tier-4 runtime, etc.); probe synthesis is out
 of scope.
 """
 

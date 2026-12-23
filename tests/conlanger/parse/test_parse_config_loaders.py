@@ -1,4 +1,4 @@
-"""Tests for ``parse.config.loaders`` (task 0064)."""
+"""Tests for ``parse.config.loaders``."""
 
 from __future__ import annotations
 
