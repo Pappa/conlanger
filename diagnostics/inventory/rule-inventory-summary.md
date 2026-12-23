@@ -2,7 +2,7 @@
 
 - Source YAML: `diagnostics/compile/asca_rules.yml`
 - Probe words: `tests/fixtures/asca_probe_words.wsca`
-- Checker: `validate_asca` / asca **asca 0.10.3**
+- Checker: `validate_asca_body` / asca **asca 0.10.3**
 - Rows: **9483** (one per compile-expanded validation target; optional outputs use `alt_idx`, multi-stage chains use `step_idx`)
 
 ## Rules
@@ -368,7 +368,7 @@ Fail: **1/144**
 
 ## Notes
 
-- Inventory runs per index rule via `DiachronicSeries` + `validate_asca`.
+- Each compiled target in `asca_rules.yml` is validated.
 - OK rows: [rule-inventory-success.csv](rule-inventory-success.csv)
 - Fail rows: [rule-inventory-error.csv](rule-inventory-error.csv)
 - Skipped rows: [rule-inventory-skipped.csv](rule-inventory-skipped.csv)

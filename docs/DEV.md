@@ -28,7 +28,7 @@ Run `uv run check` before push even when hooks are not installed. When closing a
 
 # ASCA sound change rule validation
 
-Conlanger validates compiled rules with a **private fork** of [asca-rust](https://github.com/Pappa/asca-rust) at **0.10.3**. That release adds the `validate` subcommand (whole-rule and per-field checks) used by `validate_asca` and the validation inventory. **`uv run compile_rules`** does not need the ASCA binary; only **`uv run validate_rules`** does.
+Conlanger validates compiled rules with a **private fork** of [asca-rust](https://github.com/Pappa/asca-rust) at **0.10.3**. That release adds the `validate` subcommand (whole-rule and per-field checks) used by `validate_asca_body` and the validation inventory. **`uv run compile_rules`** does not need the ASCA binary; only **`uv run validate_rules`** does.
 
 Install the fork into this repo’s `bin/` tree:
 

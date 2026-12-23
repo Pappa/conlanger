@@ -1,6 +1,6 @@
 # Sound-change pipeline is parse → compile → validate
 
-Index Diachronica processing has **three** stages: **parse** (HTML → applier-neutral index), **compile** (index → a concrete applier), **validate** (applier checker + inventory). There is no fourth “applier-neutral index validation” stage — the inventory already compiles to ASCA and calls `validate_asca`, so that name implied a gate the YAML cannot have.
+Index Diachronica processing has **three** stages: **parse** (HTML → applier-neutral index), **compile** (index → a concrete applier), **validate** (applier checker + inventory). There is no fourth “applier-neutral index validation” stage — the inventory already compiles to ASCA and calls `validate_asca_body`, so that name implied a gate the YAML cannot have.
 
 This does not change [ADR-0003](0003-validate-after-applier-compile.md): the automated gate remains **after** compile. Operator CSV/summary artifacts live under **validate**, not beside it.
 

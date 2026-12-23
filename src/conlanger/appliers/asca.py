@@ -13,8 +13,6 @@ from typing import Literal
 
 from strip_ansi import strip_ansi
 
-from conlanger.compile.models.rules import DiachronicSeries, SoundChangeRule
-
 # Minimal probe lexicon for ``asca run`` (Tier 4 boundary). Override with probe_words.
 _DEFAULT_PROBE_WORDS = "a\nba\nkata\nsami\nntu\n"
 
@@ -31,7 +29,7 @@ _ASCA_FIELD_FLAGS: dict[ASCARulePart, str] = {
 
 
 class ASCAValidationError(ValueError):
-    """Raised when a ``DiachronicSeries`` is not valid for ASCA."""
+    """Raised when a rule is not valid for ASCA."""
 
     def __init__(self, message: str, *, returncode: int | None = None):
         super().__init__(message)
@@ -76,19 +74,6 @@ def _require_validate_support(asca: str) -> None:
             "asca binary lacks the validate subcommand "
             "(install the fork from docs/DEV.md)"
         )
-
-
-def _active_rule_changes(rule: DiachronicSeries) -> list[SoundChangeRule]:
-    """Return SoundChangeRule parts that are not commented out (``#\\t`` prefix)."""
-    active: list[SoundChangeRule] = []
-    for part in rule._parts:
-        if not isinstance(part, SoundChangeRule):
-            continue
-        # Skipped rules render as ASCA comments (``#\t…``).
-        if str(part).lstrip().startswith("#"):
-            continue
-        active.append(part)
-    return active
 
 
 def _clean_asca_stderr(stderr: str) -> str:
@@ -165,7 +150,12 @@ def validate_asca_body(
     asca_bin: str | None = None,
     timeout: float = 15.0,
 ) -> bool:
-    """Validate rendered ``.rsca`` text with ASCA (``validate`` then ``run``)."""
+    """Return ``True`` if rendered ``.rsca`` text is valid for ASCA; otherwise raise.
+
+    When the asca binary supports ``validate``, runs ``asca validate -r`` first
+    (Tiers 1–3), then ``asca run`` with probe words (Tier 4). Inventory ``ok``
+    requires a successful ``run`` pass.
+    """
     text = body if body.endswith("\n") else f"{body.rstrip()}\n"
     if not text.strip():
         raise ASCAValidationError("empty ASCA rule body")
@@ -198,34 +188,6 @@ def validate_asca_body(
         _raise_if_asca_failed(proc)
 
     return True
-
-
-def validate_asca(
-    rule: DiachronicSeries,
-    *,
-    probe_words: Path | None = None,
-    asca_bin: str | None = None,
-    timeout: float = 15.0,
-) -> bool:
-    """Return ``True`` if ``rule`` is valid for ASCA; otherwise raise.
-
-    When the asca binary supports ``validate``, runs ``asca validate -r`` on the
-    rendered rule file first (Tiers 1–3), then ``asca run`` with probe words
-    (Tier 4). Inventory ``ok`` still requires a successful ``run`` pass.
-
-    Requires ``asca`` 0.10.x to be installed (``ASCA_BIN`` or ``PATH``).
-    """
-    if not _active_rule_changes(rule):
-        raise ASCAValidationError(
-            "DiachronicSeries has no active SoundChangeRule lines to validate"
-        )
-
-    return validate_asca_body(
-        str(rule),
-        probe_words=probe_words,
-        asca_bin=asca_bin,
-        timeout=timeout,
-    )
 
 
 def run_asca(asca_word_file, rule_file, rule_path):

@@ -2,10 +2,12 @@
 
 import pytest
 
-from conlanger.appliers.asca import validate_asca
 from conlanger.compile.models.rules import DiachronicSeries
 from conlanger.compile.tools.asca.parenthetical import (
     expand_index_parenthetical_notation,
+)
+from tests.conlanger.compile.tools.asca.asca_checks import (
+    assert_series_valid_for_asca,
 )
 
 
@@ -105,7 +107,7 @@ def test_paren_optional_modifier_inventory_rows_validate(inp, out, env):
     if env is not None:
         rule["env"] = env
     section = {"index": "1", "section": "paren116", "rules": [rule]}
-    validate_asca(DiachronicSeries(section, "asca"))
+    assert_series_valid_for_asca(DiachronicSeries(section, "asca"))
 
 
 @pytest.mark.parametrize(
@@ -132,4 +134,4 @@ def test_parenthetical_inventory_representatives_validate(inp, out, env):
     if env is not None:
         rule["env"] = env
     section = {"index": "1", "section": "paren", "rules": [rule]}
-    validate_asca(DiachronicSeries(section, "asca"))
+    assert_series_valid_for_asca(DiachronicSeries(section, "asca"))

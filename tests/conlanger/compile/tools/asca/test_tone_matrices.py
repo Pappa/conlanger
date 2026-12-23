@@ -2,7 +2,6 @@
 
 import pytest
 
-from conlanger.appliers.asca import validate_asca
 from conlanger.compile.models.config import CompilerConfig
 from conlanger.compile.models.rules import DiachronicSeries
 from conlanger.compile.tools.asca.pipeline import compile_asca_rule_fields
@@ -10,6 +9,9 @@ from conlanger.compile.tools.asca.tone_matrices import normalize_asca_tone_matri
 from conlanger.utils.mappings import (
     FeatureMapping,
     normalize_feature_matrices_in_field,
+)
+from tests.conlanger.compile.tools.asca.asca_checks import (
+    assert_series_valid_for_asca,
 )
 
 
@@ -73,4 +75,6 @@ def test_cherokee_low_falling_tone_rule_validates():
         "section": "Proto-Iroquoian to Cherokee",
         "rules": [{"stages": ["Vʔ", stage], "env": "_C"}],
     }
-    validate_asca(DiachronicSeries(section, "asca", compiler_config=CompilerConfig()))
+    assert_series_valid_for_asca(
+        DiachronicSeries(section, "asca", compiler_config=CompilerConfig())
+    )

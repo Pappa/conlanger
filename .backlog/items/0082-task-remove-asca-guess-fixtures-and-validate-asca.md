@@ -1,5 +1,5 @@
 Type: task
-Status: ready
+Status: resolved
 Plan: [0077-plan-structured-rules-migration.md](0077-plan-structured-rules-migration.md)
 Overview: Delete the unused ASCA guess sampler and its data, and make `validate_asca_body` the only whole-rule ASCA check.
 

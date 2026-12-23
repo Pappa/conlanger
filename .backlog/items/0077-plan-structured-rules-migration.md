@@ -57,7 +57,7 @@ _(none)_ — native structured compile (Option C) is tracked as [0078](0078-task
 | [0079-task-structured-package-refactoring.md](0079-task-structured-package-refactoring.md) | Remove unused code, duplicate code, and old format readers; no output changes. | resolved |
 | [0080-task-package-layout-and-names.md](0080-task-package-layout-and-names.md) | Lay packages out as parse, compile, and validate; drop "structured" from names; no output changes. | ready |
 | [0081-task-docs-and-adr-cleanup.md](0081-task-docs-and-adr-cleanup.md) | Make docs, ADRs, the glossary, and comments describe the current system. | ready |
-| [0082-task-remove-asca-guess-fixtures-and-validate-asca.md](0082-task-remove-asca-guess-fixtures-and-validate-asca.md) | Delete the unused ASCA guess sampler and its data; make `validate_asca_body` the only whole-rule ASCA check. | ready |
+| [0082-task-remove-asca-guess-fixtures-and-validate-asca.md](0082-task-remove-asca-guess-fixtures-and-validate-asca.md) | Delete the unused ASCA guess sampler and its data; make `validate_asca_body` the only whole-rule ASCA check. | resolved |
 
 ## Spikes
 

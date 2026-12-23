@@ -2,13 +2,15 @@
 
 import pytest
 
-from conlanger.appliers.asca import validate_asca
 from conlanger.compile.models.rules import DiachronicSeries
 from conlanger.compile.tools.asca.group_mappings import (
     apply_asca_group_mappings_to_string,
 )
 from conlanger.compile.tools.asca.superscript_modifiers import (
     normalize_asca_superscript_modifiers,
+)
+from tests.conlanger.compile.tools.asca.asca_checks import (
+    assert_series_valid_for_asca,
 )
 
 
@@ -79,7 +81,7 @@ def test_superscript_inventory_representatives_validate(
     if env:
         rule["env"] = env
     section = {"index": "1", "section": "superscript", "rules": [rule]}
-    validate_asca(
+    assert_series_valid_for_asca(
         DiachronicSeries(section, "asca", compiler_config=fx_sample_compiler_config)
     )
 
@@ -94,4 +96,4 @@ def test_superscript_s_aspirated_rule_compiles_via_pipeline(fx_sample_compiler_c
         section, "asca", compiler_config=fx_sample_compiler_config
     )
     assert ruleset._parts[-1].value == "C:[+labial, +spread] > P / #v_V"
-    validate_asca(ruleset)
+    assert_series_valid_for_asca(ruleset)

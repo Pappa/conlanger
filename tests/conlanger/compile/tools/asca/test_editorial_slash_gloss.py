@@ -2,7 +2,6 @@
 
 import pytest
 
-from conlanger.appliers.asca import validate_asca
 from conlanger.compile.models.rules import DiachronicSeries
 from conlanger.compile.tools.asca.editorial_slash_gloss import (
     expand_set_vowel_alternation_slashes,
@@ -11,6 +10,9 @@ from conlanger.compile.tools.asca.editorial_slash_gloss import (
     strip_editorial_slash_glosses,
 )
 from conlanger.compile.tools.asca.pipeline import compile_asca_rule_fields
+from tests.conlanger.compile.tools.asca.asca_checks import (
+    assert_series_valid_for_asca,
+)
 
 
 @pytest.mark.parametrize(
@@ -94,7 +96,7 @@ def test_editorial_slash_inventory_representatives_validate(inp, out, env):
     if env is not None:
         rule["env"] = env
     section = {"index": "18.3.1", "section": "editorial-slash", "rules": [rule]}
-    validate_asca(DiachronicSeries(section, "asca"))
+    assert_series_valid_for_asca(DiachronicSeries(section, "asca"))
 
 
 def test_compile_pipeline_applies_editorial_slash_normalization():

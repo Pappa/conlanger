@@ -4,13 +4,15 @@ import re
 
 import pytest
 
-from conlanger.appliers.asca import validate_asca
 from conlanger.compile.models.rules import DiachronicSeries
 from conlanger.compile.tools.asca import input_optionals as io
 from conlanger.compile.tools.asca.input_optionals import (
     _expand_prefix_structure_optional,
     _is_structural_optional_inner,
     expand_input_optionals_to_structures,
+)
+from tests.conlanger.compile.tools.asca.asca_checks import (
+    assert_series_valid_for_asca,
 )
 
 
@@ -66,7 +68,7 @@ def test_input_optionals_inventory_representatives_validate(inp, out, env):
     if env is not None:
         rule["env"] = env
     section = {"index": "1", "section": "input-opt", "rules": [rule]}
-    validate_asca(DiachronicSeries(section, "asca"))
+    assert_series_valid_for_asca(DiachronicSeries(section, "asca"))
 
 
 @pytest.mark.parametrize(

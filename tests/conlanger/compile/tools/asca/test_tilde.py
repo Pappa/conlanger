@@ -2,11 +2,13 @@
 
 import pytest
 
-from conlanger.appliers.asca import validate_asca
 from conlanger.compile.models.rules import DiachronicSeries, SoundChangeRule
 from conlanger.compile.tools.asca.tilde import (
     expand_index_tilde_notation,
     normalize_index_rule_tilde_fields,
+)
+from tests.conlanger.compile.tools.asca.asca_checks import (
+    assert_series_valid_for_asca,
 )
 
 
@@ -119,7 +121,7 @@ def test_tilde_inventory_representatives_validate(inp, out, env):
     if env is not None:
         rule["env"] = env
     section = {"index": "1", "section": "tilde", "rules": [rule]}
-    validate_asca(DiachronicSeries(section, "asca"))
+    assert_series_valid_for_asca(DiachronicSeries(section, "asca"))
 
 
 def test_tilde_inventory_representative_paren_input_validates_after_expansion():
@@ -128,4 +130,4 @@ def test_tilde_inventory_representative_paren_input_validates_after_expansion():
         "section": "paren",
         "rules": [{"stages": ["ʔ(ʷ)~q:[+cg](ʷ)", "ʔ(ʷ)"]}],
     }
-    validate_asca(DiachronicSeries(section, "asca"))
+    assert_series_valid_for_asca(DiachronicSeries(section, "asca"))

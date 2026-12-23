@@ -1548,7 +1548,7 @@ def summarize_inventory(
         "",
         f"- Source YAML: `{source_yaml}`",
         f"- Probe words: `{probe_words}`",
-        f"- Checker: `validate_asca` / asca **{asca_version}**",
+        f"- Checker: `validate_asca_body` / asca **{asca_version}**",
         (
             f"- Rows: **{total}** (one per compile-expanded validation target; "
             "optional outputs use `alt_idx`, multi-stage chains use `step_idx`)"
@@ -1603,7 +1603,7 @@ def summarize_inventory(
         [
             "## Notes",
             "",
-            "- Inventory runs per index rule via `DiachronicSeries` + `validate_asca`.",
+            "- Each compiled target in `asca_rules.yml` is validated.",
             f"- OK rows: [{INVENTORY_SUCCESS_CSV_NAME}]({INVENTORY_SUCCESS_CSV_NAME})",
             f"- Fail rows: [{INVENTORY_ERROR_CSV_NAME}]({INVENTORY_ERROR_CSV_NAME})",
             (

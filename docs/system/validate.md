@@ -2,7 +2,7 @@
 
 Stage 3 of the sound-change rule pipeline: **parse → compile → validate** ([ADR-0013](../adr/0013-parse-compile-validate.md)).
 
-After [Index Diachronica parse](./index-diachronica-parser.md) and [compile_rules](./compile-rules.md) (on-disk `asca_rules.yml`), validate runs the applier checker and records inventory. This stage is the **correction loop** — **compile validation** per compiled target measures whether the **applier-neutral index** ([ADR-0002](../adr/0002-applier-neutral-yaml-rule-index.md)) produces valid ASCA, clusters failures for **class-first** correction, and iterates until adoption criteria are met. It is **not** ingest-time validation ([ADR-0003](../adr/0003-validate-after-applier-compile.md)): index fields may remain Index-shaped; the gate is post-compile `validate_asca`.
+After [Index Diachronica parse](./index-diachronica-parser.md) and [compile_rules](./compile-rules.md) (on-disk `asca_rules.yml`), validate runs the applier checker and records inventory. This stage is the **correction loop** — **compile validation** per compiled target measures whether the **applier-neutral index** ([ADR-0002](../adr/0002-applier-neutral-yaml-rule-index.md)) produces valid ASCA, clusters failures for **class-first** correction, and iterates until adoption criteria are met. It is **not** ingest-time validation ([ADR-0003](../adr/0003-validate-after-applier-compile.md)): index fields may remain Index-shaped; the gate is post-compile `validate_asca_body`.
 
 **Stale compile:** `asca_rules.yml` has no index fingerprint. After changing `index_diachronica.yml`, run `uv run compile_rules` before `uv run validate_rules` ([ADR-0018](../adr/0018-compiled-asca-rules-yaml.md)).
 
@@ -85,7 +85,7 @@ flowchart TD
 | 5 | Classify failure | `classify_error()`, `parse_unknown_token_error()` |
 | 6 | Emit artifacts | See [Validation report](#validation-report) below |
 
-**Scope:** One inventory row per **compile-expanded validation target** (not whole-section-only). A single index rule may emit multiple rows when compile fans out optional-output **alternatives** (`alt_idx`) or adjacent **stages** chain steps (`step_idx`). Each row runs `validate_asca` on a one-rule mini-series; the `rule` column is that target’s compiled ASCA line (not a stochastic parent pick). Compile RNG comes from `seed` in `config/compile/asca/compiler_config.yml` (default profile uses `seed: 0` for reproducible validate/diagnostics) so optional-output and sporadic plumbing does not flip `ok` across regen. Omit `seed` (and do not pass `--seed` on `compile_rules`) for unseeded compile. Config hold-outs (`status: skipped` from `skip_rules` / `skip_sections`, rendered as ASCA comments) inventory as `ok=SKIPPED` with description `held-out (commented rule)`. Missing-`→` and other unlisted parse failures inventory as `ok=FAILED` through compile validation.
+**Scope:** One inventory row per **compile-expanded validation target** (not whole-section-only). A single index rule may emit multiple rows when compile fans out optional-output **alternatives** (`alt_idx`) or adjacent **stages** chain steps (`step_idx`). Each row runs `validate_asca_body` on one compiled target; the `rule` column is that target’s compiled ASCA line (not a stochastic parent pick). Compile RNG comes from `seed` in `config/compile/asca/compiler_config.yml` (default profile uses `seed: 0` for reproducible validate/diagnostics) so optional-output and sporadic plumbing does not flip `ok` across regen. Omit `seed` (and do not pass `--seed` on `compile_rules`) for unseeded compile. Config hold-outs (`status: skipped` from `skip_rules` / `skip_sections`, rendered as ASCA comments) inventory as `ok=SKIPPED` with description `held-out (commented rule)`. Missing-`→` and other unlisted parse failures inventory as `ok=FAILED` through compile validation.
 
 **Per index rule `ok` semantics (correction rollups):** a rule id is **OK** only when every emitted row for that id is `ok=OK`; **FAILED** when any row fails; **SKIPPED** only when all rows are skipped. Changelog `ok` flips match prior inventory on `(source, alt_idx, step_idx)`.
 
@@ -158,43 +158,41 @@ Inventory row count can exceed index rule count when optional-output alternative
 
 Compile validation is part of **validate** (not a separate pipeline stage). It runs **after** applier compile, not at HTML→YAML ingest ([ADR-0003](../adr/0003-validate-after-applier-compile.md)).
 
-### `validate_asca`
+### `validate_asca_body`
 
 Module: [`appliers/asca.py`](../../src/conlanger/appliers/asca.py)
 
 ```python
-validate_asca(
-    rule: DiachronicSeries,
+validate_asca_body(
+    body: str,
     *,
     probe_words: Path | None = None,
+    asca_bin: str | None = None,
     timeout: float = 15.0,
 ) -> bool  # raises ASCAValidationError
 
-validate_asca_syntax(rule: str, *, timeout: float = 15.0) -> bool
 validate_asca_part(part: ASCARulePart, fragment: str, *, timeout: float = 15.0) -> bool
 resolve_asca_bin() -> str | None  # ASCA_BIN env, then PATH
 ```
 
-**Binary resolution:** `validate_rules` defaults to the repo fork at `lib/bin/asca` (`--use-asca-fork`). Otherwise `ASCA_BIN` if set, else `shutil.which("asca")`. Same helper for `validate_asca`, `run_asca`, and the field helpers. Inventory and field isolation require **ASCA 0.10.3** from the private fork (`validate` subcommand). Install per [DEV.md](../DEV.md#asca-sound-change-rule-validation).
+**Binary resolution:** `validate_rules` defaults to the repo fork at `lib/bin/asca` (`--use-asca-fork`). Otherwise `ASCA_BIN` if set, else `shutil.which("asca")`. Same helper for `validate_asca_body`, `run_asca`, and the field helpers. Inventory and field isolation require **ASCA 0.10.3** from the private fork (`validate` subcommand). Install per [DEV.md](../DEV.md#asca-sound-change-rule-validation).
 
 **Flow:**
 
-1. `_active_rule_changes(rule)` — collect `SoundChangeRule` parts whose rendered line does **not** start with `#` (skipped rules render as `#\t…`).
-2. Error if no active rules.
-3. Resolve asca binary (repo fork, `ASCA_BIN`, or `PATH`; **0.10.3** fork with `validate`).
-4. Write `str(rule)` (+ trailing newline) to temp `check.rsca`.
-5. Resolve probe wordlist (see below).
-6. When the binary supports `validate`: `subprocess.run([asca, "validate", "-r", rsca_path], …)` — fast syntax/structure fail (Tiers 1–3).
-7. `subprocess.run([asca, "run", words_path, "--rules", rsca_path], …)` — still required for inventory `ok` (Tier 4).
-8. Non-zero exit → `ASCAValidationError` with cleaned stderr.
-9. Also fail if stderr contains `Syntax Error` or `Runtime Error` even on exit 0.
+1. Error if the body is empty.
+2. Resolve asca binary (repo fork, `ASCA_BIN`, or `PATH`; **0.10.3** fork with `validate`).
+3. Write `body` (+ trailing newline) to temp `check.rsca`.
+4. Resolve probe wordlist (see below).
+5. When the binary supports `validate`: `subprocess.run([asca, "validate", "-r", rsca_path], …)` — fast syntax/structure fail (Tiers 1–3).
+6. `subprocess.run([asca, "run", words_path, "--rules", rsca_path], …)` — still required for inventory `ok` (Tier 4).
+7. Non-zero exit → `ASCAValidationError` with cleaned stderr.
+8. Also fail if stderr contains `Syntax Error` or `Runtime Error` even on exit 0.
 
-**Field helpers** (ASCA 0.10.3 `validate` only; used for field-isolation sidecar rows; whole-rule `ok` still uses `validate_asca` → `validate` + `run`):
+**Field helpers** (ASCA 0.10.3 `validate` only; used for field-isolation sidecar rows; whole-rule `ok` still uses `validate_asca_body` → `validate` + `run`):
 
-- `validate_asca_syntax("a > b / _")` → `asca validate -s …`
 - `validate_asca_part("env", "#_")` → `asca validate -s … -f context` (`env` maps to ASCA `context`)
 
-**Inventory integration** (`index_inventory.py`): `validate_rules` loads `asca_rules.yml` → `iter_validated_compiled_rules` extracts each compiled `rule` string → `validate_asca` on each line (`probe_words=tests/fixtures/asca_probe_words.wsca` by default). Compile-time target resolution (`resolve_inventory_targets`) runs only in `compile_rules`.
+**Inventory integration** (`index_inventory.py`): `validate_rules` loads `asca_rules.yml` → `iter_validated_compiled_rules` extracts each compiled `rule` string → `validate_asca_body` on each line (`probe_words=tests/fixtures/asca_probe_words.wsca` by default). Compile-time target resolution (`resolve_inventory_targets`) runs only in `compile_rules`.
 
 ### Probe wordlist
 
@@ -215,7 +213,7 @@ resolve_asca_bin() -> str | None  # ASCA_BIN env, then PATH
 
 See [asca-rule-validity.md](../../.backlog/spikes/0032-asca-rule-validity.md) §5 for ASCA constraint detail (research pinned to **0.10.2** prose; project validation runs **0.10.3** fork):
 
-| Tier | Stage | Caught by `validate_asca`? |
+| Tier | Stage | Caught by `validate_asca_body`? |
 | --- | --- | --- |
 | 1 | Lexer | Yes (`validate` when available, else `run`) |
 | 2 | Parser | Yes |
@@ -224,7 +222,7 @@ See [asca-rule-validity.md](../../.backlog/spikes/0032-asca-rule-validity.md) §
 
 ### Skipped rules
 
-Corpus `status: skipped` → `#\t{raw}` in ASCA output. `_active_rule_changes` excludes them; inventory marks `ok=SKIPPED`, description `"held-out (commented rule)"`. Hold-out policy: `status: skipped` only from `skip_sections` / `skip_rules` in `parser_config.yml` — not boolean `skip: true` / `skipped: true`, and not parse-time auto-skip ([ADR-0010](../adr/0010-historical-fidelity-class-first-status.md), ticket 89).
+Corpus `status: skipped` → `#\t{raw}` in ASCA output. Inventory marks `ok=SKIPPED`, description `"held-out (commented rule)"`. Hold-out policy: `status: skipped` only from `skip_sections` / `skip_rules` in `parser_config.yml` — not boolean `skip: true` / `skipped: true`, and not parse-time auto-skip ([ADR-0010](../adr/0010-historical-fidelity-class-first-status.md), ticket 89).
 
 ---
 
@@ -273,7 +271,7 @@ Corpus `status: skipped` → `#\t{raw}` in ASCA output. `_active_rule_changes` e
 | [`html_source.py`](../../src/conlanger/structured/parse/html_source.py) | HTML → typed index (`parse_html_tree`) |
 | [`legacy_document.py`](../../src/conlanger/structured/legacy_document.py) | Typed index → string document for compile |
 | [`rules.py`](../../src/conlanger/compile/models/rules.py) | Section compile (`DiachronicSeries`) |
-| [`asca.py`](../../src/conlanger/appliers/asca.py) | `validate_asca` |
+| [`asca.py`](../../src/conlanger/appliers/asca.py) | `validate_asca_body` |
 
 **Primary integration seam (tests):** `tests/conlanger/tools/test_index_pipeline.py` — HTML → typed index → rendered strings. Compile and validate goldens: `tests/conlanger/scripts/test_compile_rules_golden.py`.
 

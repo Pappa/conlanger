@@ -31,7 +31,7 @@ _INDEX_HTML = """\
 </body></html>
 """
 
-# Representative ingest cases from ``sound_change_rules.csv`` (ids for traceability).
+# Representative ingest cases; the ids are kept for traceability.
 _E2E_PARSE_SMOKE: list[tuple[str, str, dict[str, str | None]]] = [
     (
         "e1e33459",

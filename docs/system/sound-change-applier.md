@@ -4,7 +4,7 @@ Applier compile turns one **sound-change section** (index dict) into a concrete 
 
 Compile reads each **corpus rule**’s **`stages`** spine (adjacent-pair expansion for chains), materialised **`env`** / **`exception`**, then builds compile-time **`input`**, **`output`**, **`env`**, and **`exception`** on `SoundChangeRule` — those four names are **not** YAML keys on the index ([ADR-0011](../adr/0011-index-rule-stages.md)). Corpus YAML and **`raw`** are **never modified**; transforms apply only to emitted applier strings.
 
-**Primary code:** [`compile/asca/pipeline.py`](../../src/conlanger/compile/tools/asca/pipeline.py) (`compile_asca_rule_fields`, `compile_asca_field_pre_subscript`, `compile_asca_field_post_subscript`), [`rules.py`](../../src/conlanger/compile/models/rules.py) (pydantic `DiachronicSeries`, `SoundChangeRule`), [`appliers/asca.py`](../../src/conlanger/appliers/asca.py) (`validate_asca`). **Field / set tokenization** uses [`bracket_scanner.py`](../../src/conlanger/utils/bracket_scanner.py) via [`structures.py`](../../src/conlanger/compile/tools/asca/structures.py) (`split_outside_groupers`) and [`sets.py`](../../src/conlanger/compile/tools/asca/sets.py) (`split_set_members`, `split_braced_set_members`). **Package imports:** `compile` may import `utils` only (not `structured`). See [parse doc](./index-diachronica-parser.md). See [ADR-0014](../adr/0014-per-field-asca-compile.md).
+**Primary code:** [`compile/asca/pipeline.py`](../../src/conlanger/compile/tools/asca/pipeline.py) (`compile_asca_rule_fields`, `compile_asca_field_pre_subscript`, `compile_asca_field_post_subscript`), [`rules.py`](../../src/conlanger/compile/models/rules.py) (pydantic `DiachronicSeries`, `SoundChangeRule`), [`appliers/asca.py`](../../src/conlanger/appliers/asca.py) (`validate_asca_body`). **Field / set tokenization** uses [`bracket_scanner.py`](../../src/conlanger/utils/bracket_scanner.py) via [`structures.py`](../../src/conlanger/compile/tools/asca/structures.py) (`split_outside_groupers`) and [`sets.py`](../../src/conlanger/compile/tools/asca/sets.py) (`split_set_members`, `split_braced_set_members`). **Package imports:** `compile` may import `utils` only (not `structured`). See [parse doc](./index-diachronica-parser.md). See [ADR-0014](../adr/0014-per-field-asca-compile.md).
 
 **Related:** [ADR-0002](../adr/0002-applier-neutral-yaml-rule-index.md) (applier-neutral index), [ADR-0003](../adr/0003-validate-after-applier-compile.md) (validate after compile), [asca-rules-yaml-schema.md](./asca-rules-yaml-schema.md) (compiled `asca_rules.yml` v3).
 
@@ -18,7 +18,7 @@ index section dict
         ▼  DiachronicSeries(section, format="asca")
         │     holds section; assembles ASCA .rsca parts
         ▼  str(DiachronicSeries)  →  temporary .rsca
-        ▼  validate_asca(...)  →  asca validate -r … ; asca run <probe.wsca> --rules <file>
+        ▼  validate_asca_body(...)  →  asca validate -r … ; asca run <probe.wsca> --rules <file>
 ```
 
 Requires **ASCA 0.10.3** from the private fork (`validate` + `run`). Install per [DEV.md](../DEV.md#asca-sound-change-rule-validation).
@@ -40,7 +40,7 @@ Parse-time transforms are documented in [index-diachronica-parser.md](./index-di
 
 `str(DiachronicSeries)` joins parts with newlines → `.rsca` body shape.
 
-`SoundChangeRule` requires compile fields `input` and `output` (derived from **stages**); optional `env`, `exception`. Corpus rules with `status: skipped` render as commented ASCA lines (`#\t` + `raw`); excluded from `_active_rule_changes`. Boolean `skip` / `skipped` are not compile flags. Compiled text is stored in `value` at construction via per-field compile ([ADR-0014](../adr/0014-per-field-asca-compile.md)).
+`SoundChangeRule` requires compile fields `input` and `output` (derived from **stages**); optional `env`, `exception`. Corpus rules with `status: skipped` render as commented ASCA lines (`#\t` + `raw`). Boolean `skip` / `skipped` are not compile flags. Compiled text is stored in `value` at construction via per-field compile ([ADR-0014](../adr/0014-per-field-asca-compile.md)).
 
 ---
 
@@ -113,7 +113,7 @@ Future backend; compile transforms and validation will mirror the [ADR-0003](../
 
 Compile validation is part of the **validate** stage ([validate.md — Compile validation](./validate.md#compile-validation)). It runs **after** applier compile, not at HTML→YAML ingest ([ADR-0003](../adr/0003-validate-after-applier-compile.md)).
 
-Corpus `status: skipped` → `#\t{raw}` in ASCA output; `_active_rule_changes` excludes them from validation. See [validate.md](./validate.md) for `validate_asca` API, probe wordlists, validation tiers, and inventory integration.
+Corpus `status: skipped` → `#\t{raw}` in ASCA output; ASCA ignores these comment lines. See [validate.md](./validate.md) for `validate_asca_body` API, probe wordlists, validation tiers, and inventory integration.
 
 ---
 
