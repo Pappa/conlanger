@@ -1,6 +1,6 @@
 Type: epic-duck:decision
 Status: resolved
-Plan: [0003-plan-cleaned-rule-index.md](0003-plan-cleaned-rule-index.md)
+Plan: [0077-plan-structured-rules-migration.md](0077-plan-structured-rules-migration.md)
 Overview: Ticket breakdown, sequencing, and design rationale for 0057 / 0058 / 0059 implementation.
 Blocked by:
 

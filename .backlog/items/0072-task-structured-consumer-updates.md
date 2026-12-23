@@ -1,6 +1,6 @@
 Type: task
 Status: resolved
-Plan: [0003-plan-cleaned-rule-index.md](0003-plan-cleaned-rule-index.md)
+Plan: [0077-plan-structured-rules-migration.md](0077-plan-structured-rules-migration.md)
 Overview: Point notebooks and `sample_asca_guess_fixtures` at structured SoT or documented dual path.
 
 ## Problem Statement

@@ -1,6 +1,6 @@
 Type: spike
 Status: resolved
-Plan: [0003-plan-cleaned-rule-index.md](0003-plan-cleaned-rule-index.md)
+Plan: [0077-plan-structured-rules-migration.md](0077-plan-structured-rules-migration.md)
 Overview: Size greenfield structured rules: construct inventory, schema, isolation map, parity plan.
 Result: [0058-structured-rules-migration.md](../spikes/0058-structured-rules-migration.md)
 Blocked by:

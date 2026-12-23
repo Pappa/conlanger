@@ -1,6 +1,6 @@
 Type: task
 Status: resolved
-Plan: [0003-plan-cleaned-rule-index.md](0003-plan-cleaned-rule-index.md)
+Plan: [0077-plan-structured-rules-migration.md](0077-plan-structured-rules-migration.md)
 Overview: Structured loaders for shared `config/` files and neutral corrections read in `validate_rules`.
 Blocked by: 0063
 

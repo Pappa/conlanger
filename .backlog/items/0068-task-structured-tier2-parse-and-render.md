@@ -1,6 +1,6 @@
 Type: task
 Status: resolved
-Plan: [0003-plan-cleaned-rule-index.md](0003-plan-cleaned-rule-index.md)
+Plan: [0077-plan-structured-rules-migration.md](0077-plan-structured-rules-migration.md)
 Overview: Tier-2 matrices, subscripts, stress, variation, gaps, nested sets, and identity bindings (parse + render).
 Blocked by: 0067
 

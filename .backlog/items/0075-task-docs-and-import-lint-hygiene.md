@@ -1,6 +1,6 @@
 Type: task
 Status: ready
-Plan: [0003-plan-cleaned-rule-index.md](0003-plan-cleaned-rule-index.md)
+Plan: [0077-plan-structured-rules-migration.md](0077-plan-structured-rules-migration.md)
 Overview: Fix documented compile↔ingest drift and broken parser doc paths from spike 0058.
 Blocked by: 0063
 

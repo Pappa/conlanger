@@ -1,6 +1,6 @@
 Type: task
 Status: resolved
-Plan: [0003-plan-cleaned-rule-index.md](0003-plan-cleaned-rule-index.md)
+Plan: [0077-plan-structured-rules-migration.md](0077-plan-structured-rules-migration.md)
 Overview: Tier-1 legacy-string renderer, `compile_structured_rules`, and first structured validate smoke path.
 Blocked by: 0066
 

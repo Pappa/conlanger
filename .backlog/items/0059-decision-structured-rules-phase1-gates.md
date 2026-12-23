@@ -1,6 +1,6 @@
 Type: epic-duck:decision
 Status: resolved
-Plan: [0003-plan-cleaned-rule-index.md](0003-plan-cleaned-rule-index.md)
+Plan: [0077-plan-structured-rules-migration.md](0077-plan-structured-rules-migration.md)
 Overview: Close spike 0058 open questions: parity gates, schema edges, cutover policy, then ADR 0019.
 Blocked by:
 

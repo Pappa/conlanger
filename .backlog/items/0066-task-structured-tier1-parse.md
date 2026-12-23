@@ -1,6 +1,6 @@
 Type: task
 Status: resolved
-Plan: [0003-plan-cleaned-rule-index.md](0003-plan-cleaned-rule-index.md)
+Plan: [0077-plan-structured-rules-migration.md](0077-plan-structured-rules-migration.md)
 Overview: Tier-1 structured parse (lexer/grammar) and `create_structured_index` for ~70% construct band.
 Blocked by: 0065
 

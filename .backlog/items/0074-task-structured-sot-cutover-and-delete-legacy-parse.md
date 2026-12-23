@@ -1,6 +1,6 @@
 Type: task
 Status: ready
-Plan: [0003-plan-cleaned-rule-index.md](0003-plan-cleaned-rule-index.md)
+Plan: [0077-plan-structured-rules-migration.md](0077-plan-structured-rules-migration.md)
 Overview: Promote structured YAML to SoT and remove the legacy `conlanger.ingest` parser stack.
 Blocked by: 0072, 0073, 0076
 

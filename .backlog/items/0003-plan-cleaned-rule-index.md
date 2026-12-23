@@ -5,12 +5,12 @@ Status: in-progress
 
 A **cleaned rule index** (applier-neutral YAML source of truth) derived from **Index Diachronica HTML**, where **index rules** **compile** to valid ASCA — with **historical fidelity** and a scalable correction workflow.
 
-A parallel track adds **structured rules** (**`StructuredRule`** JSON/YAML, no string **`stages`**) via an isolated greenfield parser; legacy string index remains until **≥ 95%** validate parity, then legacy parse is removed ([0057](0057-decision-structured-rules-side-by-side.md)).
+A parallel track (structured rules) is tracked in [0077](0077-plan-structured-rules-migration.md).
 
 ## Notes
 
 - **Agent entry:** [GLOSSARY.md](../../GLOSSARY.md), [docs/SYSTEM.md](../../docs/SYSTEM.md), ADRs under `docs/adr/` (especially parse → compile → validate).
-- **Structured rules (side-by-side):** decision [0057](0057-decision-structured-rules-side-by-side.md); sizing spike [0058](0058-spike-structured-rules-migration.md) (**resolved** — [findings](../spikes/0058-structured-rules-migration.md), verdict go with staged plan). New docs only in dedicated files under `docs/`, labeled as replacement implementation until cutover.
+- **Structured rules:** moved to epic [0077](0077-plan-structured-rules-migration.md) (items 0057–0076, except 0060 and 0061, which stay here).
 
 ## Decisions so far
 
@@ -30,18 +30,16 @@ A parallel track adds **structured rules** (**`StructuredRule`** JSON/YAML, no s
 - [Inventory ok semantics](0028-decision-inventory-ok-semantics.md): `FAILED` / `OK` / `SKIPPED`; validate all targets.
 - [Agent documentation](0029-decision-agent-documentation.md): GLOSSARY + SYSTEM + backlog closure checklist; plan indexes decisions.
 - [Pipeline vs validate compile mode](0053-decision-compile-sample-mode-and-yaml-fields.md): `sample_alternatives`; no default YAML; explicit `--compiler-config`; v4 fields.
-- [Structured rules side-by-side](0057-decision-structured-rules-side-by-side.md): greenfield **`StructuredRule`** model, `index_diachronica_structured.yml`, parity gate then delete legacy parser.
-- [Structured rules phase-1 gates](0059-decision-structured-rules-phase1-gates.md): compact typed YAML, parity gates (inventory CSVs + per-rule `asca_rules.yml`), task **0060** before structured parse; ADR [0019](../../docs/adr/0019-structured-rules-typed-stages.md). (**0061** length migration: `wontfix`.)
-- [Structured rules implementation breakdown](0062-decision-structured-rules-implementation-breakdown.md): ticket map **0063–0075**, sequencing, and phase-1 design rationale (Option A compile).
+- [Structured rules phase-1 gates](0059-decision-structured-rules-phase1-gates.md): moved to [0077](0077-plan-structured-rules-migration.md). Tasks [0060](0060-task-split-feature-mappings-parse-compile.md) (resolved) and [0061](0061-task-length-mark-plus-long-feature.md) (`wontfix`) remain on this plan.
 
 ## Not yet specified
 
-- **Post-parity compiler:** Option C native structured compile, retiring legacy `compile_rules`, and related refactors (phase 1 stops at Option A parity per **0059**; after tasks **0063–0074**).
-- **Glossary / ADR fold at cutover:** amend ADR-0011 and primary docs when **0074** promotes structured SoT (spike [0058](../spikes/0058-structured-rules-migration.md) Q7 step 15).
+_(none)_
 
 ## Out of scope
 
 - Generative conlang modeling and PHOIBLE/WALS pipelines (separate feature plans **0004** and **0005**).
+- Structured rules migration (epic **0077**).
 
 ## Decisions
 
@@ -66,9 +64,6 @@ A parallel track adds **structured rules** (**`StructuredRule`** JSON/YAML, no s
 | [0013-decision-section-mappings-feature-matrices.md](0013-decision-section-mappings-feature-matrices.md) | **section_mappings** feature matrices and YAML compile. | ready |
 | [0014-decision-composed-chain-path-inventory-policy.md](0014-decision-composed-chain-path-inventory-policy.md) | Composed chain path inventory policy. | ready |
 | [0053-decision-compile-sample-mode-and-yaml-fields.md](0053-decision-compile-sample-mode-and-yaml-fields.md) | Pipeline vs validate compile mode and v4 compiled-rule shape. | resolved |
-| [0057-decision-structured-rules-side-by-side.md](0057-decision-structured-rules-side-by-side.md) | Greenfield structured **StructuredRule** YAML; side-by-side parity then cutover. | resolved |
-| [0059-decision-structured-rules-phase1-gates.md](0059-decision-structured-rules-phase1-gates.md) | Parity gates, schema/YAML policy, rare notations; unblocks ADR 0019 and implementation. | resolved |
-| [0062-decision-structured-rules-implementation-breakdown.md](0062-decision-structured-rules-implementation-breakdown.md) | Ticket breakdown and sequencing for structured stack (0057 / 0058 / 0059). | resolved |
 
 ## Tasks
 
@@ -88,20 +83,6 @@ A parallel track adds **structured rules** (**`StructuredRule`** JSON/YAML, no s
 | [0056-task-env-stress-phrase-input-matrix.md](0056-task-env-stress-phrase-input-matrix.md) | Pass D3: env stress prose → comment + input `[±stress]`. | resolved |
 | [0060-task-split-feature-mappings-parse-compile.md](0060-task-split-feature-mappings-parse-compile.md) | Split feature mappings: parse vs compile paths; blocks structured parser work. | resolved |
 | [0061-task-length-mark-plus-long-feature.md](0061-task-length-mark-plus-long-feature.md) | Length `ː` → `+long` on legacy path before structured parser (after **0060**). | wontfix |
-| [0063-task-structured-package-scaffold.md](0063-task-structured-package-scaffold.md) | `conlanger.structured` package, ADR-0019 models, import-linter, doc skeletons. | resolved |
-| [0064-task-structured-config-loaders-and-validate-neutral-corrections.md](0064-task-structured-config-loaders-and-validate-neutral-corrections.md) | Structured config loaders; neutral corrections in `validate_rules`. | resolved |
-| [0065-task-structured-html-overlays-and-identity-parity.md](0065-task-structured-html-overlays-and-identity-parity.md) | HTML, overlays, `compare_structured_parity` identity gate 100%. | resolved |
-| [0066-task-structured-tier1-parse.md](0066-task-structured-tier1-parse.md) | Tier-1 lexer/grammar; `create_structured_index`. | resolved |
-| [0067-task-structured-tier1-render-and-compile-script.md](0067-task-structured-tier1-render-and-compile-script.md) | Tier-1 legacy renderer; `compile_structured_rules`; validate smoke. | resolved |
-| [0068-task-structured-tier2-parse-and-render.md](0068-task-structured-tier2-parse-and-render.md) | Tier-2 matrices, subscripts, stress, variation, nested sets, bindings. | resolved |
-| [0069-task-structured-tier3-parse-and-render.md](0069-task-structured-tier3-parse-and-render.md) | Tier-3 prose, position, dialect, else, sporadic, gloss. | resolved |
-| [0070-task-structured-chains-alternatives-and-render.md](0070-task-structured-chains-alternatives-and-render.md) | Chains, alternatives, parallel nulls, compile fan-out. | resolved |
-| [0071-task-structured-parity-burn-down-and-deviation-ledger.md](0071-task-structured-parity-burn-down-and-deviation-ledger.md) | 0059 parity gates; deviation ledger. | resolved |
-| [0072-task-structured-consumer-updates.md](0072-task-structured-consumer-updates.md) | Notebooks and `sample_asca_guess_fixtures` on structured path. | resolved |
-| [0073-task-neutral-extract-compile-ingest-shared-code.md](0073-task-neutral-extract-compile-ingest-shared-code.md) | Neutral shared modules; end `compile`→`ingest` imports. | resolved |
-| [0074-task-structured-sot-cutover-and-delete-legacy-parse.md](0074-task-structured-sot-cutover-and-delete-legacy-parse.md) | Promote structured SoT; delete legacy ingest parser. | ready |
-| [0075-task-docs-and-import-lint-hygiene.md](0075-task-docs-and-import-lint-hygiene.md) | Doc and lint drift from spike 0058 open question 8. | ready |
-| [0076-task-structured-parity-residual-diffs.md](0076-task-structured-parity-residual-diffs.md) | Fix or ledger residual legacy-vs-structured parity diffs before cutover. | ready |
 
 ## Spikes
 
@@ -120,4 +101,3 @@ A parallel track adds **structured rules** (**`StructuredRule`** JSON/YAML, no s
 | [0042-spike-breve-vowel-notation.md](0042-spike-breve-vowel-notation.md) | Index breve vowel notation (`̆`) → ASCA representation. | resolved |
 | [0043-spike-field-isolation-compile-validation.md](0043-spike-field-isolation-compile-validation.md) | Field-isolation compile validation (go-with-limits). | resolved |
 | [0044-spike-asca-native-per-field-validation.md](0044-spike-asca-native-per-field-validation.md) | Native ASCA per-field validation fork effort sizing. | resolved |
-| [0058-spike-structured-rules-migration.md](0058-spike-structured-rules-migration.md) | Construct inventory, schema, isolation map, migration checklist for structured rules. | resolved |
