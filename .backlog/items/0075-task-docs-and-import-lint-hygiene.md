@@ -1,8 +1,7 @@
 Type: task
-Status: ready
+Status: resolved
 Plan: [0077-plan-structured-rules-migration.md](0077-plan-structured-rules-migration.md)
 Overview: Fix documented compile↔ingest drift and broken parser doc paths from spike 0058.
-Blocked by: 0063
 
 ## Problem Statement
 
@@ -21,3 +20,6 @@ Align `docs/agents/coding-standards.md`, `docs/system/sound-change-applier.md`, 
 ## Notes
 
 - Independent of tier work; safe to pick up after **0063**.
+## Comments
+
+- 2026-12-23: Task 0073 had already removed the compile↔ingest ignore, and `lint-imports` keeps all 3 contracts, so no doc needs an "until 0073" note. Fixed `../` → `../../` link depths and dead anchors in the parser, applier and validate docs. Replaced the deleted `ingest/utils/index_context_project.py` reference with `compile/project_index_context.py`, and added a legacy banner pointing to `structured-rules-parse.md`. Added the structured independence rule to `coding-standards.md`.

@@ -10,6 +10,7 @@ Judgement and mechanical expectations for `/code-review` **Standards**. Not a su
    - `conlanger.compile` must not import `conlanger.ingest`
    - `conlanger.ingest` and `conlanger.compile` may import `conlanger.utils`
    - Shared index models, feature mappings, series and symbol helpers live in `conlanger.utils` (moved from `ingest`, 0073).
+   - `conlanger.structured` is independent of `conlanger.ingest` and `conlanger.compile` in both directions ([ADR-0019](../adr/0019-structured-rules-typed-stages.md)).
    - `conlanger.structured.parity` has two transitional `ignore_imports` (via `conlanger.tools`) until legacy deletion (0074).
    - Enforced by import-linter ([pyproject.toml](../../pyproject.toml) `[tool.importlinter]`). Narrative: [index-diachronica-parser.md](../system/index-diachronica-parser.md) § Package imports.
 

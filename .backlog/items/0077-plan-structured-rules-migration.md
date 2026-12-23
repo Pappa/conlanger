@@ -52,7 +52,7 @@ Split out of the cleaned rule index epic [0003](0003-plan-cleaned-rule-index.md)
 | [0072-task-structured-consumer-updates.md](0072-task-structured-consumer-updates.md) | Notebooks and `sample_asca_guess_fixtures` on structured path. | resolved |
 | [0073-task-neutral-extract-compile-ingest-shared-code.md](0073-task-neutral-extract-compile-ingest-shared-code.md) | Neutral shared modules; end `compile`→`ingest` imports. | resolved |
 | [0074-task-structured-sot-cutover-and-delete-legacy-parse.md](0074-task-structured-sot-cutover-and-delete-legacy-parse.md) | Promote structured SoT; delete legacy ingest parser. | ready |
-| [0075-task-docs-and-import-lint-hygiene.md](0075-task-docs-and-import-lint-hygiene.md) | Doc and lint drift from spike 0058 open question 8. | ready |
+| [0075-task-docs-and-import-lint-hygiene.md](0075-task-docs-and-import-lint-hygiene.md) | Doc and lint drift from spike 0058 open question 8. | resolved |
 | [0076-task-structured-parity-residual-diffs.md](0076-task-structured-parity-residual-diffs.md) | Fix or ledger residual legacy-vs-structured parity diffs before cutover. | resolved |
 
 ## Spikes

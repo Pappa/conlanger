@@ -96,7 +96,7 @@ flowchart TD
 | --- | ---: | ---: | --- |
 | Provisional AI YAML + asca 0.9.3 | 9721 | 57.1% | Ticket 02 |
 | Cleaned schema + passes 14–25 | 9317 | 68.9% | Ticket 12 |
-| Current on-disk summary | 9841 | **85.4%** (8400 ok) | [inventory summary](../diagnostics/inventory/rule-inventory-summary.md) |
+| Current on-disk summary | 9841 | **85.4%** (8400 ok) | [inventory summary](../../diagnostics/inventory/rule-inventory-summary.md) |
 
 **Section outcomes (current):** 417 / 714 sections all OK (58.4%); 268 some OK; 4 none OK; 25 sections skipped. See **Sections** in the summary markdown.
 
@@ -161,7 +161,7 @@ Compile validation is part of **validate** (not a separate pipeline stage). It r
 
 ### `validate_asca`
 
-Module: [`appliers/asca.py`](../src/conlanger/appliers/asca.py)
+Module: [`appliers/asca.py`](../../src/conlanger/appliers/asca.py)
 
 ```python
 validate_asca(
@@ -176,7 +176,7 @@ validate_asca_part(part: ASCARulePart, fragment: str, *, timeout: float = 15.0) 
 resolve_asca_bin() -> str | None  # ASCA_BIN env, then PATH
 ```
 
-**Binary resolution:** `validate_rules` defaults to the repo fork at `lib/bin/asca` (`--use-asca-fork`). Otherwise `ASCA_BIN` if set, else `shutil.which("asca")`. Same helper for `validate_asca`, `run_asca`, and the field helpers. Inventory and field isolation require **ASCA 0.10.3** from the private fork (`validate` subcommand). Install per [DEV.md](./DEV.md#asca-sound-change-rule-validation).
+**Binary resolution:** `validate_rules` defaults to the repo fork at `lib/bin/asca` (`--use-asca-fork`). Otherwise `ASCA_BIN` if set, else `shutil.which("asca")`. Same helper for `validate_asca`, `run_asca`, and the field helpers. Inventory and field isolation require **ASCA 0.10.3** from the private fork (`validate` subcommand). Install per [DEV.md](../DEV.md#asca-sound-change-rule-validation).
 
 **Flow:**
 
@@ -245,8 +245,8 @@ Corpus `status: skipped` → `#\t{raw}` in ASCA output. `_active_rule_changes` e
 
 | Layer | Module | Examples (tickets 14–25) |
 | --- | --- | --- |
-| Parse-time | `IndexDiachronicaParser` / `parsers.py` | em dash 16, arrow 17, sporadic 19, glosses 21, stress env prose → comment + input `[±stress]` (22 / D3), smart quotes 24 |
-| Compile-time | `SoundChangeRule` in `rules.py` | class letters 14, length marks 15, 25, ejectives 20, labialized letters 23, chain expansion [compile-time chains](../src/conlanger/compile/tools/asca/chains.py) |
+| Parse-time | `IndexDiachronicaParser` / `ingest/parser.py` | em dash 16, arrow 17, sporadic 19, glosses 21, stress env prose → comment + input `[±stress]` (22 / D3), smart quotes 24 |
+| Compile-time | `SoundChangeRule` in `rules.py` | class letters 14, length marks 15, 25, ejectives 20, labialized letters 23, chain expansion [compile-time chains](../../src/conlanger/compile/tools/asca/chains.py) |
 
 **Policy highlights:**
 
@@ -265,15 +265,15 @@ Corpus `status: skipped` → `#\t{raw}` in ASCA output. `_active_rule_changes` e
 
 | Path | Role |
 | --- | --- |
-| [`create_index.py`](../src/conlanger/scripts/create_index.py) | Parse HTML → YAML + parse diagnostics |
-| [`compile_rules.py`](../src/conlanger/scripts/compile_rules.py) | Load index YAML → write `asca_rules.yml` |
-| [`validate_rules.py`](../src/conlanger/scripts/validate_rules.py) | Load compiled YAML → inventory |
-| [`validation_cli.py`](../src/conlanger/scripts/validation_cli.py) | Shared ASCA fork/PATH resolution and `--version` probe |
-| [`index_inventory.py`](../src/conlanger/tools/index_inventory.py) | Per-rule validation, CSV/changelog/summary |
-| [`index_io.py`](../src/conlanger/tools/index_io.py) | Read/write cleaned YAML |
-| [`parsers.py`](../src/conlanger/tools/parsers.py) | `IndexDiachronicaParser` |
-| [`rules.py`](../src/conlanger/compile/models/rules.py) | Section compile (`DiachronicSeries`) |
-| [`asca_validator.py`](../src/conlanger/tools/asca_validator.py) | `validate_asca` |
+| [`create_index.py`](../../src/conlanger/scripts/create_index.py) | Parse HTML → YAML + parse diagnostics |
+| [`compile_rules.py`](../../src/conlanger/scripts/compile_rules.py) | Load index YAML → write `asca_rules.yml` |
+| [`validate_rules.py`](../../src/conlanger/scripts/validate_rules.py) | Load compiled YAML → inventory |
+| [`validation_cli.py`](../../src/conlanger/scripts/validation_cli.py) | Shared ASCA fork/PATH resolution and `--version` probe |
+| [`index_inventory.py`](../../src/conlanger/tools/index_inventory.py) | Per-rule validation, CSV/changelog/summary |
+| [`index_io.py`](../../src/conlanger/tools/index_io.py) | Read/write cleaned YAML |
+| [`parser.py`](../../src/conlanger/ingest/parser.py) | `IndexDiachronicaParser` |
+| [`rules.py`](../../src/conlanger/compile/models/rules.py) | Section compile (`DiachronicSeries`) |
+| [`asca.py`](../../src/conlanger/appliers/asca.py) | `validate_asca` |
 
 **Primary integration seam (tests):** `tests/conlanger/tools/test_index_pipeline.py` — HTML → parse → `DiachronicSeries` → `validate_asca`.
 
@@ -299,4 +299,4 @@ Corpus `status: skipped` → `#\t{raw}` in ASCA output. `_active_rule_changes` e
 | Applier compile | [sound-change-applier.md](./sound-change-applier.md) |
 | **Validate** (this page) | — |
 
-See also [SYSTEM.md](./SYSTEM.md#pipeline-stages-new).
+See also [SYSTEM.md](../SYSTEM.md#pipeline-stages).

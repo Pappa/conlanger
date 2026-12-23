@@ -4,7 +4,7 @@ Applier compile turns one **sound-change section** (index dict) into a concrete 
 
 Compile reads each **corpus rule**’s **`stages`** spine (adjacent-pair expansion for chains), materialised **`env`** / **`exception`**, then builds compile-time **`input`**, **`output`**, **`env`**, and **`exception`** on `SoundChangeRule` — those four names are **not** YAML keys on the index ([ADR-0011](../adr/0011-index-rule-stages.md)). Corpus YAML and **`raw`** are **never modified**; transforms apply only to emitted applier strings.
 
-**Primary code:** [`compile/asca/pipeline.py`](../src/conlanger/compile/tools/asca/pipeline.py) (`compile_asca_rule_fields`, `compile_asca_field_pre_subscript`, `compile_asca_field_post_subscript`), [`rules.py`](../src/conlanger/compile/models/rules.py) (pydantic `DiachronicSeries`, `SoundChangeRule`), [`appliers/asca.py`](../src/conlanger/appliers/asca.py) (`validate_asca`). **Field / set tokenization** uses [`bracket_scanner.py`](../src/conlanger/utils/bracket_scanner.py) via [`structures.py`](../src/conlanger/compile/tools/asca/structures.py) (`split_outside_groupers`) and [`sets.py`](../src/conlanger/compile/tools/asca/sets.py) (`split_set_members`, `split_braced_set_members`). **Package imports:** `compile` may import `utils` only (not `ingest`). See [parse doc](./index-diachronica-parser.md). See [ADR-0014](../adr/0014-per-field-asca-compile.md).
+**Primary code:** [`compile/asca/pipeline.py`](../../src/conlanger/compile/tools/asca/pipeline.py) (`compile_asca_rule_fields`, `compile_asca_field_pre_subscript`, `compile_asca_field_post_subscript`), [`rules.py`](../../src/conlanger/compile/models/rules.py) (pydantic `DiachronicSeries`, `SoundChangeRule`), [`appliers/asca.py`](../../src/conlanger/appliers/asca.py) (`validate_asca`). **Field / set tokenization** uses [`bracket_scanner.py`](../../src/conlanger/utils/bracket_scanner.py) via [`structures.py`](../../src/conlanger/compile/tools/asca/structures.py) (`split_outside_groupers`) and [`sets.py`](../../src/conlanger/compile/tools/asca/sets.py) (`split_set_members`, `split_braced_set_members`). **Package imports:** `compile` may import `utils` only (not `ingest`). See [parse doc](./index-diachronica-parser.md). See [ADR-0014](../adr/0014-per-field-asca-compile.md).
 
 **Related:** [ADR-0002](../adr/0002-applier-neutral-yaml-rule-index.md) (applier-neutral index), [ADR-0003](../adr/0003-validate-after-applier-compile.md) (validate after compile), [asca-rules-yaml-schema.md](./asca-rules-yaml-schema.md) (compiled `asca_rules.yml` v3).
 
@@ -46,27 +46,27 @@ Parse-time transforms are documented in [index-diachronica-parser.md](./index-di
 
 ## Structured `env` / `exception` (`IndexContext`)
 
-Corpus rules may carry structured **`IndexContext`**-shaped mappings on `env` or `exception` in YAML ([ADR-0017](../adr/0017-structured-env-exception-indexcontext.md)) instead of a bare Index-shaped string. **`DiachronicSeries`** materializes those fields to compile strings via [`materialize_index_rule_env_exception`](../src/conlanger/compile/resolve_index_rule.py) before constructing **`SoundChangeRule`** (compile-time model; it accepts string env/exception only).
+Corpus rules may carry structured **`IndexContext`**-shaped mappings on `env` or `exception` in YAML ([ADR-0017](../adr/0017-structured-env-exception-indexcontext.md)) instead of a bare Index-shaped string. **`DiachronicSeries`** materializes those fields to compile strings via [`materialize_index_rule_env_exception`](../../src/conlanger/compile/resolve_index_rule.py) before constructing **`SoundChangeRule`** (compile-time model; it accepts string env/exception only).
 
 **Syllable env focus:** When the condition is “segment anywhere in a syllable matching features,” compile emits **underline structures** `<(..)_(..)>:[±F…]` (or word-edge variants below). The `_` is **inside** the template, not a separate leading env underscore before a bare `%` or `$` host. Segment-adjacent env (`e:[+stress]_`, `C_CV`, prose tails) keeps ordinary `_` focus on segments; env sets join those with classified syllable scopes (`:{e:[+stress]_, <(..)_(..)>:[+lo]}:`). See [0039-index-syllable-position-u-hash](../../.backlog/spikes/0039-index-syllable-position-u-hash.md) and [asca-rule-validity](../../.backlog/spikes/0032-asca-rule-validity.md) (underline `_` placement).
 
 | Input | Compile projection |
 | --- | --- |
 | Legacy scalar string | Passthrough unchanged |
-| `position.adjacent_to` / `position.near` only | Relation-keyed template from [`config/compile/asca/compiler_config.yml`](../config/compile/asca/compiler_config.yml) `position_templates` (`_,{v}` by default per relation; missing keys do not project) |
-| `position.in` only | Classified targets map in [`position_in_projection.py`](../src/conlanger/compile/position_in_projection.py) at materialize (`resolve_index_context_to_string`). Examples (see `tests/conlanger/compile/test_position_in_projection.py`): `#%` / `#U` → `#<(..)_(..)>`; `U#` / `%#` → `<(..)_(..)>#`; `U[-stress]` / `U[+hi]` / `U[+lo]` → `<(..)_(..)>:[±F]`; `#U:[+stress]` → `#<(..)_(..)>:[+stress]`; `U:[+stress][+lo]` → `<(..)_(..)>:[+stress][+lo]`; `#U[+stress]#` → `#<(..)_(..)>:[+stress]#`. Unclassified targets use `position_templates.in` (`in {v}`). With structural `context`, classified `in` joins as `context in <(..)_(..)>:…` via `materialize_position_in_asca` (not `context in $[±stress]`), except when `context` already carries segment `_` focus or is a syllable-boundary host (`%u`, `$…`) and `position.in` is a mechanical word-edge syllable marker — then materialize emits `:{context, #<(..)_(..)>}:` (or `<(..)_(..)>#` variant) instead of `context in …` (ticket 0051). Legacy **string** envs use the syllable-position pipeline for embedded `… in U…` / `O_ in #U` / env-set tails (tickets 98, 174, 0048, 0051). |
+| `position.adjacent_to` / `position.near` only | Relation-keyed template from [`config/compile/asca/compiler_config.yml`](../../config/compile/asca/compiler_config.yml) `position_templates` (`_,{v}` by default per relation; missing keys do not project) |
+| `position.in` only | Classified targets map in [`position_in_projection.py`](../../src/conlanger/compile/position_in_projection.py) at materialize (`resolve_index_context_to_string`). Examples (see `tests/conlanger/compile/test_position_in_projection.py`): `#%` / `#U` → `#<(..)_(..)>`; `U#` / `%#` → `<(..)_(..)>#`; `U[-stress]` / `U[+hi]` / `U[+lo]` → `<(..)_(..)>:[±F]`; `#U:[+stress]` → `#<(..)_(..)>:[+stress]`; `U:[+stress][+lo]` → `<(..)_(..)>:[+stress][+lo]`; `#U[+stress]#` → `#<(..)_(..)>:[+stress]#`. Unclassified targets use `position_templates.in` (`in {v}`). With structural `context`, classified `in` joins as `context in <(..)_(..)>:…` via `materialize_position_in_asca` (not `context in $[±stress]`), except when `context` already carries segment `_` focus or is a syllable-boundary host (`%u`, `$…`) and `position.in` is a mechanical word-edge syllable marker — then materialize emits `:{context, #<(..)_(..)>}:` (or `<(..)_(..)>#` variant) instead of `context in …` (ticket 0051). Legacy **string** envs use the syllable-position pipeline for embedded `… in U…` / `O_ in #U` / env-set tails (tickets 98, 174, 0048, 0051). |
 | `context` + neighbour / `in` `position` | Comma-joined: structural `context`, then projected relation template |
 | `position.medial` on **env** | Env `_` when there is no structural `context` and no `exception` field; **exception** always gains medial boundary `#_, _#` (`MEDIAL_BOUNDARY_EXCEPTION`), merged with any existing exception string (comma-separated). Structural `context` on env is kept. |
-| Index syllable-class env (string or post-mapping) | [`syllable_position.py`](../src/conlanger/compile/tools/asca/syllable_position.py) after group mappings (`apply_syllable_position_compiled_overrides`; see `tests/conlanger/utils/test_syllable_position.py`): mechanical `#U` / `U#` → `#<(..)_(..)>`, `<(..)_(..)>#`, or paired env-set exceptions; whole-field `U[±F]` / `%[±F]` → `<(..)_(..)>:[±F]`; `context in U[±stress]` → `:{context, <(..)_(..)>:[±stress]}:` or `context in <(..)_(..)>:[±stress]`; `in U:[+stress]…` → `<(..)_(..)>:[+stress]…`; `seg_ in U[+lo]` → `:{seg_, <(..)_(..)>:[+lo]}:`; bare `%[±F]` inside an existing `:{…}:` set is rewritten to the underline scope. |
+| Index syllable-class env (string or post-mapping) | [`syllable_position.py`](../../src/conlanger/compile/tools/asca/syllable_position.py) after group mappings (`apply_syllable_position_compiled_overrides`; see `tests/conlanger/utils/test_syllable_position.py`): mechanical `#U` / `U#` → `#<(..)_(..)>`, `<(..)_(..)>#`, or paired env-set exceptions; whole-field `U[±F]` / `%[±F]` → `<(..)_(..)>:[±F]`; `context in U[±stress]` → `:{context, <(..)_(..)>:[±stress]}:` or `context in <(..)_(..)>:[±stress]`; `in U:[+stress]…` → `<(..)_(..)>:[+stress]…`; `seg_ in U[+lo]` → `:{seg_, <(..)_(..)>:[+lo]}:`; bare `%[±F]` inside an existing `:{…}:` set is rewritten to the underline scope. |
 | `dialect` | Preserved in YAML only in v1 (no compile gating) |
 
-Implementation: [`project_index_context.py`](../src/conlanger/compile/project_index_context.py) (`resolve_index_context_to_string`, `resolve_rule_env_exception_for_compile`; rule-level medial pairing).
+Implementation: [`project_index_context.py`](../../src/conlanger/compile/project_index_context.py) (`resolve_index_context_to_string`, `resolve_rule_env_exception_for_compile`; rule-level medial pairing).
 
 ---
 
 ## Per-rule ASCA compile pipeline
 
-Per-field transforms run on `input`, `output`, `env`, and `exception` separately at `SoundChangeRule` construction; cross-field subscript expansion shares a `declared` set (output last); fields join only when building `value` ([`compile_asca_rule_fields`](../src/conlanger/compile/tools/asca/pipeline.py), [`SoundChangeRule`](../src/conlanger/compile/models/rules.py)).
+Per-field transforms run on `input`, `output`, `env`, and `exception` separately at `SoundChangeRule` construction; cross-field subscript expansion shares a `declared` set (output last); fields join only when building `value` ([`compile_asca_rule_fields`](../../src/conlanger/compile/tools/asca/pipeline.py), [`SoundChangeRule`](../../src/conlanger/compile/models/rules.py)).
 
 | Step | Status | Order | Rationale | What breaks if reordered |
 | --- | --- | ---: | --- | --- |
@@ -88,7 +88,7 @@ Per-field transforms run on `input`, `output`, `env`, and `exception` separately
 
 ### Class-letter expansion boundaries
 
-`apply_asca_group_mappings_to_string` ([`group_mappings.py`](../src/conlanger/compile/tools/asca/group_mappings.py)) expands Index class letters only **outside** `[...]` feature matrices. A letter is recognised when both boundary checks pass:
+`apply_asca_group_mappings_to_string` ([`group_mappings.py`](../../src/conlanger/compile/tools/asca/group_mappings.py)) expands Index class letters only **outside** `[...]` feature matrices. A letter is recognised when both boundary checks pass:
 
 | Boundary | Allows expansion when… | Examples |
 | --- | --- | --- |
@@ -125,4 +125,4 @@ Corpus `status: skipped` → `#\t{raw}` in ASCA output; `_active_rule_changes` e
 | **Applier compile** (this page) | — |
 | Validate | [validate.md](./validate.md) |
 
-See also [SYSTEM.md](./SYSTEM.md#pipeline-stages-new).
+See also [SYSTEM.md](../SYSTEM.md#pipeline-stages).
