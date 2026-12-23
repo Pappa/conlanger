@@ -1,5 +1,5 @@
 Type: task
-Status: ready
+Status: resolved
 Plan: [0077-plan-structured-rules-migration.md](0077-plan-structured-rules-migration.md)
 Overview: Lay packages out as parse, compile, and validate, and drop "structured" from names, without changing output.
 

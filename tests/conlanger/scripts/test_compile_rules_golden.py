@@ -9,15 +9,15 @@ from unittest.mock import patch
 
 import pytest
 
+from conlanger.compile.compiled_rule_shape import compiled_rule_validation_specs
+from conlanger.compile.compiled_rules_yaml import read_compiled_rules_yaml
 from conlanger.scripts import compile_rules as mod
 from conlanger.scripts import create_index as create_mod
 from conlanger.scripts import validate_rules as validate_mod
-from conlanger.tools.compiled_rule_shape import compiled_rule_validation_specs
-from conlanger.tools.compiled_rules_yaml import read_compiled_rules_yaml
-from tests.conlanger.structured_fixture_paths import (
-    COMPILE_FANOUT_GOLDEN_STRUCTURED_YAML,
+from tests.conlanger.rule_index_fixture_paths import (
+    COMPILE_FANOUT_GOLDEN_INDEX_YAML,
     RENDER_GOLDEN_SLICE_HTML,
-    RENDER_GOLDEN_SLICE_STRUCTURED_YAML,
+    RENDER_GOLDEN_SLICE_INDEX_YAML,
 )
 
 _REPO_ROOT = Path(__file__).resolve().parents[3]
@@ -109,7 +109,7 @@ def fanout_compiled_by_id(tmp_path_factory: pytest.TempPathFactory) -> dict[str,
     sys.argv = [
         "compile_rules",
         "--yaml-in",
-        str(COMPILE_FANOUT_GOLDEN_STRUCTURED_YAML),
+        str(COMPILE_FANOUT_GOLDEN_INDEX_YAML),
         "--compiled-out",
         str(compiled_out),
         "--compiler-config",
@@ -158,7 +158,7 @@ def test_compile_rules_writes_compiled_yaml(tmp_path: Path, monkeypatch) -> None
         [
             "compile_rules",
             "--yaml-in",
-            str(RENDER_GOLDEN_SLICE_STRUCTURED_YAML),
+            str(RENDER_GOLDEN_SLICE_INDEX_YAML),
             "--compiled-out",
             str(compiled_out),
             "--compiler-config",
@@ -226,7 +226,7 @@ def test_pipeline_smoke_leaves_committed_inventory_alone(
         patch.object(validate_mod, "asca_supports_validate", return_value=True),
         patch.object(validate_mod, "asca_version", return_value="0.10.3"),
         patch(
-            "conlanger.tools.index_inventory.validate_asca_body",
+            "conlanger.validate.index_inventory.validate_asca_body",
             return_value=True,
         ),
     ):

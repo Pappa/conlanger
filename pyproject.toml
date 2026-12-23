@@ -95,11 +95,37 @@ exclude = [
 [tool.importlinter]
 root_packages = ["conlanger"]
 
-# ``conlanger.structured`` (parse) and ``conlanger.compile`` never import each other (ADR-0019).
+# parse and compile never import each other (ADR-0019).
 [[tool.importlinter.contracts]]
-name = "Structured and compile independence"
+name = "Parse and compile independence"
 type = "independence"
 modules = [
-    "conlanger.structured",
+    "conlanger.parse",
     "conlanger.compile",
+]
+
+[[tool.importlinter.contracts]]
+name = "Parse and compile do not import validate or scripts"
+type = "forbidden"
+source_modules = [
+    "conlanger.parse",
+    "conlanger.compile",
+]
+forbidden_modules = [
+    "conlanger.validate",
+    "conlanger.scripts",
+]
+
+[[tool.importlinter.contracts]]
+name = "Utils imports no other conlanger package"
+type = "forbidden"
+source_modules = ["conlanger.utils"]
+forbidden_modules = [
+    "conlanger.appliers",
+    "conlanger.compile",
+    "conlanger.lexicon",
+    "conlanger.ml",
+    "conlanger.parse",
+    "conlanger.scripts",
+    "conlanger.validate",
 ]

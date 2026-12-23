@@ -15,7 +15,7 @@ from conlanger.utils.bracket_scanner import (
     is_brace_wrapped,
     is_square_bracket_wrapped,
 )
-from conlanger.utils.input_stage_matrix import merge_matrix_inners
+from conlanger.utils.mappings import merge_matrix_inners
 
 _BARE_MATRIX_RE = re.compile(r"^\[(?P<inner>[^\]]+)\]$")
 _FEATURE_POLARITY_RE = re.compile(r"([+-])\s*([^,+-\]]+)")

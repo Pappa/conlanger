@@ -10,6 +10,8 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from conlanger.appliers.asca import asca_supports_validate
+from conlanger.compile.compiled_rules_yaml import read_compiled_rules_yaml
+from conlanger.parse.config.loaders import load_index_corrections
 from conlanger.scripts.pipeline_defaults import (
     DEFAULT_COMPILED_YAML,
     DEFAULT_INVENTORY_DIR,
@@ -22,9 +24,7 @@ from conlanger.scripts.validation_cli import (
     fork_asca_command,
     validation_asca_command,
 )
-from conlanger.structured.config.loaders import load_index_corrections
-from conlanger.tools.compiled_rules_yaml import read_compiled_rules_yaml
-from conlanger.tools.index_inventory import (
+from conlanger.validate.index_inventory import (
     FIELD_ISOLATION_ERROR_CSV_NAME,
     FIELD_ISOLATION_SKIPPED_CSV_NAME,
     FIELD_ISOLATION_SUCCESS_CSV_NAME,
@@ -32,7 +32,7 @@ from conlanger.tools.index_inventory import (
     INVENTORY_ERROR_CSV_NAME,
     INVENTORY_SKIPPED_CSV_NAME,
     INVENTORY_SUCCESS_CSV_NAME,
-    CompiledIndexRule,
+    ValidatedIndexRule,
     field_isolation_rows_for_validation_rows,
     field_isolation_rows_to_dataframe,
     filter_field_isolation_error,
@@ -51,7 +51,7 @@ from conlanger.tools.index_inventory import (
     write_filtered_inventory_csvs,
     write_ok_flip_changelog,
 )
-from conlanger.tools.inventory_error_clusters import write_error_cluster_csvs
+from conlanger.validate.inventory_error_clusters import write_error_cluster_csvs
 
 
 def main() -> int:
@@ -139,7 +139,7 @@ def main() -> int:
 
     compiled_doc = read_compiled_rules_yaml(args.compiled_in)
     corrections = load_index_corrections()
-    bundles: list[CompiledIndexRule] = iter_validated_compiled_rules(
+    bundles: list[ValidatedIndexRule] = iter_validated_compiled_rules(
         compiled_doc,
         probe_words=args.probe_words,
         asca_bin=asca_command,

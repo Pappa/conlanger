@@ -1,16 +1,16 @@
-"""Project structured ``IndexContext`` to compile env/exception strings."""
+"""Project ``IndexContext`` to compile env/exception strings."""
 
 from __future__ import annotations
 
+from conlanger.compile.index_models import (
+    EnvExceptionInput,
+    IndexContext,
+    PositionValue,
+)
 from conlanger.compile.models.config import PositionTemplates
 from conlanger.compile.position_in_projection import (
     materialize_position_in_asca,
     project_position_in_target,
-)
-from conlanger.utils.index_models import (
-    EnvExceptionInput,
-    IndexContext,
-    PositionValue,
 )
 from conlanger.utils.transform_fields import MEDIAL_BOUNDARY_EXCEPTION
 
@@ -30,7 +30,7 @@ def _position_target_value(value: PositionValue) -> str | None:
 
 
 def _project_double_slash_position(ctx: IndexContext) -> str | None:
-    """Project ticket-108 structured ``position`` keys to ASCA exception/env tails."""
+    """Project ticket-108 ``position`` keys to ASCA exception/env tails."""
     if not ctx.position:
         return None
     if ctx.position.get("penult"):

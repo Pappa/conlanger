@@ -11,17 +11,17 @@ import argparse
 import sys
 from pathlib import Path
 
+from conlanger.parse.config.loaders import load_parser_config
+from conlanger.parse.html_source import (
+    parse_html_tree,
+    write_parse_diagnostics,
+)
+from conlanger.parse.io import dump_rule_index
 from conlanger.scripts.pipeline_defaults import (
     DEFAULT_HTML,
     DEFAULT_PARSE_DIR,
     DEFAULT_YAML,
     path_for_operator_message,
-)
-from conlanger.structured.config.loaders import load_parser_config
-from conlanger.structured.io import dump_structured_index
-from conlanger.structured.parse.html_source import (
-    parse_html_tree,
-    write_structured_parse_diagnostics,
 )
 from conlanger.utils.parsing import load_html_document
 
@@ -45,11 +45,11 @@ def main() -> int:
     config = load_parser_config()
     html_root = load_html_document(args.html)
     parse_result = parse_html_tree(html_root, config, source_file=args.html.name)
-    write_structured_parse_diagnostics(parse_result, args.parse_dir)
+    write_parse_diagnostics(parse_result, args.parse_dir)
 
     args.yaml_out.parent.mkdir(parents=True, exist_ok=True)
     args.yaml_out.write_text(
-        dump_structured_index(parse_result.document),
+        dump_rule_index(parse_result.document),
         encoding="utf-8",
     )
 

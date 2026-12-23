@@ -242,7 +242,7 @@ Corpus `status: skipped` → `#\t{raw}` in ASCA output. Inventory marks `ok=SKIP
 
 | Layer | Module | Examples (tickets 14–25) |
 | --- | --- | --- |
-| Parse-time | `structured/parse/` | em dash 16, arrow 17, sporadic 19, glosses 21, stress env prose → comment + input `[±stress]` (22 / D3), smart quotes 24 |
+| Parse-time | `parse/` | em dash 16, arrow 17, sporadic 19, glosses 21, stress env prose → comment + input `[±stress]` (22 / D3), smart quotes 24 |
 | Compile-time | `SoundChangeRule` in `rules.py` | class letters 14, length marks 15, 25, ejectives 20, labialized letters 23, chain expansion [compile-time chains](../../src/conlanger/compile/tools/asca/chains.py) |
 
 **Policy highlights:**
@@ -266,14 +266,14 @@ Corpus `status: skipped` → `#\t{raw}` in ASCA output. Inventory marks `ok=SKIP
 | [`compile_rules.py`](../../src/conlanger/scripts/compile_rules.py) | Load index YAML → write `asca_rules.yml` |
 | [`validate_rules.py`](../../src/conlanger/scripts/validate_rules.py) | Load compiled YAML → inventory |
 | [`validation_cli.py`](../../src/conlanger/scripts/validation_cli.py) | Shared ASCA fork/PATH resolution and `--version` probe |
-| [`index_inventory.py`](../../src/conlanger/tools/index_inventory.py) | Per-rule validation, CSV/changelog/summary |
-| [`structured/io.py`](../../src/conlanger/structured/io.py) | Read/write typed index YAML |
-| [`html_source.py`](../../src/conlanger/structured/parse/html_source.py) | HTML → typed index (`parse_html_tree`) |
-| [`legacy_document.py`](../../src/conlanger/structured/legacy_document.py) | Typed index → string document for compile |
+| [`index_inventory.py`](../../src/conlanger/validate/index_inventory.py) | Per-rule validation, CSV/changelog/summary |
+| [`parse/io.py`](../../src/conlanger/parse/io.py) | Read/write typed index YAML |
+| [`html_source.py`](../../src/conlanger/parse/html_source.py) | HTML → typed index (`parse_html_tree`) |
+| [`legacy_document.py`](../../src/conlanger/parse/legacy_document.py) | Typed index → string document for compile |
 | [`rules.py`](../../src/conlanger/compile/models/rules.py) | Section compile (`DiachronicSeries`) |
 | [`asca.py`](../../src/conlanger/appliers/asca.py) | `validate_asca_body` |
 
-**Primary integration seam (tests):** `tests/conlanger/tools/test_index_pipeline.py` — HTML → typed index → rendered strings. Compile and validate goldens: `tests/conlanger/scripts/test_compile_rules_golden.py`.
+**Primary integration seam (tests):** `tests/conlanger/parse/test_index_pipeline.py` — HTML → typed index → rendered strings. Compile and validate goldens: `tests/conlanger/scripts/test_compile_rules_golden.py`.
 
 ---
 

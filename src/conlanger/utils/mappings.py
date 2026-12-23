@@ -58,3 +58,14 @@ def normalize_feature_matrices_in_field(
         lambda match: f"[{project_feature_inner(match.group(1), mappings)}]",
         text,
     )
+
+
+def merge_matrix_inners(inner_a: str, inner_b: str) -> str:
+    """Join two matrix interiors into one comma-separated interior."""
+    left = inner_a.strip().rstrip(",")
+    right = inner_b.strip()
+    if not left:
+        return right
+    if not right:
+        return left
+    return f"{left}, {right}"

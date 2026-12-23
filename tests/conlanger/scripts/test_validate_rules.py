@@ -9,18 +9,18 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
+from conlanger.compile.inventory_targets import InventoryTarget
 from conlanger.scripts import validate_rules as validate
 from conlanger.scripts import validation_cli
-from conlanger.tools.index_inventory import (
+from conlanger.validate.index_inventory import (
     CHANGELOG_CSV_COLUMNS,
     OK_FALSE,
     OK_TRUE,
-    CompiledIndexRule,
     FieldIsolationRow,
+    ValidatedIndexRule,
     ValidationRow,
     validation_rows_to_dataframe,
 )
-from conlanger.tools.inventory_targets import InventoryTarget
 
 
 def _bundle(
@@ -28,8 +28,8 @@ def _bundle(
     rule: dict,
     rule_id: str,
     rows: list[ValidationRow],
-) -> CompiledIndexRule:
-    return CompiledIndexRule(
+) -> ValidatedIndexRule:
+    return ValidatedIndexRule(
         section=section,
         rule=rule,
         rule_id=rule_id,

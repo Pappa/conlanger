@@ -2,7 +2,7 @@
 
 Stage 1 of the pipeline **parse → compile → validate** ([ADR-0013](../adr/0013-parse-compile-validate.md)). `uv run create_index` turns Index Diachronica HTML into the typed, **applier-neutral** rule index `data/diachronica/index_diachronica.yml`.
 
-Each **corpus rule** is a **`StructuredRule`**: typed **`stages`**, optional **`env`** / **`exception`** (**`Context`**), **`raw`**, **`rule_id`**, and **`source`** ([ADR-0019](../adr/0019-structured-rules-typed-stages.md); field reference in [structured-rules-schema.md](./structured-rules-schema.md)). The HTML line is preserved in **`raw`** for audit ([ADR-0006](../adr/0006-html-source-of-truth-yaml-successor.md), [ADR-0016](../adr/0016-parse-pipeline-order-and-raw-semantics.md)).
+Each **corpus rule** is an **`IndexRule`**: typed **`stages`**, optional **`env`** / **`exception`** (**`Context`**), **`raw`**, **`rule_id`**, and **`source`** ([ADR-0019](../adr/0019-structured-rules-typed-stages.md); field reference in [rule-index-schema.md](./rule-index-schema.md)). The HTML line is preserved in **`raw`** for audit ([ADR-0006](../adr/0006-html-source-of-truth-yaml-successor.md), [ADR-0016](../adr/0016-parse-pipeline-order-and-raw-semantics.md)).
 
 **Scope:** parse-time only. Index feature names, class letters, length marks, nested sets, and chains stay as written in the Index. Applier syntax is produced at [compile](./compile-rules.md).
 
@@ -12,21 +12,22 @@ Each **corpus rule** is a **`StructuredRule`**: typed **`stages`**, optional **`
 
 | Package | Role | May import |
 | --- | --- | --- |
-| [`conlanger.structured`](../../src/conlanger/structured/) | Parse, typed models, YAML I/O, rendering to strings | `utils` |
+| [`conlanger.parse`](../../src/conlanger/parse/) | Parse, typed models, YAML I/O, rendering to strings | `utils` |
 | [`conlanger.compile`](../../src/conlanger/compile/) | Applier compile | `utils` |
+| [`conlanger.validate`](../../src/conlanger/validate/) | Rule inventory validation | `compile`, `appliers`, `utils` |
 | [`conlanger.utils`](../../src/conlanger/utils/) | Shared string helpers | — |
 
-`structured` and `compile` never import each other; `uv run lint-imports` enforces it ([coding-standards.md](../agents/coding-standards.md#imports-and-package-layers)). Scripts and `tools` join the two.
+`parse` and `compile` never import each other; `uv run lint-imports` enforces it ([coding-standards.md](../agents/coding-standards.md#imports-and-package-layers)). `validate` and scripts sit above them.
 
 ## Document-level steps
 
-`parse_html_tree` in [`structured/parse/html_source.py`](../../src/conlanger/structured/parse/html_source.py):
+`parse_html_tree` in [`parse/html_source.py`](../../src/conlanger/parse/html_source.py):
 
 1. Load the HTML with lxml and turn `<sub>` into Unicode subscripts (`load_html_document`, `normalize_sub_tags`).
 2. Make one section per `//section[@id]` with an `<h2>`; split the heading into dotted `index` and title.
 3. Take the first non-`schg` `<p>` as the section `citation`, and later ones as `comments`.
 4. Parse each `<p class="schg">` as one rule.
-5. Rewrite a bare `/ else` rule: the previous rule's `env` becomes this rule's `exception` ([`section_policy.py`](../../src/conlanger/structured/parse/section_policy.py)).
+5. Rewrite a bare `/ else` rule: the previous rule's `env` becomes this rule's `exception` ([`section_policy.py`](../../src/conlanger/parse/section_policy.py)).
 6. Set `status: skipped` on sections listed in `skip_sections`.
 
 ## Per-rule steps
@@ -37,13 +38,13 @@ Each **corpus rule** is a **`StructuredRule`**: typed **`stages`**, optional **`
 | --- | --- | --- |
 | 1 | Rule listed in `skip_rules` → `status: skipped`, no further parsing | `section_policy.py` |
 | 2 | **Index Diachronica correction** by rule id (`index_corrections.yml`) | `html_source.py` |
-| 3 | **Manual mappings**, in definition order (`manual_mappings.yml`) | [`overlays.py`](../../src/conlanger/structured/parse/overlays.py) |
+| 3 | **Manual mappings**, in definition order (`manual_mappings.yml`) | [`overlays.py`](../../src/conlanger/parse/overlays.py) |
 | 4 | Whole-line quoted prose → empty `stages` plus `comment` | `utils/gloss.py` |
 | 5 | **Section mappings**, merged by section ancestry | `overlays.py` |
 | 6 | Collective subscripts (`Xₓ`) fan out per `series_expansions` | `overlays.py` |
-| 7 | Prose: first-`;` comment, `sporadic` glosses, editorial glosses, stress prose, `position`, `dialect`, `//` tails | [`prose.py`](../../src/conlanger/structured/parse/prose.py) |
-| 8 | Surface grammar → typed segments: matrices, subscripts, stress mark `”`, variation `~`, gaps `…`, nested sets, identity bindings | [`lexer.py`](../../src/conlanger/structured/parse/lexer.py), [`grammar.py`](../../src/conlanger/structured/parse/grammar.py) |
-| 9 | IPA character mappings on typed segments (`ipa_mappings.yml`) | [`build.py`](../../src/conlanger/structured/parse/build.py) |
+| 7 | Prose: first-`;` comment, `sporadic` glosses, editorial glosses, stress prose, `position`, `dialect`, `//` tails | [`prose.py`](../../src/conlanger/parse/prose.py) |
+| 8 | Surface grammar → typed segments: matrices, subscripts, stress mark `”`, variation `~`, gaps `…`, nested sets, identity bindings | [`lexer.py`](../../src/conlanger/parse/lexer.py), [`grammar.py`](../../src/conlanger/parse/grammar.py) |
+| 9 | IPA character mappings on typed segments (`ipa_mappings.yml`) | [`build.py`](../../src/conlanger/parse/build.py) |
 
 Notation details:
 

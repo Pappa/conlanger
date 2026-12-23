@@ -2,7 +2,7 @@
 
 On-disk ASCA compile output written by `uv run compile_rules`. **Not** source of truth for the rule index ([ADR-0018](../adr/0018-compiled-asca-rules-yaml.md), [ADR-0002](../adr/0002-applier-neutral-yaml-rule-index.md)). Operators regenerate after index changes, then run `uv run validate_rules`.
 
-**Code:** [`compiled_rules_yaml.py`](../../src/conlanger/tools/compiled_rules_yaml.py), [`compiled_rule_shape.py`](../../src/conlanger/tools/compiled_rule_shape.py). Operator summary: [compile-rules.md](./compile-rules.md).
+**Code:** [`compiled_rules_yaml.py`](../../src/conlanger/compile/compiled_rules_yaml.py), [`compiled_rule_shape.py`](../../src/conlanger/compile/compiled_rule_shape.py). Operator summary: [compile-rules.md](./compile-rules.md).
 
 ## Top level
 

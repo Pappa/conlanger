@@ -23,7 +23,7 @@ When working on parse, compile, validate, or correction passes:
 3. [docs/adr/0013-parse-compile-validate.md](docs/adr/0013-parse-compile-validate.md) — stage boundaries
 4. Feature plan [.backlog/items/0003-plan-cleaned-rule-index.md](.backlog/items/0003-plan-cleaned-rule-index.md) — open decisions and tasks
 
-Package layout: `structured` (parse), `compile` (applier compile), `utils` (shared) — [index-diachronica-parser.md](docs/system/index-diachronica-parser.md) § Package imports.
+Package layout: `parse`, `compile` (applier compile), `validate`, `utils` (shared) — [index-diachronica-parser.md](docs/system/index-diachronica-parser.md) § Package imports.
 
 **Spikes:** backlog **`Type: spike`** items; findings under `.backlog/spikes/`. Resolve with **`/spike-duck`**.
 

@@ -5,11 +5,11 @@ from __future__ import annotations
 import pytest
 import yaml
 
+from conlanger.compile.index_models import IndexContext
 from conlanger.compile.project_index_context import (
     resolve_index_context_to_string,
     resolve_rule_env_exception_for_compile,
 )
-from conlanger.utils.index_models import IndexContext
 from conlanger.utils.transform_fields import MEDIAL_BOUNDARY_EXCEPTION
 
 

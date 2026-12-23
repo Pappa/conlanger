@@ -9,7 +9,7 @@ Automatic and assisted conlang tooling: phoneme inventories, morphology/grammar 
 3. **[docs/DEV.md](docs/DEV.md)** — `uv run check`, pre-commit, ASCA fork install.
 4. **Rule index effort** — feature plan [.backlog/items/0003-plan-cleaned-rule-index.md](.backlog/items/0003-plan-cleaned-rule-index.md) (decisions, tasks, spikes under `.backlog/`).
 
-For cleaned-index YAML shape and SoT policy, read ADRs [0011](docs/adr/0011-index-rule-stages.md) ( **`stages`** spine), [0013](docs/adr/0013-parse-compile-validate.md) (three stages), [0016](docs/adr/0016-parse-pipeline-order-and-raw-semantics.md) (**raw** semantics), [0017](docs/adr/0017-structured-env-exception-indexcontext.md) (**IndexContext**), [0019](docs/adr/0019-structured-rules-typed-stages.md) (typed **StructuredRule** source of truth). For in-repo Python domain types, [0020](docs/adr/0020-pydantic-domain-models.md) (**Pydantic**, not dataclasses).
+For cleaned-index YAML shape and SoT policy, read ADRs [0011](docs/adr/0011-index-rule-stages.md) ( **`stages`** spine), [0013](docs/adr/0013-parse-compile-validate.md) (three stages), [0016](docs/adr/0016-parse-pipeline-order-and-raw-semantics.md) (**raw** semantics), [0017](docs/adr/0017-structured-env-exception-indexcontext.md) (**IndexContext**), [0019](docs/adr/0019-structured-rules-typed-stages.md) (typed **IndexRule** source of truth). For in-repo Python domain types, [0020](docs/adr/0020-pydantic-domain-models.md) (**Pydantic**, not dataclasses).
 
 ## Documentation
 
@@ -18,6 +18,6 @@ For cleaned-index YAML shape and SoT policy, read ADRs [0011](docs/adr/0011-inde
 - [Index Diachronica parse](docs/system/index-diachronica-parser.md)
 - [Applier compile](docs/system/sound-change-applier.md)
 - [Validate](docs/system/validate.md) — inventory, correction loop, compile validation
-- [Rule index schema](docs/system/structured-rules-schema.md) — typed YAML shape; [ADR-0019](docs/adr/0019-structured-rules-typed-stages.md)
+- [Rule index schema](docs/system/rule-index-schema.md) — typed YAML shape; [ADR-0019](docs/adr/0019-structured-rules-typed-stages.md)
 - [Architectural decisions](docs/adr/)
 - [Agent domain docs](docs/agents/domain.md)

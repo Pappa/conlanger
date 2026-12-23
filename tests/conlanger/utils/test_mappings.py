@@ -7,6 +7,7 @@ import pytest
 from conlanger.compile.models.config import CompilerConfig, PositionTemplates
 from conlanger.utils.mappings import (
     FeatureMapping,
+    merge_matrix_inners,
     normalize_feature_matrices_in_field,
 )
 from tests.fixtures.minimal_mappings import minimal_feature_mappings
@@ -110,3 +111,15 @@ def test_position_templates_in_alias_round_trip():
     templates = PositionTemplates.model_validate({"in": "within {v}"})
     assert templates.in_ == "within {v}"
     assert templates.model_dump(by_alias=True)["in"] == "within {v}"
+
+
+@pytest.mark.parametrize(
+    ("inner_a", "inner_b", "expected"),
+    [
+        ("", "+stress", "+stress"),
+        ("+long", "", "+long"),
+        ("+long,", " +stress", "+long, +stress"),
+    ],
+)
+def test_merge_matrix_inners(inner_a, inner_b, expected):
+    assert merge_matrix_inners(inner_a, inner_b) == expected

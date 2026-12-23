@@ -7,19 +7,19 @@ import argparse
 import sys
 from pathlib import Path
 
+from conlanger.compile.compiled_index_rules import iter_compiled_index_rules
+from conlanger.compile.compiled_rules_yaml import (
+    COMPILED_RULES_YAML_NAME,
+    build_asca_rules_document,
+    write_compiled_rules_yaml,
+)
+from conlanger.parse.legacy_document import load_legacy_document
 from conlanger.scripts.config_loaders import compiler_config_for_compile
 from conlanger.scripts.pipeline_defaults import (
     DEFAULT_COMPILED_YAML,
     DEFAULT_YAML,
     path_for_operator_message,
 )
-from conlanger.structured.legacy_document import load_legacy_document
-from conlanger.tools.compiled_rules_yaml import (
-    COMPILED_RULES_YAML_NAME,
-    build_asca_rules_document,
-    write_compiled_rules_yaml,
-)
-from conlanger.tools.index_inventory import iter_compiled_index_rules
 
 
 def main() -> int:

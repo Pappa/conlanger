@@ -34,7 +34,7 @@ Compile logic lives in `inventory_targets.resolve_inventory_targets` and `Diachr
 
 ## From typed rules to strings
 
-Compile works on strings (**Option A**, [ADR-0019](../adr/0019-structured-rules-typed-stages.md)). **`load_legacy_document(path)`** in [`structured/legacy_document.py`](../../src/conlanger/structured/legacy_document.py) loads the typed YAML, renders `stages` / `env` / `exception` to Index-shaped strings, applies `config/parser/feature_mappings.yml`, and flattens nested sets. `compile_rules` and notebook 05_01 both read the index through it. Contexts with `position` or `dialect` render to an **`IndexContext`** mapping, which compile projects to strings.
+Compile works on strings (**Option A**, [ADR-0019](../adr/0019-structured-rules-typed-stages.md)). **`load_legacy_document(path)`** in [`parse/legacy_document.py`](../../src/conlanger/parse/legacy_document.py) loads the typed YAML, renders `stages` / `env` / `exception` to Index-shaped strings, applies `config/parser/feature_mappings.yml`, and flattens nested sets. `compile_rules` and notebook 05_01 both read the index through it. Contexts with `position` or `dialect` render to an **`IndexContext`** mapping, which compile projects to strings.
 
 ## `asca_rules.yml` v4 (summary)
 
@@ -61,4 +61,4 @@ Per rule, each compile line is an **object** with decomposed ASCA fields (`input
 
 No `valid` flags — inventory CSVs hold pass/fail.
 
-**Entrypoint:** [`compile_rules.py`](../../src/conlanger/scripts/compile_rules.py) · **IO:** [`compiled_rules_yaml.py`](../../src/conlanger/tools/compiled_rules_yaml.py)
+**Entrypoint:** [`compile_rules.py`](../../src/conlanger/scripts/compile_rules.py) · **IO:** [`compiled_rules_yaml.py`](../../src/conlanger/compile/compiled_rules_yaml.py)

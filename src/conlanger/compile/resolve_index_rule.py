@@ -15,7 +15,7 @@ def materialize_index_rule_env_exception(
     *,
     compiler_config: CompilerConfig,
 ) -> dict[str, Any]:
-    """Replace structured ``env`` / ``exception`` mappings with compile strings."""
+    """Replace mapping-valued ``env`` / ``exception`` with compile strings."""
     env = rule.get("env")
     exception = rule.get("exception")
     if not isinstance(env, dict) and not isinstance(exception, dict):

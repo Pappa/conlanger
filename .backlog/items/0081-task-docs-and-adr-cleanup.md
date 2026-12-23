@@ -2,7 +2,6 @@ Type: task
 Status: ready
 Plan: [0077-plan-structured-rules-migration.md](0077-plan-structured-rules-migration.md)
 Overview: Make docs, ADRs, the glossary, and code comments describe the current system, not the migration.
-Blocked by: 0080
 
 ## Problem Statement
 

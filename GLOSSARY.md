@@ -32,7 +32,7 @@ Describes a representation (especially the rule index) owned by this project, no
 _Avoid_: “format-agnostic YAML” as a substitute term; storing ASCA rule strings in the index
 
 **Rule index**:
-The project’s stored sound-change rules as applier-neutral structured YAML. Appliers (ASCA, Brassica) receive compiled views of this index, not ad-hoc one-off formats.
+The project’s stored sound-change rules as applier-neutral YAML. Appliers (ASCA, Brassica) receive compiled views of this index, not ad-hoc one-off formats.
 _Avoid_: “the YAML”, “output.xml”, treating ASCA rule strings as the source of truth
 
 **Cleaned rule index**:
@@ -54,7 +54,7 @@ One Index Diachronica `<h2>` section — a named language-change block (index, t
 _Avoid_: `DiachronicSeries` as the glossary term for this level; conflating “section” with “rule line”; boolean `skipped: true` on the section
 
 **Corpus rule**:
-One structured entry in the rule index, normally corresponding to a single Index Diachronica rule line (including internal sets/alternations when needed). It always carries **stages**, **raw**, **rule id**, and **source**; **environment** and **exception** are optional (absent environment = any; absent exception = none). **Status** is omitted unless owner config marks the rule skipped. A line with no change arrow is still a corpus rule (not auto-skipped); its **stages** are empty and it is listed in the unparsed-rules diagnostics.
+One entry in the rule index, normally corresponding to a single Index Diachronica rule line (including internal sets/alternations when needed). It always carries **stages**, **raw**, **rule id**, and **source**; **environment** and **exception** are optional (absent environment = any; absent exception = none). **Status** is omitted unless owner config marks the rule skipped. A line with no change arrow is still a corpus rule (not auto-skipped); its **stages** are empty and it is listed in the unparsed-rules diagnostics.
 _Avoid_: treating every surface alternation as a separate authored rule by default; using “rule” when the whole HTML section is meant; required `input`/`output` fields as the index shape (replaced by **stages**); positional `rule_idx` as the stored identifier; `skip: true`; auto-skipping missing-arrow or prose lines at parse
 
 **Stages**:
@@ -74,15 +74,15 @@ One top-level unit in a **compile field** after splitting on spaces outside `{�
 _Avoid_: “column” for this unit (conflicts with inventory/spreadsheet sense); treating every space-separated substring as a field token when it is only part of a grouper-delimited atom; using Python `set` for brace members
 
 **Condensed rule**:
-ASCA terminology for a sound-change rule whose input or output **compile field** lists several **parallel tokens** (multiple aligned columns). In the structured rule index (**`StructuredRule`**), a **stage** of a condensed rule has multiple **slots**; a single-column rule omits the `slots` wrapper in compact YAML.
+ASCA terminology for a sound-change rule whose input or output **compile field** lists several **parallel tokens** (multiple aligned columns). In the rule index (**`IndexRule`**), a **stage** of a condensed rule has multiple **slots**; a single-column rule omits the `slots` wrapper in compact YAML.
 _Avoid_: calling every multi-token field a condensed rule when tokens are inside one brace set; confusing condensed rules with **optional outputs**
 
 **Slot**:
-One aligned column in a **stage** of a **`StructuredRule`** — an ordered sequence of typed segments (Index literals, class letters, sets, etc.). Zip slots by index across stages for condensed rules. In the strings rendered for compile, the same alignment appears as **parallel tokens**.
+One aligned column in a **stage** of an **`IndexRule`** — an ordered sequence of typed segments (Index literals, class letters, sets, etc.). Zip slots by index across stages for condensed rules. In the strings rendered for compile, the same alignment appears as **parallel tokens**.
 _Avoid_: using “slot” for a **positional slot** subscript on a class letter without context; conflating slots with **field tokens** after ASCA space-splitting at compile
 
 **Parallel tokens**:
-Index notation where one **compile field** lists several **field tokens** separated by spaces outside groupers, each aligned with the corresponding field token on the other side of the change (e.g. `c ɲ > ∅ n`; `{r,h} > {∅,h}` is one field token per side, each an ordered set). Same alignment pattern as a **condensed rule** / multiple **slots** in structured YAML.
+Index notation where one **compile field** lists several **field tokens** separated by spaces outside groupers, each aligned with the corresponding field token on the other side of the change (e.g. `c ɲ > ∅ n`; `{r,h} > {∅,h}` is one field token per side, each an ordered set). Same alignment pattern as a **condensed rule** / multiple **slots** in the rule index YAML.
 _Avoid_: conflating parallel tokens with comma-separated set members inside `{…}`; calling brace sets “parallel” when only one field token is present; treating parallel Index spaces as inter-segment phoneme boundaries
 
 **Inter-segment whitespace**:
@@ -106,7 +106,7 @@ Mapping for rule-level **environment** or **exception** in the document rendered
 _Avoid_: top-level `position: {env?, exception?}` from superseded ticket 122; rule-level `applicability` for dialect (use `dialect` on `IndexContext` only)
 
 **Environment**:
-The phonological context in which a sound change applies — the `/ … _` portion of a rule. Optional on a **corpus rule**; absent means any environment. Stored as a typed **Context** (segment patterns plus optional **position** and **dialect**). Cleaned SoT keeps Index postfix matrices on hosts and project boundary templates; applier-only env encodings (colon matrices, env-set grammar, syllable shorthands) are produced at compile, not persisted in YAML. Parse records prose qualifiers in **rule comment** and structured **position** rather than baking applier syntax into durable env strings. Bare `/ unstressed` and `/ stressed` map to segment-level `[-stress]` / `[+stress]` at the changed segment at `_`.
+The phonological context in which a sound change applies — the `/ … _` portion of a rule. Optional on a **corpus rule**; absent means any environment. Stored as a typed **Context** (segment patterns plus optional **position** and **dialect**). Cleaned SoT keeps Index postfix matrices on hosts and project boundary templates; applier-only env encodings (colon matrices, env-set grammar, syllable shorthands) are produced at compile, not persisted in YAML. Parse records prose qualifiers in **rule comment** and typed **position** rather than baking applier syntax into durable env strings. Bare `/ unstressed` and `/ stressed` map to segment-level `[-stress]` / `[+stress]` at the changed segment at `_`.
 _Avoid_: conflating with **exception**; persisting applier env shorthands as long-term SoT; `_:[+feature]`; equating **medial** with intervocalic only; parse-time colon rewrite of env
 
 

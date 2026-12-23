@@ -1,4 +1,4 @@
-"""Compile-time projection of structured index env/exception fields."""
+"""Compile-time projection of index rule env/exception fields."""
 
 from __future__ import annotations
 

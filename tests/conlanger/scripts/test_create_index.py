@@ -5,9 +5,9 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
+from conlanger.parse.config.models import ManualMapping, ParserConfig
 from conlanger.scripts import create_index as mod
-from conlanger.structured.config.models import ManualMapping, ParserConfig
-from tests.conlanger.structured_fixture_paths import RENDER_GOLDEN_SLICE_HTML
+from tests.conlanger.rule_index_fixture_paths import RENDER_GOLDEN_SLICE_HTML
 
 
 def test_create_index_smoke(tmp_path: Path, monkeypatch) -> None:

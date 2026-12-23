@@ -9,7 +9,7 @@ Python **`dataclasses`** are not used for domain types in this repository. **`py
 | `StrictModel` | Mutable records; `extra="forbid"`. |
 | `FrozenStrictModel` | Immutable value objects; `extra="forbid"`, `frozen=True`. |
 
-Package-specific trees may re-export `StrictModel` (e.g. `conlanger.structured.models.segments`) but should not introduce parallel base types.
+Package-specific trees may re-export `StrictModel` (e.g. `conlanger.parse.models.segments`) but should not introduce parallel base types.
 
 ## When to use which
 
