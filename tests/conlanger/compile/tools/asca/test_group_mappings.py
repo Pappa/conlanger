@@ -149,3 +149,30 @@ def test_expand_grouping_letter_leaves_unmapped_non_native_letters():
         expand_grouping_letter("X", {"K": "C:[-front,+back,+hi,-lo]"}, labial=True)
         == "X"
     )
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("R̊H", "C:[+syl]C:[+laryngeal]"),
+        ("N̩H", "N:[+syl]C:[+laryngeal]"),
+        ("C̣H", "C:[+cor]C:[+laryngeal]"),
+        ("ḰH", "C:[+front]C:[+laryngeal]"),
+        ("KʷH", "K:[+labial]C:[+laryngeal]"),
+        ("R̊R", "C:[+syl]C:[+son]"),
+        ("R̊Hʷ", "C:[+syl]C:[+laryngeal,+round]"),
+        ("R̊H(ʷ)", "C:[+syl]{C:[+laryngeal,+round],C:[+laryngeal]}"),
+        ("KʷHʷ", "K:[+labial]C:[+laryngeal,+round]"),
+    ],
+)
+def test_apply_asca_group_mappings_after_marked_class_letter(text, expected):
+    mappings = {
+        "C̣": "C:[+cor]",
+        "H": "C:[+laryngeal]",
+        "Ḱ": "C:[+front]",
+        "Kʷ": "K:[+labial]",
+        "N̩": "N:[+syl]",
+        "R": "C:[+son]",
+        "R̊": "C:[+syl]",
+    }
+    assert apply_asca_group_mappings_to_string(text, mappings) == expected

@@ -88,16 +88,16 @@ Per-field transforms run on `input`, `output`, `env`, and `exception` separately
 
 ### Class-letter expansion boundaries
 
-`apply_asca_group_mappings_to_string` ([`group_mappings.py`](../../src/conlanger/compile/tools/asca/group_mappings.py)) expands Index class letters only **outside** `[...]` feature matrices. A letter is recognised when both boundary checks pass:
+`apply_asca_group_mappings_to_string` ([`group_mappings.py`](../../src/conlanger/compile/tools/asca/group_mappings.py)) expands Index class letters only **outside** `[...]` feature matrices. A bare letter is recognised when the **After** check passes; labialized forms must also pass the **Before** check:
 
 | Boundary | Allows expansion when… | Examples |
 | --- | --- | --- |
-| **Before** | At field start, or immediately after delimiter / peer uppercase class / length mark `ː` / hyphen / digit / closing `)` or `]` / ellipsis `…` / `ʔ` / `ç` | `SR` → `P[+son,-syll]`; `VOR` → `VO[+son,-syll]`; `VːR` → `Vː[+son,-syll]`; `V3R` → `V3[+son,-syll]`; `(C,0)U` → `(C,0)%`; `ʔR` → `ʔ[+son,-syll]`; `çT` → `çP:[-voice]` |
+| **Before** | At field start, or immediately after delimiter / peer uppercase class / length mark `ː` / hyphen / digit / closing `)` or `]` / ellipsis `…` / `ʔ` / `ç` / combining mark (`U+0300–U+036F`) / `Ḱ` / `ʷ` | `SR` → `P[+son,-syll]`; `VOR` → `VO[+son,-syll]`; `VːR` → `Vː[+son,-syll]`; `V3R` → `V3[+son,-syll]`; `(C,0)U` → `(C,0)%`; `ʔR` → `ʔ[+son,-syll]`; `çT` → `çP:[-voice]` |
 | **After** | Next char is punctuation (incl. `(` and `…`), length mark `ː`, field end, glued uppercase class, IPA extension (`U+0250–U+02AF`), ASCII lowercase segment literal, or extra modifiers outside that block (`β`, `ʱ`, `ŋ`, `ç`) | `Tʃ` → `P:[-voice]ʃ`; `Kr` / `rK` → `C:[…]r` / `rC:[…]`; `_Ra` → `_[+son,-syll]a`; `_%U(` → `_%%(`; `Eβu` → `V:[+front]βu`; `Bʱ` → `V:[+back]ʱ`; `EːBː` → `V:[+front]ːV:[+back]ː`; `Kç` → `C:[…]ç` |
 
-**Unglued pass:** after optional-labial / suffix-labial / bare expansion, any **remaining** mapped uppercase letter whose previous character is **not** a Before delimiter still expands when After succeeds. That covers lowercase IPA prefixes (`rK`, `sTP`, `nQ`, `hR`) without re-expanding mapping results (`S` → `P` stays `P`).
+**Bare letters:** expansion is a single pass with no Before check, so a letter expands after any character, including lowercase IPA prefixes (`rK`, `sTP`, `nQ`, `hR`) and other class letters written with marks (`R̊H`). Mapping results are never re-expanded (`S` → `P` stays `P`).
 
-**Blocked (intentionally):** subscript digits (`C₁`, `S₁` unchanged). **Mapped uppercase class letters** in a rule segment expand even after a lowercase IPA prefix (`rK`, `sTP`, `nQ`) — the uppercase letter is always the class, not part of a literal digraph. Labialized forms (`Kʷ`, `K(ʷ)`) use separate passes before bare expansion.
+**Blocked (intentionally):** subscript digits (`C₁`, `S₁` unchanged). **Mapped uppercase class letters** in a rule segment expand even after a lowercase IPA prefix (`rK`, `sTP`, `nQ`) — the uppercase letter is always the class, not part of a literal digraph. Labialized forms (`Kʷ`, `K(ʷ)`) use separate passes before bare expansion (`R̊Hʷ`).
 
 Unmapped uppercase letters that pass both boundaries but are not in `CompilerConfig.group_mappings` and are not ASCA-native groupings (`C`, `O`, `S`, `P`, `F`, `L`, `N`, `G`, `V`) stay literal.
 

@@ -11,22 +11,21 @@ from conlanger.utils.bracket_scanner import (
 # Class-letter boundary policy (compile-time tokenisation).
 # See docs/system/sound-change-applier.md — "Class-letter expansion boundaries".
 #
-# A mapped uppercase letter expands when both lookarounds succeed:
+# A bare mapped letter expands when AFTER succeeds. Labialized forms (Kʷ, K(ʷ))
+# also require BEFORE:
 # - BEFORE: start of (non-matrix) segment, or after delimiter / peer class /
-#   length mark / hyphen / digit / closing ) ] / ellipsis / ʔ / ç —
+#   length mark / hyphen / digit / closing ) ] / ellipsis / ʔ / ç / a
+#   combining mark / Ḱ / ʷ (ends of R̊, N̩, C̣, Ḱ, Kʷ) —
 #   enables glued clusters (SR, VOR), VːR, digit refs (V3R), (C,0)U, ʔR, çT.
 # - AFTER: punctuation (incl. '(' and '…'), length mark ː, end, glued
 #   uppercase class, IPA extension (Tʃ), ASCII lowercase (Kr, _Ra), or
 #   extra modifiers outside the IPA-ext block (β, ʱ, ŋ, ç). Subscripts
 #   (₁) are excluded.
-# Unglued pass: remaining mapped letters whose previous char is *not* a
-# BEFORE delimiter (lowercase IPA prefix: rK, sTP, nQ, hR). Mapping
-# results are not re-expanded (S→P stays P).
+# Mapping results are not re-expanded (S→P stays P).
 
-_CLASS_BEFORE_CHARS = r"\{\[\s/,>_A-Z#$%|!\(ː0-9)\]…ʔç-"
+_CLASS_BEFORE_CHARS = r"\{\[\s/,>_A-Z#$%|!\(ː0-9)\]…ʔç\u0300-\u036f\u1e30\u02b7-"
 _CLASS_BEFORE_DELIMS = rf"[{_CLASS_BEFORE_CHARS}]"
 _CLASS_BEFORE = rf"(?:^|(?<={_CLASS_BEFORE_DELIMS}))"
-_CLASS_UNGLUED_PREFIX = rf"(?<=[^{_CLASS_BEFORE_CHARS}])"
 
 _FOLLOW_PUNCT = r"[:,\[\]\{\}\s/>_#$%|!\)\(…ː-]"
 _FOLLOW_GLUED_UPPER = r"[A-Z]"
@@ -136,22 +135,10 @@ def _apply_asca_group_mappings_outside_brackets(
         text,
     )
 
-    bare = _class_letter_pattern(
-        index_keys,
-        before=_CLASS_BEFORE,
-        after=_CLASS_AFTER,
-    )
-    text = bare.sub(
-        lambda match: expand_grouping_letter(match.group(1), mappings, labial=False),
-        text,
-    )
-
-    unglued = _class_letter_pattern(
-        index_keys,
-        before=_CLASS_UNGLUED_PREFIX,
-        after=_CLASS_AFTER,
-    )
-    return unglued.sub(
+    # No before-boundary: every mapped letter expands, whatever precedes it. A
+    # single pass also means mapping results are never re-expanded.
+    bare = re.compile(rf"({_grouping_letter_pattern(index_keys)}){_CLASS_AFTER}")
+    return bare.sub(
         lambda match: expand_grouping_letter(match.group(1), mappings, labial=False),
         text,
     )
