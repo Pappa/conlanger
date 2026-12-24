@@ -3,27 +3,36 @@
 - Source YAML: `diagnostics/compile/asca_rules.yml`
 - Probe words: `tests/fixtures/asca_probe_words.wsca`
 - Checker: `validate_asca_body` / asca **asca 0.10.3**
-- Rows: **9483** (one per compile-expanded validation target; optional outputs use `alt_idx`, multi-stage chains use `step_idx`)
+- Rows: **9485** (one per compile-expanded validation target; optional outputs use `alt_idx`, multi-stage chains use `step_idx`)
 
 ## Rules
-- OK: **9242** (97.5%)
-- Fail: **178** (1.9%)
-- Skipped: **63** (0.7%)
+- OK: **9240** (97.4%)
+- Fail: **177** (1.9%)
+- Skipped: **68** (0.7%)
 
 
 ## Corrections
 
-OK: **145/146**
-Fail: **1/146**
+OK: **146/147**
+Fail: **1/147**
 
 ### Failed corrections
 
 - `Catalan-ɛj-ɔj` — `format_error`
 
+
+## Unspecified insertions
+
+- `Basque-∅_7` — `SKIPPED`
+- `Cypriot-Arabic-∅` — `SKIPPED`
+- `Hidatsa-∅` — `SKIPPED`
+- `Ofo-∅` — `SKIPPED`
+- `Tutelo-∅` — `SKIPPED`
+
 ## Sections
 
-- All OK: **536 / 656** (81.7%)
-- Some OK: **119 / 656** (18.1%)
+- All OK: **533 / 656** (81.2%)
+- Some OK: **122 / 656** (18.6%)
 - None OK: **1 / 656** (0.2%)
 - Sections skipped: **0 / 656** (0.0%)
 
@@ -49,7 +58,6 @@ Fail: **1/146**
 | 2 | `runtime_delete_only_segment` |
 | 2 | `multiple_underlines_env` |
 | 2 | `unknown_grouping` |
-| 1 | `incomplete_matrix` |
 | 1 | `invalid_ipa` |
 | 1 | `uneven_parallel_sets` |
 
@@ -323,7 +331,7 @@ Fail: **1/146**
 
 | count | description |
 |------:|-------------|
-| 1 | `An incomplete matrix cannot be inserted` |
+| — | _(none)_ |
 
 ### grouped_env_insertion (error_token)
 

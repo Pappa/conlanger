@@ -1,6 +1,7 @@
 """Validation inventory for cleaned rule index.
 
-Whole-rule ``ok`` uses ``validate_asca_body`` (syntax + baseline probe run). Per-field
+Whole-rule ``ok`` uses ``validate_asca_body`` (syntax + baseline probe run), after a static check that
+fails insertions with a class output without running ASCA. Per-field
 checks use ``validate_asca_part`` on compiled ``SoundChangeRule``
 field strings — Tier 1–2 / field-local syntax only. ``blame=multi`` means the
 whole rule failed while every present field passed in isolation (uneven sets,
@@ -13,6 +14,7 @@ from __future__ import annotations
 import re
 from collections import Counter
 from enum import StrEnum
+from functools import partial
 from pathlib import Path
 from typing import Any
 
@@ -32,9 +34,12 @@ from conlanger.compile.inventory_targets import (
 )
 from conlanger.compile.models.rules import SoundChangeRule
 from conlanger.utils.models import FrozenStrictModel
+from conlanger.validate.insertion_output import has_class_output
 from conlanger.validate.inventory_error_clusters import (
     CLUSTER_CSV_BY_FAILURE_CLASS,
 )
+
+INCOMPLETE_MATRIX_FAILURE_CLASS = "incomplete_matrix"
 
 ERROR_CLASS_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     ("nested_brackets", re.compile(r"nested brackets", re.IGNORECASE)),
@@ -94,7 +99,7 @@ ERROR_CLASS_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
         re.compile(r"Can't delete a word's only segment", re.IGNORECASE),
     ),
     (
-        "incomplete_matrix",
+        INCOMPLETE_MATRIX_FAILURE_CLASS,
         re.compile(r"An incomplete matrix cannot be inserted", re.IGNORECASE),
     ),
     (
@@ -197,6 +202,8 @@ FIELD_ISOLATION_ERROR_CSV_NAME = "field-isolation-error.csv"
 FIELD_ISOLATION_SKIPPED_CSV_NAME = "field-isolation-skipped.csv"
 SECTION_SKIPPED_FAILURE_CLASS = "section_skipped"
 RULE_SKIPPED_FAILURE_CLASS = "rule_skipped"
+# ``skip_rules`` reason for insertions whose segment the source does not give.
+UNSPECIFIED_SEGMENT_SKIP_REASON = "inserted segment unspecified"
 
 
 class InventoryOk(StrEnum):
@@ -1030,6 +1037,27 @@ def _asca_validation_row(
 ) -> ValidationRow:
     """Validate a compiled ASCA rule line and build its ``ValidationRow``."""
 
+    build_row = partial(
+        ValidationRow,
+        section_index=section_index,
+        section_name=section_name,
+        rule_id=rule_id,
+        alt_idx=alt_idx,
+        step_idx=step_idx,
+        source=source,
+        rule=compiled_rule,
+    )
+
+    if has_class_output(compiled_rule):
+        return build_row(
+            ok=OK_FALSE,
+            failure_class=INCOMPLETE_MATRIX_FAILURE_CLASS,
+            description=(
+                "static check: An incomplete matrix cannot be inserted "
+                "(class output on an insertion)"
+            ),
+        )
+
     try:
         validate_asca_body(
             compiled_rule,
@@ -1040,34 +1068,16 @@ def _asca_validation_row(
         err = str(exc)
         failure_class = classify_error(err)
         error_token, suggested, expected = parse_unknown_token_error(err)
-        description = parse_error_description(err, failure_class)
-
-        return ValidationRow(
-            section_index=section_index,
-            section_name=section_name,
-            rule_id=rule_id,
-            alt_idx=alt_idx,
-            step_idx=step_idx,
-            source=source,
+        return build_row(
             ok=OK_FALSE,
-            rule=compiled_rule,
             failure_class=failure_class,
             error_token=error_token,
             suggested=suggested,
             expected=expected,
-            description=description,
+            description=parse_error_description(err, failure_class),
         )
 
-    return ValidationRow(
-        section_index=section_index,
-        section_name=section_name,
-        rule_id=rule_id,
-        alt_idx=alt_idx,
-        step_idx=step_idx,
-        source=source,
-        ok=OK_TRUE,
-        rule=compiled_rule,
-    )
+    return build_row(ok=OK_TRUE)
 
 
 class ValidatedIndexRule(CompiledIndexRule):
@@ -1405,6 +1415,30 @@ def format_corrections_section(stats: CorrectionsStats | None) -> list[str]:
     return lines
 
 
+def format_unspecified_insertions_section(
+    rows: list[ValidationRow],
+    unspecified_skip_rule_ids: frozenset[str],
+) -> list[str]:
+    """Markdown lines for insertions whose inserted segment is unspecified.
+
+    Covers rules held out for that reason and rules the static check fails.
+    """
+    outcomes: dict[str, InventoryOk] = {}
+    for row in rows:
+        if row.ok == OK_SKIPPED and row.rule_id in unspecified_skip_rule_ids:
+            outcomes[row.rule_id] = OK_SKIPPED
+        elif (
+            row.ok == OK_FALSE and row.failure_class == INCOMPLETE_MATRIX_FAILURE_CLASS
+        ):
+            outcomes[row.rule_id] = OK_FALSE
+    lines = ["", "## Unspecified insertions", ""]
+    lines.extend(f"- `{rule_id}` — `{ok}`" for rule_id, ok in sorted(outcomes.items()))
+    if not outcomes:
+        lines.append("_(none)_")
+    lines.append("")
+    return lines
+
+
 class SectionOutcomeStats(FrozenStrictModel):
     """Per-section outcome counts (mutually exclusive buckets)."""
 
@@ -1466,6 +1500,7 @@ def summarize_inventory(
     asca_version: str = "0.10.x",
     field_isolation_rows: list[FieldIsolationRow] | None = None,
     correction_rule_ids: frozenset[str] | None = None,
+    unspecified_skip_rule_ids: frozenset[str] = frozenset(),
 ) -> str:
     total = len(rows)
     skipped_n = sum(1 for row in rows if row.ok == OK_SKIPPED)
@@ -1508,6 +1543,7 @@ def summarize_inventory(
             else None
         )
     )
+    lines.extend(format_unspecified_insertions_section(rows, unspecified_skip_rule_ids))
     lines.extend(
         [
             "## Sections",

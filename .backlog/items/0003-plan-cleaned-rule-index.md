@@ -70,7 +70,7 @@ _(none)_
 
 | Task | Overview | Status |
 |------|----------|--------|
-| [0012-task-correction-pass-asca-grouping-insertion.md](0012-task-correction-pass-asca-grouping-insertion.md) | Flag, correct or hold out insertions with a class output. | ready |
+| [0012-task-correction-pass-asca-grouping-insertion.md](0012-task-correction-pass-asca-grouping-insertion.md) | Flag, correct or hold out insertions with a class output. | resolved |
 | [0045-task-expected-underscore-syllable-compile-review.md](0045-task-expected-underscore-syllable-compile-review.md) | Classify `expected_underscore` failures; syllable-position compile fix families. | resolved |
 | [0046-task-position-in-open-closed-syllable-scope.md](0046-task-position-in-open-closed-syllable-scope.md) | `position.in` open/closed → `<(..)_(..)>:[±F]` (F2). | resolved |
 | [0047-task-whole-field-syllable-matrix-env-scope.md](0047-task-whole-field-syllable-matrix-env-scope.md) | Whole-field `U[±F]` env → underline scope (F1). | resolved |

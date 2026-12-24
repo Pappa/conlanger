@@ -227,6 +227,10 @@ _Avoid_: treating validation as parse-only; a production lexicon of the conlang
 A grouped category of compile-validation errors (e.g. `unknown_feature`, `nested_brackets`) used to prioritise correction work across the index.
 _Avoid_: ad-hoc one-off regex fixes without clustering; “error message” when the class label is meant
 
+**Class output**:
+An inserted element on an insertion that does not name one segment: a class letter (with or without modifiers) or a bare feature matrix. A named segment with modifiers, or a reference to a captured segment, is not one.
+_Avoid_: calling a class that appears only in the environment a class output
+
 **Validation report**:
 A temporary CSV of per-rule validation state (status, reason, description, and related detail) produced for analysis (e.g. with pandas); not the long-term source of truth.
 _Avoid_: treating the report as the cleaned rule index; requiring the CSV to interpret an omitted (ok) status

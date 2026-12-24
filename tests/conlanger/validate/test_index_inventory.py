@@ -2158,3 +2158,74 @@ def test_iter_compiled_inventory_handles_skipped_and_compile_error():
     assert bundles[0].validation_rows[0].ok == OK_SKIPPED
     assert bundles[1].validation_rows[0].failure_class == "format_error"
     assert bundles[2].validation_rows[0].ok == OK_TRUE
+
+
+@pytest.mark.parametrize(
+    ("line", "ok", "failure_class"),
+    [
+        pytest.param("∅ > V / k_m", OK_FALSE, "incomplete_matrix", id="class-letter"),
+        pytest.param(
+            "∅ > V:[+long, tone:45] / C_#",
+            OK_FALSE,
+            "incomplete_matrix",
+            id="modified-class-letter",
+        ),
+        pytest.param(
+            "∅ > [+nasal] / _#", OK_FALSE, "incomplete_matrix", id="bare-matrix"
+        ),
+        pytest.param(
+            "* > {a,V} / k_m", OK_FALSE, "incomplete_matrix", id="class-in-set"
+        ),
+        pytest.param("∅ > a / V_V", OK_TRUE, "", id="named-segment"),
+        pytest.param("∅ > a:[+long] / C_#", OK_TRUE, "", id="modified-named-segment"),
+        pytest.param("∅ > 1:[+long] / V=1_", OK_TRUE, "", id="captured-reference"),
+        pytest.param(
+            "∅ > i / N_{O,r} // m_f", OK_TRUE, "", id="class-only-in-environment"
+        ),
+        pytest.param("a > V / k_m", OK_TRUE, "", id="not-an-insertion"),
+    ],
+)
+@patch("conlanger.validate.index_inventory.validate_asca_body", return_value=True)
+def test_iter_validated_compiled_rules_insertion_class_output(
+    mock_validate, line, ok, failure_class
+):
+    compiled = {
+        "sections": [
+            {
+                "index": "1.0",
+                "section": "Test Section",
+                "rules": [{"rule_id": "r", "source": "s:1", "rule": line}],
+            }
+        ]
+    }
+    (bundle,) = iter_validated_compiled_rules(compiled, probe_words=None)
+    (row,) = bundle.validation_rows
+    assert (row.ok, row.failure_class) == (ok, failure_class)
+
+
+def _unspecified_insertions_section(text: str) -> str:
+    return text.split("## Unspecified insertions")[1].split("\n## ")[0].strip()
+
+
+def test_summarize_inventory_unspecified_insertions():
+    rows = [
+        ValidationRow("1", "A", "held", "s:1", OK_SKIPPED, RULE_SKIPPED_FAILURE_CLASS),
+        ValidationRow("1", "A", "other-skip", "s:2", OK_SKIPPED, "rule_skipped"),
+        ValidationRow("1", "A", "flagged", "s:3", OK_TRUE),
+        ValidationRow("1", "A", "flagged", "s:3", OK_FALSE, "incomplete_matrix"),
+        ValidationRow("1", "A", "broken", "s:4", OK_FALSE, "syntax_other"),
+    ]
+    text = summarize_inventory(
+        rows,
+        source_yaml="out.yml",
+        probe_words="probe.wsca",
+        unspecified_skip_rule_ids=frozenset({"held", "not-in-inventory"}),
+    )
+    assert _unspecified_insertions_section(text) == (
+        "- `flagged` — `FAILED`\n- `held` — `SKIPPED`"
+    )
+
+
+def test_summarize_inventory_unspecified_insertions_none():
+    text = summarize_inventory([], source_yaml="out.yml", probe_words="probe.wsca")
+    assert _unspecified_insertions_section(text) == "_(none)_"

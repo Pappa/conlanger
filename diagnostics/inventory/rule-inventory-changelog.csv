@@ -17,3 +17,8 @@ section_index,rule_id,alt_idx,step_idx,source,ok,timestamp
 17.12.1.1.6,Old-Provençal-sj,,1,index_diachronica.html:7927,OK,2026-12-24T11:46:55Z
 17.12.1.1.6,Old-Provençal-stʃ_2,,,index_diachronica.html:7945,OK,2026-12-24T11:46:55Z
 31.1,Bardi-V0,,,index_diachronica.html:10752,OK,2026-12-24T12:12:04Z
+6.2.2.1.6,Cypriot-Arabic-∅,,,index_diachronica.html:1345,SKIPPED,2026-12-24T12:49:37Z
+37.2.5.2,Hidatsa-∅,,,index_diachronica.html:12913,SKIPPED,2026-12-24T12:49:37Z
+37.2.7.2,Ofo-∅,,,index_diachronica.html:13043,SKIPPED,2026-12-24T12:49:37Z
+37.2.7.3,Tutelo-∅,,,index_diachronica.html:13060,SKIPPED,2026-12-24T12:49:37Z
+44.2,Basque-∅_7,,,index_diachronica.html:14164,SKIPPED,2026-12-24T12:49:37Z

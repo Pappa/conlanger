@@ -11,7 +11,10 @@ from pathlib import Path
 
 from conlanger.appliers.asca import asca_supports_validate
 from conlanger.compile.compiled_rules_yaml import read_compiled_rules_yaml
-from conlanger.parse.config.loaders import load_index_corrections
+from conlanger.parse.config.loaders import (
+    load_index_corrections,
+    load_parser_config,
+)
 from conlanger.scripts.pipeline_defaults import (
     DEFAULT_COMPILED_YAML,
     DEFAULT_INVENTORY_DIR,
@@ -32,6 +35,7 @@ from conlanger.validate.index_inventory import (
     INVENTORY_ERROR_CSV_NAME,
     INVENTORY_SKIPPED_CSV_NAME,
     INVENTORY_SUCCESS_CSV_NAME,
+    UNSPECIFIED_SEGMENT_SKIP_REASON,
     ValidatedIndexRule,
     field_isolation_rows_for_validation_rows,
     field_isolation_rows_to_dataframe,
@@ -139,6 +143,11 @@ def main() -> int:
 
     compiled_doc = read_compiled_rules_yaml(args.compiled_in)
     corrections = load_index_corrections()
+    unspecified_skip_rule_ids = frozenset(
+        rule.id
+        for rule in load_parser_config().skip_rules
+        if rule.reason == UNSPECIFIED_SEGMENT_SKIP_REASON
+    )
     bundles: list[ValidatedIndexRule] = iter_validated_compiled_rules(
         compiled_doc,
         probe_words=args.probe_words,
@@ -196,6 +205,7 @@ def main() -> int:
         asca_version=asca_version(asca_command),
         field_isolation_rows=field_rows,
         correction_rule_ids=correction_rule_ids,
+        unspecified_skip_rule_ids=unspecified_skip_rule_ids,
     )
     summary_path.parent.mkdir(parents=True, exist_ok=True)
     summary_path.write_text(summary, encoding="utf-8")

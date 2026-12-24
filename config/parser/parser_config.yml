@@ -183,6 +183,16 @@ skip_sections:
   - id: "46.13"
     reason: "Correction-pass skip - reassess later"
 skip_rules:
+  - id: Cypriot-Arabic-∅
+    reason: inserted segment unspecified
+  - id: Hidatsa-∅
+    reason: inserted segment unspecified
+  - id: Ofo-∅
+    reason: inserted segment unspecified
+  - id: Tutelo-∅
+    reason: inserted segment unspecified
+  - id: Basque-∅_7
+    reason: inserted segment unspecified
   - id: Pre-Slavic-Vowel-Changes-i
     reason: chained optional multi-output; structurally unrepresentable in ASCA (ticket 84)
   - id: Basque-*L

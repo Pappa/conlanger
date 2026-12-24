@@ -3837,25 +3837,9 @@ sections:
   - rule_id: Cypriot-Arabic-∅
     source: index_diachronica.html:1345
     raw: ∅ → F / N_{O,r} ! m_f
-    stages:
-    - null
-    - kind: class
-      value: F
-    env:
-      patterns:
-      - - kind: class
-          value: N
-        - _
-        - kind: set
-          members:
-          - - kind: class
-              value: O
-          - - r
-    exception:
-      patterns:
-      - - m
-        - _
-        - f
+    stages: []
+    comment: inserted segment unspecified
+    status: skipped
   - rule_id: Cypriot-Arabic-ðˤ,dˤ
     source: index_diachronica.html:1346
     raw: '{ðˤ,dˤ} → ð'
@@ -112725,21 +112709,32 @@ sections:
       the conditions are unclear”)
     stages:
     - null
-    - - kind: class
-        value: V
-      - features:
-        - name: high rising tone
-          value: +
-        matrix_text: +high rising tone
-        kind: literal
-        value: ː
+    - kind: set
+      members:
+      - - features:
+          - name: high rising tone
+            value: +
+          matrix_text: +high rising tone
+          kind: literal
+          value: aː
+      - - features:
+          - name: high rising tone
+            value: +
+          matrix_text: +high rising tone
+          kind: literal
+          value: iː
+      - - features:
+          - name: high rising tone
+            value: +
+          matrix_text: +high rising tone
+          kind: literal
+          value: ʌ̃ː
     env:
       patterns:
       - - kind: class
           value: C
         - _
         - '#'
-    comment: (“usually one of [/aː iː ʌ̃ː/ with this tone], the conditions are unclear”)
   - rule_id: Cherokee-iji
     source: index_diachronica.html:12357
     raw: iji → iː
@@ -118785,15 +118780,9 @@ sections:
   - rule_id: Hidatsa-∅
     source: index_diachronica.html:12913
     raw: ∅ → V / x_k
-    stages:
-    - null
-    - kind: class
-      value: V
-    env:
-      patterns:
-      - - x
-        - _
-        - k
+    stages: []
+    comment: inserted segment unspecified
+    status: skipped
 - section: Proto-Siouan to Proto-Dhegiha
   index: 37.2.6
   citation: Pogostick Man, from Wolff, Hans (1950), “Comparative Siouan I”. International
@@ -120114,15 +120103,9 @@ sections:
   - rule_id: Ofo-∅
     source: index_diachronica.html:13043
     raw: ∅ → V / k_m
-    stages:
-    - null
-    - kind: class
-      value: V
-    env:
-      patterns:
-      - - k
-        - _
-        - m
+    stages: []
+    comment: inserted segment unspecified
+    status: skipped
   - rule_id: Ofo-k
     source: index_diachronica.html:13044
     raw: 'k → ∅ / #t_'
@@ -120276,15 +120259,9 @@ sections:
   - rule_id: Tutelo-∅
     source: index_diachronica.html:13060
     raw: ∅ → V / k_m
-    stages:
-    - null
-    - kind: class
-      value: V
-    env:
-      patterns:
-      - - k
-        - _
-        - m
+    stages: []
+    comment: inserted segment unspecified
+    status: skipped
   - rule_id: Tutelo-s
     source: index_diachronica.html:13061
     raw: s → ʃ / ”V_k
@@ -129624,18 +129601,9 @@ sections:
   - rule_id: Basque-∅_7
     source: index_diachronica.html:14164
     raw: ∅ → V / Vk_# (Zeberio Biscayan)
-    stages:
-    - null
-    - kind: class
-      value: V
-    env:
-      patterns:
-      - - kind: class
-          value: V
-        - k
-        - _
-        - '#'
-    comment: (Zeberio Biscayan)
+    stages: []
+    comment: inserted segment unspecified
+    status: skipped
   - rule_id: Basque-e_5
     source: index_diachronica.html:14165
     raw: 'e → ∅ / #_ (Navarrese, rare)'

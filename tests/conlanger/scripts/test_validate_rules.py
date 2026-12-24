@@ -15,6 +15,7 @@ from conlanger.scripts import validation_cli
 from conlanger.validate.index_inventory import (
     CHANGELOG_CSV_COLUMNS,
     OK_FALSE,
+    OK_SKIPPED,
     OK_TRUE,
     FieldIsolationRow,
     ValidatedIndexRule,
@@ -456,3 +457,41 @@ def test_validation_asca_command_uses_fork_or_path(tmp_path: Path):
         assert validation_cli.validation_asca_command(
             use_fork=False, repo_root=tmp_path
         ) == ("/usr/bin/asca")
+
+
+@patch.object(validate, "asca_version", return_value="asca-test-0.10")
+@patch.object(validate, "iter_validated_compiled_rules")
+def test_validate_rules_lists_rules_held_out_as_unspecified(
+    mock_iter_bundles, _mock_asca_version, tmp_path: Path
+):
+    compiled_in = tmp_path / "asca_rules.yml"
+    _write_min_compiled_yaml(compiled_in)
+    probe = tmp_path / "probe.wsca"
+    probe.write_text("probe", encoding="utf-8")
+    _write_fake_fork(tmp_path)
+    row = ValidationRow("1", "A", "Hidatsa-∅", "s:1", OK_SKIPPED, "rule_skipped")
+    mock_iter_bundles.return_value = [_bundle({}, {}, "Hidatsa-∅", [row])]
+
+    with (
+        patch.object(validate, "ROOT", tmp_path),
+        patch.object(validate, "asca_supports_validate", return_value=True),
+        patch.object(
+            sys,
+            "argv",
+            [
+                "validate_rules",
+                "--compiled-in",
+                str(compiled_in),
+                "--inventory-dir",
+                str(tmp_path / "inventory"),
+                "--probe-words",
+                str(probe),
+            ],
+        ),
+    ):
+        assert validate.main() == 0
+
+    summary = (tmp_path / "inventory" / "rule-inventory-summary.md").read_text(
+        encoding="utf-8"
+    )
+    assert "## Unspecified insertions\n\n- `Hidatsa-∅` — `SKIPPED`" in summary

@@ -326,12 +326,6 @@ rules:
         #           reason: |
         #                   Hoijer (1938) §29.1.1.1.19: velar K becomes dental TS series.
         #                   IPA affricate /ts/ avoids per-letter T/S group expansion (P:[-voice]P).
-        # - rule:
-        #           id: Cypriot-Arabic-∅
-        #           content: "∅ → F / N_O, N_r ! m_f"
-        #           reason: |
-        #                   Workaround for asca, probably should be handled at compile time
-        #                   ∅ → F / N_{O,r} ! m_f
         - rule:
                   id: Proto-Mongolic-pʰ_3
                   content: "pʰ → b / #_U"
@@ -727,3 +721,9 @@ rules:
                   content: "Kʷ → K / _{C,o,a} ! _C[+syl]"
                   reason: |
                           Kʷ → K / _{C,o,a} ! C = syllabic
+        - rule:
+                  id: Cherokee-∅
+                  content: "∅ → {aː[+high rising tone],iː[+high rising tone],ʌ̃ː[+high rising tone]} / C_#"
+                  reason: |
+                          Inserted vowels named by the source gloss, which says the vowel is "usually" one of
+                          these with this tone; the conditions are unclear

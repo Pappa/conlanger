@@ -1691,11 +1691,8 @@ sections:
     rule: nx > x:[+long]
   - rule_id: Cypriot-Arabic-∅
     source: index_diachronica.html:1345
-    input: ∅
-    output: F
-    env: N_{O,r}
-    exception: m_f
-    rule: ∅ > F / N_{O,r} // m_f
+    status: skipped
+    rule: "#\t∅ → F / N_{O,r} ! m_f"
   - rule_id: Cypriot-Arabic-ðˤ,dˤ
     source: index_diachronica.html:1346
     input: '{ð:[-atr,+rtr],d:[-atr,+rtr]}'
@@ -45942,10 +45939,19 @@ sections:
     rule: V:[+nas] > a:[+long, tone:45]
   - rule_id: Cherokee-∅
     source: index_diachronica.html:12356
-    input: ∅
-    output: V:[+long, tone:45]
-    env: C_#
-    rule: ∅ > V:[+long, tone:45] / C_#
+    alternatives:
+    - input: ∅
+      output: a:[+long, tone:45]
+      env: C_#
+      rule: ∅ > a:[+long, tone:45] / C_#
+    - input: ∅
+      output: i:[+long, tone:45]
+      env: C_#
+      rule: ∅ > i:[+long, tone:45] / C_#
+    - input: ∅
+      output: ʌ̃:[+long, tone:45]
+      env: C_#
+      rule: ∅ > ʌ̃:[+long, tone:45] / C_#
   - rule_id: Cherokee-iji
     source: index_diachronica.html:12357
     input: iji
@@ -48303,10 +48309,8 @@ sections:
     rule: sk > hts / V:[+stress]_
   - rule_id: Hidatsa-∅
     source: index_diachronica.html:12913
-    input: ∅
-    output: V
-    env: x_k
-    rule: ∅ > V / x_k
+    status: skipped
+    rule: "#\t∅ → V / x_k"
 - section: Proto-Siouan to Proto-Dhegiha
   index: 37.2.6
   rules:
@@ -48953,10 +48957,8 @@ sections:
     rule: 'm > ∅ / #_n'
   - rule_id: Ofo-∅
     source: index_diachronica.html:13043
-    input: ∅
-    output: V
-    env: k_m
-    rule: ∅ > V / k_m
+    status: skipped
+    rule: "#\t∅ → V / k_m"
   - rule_id: Ofo-k
     source: index_diachronica.html:13044
     input: k
@@ -49038,10 +49040,8 @@ sections:
     rule: sn > sV=0 n0
   - rule_id: Tutelo-∅
     source: index_diachronica.html:13060
-    input: ∅
-    output: V
-    env: k_m
-    rule: ∅ > V / k_m
+    status: skipped
+    rule: "#\t∅ → V / k_m"
   - rule_id: Tutelo-s
     source: index_diachronica.html:13061
     input: s
@@ -52627,10 +52627,8 @@ sections:
     rule: ∅ > m / o$_V
   - rule_id: Basque-∅_7
     source: index_diachronica.html:14164
-    input: ∅
-    output: V
-    env: Vk_#
-    rule: ∅ > V / Vk_#
+    status: skipped
+    rule: "#\t∅ → V / Vk_# (Zeberio Biscayan)"
   - rule_id: Basque-e_5
     source: index_diachronica.html:14165
     input: e
