@@ -746,3 +746,8 @@ rules:
                   content: "j → ∅ / s_"
                   reason: |
                           j → ∅ / s_ (sː_?)
+        - rule:
+                  id: Western-Bakairi-C+-fricative-voiced
+                  content: "F[-voice] → ∅ / ʔ_"
+                  reason: |
+                          C[+ fricative - voiced] → ∅ / ʔ_

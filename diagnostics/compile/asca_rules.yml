@@ -33482,10 +33482,10 @@ sections:
     rule: z > ∅ / V_V
   - rule_id: Western-Bakairi-C+-fricative-voiced
     source: index_diachronica.html:8342
-    input: C:[+ fricative -voice]
+    input: F:[-voice]
     output: ∅
     env: ʔ_
-    rule: C:[+ fricative -voice] > ∅ / ʔ_
+    rule: F:[-voice] > ∅ / ʔ_
   - rule_id: Western-Bakairi-ɨ
     source: index_diachronica.html:8343
     input: ɨ

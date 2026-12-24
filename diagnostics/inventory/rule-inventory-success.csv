@@ -5760,6 +5760,7 @@ section_index,section_name,rule_id,alt_idx,step_idx,source,ok,rule,failure_class
 18.1.2,Pre-Bakairi to Western Bakairi,Western-Bakairi-V-stressNV,,,index_diachronica.html:8339,OK,V:[- stress]NV > ṽṽ,,,,,
 18.1.2,Pre-Bakairi to Western Bakairi,Western-Bakairi-z,,,index_diachronica.html:8340,OK,z > h / V_a,,,,,
 18.1.2,Pre-Bakairi to Western Bakairi,Western-Bakairi-z_2,,,index_diachronica.html:8341,OK,z > ∅ / V_V,,,,,
+18.1.2,Pre-Bakairi to Western Bakairi,Western-Bakairi-C+-fricative-voiced,,,index_diachronica.html:8342,OK,F:[-voice] > ∅ / ʔ_,,,,,
 18.1.2,Pre-Bakairi to Western Bakairi,Western-Bakairi-ɨ,,,index_diachronica.html:8343,OK,ɨ > ə / C:[+labial]_,,,,,
 18.1.2,Pre-Bakairi to Western Bakairi,Western-Bakairi-ɨ_2,,,index_diachronica.html:8344,OK,ɨ > i,,,,,
 18.1.2,Pre-Bakairi to Western Bakairi,Western-Bakairi-ʒ,,,index_diachronica.html:8345,OK,ʒ > ∅,,,,,

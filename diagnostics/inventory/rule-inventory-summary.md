@@ -6,15 +6,15 @@
 - Rows: **9485** (one per compile-expanded validation target; optional outputs use `alt_idx`, multi-stage chains use `step_idx`)
 
 ## Rules
-- OK: **9249** (97.5%)
-- Fail: **167** (1.8%)
+- OK: **9250** (97.5%)
+- Fail: **166** (1.8%)
 - Skipped: **69** (0.7%)
 
 
 ## Corrections
 
-OK: **149/150**
-Fail: **1/150**
+OK: **150/151**
+Fail: **1/151**
 
 ### Failed corrections
 
@@ -30,8 +30,8 @@ Fail: **1/150**
 
 ## Sections
 
-- All OK: **538 / 656** (82.0%)
-- Some OK: **117 / 656** (17.8%)
+- All OK: **539 / 656** (82.2%)
+- Some OK: **116 / 656** (17.7%)
 - None OK: **1 / 656** (0.2%)
 - Sections skipped: **0 / 656** (0.0%)
 
@@ -45,8 +45,8 @@ Fail: **1/150**
 | 17 | `expected_ipa` |
 | 12 | `missing_slash_output_env` |
 | 9 | `expected_number` |
-| 8 | `unknown_feature` |
 | 8 | `nested_brackets` |
+| 7 | `unknown_feature` |
 | 5 | `empty_io_panic` |
 | 5 | `stuff_after_word_bound` |
 | 4 | `prose_or_expected_arrow` |
@@ -161,9 +161,9 @@ Fail: **1/150**
 | count | error_token | suggested |
 |------:|-------------|-----------|
 | 3 | `initial` | `nasal` |
-| 2 | `fricative` | `rhotic` |
 | 1 | `posttonic` | `sonor` |
 | 1 | `tonic` | `cons` |
+| 1 | `fricative` | `rhotic` |
 | 1 | `accent` | `cont` |
 
 ### expected_number (error_token)

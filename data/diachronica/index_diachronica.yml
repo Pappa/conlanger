@@ -77171,11 +77171,11 @@ sections:
     raw: C[+ fricative - voiced] → ∅ / ʔ_
     stages:
     - features:
-      - name: fricative - voiced
-        value: '+ '
-      matrix_text: + fricative - voiced
+      - name: voice
+        value: '-'
+      matrix_text: -voice
       kind: class
-      value: C
+      value: F
     - null
     env:
       patterns:
