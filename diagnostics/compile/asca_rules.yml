@@ -12557,8 +12557,8 @@ sections:
   - rule_id: Agul-tɬ-tɬː-tɬʼ-tɬːʼ-dɮ
     source: index_diachronica.html:3967
     input: tɬ tɬ:[+long] tɬ:[+cg] tɬ:[+long,+cg] dɮ
-    output: xʲ x k:[+cg] k:[+long] {,j,xʲ}
-    rule: tɬ tɬ:[+long] tɬ:[+cg] tɬ:[+long,+cg] dɮ > xʲ x k:[+cg] k:[+long] {,j,xʲ}
+    output: xʲ x k:[+cg] k:[+long] {j,xʲ}
+    rule: tɬ tɬ:[+long] tɬ:[+cg] tɬ:[+long,+cg] dɮ > xʲ x k:[+cg] k:[+long] {j,xʲ}
   - rule_id: Agul-qːʼ
     source: index_diachronica.html:3968
     input: q:[+long,+cg]
@@ -29053,8 +29053,8 @@ sections:
     source: index_diachronica.html:7539
     input: j
     output: ∅
-    env: s_ (s:[+long]_?)
-    rule: j > ∅ / s_ (s:[+long]_?)
+    env: s_
+    rule: j > ∅ / s_
   - rule_id: French-ɛ
     source: index_diachronica.html:7540
     input: ɛ
@@ -38268,9 +38268,9 @@ sections:
     rule: x > k
   - rule_id: Cavineña-*ŕ
     source: index_diachronica.html:9500
-    input: '*r'
+    input: ɰ
     output: r
-    rule: '*r > r'
+    rule: ɰ > r
 - section: Proto-Tacanan to Chama
   index: 25.1.2
   rules:
@@ -38319,9 +38319,9 @@ sections:
     rule: n > ɲ / i_{o,a}
   - rule_id: Chama-r,*ŕ
     source: index_diachronica.html:9512
-    input: '{r,*r}'
+    input: '{r,ɰ}'
     output: '{∅,w,j}'
-    rule: '{r,*r} > {∅,w,j}'
+    rule: '{r,ɰ} > {∅,w,j}'
 - section: Proto-Tacanan to Reyesano
   index: 25.1.3
   rules:
@@ -38359,9 +38359,9 @@ sections:
     rule: w > β / _V:[+front]
   - rule_id: Reyesano-*ŕ
     source: index_diachronica.html:9523
-    input: '*r'
+    input: ɰ
     output: ∅
-    rule: '*r > ∅'
+    rule: ɰ > ∅
   - rule_id: Reyesano-j
     source: index_diachronica.html:9524
     input: j
@@ -38434,9 +38434,9 @@ sections:
     rule: j > tʃ / V_V
   - rule_id: Tacana-*ŕ
     source: index_diachronica.html:9539
-    input: '*r'
+    input: ɰ
     output: ∅
-    rule: '*r > ∅'
+    rule: ɰ > ∅
 - section: Proto-Mande to Bobo
   index: '26.1'
   rules:

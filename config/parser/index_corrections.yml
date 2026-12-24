@@ -736,3 +736,13 @@ rules:
                           This is a copy-vowel, qualitatively similar to the preceding one, 
                           as shown in the examples: zuk > zuku ‘you (erg.)’, nik > niki ‘I (erg.)’, 
                           gixonak > gixonaka ‘the man (erg.)’.
+        - rule:
+                  id: Agul-tɬ-tɬː-tɬʼ-tɬːʼ-dɮ
+                  content: "tɬ tɬː tɬʼ tɬːʼ dɮ → xʲ x kʼ kː {j,xʲ}"
+                  reason: |
+                          tɬ tɬː tɬʼ tɬːʼ dɮ → xʲ x kʼ kː {,j,xʲ}
+        - rule:
+                  id: French-j_3
+                  content: "j → ∅ / s_"
+                  reason: |
+                          j → ∅ / s_ (sː_?)

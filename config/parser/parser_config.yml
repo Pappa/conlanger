@@ -25,6 +25,8 @@ section_mappings:
   #   "H": "C[+laryngeal]"
   "20":
     "Q": "C[+click]"
+  "25":
+    "*ŕ": "ɰ"
   "32.2":
     "Y": "C[+palatal]"
   "35":

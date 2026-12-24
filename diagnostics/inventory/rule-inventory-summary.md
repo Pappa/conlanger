@@ -6,15 +6,15 @@
 - Rows: **9485** (one per compile-expanded validation target; optional outputs use `alt_idx`, multi-stage chains use `step_idx`)
 
 ## Rules
-- OK: **9241** (97.4%)
-- Fail: **175** (1.8%)
+- OK: **9246** (97.5%)
+- Fail: **170** (1.8%)
 - Skipped: **69** (0.7%)
 
 
 ## Corrections
 
-OK: **147/148**
-Fail: **1/148**
+OK: **149/150**
+Fail: **1/150**
 
 ### Failed corrections
 
@@ -30,8 +30,8 @@ Fail: **1/148**
 
 ## Sections
 
-- All OK: **533 / 656** (81.2%)
-- Some OK: **122 / 656** (18.6%)
+- All OK: **537 / 656** (81.9%)
+- Some OK: **118 / 656** (18.0%)
 - None OK: **1 / 656** (0.2%)
 - Sections skipped: **0 / 656** (0.0%)
 
@@ -41,13 +41,13 @@ Fail: **1/148**
 |------:|---------------|
 | 36 | `syntax_other` |
 | 28 | `expected_underscore` |
-| 21 | `expected_ipa` |
+| 19 | `expected_ipa` |
 | 17 | `unknown_character` |
 | 12 | `missing_slash_output_env` |
 | 9 | `unknown_feature` |
 | 9 | `expected_number` |
-| 8 | `empty_io_panic` |
 | 8 | `nested_brackets` |
+| 5 | `empty_io_panic` |
 | 5 | `stuff_after_word_bound` |
 | 4 | `prose_or_expected_arrow` |
 | 3 | `panic_other` |
@@ -215,10 +215,8 @@ Fail: **1/148**
 | 3 | `ʷ` |
 | 2 | `{` |
 | 2 | `ʲ` |
-| 1 | `,` |
-| 1 | `*` |
 | 1 | `ʱ` |
-| 1 | `_` |
+| 1 | `∅` |
 | 1 | `@` |
 ### expected_ipa (description)
 
@@ -317,8 +315,8 @@ Fail: **1/148**
 
 | count | description |
 |------:|-------------|
-| 5 | `The input of an insertion rule must only contain `*` or `∅`` |
 | 3 | `The output of a deletion rule must only contain `*` or `∅`` |
+| 2 | `The input of an insertion rule must only contain `*` or `∅`` |
 
 ### incomplete_matrix (error_token)
 

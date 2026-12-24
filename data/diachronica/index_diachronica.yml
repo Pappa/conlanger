@@ -28140,7 +28140,6 @@ sections:
       - - kː
       - - kind: set
           members:
-          - []
           - - j
           - - xʲ
   - rule_id: Agul-qːʼ
@@ -67568,12 +67567,6 @@ sections:
       patterns:
       - - s
         - _
-        - ' '
-        - kind: optional
-          items:
-          - sː
-          - _
-          - '?'
   - rule_id: French-ɛ
     source: index_diachronica.html:7540
     raw: ɛ → ɛa / _l{C,#}
@@ -86063,7 +86056,7 @@ sections:
     source: index_diachronica.html:9500
     raw: '*ŕ → r'
     stages:
-    - '*r'
+    - ɰ
     - r
 - section: Proto-Tacanan to Chama
   index: 25.1.2
@@ -86151,7 +86144,7 @@ sections:
     - kind: set
       members:
       - - r
-      - - '*r'
+      - - ɰ
     - kind: set
       members:
       - - null
@@ -86225,7 +86218,7 @@ sections:
     source: index_diachronica.html:9523
     raw: '*ŕ → ∅'
     stages:
-    - '*r'
+    - ɰ
     - null
   - rule_id: Reyesano-j
     source: index_diachronica.html:9524
@@ -86347,7 +86340,7 @@ sections:
     source: index_diachronica.html:9539
     raw: '*ŕ → ∅'
     stages:
-    - '*r'
+    - ɰ
     - null
 - section: Mande
   index: '26'
