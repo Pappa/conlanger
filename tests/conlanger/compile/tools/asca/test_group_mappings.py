@@ -176,3 +176,16 @@ def test_apply_asca_group_mappings_after_marked_class_letter(text, expected):
         "R̊": "C:[+syl]",
     }
     assert apply_asca_group_mappings_to_string(text, mappings) == expected
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("Kʷ", "K:[+labial]"),
+        ("{K(ʷ),s}_", "{K:[+labial],K,s}_"),
+        ("Qʷ", "Q:[+round]"),
+    ],
+)
+def test_apply_asca_group_mappings_native_grouping_labialized(text, expected):
+    mappings = {"Kʷ": "K:[+labial]"}
+    assert apply_asca_group_mappings_to_string(text, mappings) == expected

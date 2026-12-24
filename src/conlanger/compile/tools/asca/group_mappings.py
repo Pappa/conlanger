@@ -47,7 +47,24 @@ _CLASS_AFTER_LABIALIZED = (
 )
 
 _LABIAL = "\u02b7"
-_ASCA_NATIVE_GROUPINGS = frozenset("COSPFLNGV")
+ASCA_NATIVE_GROUPINGS = frozenset(
+    {
+        # Class Groupings
+        "C",  # -> Consonants (obstruents and sonorants)          (equiv. to [+cons, -syll])
+        "O",  # -> Obstruents (plosives, fricatives, affricates)  (equiv. to [+cons, -syll, -son])
+        "P",  # -> Plosives                                       (equiv, to [+cons, -syll, -son, -delrel, -cont])
+        "F",  # -> Fricatives                                     (equiv, to [+cons, -syll, -son, -approx, +cont])
+        "S",  # -> Sonorants  (nasals and liquids)                (equiv. to [+cons, -syll, +son])
+        "L",  # -> Liquids                                        (equiv. to [+cons, -syll, +son, +approx])
+        "N",  # -> Nasals                                         (equiv. to [+cons, -syll, +son, -approx, +nasal])
+        "G",  # -> Glides                                         (equiv. to [-cons, -syll, +son])
+        "V",  # -> Vowels                                         (equiv. to [-cons, +syll, +son])
+        # Place Groupings
+        "K",  # -> Velar Consonants                               (equiv. to [+cons, -fr, +bk, +hi, -lo])
+        "Q",  # -> Uvular Consonants                              (equiv. to [+cons, -fr, -bk, +hi, -lo])
+        "J",  # -> Palatal Consonants                             (equiv. to [+cons, +fr, -bk, +hi, -lo, +dist])
+    }
+)
 
 
 def _labialize_mapping(mapping: str) -> str:
@@ -75,15 +92,18 @@ def expand_grouping_letter(
     *,
     labial: bool,
 ) -> str:
+    # An explicit labialized row (e.g. Kʷ) wins over deriving it from the base.
+    if labial and letter + _LABIAL in mappings:
+        return mappings[letter + _LABIAL]
     if letter in mappings:
         mapping = mappings[letter]
         return _labialize_mapping(mapping) if labial else mapping
-    if letter in _ASCA_NATIVE_GROUPINGS:
+    if letter in ASCA_NATIVE_GROUPINGS:
         return f"{letter}:[+round]" if labial else letter
     return letter
 
 
-def _grouping_letter_pattern(keys: set[str]) -> str:
+def grouping_letter_pattern(keys: set[str]) -> str:
     return "|".join(re.escape(key) for key in sorted(keys, key=len, reverse=True))
 
 
@@ -94,7 +114,7 @@ def _class_letter_pattern(
     after: str,
     suffix: str = "",
 ) -> re.Pattern[str]:
-    letters = _grouping_letter_pattern(keys)
+    letters = grouping_letter_pattern(keys)
     return re.compile(rf"{before}({letters}){suffix}{after}")
 
 
@@ -104,7 +124,7 @@ def _apply_asca_group_mappings_outside_brackets(
 ) -> str:
     """Expand Index class letters outside ``[...]`` feature matrices."""
     index_keys = set(mappings.keys())
-    labial_keys = index_keys | _ASCA_NATIVE_GROUPINGS
+    labial_keys = index_keys | ASCA_NATIVE_GROUPINGS
 
     optional_labial = _class_letter_pattern(
         labial_keys,
@@ -137,7 +157,7 @@ def _apply_asca_group_mappings_outside_brackets(
 
     # No before-boundary: every mapped letter expands, whatever precedes it. A
     # single pass also means mapping results are never re-expanded.
-    bare = re.compile(rf"({_grouping_letter_pattern(index_keys)}){_CLASS_AFTER}")
+    bare = re.compile(rf"({grouping_letter_pattern(index_keys)}){_CLASS_AFTER}")
     return bare.sub(
         lambda match: expand_grouping_letter(match.group(1), mappings, labial=False),
         text,

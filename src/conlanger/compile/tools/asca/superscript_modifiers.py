@@ -23,8 +23,9 @@ from __future__ import annotations
 import re
 
 from conlanger.compile.tools.asca.group_mappings import (
-    _grouping_letter_pattern,
+    ASCA_NATIVE_GROUPINGS,
     expand_grouping_letter,
+    grouping_letter_pattern,
 )
 from conlanger.compile.tools.features import (
     apply_features_to_token,
@@ -34,7 +35,6 @@ from conlanger.utils.bracket_scanner import is_square_bracket_wrapped
 
 _GROUPING_PREC = r"(?:^|(?<=[\{\[\s/,>_A-Z#$%|!\(-]))"
 _GROUPING_FOLLOW = r"(?=[:,\[\]\{\}\s/>_#$%|!\)-]|$|[A-Z]|[a-z\u0250-\u02AF])"
-_ASCA_NATIVE_GROUPINGS = frozenset("COSPFLNGV")
 
 _LABIAL = "\u02b7"
 _PALATAL = "\u02b2"
@@ -75,11 +75,11 @@ def _apply_class_letter_modifiers_outside_brackets(
     index_keys: set[str],
     mappings: dict[str, str],
 ) -> str:
-    class_keys = index_keys | _ASCA_NATIVE_GROUPINGS
+    class_keys = index_keys | ASCA_NATIVE_GROUPINGS
     if not text or not class_keys:
         return text
 
-    letter_pattern = _grouping_letter_pattern(class_keys)
+    letter_pattern = grouping_letter_pattern(class_keys)
 
     for modifier, features in _MODIFIER_FEATURES.items():
         suffix = re.compile(

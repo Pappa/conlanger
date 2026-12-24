@@ -97,9 +97,9 @@ Per-field transforms run on `input`, `output`, `env`, and `exception` separately
 
 **Bare letters:** expansion is a single pass with no Before check, so a letter expands after any character, including lowercase IPA prefixes (`rK`, `sTP`, `nQ`, `hR`) and other class letters written with marks (`R̊H`). Mapping results are never re-expanded (`S` → `P` stays `P`).
 
-**Blocked (intentionally):** subscript digits (`C₁`, `S₁` unchanged). **Mapped uppercase class letters** in a rule segment expand even after a lowercase IPA prefix (`rK`, `sTP`, `nQ`) — the uppercase letter is always the class, not part of a literal digraph. Labialized forms (`Kʷ`, `K(ʷ)`) use separate passes before bare expansion (`R̊Hʷ`).
+**Blocked (intentionally):** subscript digits (`C₁`, `S₁` unchanged). **Mapped uppercase class letters** in a rule segment expand even after a lowercase IPA prefix (`rK`, `sTP`, `nQ`) — the uppercase letter is always the class, not part of a literal digraph. Labialized forms (`Kʷ`, `K(ʷ)`) use separate passes before bare expansion (`R̊Hʷ`). A mapping row for the labialized letter (`Kʷ`) takes priority over deriving it from the base letter.
 
-Unmapped uppercase letters that pass both boundaries but are not in `CompilerConfig.group_mappings` and are not ASCA-native groupings (`C`, `O`, `S`, `P`, `F`, `L`, `N`, `G`, `V`) stay literal.
+Unmapped uppercase letters that pass both boundaries but are not in `CompilerConfig.group_mappings` and are not ASCA-native groupings (`C`, `O`, `P`, `F`, `S`, `L`, `N`, `G`, `V`, `K`, `Q`, `J`) stay literal.
 
 ---
 
