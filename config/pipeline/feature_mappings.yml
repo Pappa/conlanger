@@ -2,8 +2,7 @@ glottal:
   mapping_kind: rename_polarity
   asca_target: place
   confidence: medium
-  notes:
-    Index [±glottal] → ASCA place with polarity invert
+  notes: Index [±glottal] → ASCA place with polarity invert
 close-mid:
   mapping_kind: bundle
   asca_target: -hi,-lo,+tense
@@ -86,3 +85,9 @@ emphatic:
   notes:
     "Index [±emphatic] → ASCA rtr (note: emphatic is not present in the Index
     - the feature is created in manual_mappings"
+labiovelar:
+  mapping_kind: bundle
+  asca_target: +dorsal, +labial
+  confidence: high
+  host: C
+  notes: labiovelar consonant

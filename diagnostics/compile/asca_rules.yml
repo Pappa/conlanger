@@ -53470,8 +53470,8 @@ sections:
     source: index_diachronica.html:14390
     input: ∅
     output: ə
-    env: C:[+ labiovelar]_i
-    rule: ∅ > ə / C:[+ labiovelar]_i
+    env: C:[+dorsal, +labial]_i
+    rule: ∅ > ə / C:[+dorsal, +labial]_i
   - rule_id: Cantonese-Vowel-Shift-∅_2
     source: index_diachronica.html:14391
     input: ∅

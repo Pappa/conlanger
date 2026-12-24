@@ -9169,6 +9169,7 @@ section_index,section_name,rule_id,alt_idx,step_idx,source,ok,rule,failure_class
 46.11,Middle Chinese to Cantonese Vowel Shift (“The Inner-Outer Flip”),Cantonese-Vowel-Shift-a,,,index_diachronica.html:14387,OK,"a > ɔ / _{ŋ,k}",,,,,
 46.11,Middle Chinese to Cantonese Vowel Shift (“The Inner-Outer Flip”),Cantonese-Vowel-Shift-uə-yə,,,index_diachronica.html:14388,OK,"uə yə > ɔ œ / _{n,t}",,,,,
 46.11,Middle Chinese to Cantonese Vowel Shift (“The Inner-Outer Flip”),Cantonese-Vowel-Shift-ə,,,index_diachronica.html:14389,OK,"ə > ∅ / i_{ŋ,k}",,,,,
+46.11,Middle Chinese to Cantonese Vowel Shift (“The Inner-Outer Flip”),Cantonese-Vowel-Shift-∅,,,index_diachronica.html:14390,OK,"∅ > ə / C:[+dorsal, +labial]_i",,,,,
 46.11,Middle Chinese to Cantonese Vowel Shift (“The Inner-Outer Flip”),Cantonese-Vowel-Shift-∅_2,,,index_diachronica.html:14391,OK,∅ > ə / _u,,,,,
 46.11,Middle Chinese to Cantonese Vowel Shift (“The Inner-Outer Flip”),Cantonese-Vowel-Shift-V,,,index_diachronica.html:14392,OK,V > V:[+long] / _#,,,,,
 46.11,Middle Chinese to Cantonese Vowel Shift (“The Inner-Outer Flip”),Cantonese-Vowel-Shift-ə_2,,,index_diachronica.html:14394,OK,ə > a,,,,,

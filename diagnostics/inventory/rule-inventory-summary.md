@@ -6,8 +6,8 @@
 - Rows: **9485** (one per compile-expanded validation target; optional outputs use `alt_idx`, multi-stage chains use `step_idx`)
 
 ## Rules
-- OK: **9248** (97.5%)
-- Fail: **168** (1.8%)
+- OK: **9249** (97.5%)
+- Fail: **167** (1.8%)
 - Skipped: **69** (0.7%)
 
 
@@ -30,8 +30,8 @@ Fail: **1/150**
 
 ## Sections
 
-- All OK: **537 / 656** (81.9%)
-- Some OK: **118 / 656** (18.0%)
+- All OK: **538 / 656** (82.0%)
+- Some OK: **117 / 656** (17.8%)
 - None OK: **1 / 656** (0.2%)
 - Sections skipped: **0 / 656** (0.0%)
 
@@ -44,8 +44,8 @@ Fail: **1/150**
 | 17 | `unknown_character` |
 | 17 | `expected_ipa` |
 | 12 | `missing_slash_output_env` |
-| 9 | `unknown_feature` |
 | 9 | `expected_number` |
+| 8 | `unknown_feature` |
 | 8 | `nested_brackets` |
 | 5 | `empty_io_panic` |
 | 5 | `stuff_after_word_bound` |
@@ -165,7 +165,6 @@ Fail: **1/150**
 | 1 | `posttonic` | `sonor` |
 | 1 | `tonic` | `cons` |
 | 1 | `accent` | `cont` |
-| 1 | `labiovelar` | `labiodental` |
 
 ### expected_number (error_token)
 
