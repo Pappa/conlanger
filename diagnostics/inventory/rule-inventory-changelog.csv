@@ -8,3 +8,7 @@ section_index,rule_id,alt_idx,step_idx,source,ok,timestamp
 38.1.1.1,Ahom-xʷ-Kʷ,,,index_diachronica.html:13088,FAILED,2026-12-23T20:25:10Z
 17.10.1,Proto-Indo-Aryan-R̊H,,,index_diachronica.html:6848,OK,2026-12-24T11:05:18Z
 17.10.1,Proto-Indo-Aryan-R̊H_2,,,index_diachronica.html:6849,OK,2026-12-24T11:05:18Z
+17.13,Proto-Tocharian-i,,,index_diachronica.html:8277,OK,2026-12-24T11:28:44Z
+29.1.1,Proto-Athabaskan-Qʷ,,0,index_diachronica.html:9939,OK,2026-12-24T11:28:44Z
+29.1.1,Proto-Athabaskan-Qʷ,,1,index_diachronica.html:9939,OK,2026-12-24T11:28:44Z
+38.1.1.1,Ahom-xʷ-Kʷ,,,index_diachronica.html:13088,OK,2026-12-24T11:28:44Z

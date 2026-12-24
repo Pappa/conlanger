@@ -33255,8 +33255,8 @@ sections:
     source: index_diachronica.html:8277
     input: i
     output: ə
-    env: '{C:[+labial],K,Kʷ,s}_'
-    rule: i > ə / {C:[+labial],K,Kʷ,s}_
+    env: '{C:[+labial],K:[+labial],K,s}_'
+    rule: i > ə / {C:[+labial],K:[+labial],K,s}_
   - rule_id: Proto-Tocharian-Ci
     source: index_diachronica.html:8278
     input: Ci
@@ -39553,12 +39553,12 @@ sections:
   - rule_id: Proto-Athabaskan-Qʷ
     source: index_diachronica.html:9939
     steps:
-    - input: Qʷ
-      output: Qʷ
-      rule: Qʷ > Qʷ
-    - input: Qʷ
+    - input: Q:[+round]
+      output: Q:[+round]
+      rule: Q:[+round] > Q:[+round]
+    - input: Q:[+round]
       output: Q
-      rule: Qʷ > Q
+      rule: Q:[+round] > Q
   - rule_id: Proto-Athabaskan-χʷ
     source: index_diachronica.html:9940
     alternatives:
@@ -49126,8 +49126,8 @@ sections:
   - rule_id: Ahom-xʷ-Kʷ
     source: index_diachronica.html:13088
     input: xʷ K:[+labial]
-    output: '{kʰ,x} {K,Kʷ}'
-    rule: xʷ K:[+labial] > {kʰ,x} {K,Kʷ}
+    output: '{kʰ,x} {K:[+labial],K}'
+    rule: xʷ K:[+labial] > {kʰ,x} {K:[+labial],K}
   - rule_id: Ahom-V
     source: index_diachronica.html:13089
     input: V
