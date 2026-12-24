@@ -191,8 +191,6 @@ skip_rules:
     reason: inserted segment unspecified
   - id: Tutelo-∅
     reason: inserted segment unspecified
-  - id: Basque-∅_7
-    reason: inserted segment unspecified
   - id: Pre-Slavic-Vowel-Changes-i
     reason: chained optional multi-output; structurally unrepresentable in ASCA (ticket 84)
   - id: Basque-*L

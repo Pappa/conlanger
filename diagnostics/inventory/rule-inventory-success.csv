@@ -9011,6 +9011,7 @@ section_index,section_name,rule_id,alt_idx,step_idx,source,ok,rule,failure_class
 44.2,Proto-Basque to Basque,Basque-∅_5,,,index_diachronica.html:14161,OK,∅ > j / u_V,,,,,
 44.2,Proto-Basque to Basque,"Basque-w,y",,,index_diachronica.html:14162,OK,"{w,y} > ∅ / _ja",,,,,
 44.2,Proto-Basque to Basque,Basque-∅_6,,,index_diachronica.html:14163,OK,∅ > m / o$_V,,,,,
+44.2,Proto-Basque to Basque,Basque-∅_7,,,index_diachronica.html:14164,OK,∅ > 0 / V=0k_#,,,,,
 44.2,Proto-Basque to Basque,Basque-e_5,,,index_diachronica.html:14165,OK,e > ∅ / #_,,,,,
 44.2,Proto-Basque to Basque,Basque-e_6,,,index_diachronica.html:14166,OK,e > j / #_V,,,,,
 44.2,Proto-Basque to Basque,Basque-a_2,,,index_diachronica.html:14167,OK,a > ∅ / _V,,,,,

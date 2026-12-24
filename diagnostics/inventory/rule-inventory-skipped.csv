@@ -64,6 +64,5 @@ section_index,section_name,rule_id,alt_idx,step_idx,source,ok,rule,failure_class
 37.2.7.3,Proto-Ohio-Valley to Tutelo,Tutelo-∅,,,index_diachronica.html:13060,SKIPPED,,rule_skipped,,,,held-out (commented rule)
 42.1,Proto-Uralic to Pre-Finnic,Pre-Finnic-a,,,index_diachronica.html:13768,SKIPPED,,rule_skipped,,,,held-out (commented rule)
 44.2,Proto-Basque to Basque,Basque-*L,,,index_diachronica.html:14134,SKIPPED,,rule_skipped,,,,held-out (commented rule)
-44.2,Proto-Basque to Basque,Basque-∅_7,,,index_diachronica.html:14164,SKIPPED,,rule_skipped,,,,held-out (commented rule)
 46.14,Pre-Slavic Vowel Changes,Pre-Slavic-Vowel-Changes-i,,,index_diachronica.html:14438,SKIPPED,,rule_skipped,,,,held-out (commented rule)
 46.19,Southern [United States] Shift (English),Southern-United-States-Shift-English-aɪ_4,,,index_diachronica.html:14479,SKIPPED,,rule_skipped,,,,held-out (commented rule)

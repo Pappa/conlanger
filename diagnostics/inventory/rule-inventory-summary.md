@@ -6,15 +6,15 @@
 - Rows: **9485** (one per compile-expanded validation target; optional outputs use `alt_idx`, multi-stage chains use `step_idx`)
 
 ## Rules
-- OK: **9240** (97.4%)
+- OK: **9241** (97.4%)
 - Fail: **177** (1.9%)
-- Skipped: **68** (0.7%)
+- Skipped: **67** (0.7%)
 
 
 ## Corrections
 
-OK: **146/147**
-Fail: **1/147**
+OK: **147/148**
+Fail: **1/148**
 
 ### Failed corrections
 
@@ -23,7 +23,6 @@ Fail: **1/147**
 
 ## Unspecified insertions
 
-- `Basque-∅_7` — `SKIPPED`
 - `Cypriot-Arabic-∅` — `SKIPPED`
 - `Hidatsa-∅` — `SKIPPED`
 - `Ofo-∅` — `SKIPPED`

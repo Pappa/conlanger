@@ -727,3 +727,12 @@ rules:
                   reason: |
                           Inserted vowels named by the source gloss, which says the vowel is "usually" one of
                           these with this tone; the conditions are unclear
+        - rule:
+                  id: Basque-∅_7
+                  content: "∅ → V₀ / V₀k_# (Zeberio Biscayan)"
+                  reason: |
+                          ∅ → V / Vk_# (Zeberio Biscayan)
+                          From the source:
+                          This is a copy-vowel, qualitatively similar to the preceding one, 
+                          as shown in the examples: zuk > zuku ‘you (erg.)’, nik > niki ‘I (erg.)’, 
+                          gixonak > gixonaka ‘the man (erg.)’.

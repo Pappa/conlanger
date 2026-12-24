@@ -129601,9 +129601,24 @@ sections:
   - rule_id: Basque-∅_7
     source: index_diachronica.html:14164
     raw: ∅ → V / Vk_# (Zeberio Biscayan)
-    stages: []
-    comment: inserted segment unspecified
-    status: skipped
+    stages:
+    - null
+    - subscript:
+        kind: identity
+        index: 0
+      kind: class
+      value: V
+    env:
+      patterns:
+      - - subscript:
+            kind: identity
+            index: 0
+          kind: class
+          value: V
+        - k
+        - _
+        - '#'
+    comment: (Zeberio Biscayan)
   - rule_id: Basque-e_5
     source: index_diachronica.html:14165
     raw: 'e → ∅ / #_ (Navarrese, rare)'

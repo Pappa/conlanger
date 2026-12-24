@@ -52627,8 +52627,10 @@ sections:
     rule: ∅ > m / o$_V
   - rule_id: Basque-∅_7
     source: index_diachronica.html:14164
-    status: skipped
-    rule: "#\t∅ → V / Vk_# (Zeberio Biscayan)"
+    input: ∅
+    output: '0'
+    env: V=0k_#
+    rule: ∅ > 0 / V=0k_#
   - rule_id: Basque-e_5
     source: index_diachronica.html:14165
     input: e
