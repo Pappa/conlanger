@@ -85,6 +85,7 @@ _(none)_
 | [0060-task-split-feature-mappings-parse-compile.md](0060-task-split-feature-mappings-parse-compile.md) | Split feature mappings: parse vs compile paths; blocks structured parser work. | resolved |
 | [0061-task-length-mark-plus-long-feature.md](0061-task-length-mark-plus-long-feature.md) | Length `ː` → `+long` on legacy path before structured parser (after **0060**). | wontfix |
 | [0078-task-native-structured-compile.md](0078-task-native-structured-compile.md) | Option C: compile typed rules straight to ASCA; maintainer undecided. | needs-triage |
+| [0085-task-cross-word-boundary-rules.md](0085-task-cross-word-boundary-rules.md) | Compile cross-word rules with ASCA `##`. | needs-triage |
 
 ## Spikes
 
