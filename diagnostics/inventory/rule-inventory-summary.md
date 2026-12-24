@@ -6,8 +6,8 @@
 - Rows: **9483** (one per compile-expanded validation target; optional outputs use `alt_idx`, multi-stage chains use `step_idx`)
 
 ## Rules
-- OK: **9238** (97.4%)
-- Fail: **182** (1.9%)
+- OK: **9241** (97.4%)
+- Fail: **179** (1.9%)
 - Skipped: **63** (0.7%)
 
 
@@ -22,8 +22,8 @@ Fail: **1/146**
 
 ## Sections
 
-- All OK: **534 / 656** (81.4%)
-- Some OK: **121 / 656** (18.4%)
+- All OK: **535 / 656** (81.6%)
+- Some OK: **120 / 656** (18.3%)
 - None OK: **1 / 656** (0.2%)
 - Sections skipped: **0 / 656** (0.0%)
 
@@ -33,7 +33,7 @@ Fail: **1/146**
 |------:|---------------|
 | 38 | `syntax_other` |
 | 28 | `expected_underscore` |
-| 25 | `expected_ipa` |
+| 22 | `expected_ipa` |
 | 17 | `unknown_character` |
 | 12 | `missing_slash_output_env` |
 | 9 | `unknown_feature` |
@@ -204,9 +204,9 @@ Fail: **1/146**
 
 | count | error_token |
 |------:|-------------|
-| 10 | `(` |
-| 3 | `ʷ` |
+| 7 | `(` |
 | 3 | `…` |
+| 3 | `ʷ` |
 | 2 | `{` |
 | 2 | `ʲ` |
 | 1 | `,` |

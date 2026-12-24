@@ -11,6 +11,7 @@ Taxonomy
 | Embedded env suffix | ``_k(ʷ)``, ``_V:[+front]k(ʷ)`` | ``_{k,kʷ}``, ``_V:[+front]{k,kʷ}`` |
 | Optional modifier on features | ``e:[+long](ʲ)`` | ``{e:[+long],eʲ:[+long]}`` |
 | Optional infix / prefix | ``o(ji)``, ``(v)w`` | ``{o,oji}``, ``{vw,w}`` |
+| Prefix optional + later optional | ``(h)ə(N)P`` | ``{həP,həNP,əP,əNP}`` |
 | Optional inside set member | ``{(d)l,θ}``, ``{k(ʼ),q}`` | flatten member alternates into the set |
 | In-member optional + tail | ``{k(ʷ)es,keθ}`` | ``{kʷes,kes,keθ}`` |
 | Editorial uncertainty | ``(?)``, ``{ɡ,q}(?)`` | strip |
@@ -254,8 +255,10 @@ def _expand_optional_in_token(token: str) -> list[str]:
         prefix = _normalize_optional_inner(prefix_match.group(1))
         rest = prefix_match.group(2)
         if prefix in {_GLOTTAL, "ˀ"}:
-            return [f"ʔ{rest}", rest]
-        return [f"{prefix}{rest}", rest]
+            prefix = "ʔ"
+        # The rest may hold further optionals, e.g. ``(h)ə(N)P``.
+        rests = _expand_optional_in_token(rest) if "(" in rest else [rest]
+        return list(dict.fromkeys([f"{prefix}{item}" for item in rests] + rests))
 
     match = re.match(
         rf"^({IPA_SEGMENT})(:\[[^\]]+\])?\(([^)]+)\)(.*)$",

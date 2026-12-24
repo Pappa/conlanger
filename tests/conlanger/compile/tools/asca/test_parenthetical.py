@@ -3,6 +3,7 @@
 import pytest
 
 from conlanger.compile.models.rules import DiachronicSeries
+from conlanger.compile.tools.asca.meta_notation import expand_meta_notation
 from conlanger.compile.tools.asca.parenthetical import (
     expand_index_parenthetical_notation,
 )
@@ -135,3 +136,18 @@ def test_parenthetical_inventory_representatives_validate(inp, out, env):
         rule["env"] = env
     section = {"index": "1", "section": "paren", "rules": [rule]}
     assert_series_valid_for_asca(DiachronicSeries(section, "asca"))
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("(h)ə(N)P", "{həP,həNP,əP,əNP}"),
+        ("(t)ʃ(ʷ)", "{tʃ,tʃʷ,ʃ,ʃʷ}"),
+        ("(ˀ)a(n)", "{ʔa,ʔan,a,an}"),
+        ("{i(d)ʒ,(d)ʒ}", "{iʒ,idʒ,dʒ,ʒ}"),
+        ("(C)(C)_#", "{CC_#,C_#,_#}"),
+        ("(j){u,ʌ}", "{ju,jʌ,u,ʌ}"),
+    ],
+)
+def test_prefix_optional_followed_by_later_optional(text, expected):
+    assert expand_meta_notation(text) == expected

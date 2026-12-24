@@ -6645,9 +6645,9 @@ sections:
   - rule_id: Proto-Bali-Sasak-Sumbawan-HəS
     source: index_diachronica.html:2540
     input: C:[+laryngeal]əP
-    output: '{hə(N)P,ə(N)P}'
+    output: '{həP,həNP,əP,əNP}'
     env: '#_'
-    rule: 'C:[+laryngeal]əP > {hə(N)P,ə(N)P} / #_'
+    rule: 'C:[+laryngeal]əP > {həP,həNP,əP,əNP} / #_'
 - section: Proto-Bali-Sasak-Sumbawan to Balinese
   index: 10.1.1.1
   rules:
@@ -31339,8 +31339,8 @@ sections:
       output: ʒ
       rule: sj > ʒ
     - input: ʒ
-      output: '{i(d)ʒ,(d)ʒ}'
-      rule: ʒ > {i(d)ʒ,(d)ʒ}
+      output: '{idʒ,iʒ,dʒ,ʒ}'
+      rule: ʒ > {idʒ,iʒ,dʒ,ʒ}
   - rule_id: Old-Provençal-sj_2
     source: index_diachronica.html:7928
     alternatives:
@@ -31487,8 +31487,8 @@ sections:
   - rule_id: Old-Provençal-stʃ_2
     source: index_diachronica.html:7945
     input: stʃ
-    output: '{i(t)ʃ,(t)ʃ}'
-    rule: stʃ > {i(t)ʃ,(t)ʃ}
+    output: '{itʃ,iʃ,tʃ,ʃ}'
+    rule: stʃ > {itʃ,iʃ,tʃ,ʃ}
   - rule_id: Old-Provençal-stʃ_3
     source: index_diachronica.html:7946
     input: stʃ
@@ -40982,8 +40982,8 @@ sections:
     source: index_diachronica.html:10752
     input: V=0
     output: ∅
-    env: '{V(C)0,VC(C)0} {C(C)_#,(C)_#}'
-    rule: V=0 > ∅ / {V(C)0,VC(C)0} {C(C)_#,(C)_#}
+    env: '{V(C)0,VC(C)0} {CC_#,C_#,_#}'
+    rule: V=0 > ∅ / {V(C)0,VC(C)0} {CC_#,C_#,_#}
   - rule_id: Bardi-V
     source: index_diachronica.html:10754
     input: V:[+stress, +stress]
