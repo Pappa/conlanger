@@ -1,21 +1,27 @@
 Type: task
-Status: needs-detail
+Status: ready
 Plan: [0003-plan-cleaned-rule-index.md](0003-plan-cleaned-rule-index.md)
-Overview: Correction pass for grouping letters on insertion rules after 0011.
-Blocked by: 0011
+Overview: Flag, correct or hold out insertions whose output is a class of sound.
 
 ## Problem Statement
 
-The `incomplete_matrix` cluster includes insertion rules blocked until grouping-on-insertion policy exists.
+ASCA cannot insert a class letter or a bare feature matrix. It reports this only when a word matches the rule environment, so five of the six affected rules show as `OK` in the inventory.
 
 ## Description
 
-Implement the correction pass per resolved policy on [0011](0011-decision-asca-grouping-insertion.md).
+Apply the policy in [0011](0011-decision-asca-grouping-insertion.md): add a static check to validate, report the affected rules in the inventory summary, correct Cherokee-∅ and hold out the other five.
+
+An insertion has a **class output** when any inserted element is a class letter (with or without modifiers, such as `V:[+long]`) or a bare feature matrix. A named segment with modifiers, such as `a:[+long]`, is not a class output. Nor is a reference to a captured segment.
 
 ## Acceptance Criteria
 
-- [ ] Target cluster rules compile or are explicitly held out with documented reason in **Answer**.
-- [ ] Inventory ok delta recorded in **Answer**.
+- [ ] Validate marks an insertion with a class output `FAILED` with failure class `incomplete_matrix`, even when no probe word matches the environment. Tests cover a class letter, a modified class letter, a bare matrix, a named segment and a modified named segment.
+- [ ] `validate_rules` writes a `## Unspecified insertions` section in `rule-inventory-summary.md`. It lists each rule held out with the reason `inserted segment unspecified` and each rule the check fails, with its `rule_id` and `ok` value. It shows `_(none)_` when there are no such rules. The file is not edited by hand.
+- [ ] Cherokee-∅ is corrected to three optional outputs, `aː`, `iː` and `ʌ̃ː`, each with the high rising tone, in environment `C_#`. All three are `OK`. The source says the vowel is "usually" one of these; the correction `reason` records that.
+- [ ] Cypriot-Arabic-∅, Hidatsa-∅, Ofo-∅, Tutelo-∅ and Basque-∅_7 are `SKIPPED` with the reason `inserted segment unspecified`.
+- [ ] The commented-out Cypriot-Arabic-∅ entry in `config/parser/index_corrections.yml` is removed.
+- [ ] [validate.md](../../docs/system/validate.md) describes the check and the new summary section.
+- [ ] The inventory is regenerated and the change in `OK`, `FAILED` and `SKIPPED` counts is recorded in **Answer**.
 - [ ] **`Status: resolved`**; sync plan table; `uv run check` ([backlog.md](../../docs/agents/backlog.md) § Closing a backlog item).
 
 ## Comments

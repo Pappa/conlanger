@@ -31,6 +31,7 @@ A parallel track (structured rules) is tracked in [0077](0077-plan-structured-ru
 - [Agent documentation](0029-decision-agent-documentation.md): GLOSSARY + SYSTEM + backlog closure checklist; plan indexes decisions.
 - [Pipeline vs validate compile mode](0053-decision-compile-sample-mode-and-yaml-fields.md): `sample_alternatives`; no default YAML; explicit `--compiler-config`; v4 fields.
 - [Structured rules phase-1 gates](0059-decision-structured-rules-phase1-gates.md): moved to [0077](0077-plan-structured-rules-migration.md). Tasks [0060](0060-task-split-feature-mappings-parse-compile.md) (resolved) and [0061](0061-task-length-mark-plus-long-feature.md) (`wontfix`) remain on this plan.
+- [Class outputs on insertion](0011-decision-asca-grouping-insertion.md): no representative segment; correct only with source evidence, otherwise hold out; validate flags them statically.
 
 ## Not yet specified
 
@@ -60,7 +61,7 @@ _(none)_
 | [0027-decision-parse-compile-package-hygiene.md](0027-decision-parse-compile-package-hygiene.md) | Package seams and operator split (2026). | resolved |
 | [0028-decision-inventory-ok-semantics.md](0028-decision-inventory-ok-semantics.md) | Inventory **ok** enum and validate targets. | resolved |
 | [0029-decision-agent-documentation.md](0029-decision-agent-documentation.md) | Agent doc entry and closure. | resolved |
-| [0011-decision-asca-grouping-insertion.md](0011-decision-asca-grouping-insertion.md) | Grouping letters on insertion rules. | ready |
+| [0011-decision-asca-grouping-insertion.md](0011-decision-asca-grouping-insertion.md) | Grouping letters on insertion rules. | resolved |
 | [0013-decision-section-mappings-feature-matrices.md](0013-decision-section-mappings-feature-matrices.md) | **section_mappings** feature matrices and YAML compile. | ready |
 | [0014-decision-composed-chain-path-inventory-policy.md](0014-decision-composed-chain-path-inventory-policy.md) | Composed chain path inventory policy. | ready |
 | [0053-decision-compile-sample-mode-and-yaml-fields.md](0053-decision-compile-sample-mode-and-yaml-fields.md) | Pipeline vs validate compile mode and v4 compiled-rule shape. | resolved |
@@ -69,7 +70,7 @@ _(none)_
 
 | Task | Overview | Status |
 |------|----------|--------|
-| [0012-task-correction-pass-asca-grouping-insertion.md](0012-task-correction-pass-asca-grouping-insertion.md) | Correction pass: grouping on insertion rules after **0011**. | needs-detail |
+| [0012-task-correction-pass-asca-grouping-insertion.md](0012-task-correction-pass-asca-grouping-insertion.md) | Flag, correct or hold out insertions with a class output. | ready |
 | [0045-task-expected-underscore-syllable-compile-review.md](0045-task-expected-underscore-syllable-compile-review.md) | Classify `expected_underscore` failures; syllable-position compile fix families. | resolved |
 | [0046-task-position-in-open-closed-syllable-scope.md](0046-task-position-in-open-closed-syllable-scope.md) | `position.in` open/closed → `<(..)_(..)>:[±F]` (F2). | resolved |
 | [0047-task-whole-field-syllable-matrix-env-scope.md](0047-task-whole-field-syllable-matrix-env-scope.md) | Whole-field `U[±F]` env → underline scope (F1). | resolved |
