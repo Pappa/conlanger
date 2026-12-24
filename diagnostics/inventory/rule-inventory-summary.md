@@ -7,8 +7,8 @@
 
 ## Rules
 - OK: **9238** (97.4%)
-- Fail: **183** (1.9%)
-- Skipped: **62** (0.7%)
+- Fail: **182** (1.9%)
+- Skipped: **63** (0.7%)
 
 
 ## Corrections
@@ -33,7 +33,7 @@ Fail: **1/146**
 |------:|---------------|
 | 38 | `syntax_other` |
 | 28 | `expected_underscore` |
-| 26 | `expected_ipa` |
+| 25 | `expected_ipa` |
 | 17 | `unknown_character` |
 | 12 | `missing_slash_output_env` |
 | 9 | `unknown_feature` |
@@ -207,12 +207,12 @@ Fail: **1/146**
 | 10 | `(` |
 | 3 | `ʷ` |
 | 3 | `…` |
-| 2 | `*` |
 | 2 | `{` |
 | 2 | `ʲ` |
+| 1 | `,` |
+| 1 | `*` |
 | 1 | `ʱ` |
 | 1 | `_` |
-| 1 | `,` |
 | 1 | `@` |
 ### expected_ipa (description)
 

@@ -1,6 +1,5 @@
 section_index,rule_id,error_token,rule
 10.1.1,Proto-Bali-Sasak-Sumbawan-HəS,(,"C:[+laryngeal]əP > {hə(N)P,ə(N)P} / #_ | ^ @ Rule 1, Line 1"
-10.5,"Proto-Ongan-c,*C,s,*S",*,"{c,C,s,*P} > c | ^ @ Rule 1, Line 1"
 11.5.1,Agul-tɬ-tɬː-tɬʼ-tɬːʼ-dɮ,",","tɬ tɬ:[+long] tɬ:[+cg] tɬ:[+long,+cg] dɮ > xʲ x k:[+cg] k:[+long] {,j,xʲ} | ^ @ Rule 1, Line 1"
 12.1.2,Tapanta-Abaza-tɕʷʼ-dʑʷ,{,"{tɕʷ:[+cg],tɕʷ} dʑʷ > {{tɕ:[+cg],tɕ},{tɕʷ:[+cg],tɕʷ},tʃʷ:[+cg],tʃʷ} {dʑ,dʑʷ,dʒʷ} | ^ @ Rule 1, Line 1"
 12.1.2,"Tapanta-Abaza-tʷʼ,dʷ",{,"{tʷ:[+cg],tʷ,dʷ} > {{tɕ:[+cg],tɕ},{tɕʷ:[+cg],tɕʷ},{tʃ:[+cg],tʃ},{tʃʷ:[+cg],tʃʷ}} {dʒ,dʒʷ,dʑ,dʑʷ} | ^ @ Rule 1, Line 1"

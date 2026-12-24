@@ -26762,18 +26762,9 @@ sections:
   - rule_id: Proto-Ongan-c,*C,s,*S
     source: index_diachronica.html:3782
     raw: '{c,*C,s,*S} → c (again, possibly a change from POn-PAn, if it existed)'
-    stages:
-    - kind: set
-      members:
-      - - c
-      - - kind: class
-          value: C
-      - - s
-      - - '*'
-        - kind: class
-          value: S
-    - c
-    comment: (again, possibly a change from POn-PAn, if it existed)
+    stages: []
+    comment: Unsure how to represent
+    status: skipped
   - rule_id: Proto-Ongan-S
     source: index_diachronica.html:3783
     raw: S → ∅ / _#

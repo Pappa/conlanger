@@ -314,3 +314,5 @@ skip_rules:
     reason: "Unsure how to represent"
   - id: Obokuitai-∅
     reason: "Unsure how to represent"
+  - id: Proto-Ongan-c,*C,s,*S
+    reason: "Unsure how to represent"

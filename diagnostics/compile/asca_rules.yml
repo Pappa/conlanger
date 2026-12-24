@@ -12056,9 +12056,8 @@ sections:
     rule: '{qʷ,ku,qu} > kʷ'
   - rule_id: Proto-Ongan-c,*C,s,*S
     source: index_diachronica.html:3782
-    input: '{c,C,s,*P}'
-    output: c
-    rule: '{c,C,s,*P} > c'
+    status: skipped
+    rule: "#\t{c,*C,s,*S} → c (again, possibly a change from POn-PAn, if it existed)"
   - rule_id: Proto-Ongan-S
     source: index_diachronica.html:3783
     input: P
