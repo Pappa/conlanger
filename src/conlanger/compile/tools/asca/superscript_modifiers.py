@@ -23,7 +23,7 @@ from __future__ import annotations
 import re
 
 from conlanger.compile.tools.asca.group_mappings import (
-    ASCA_NATIVE_GROUPINGS,
+    ASCA_GROUPINGS,
     expand_grouping_letter,
     grouping_letter_pattern,
 )
@@ -75,7 +75,7 @@ def _apply_class_letter_modifiers_outside_brackets(
     index_keys: set[str],
     mappings: dict[str, str],
 ) -> str:
-    class_keys = index_keys | ASCA_NATIVE_GROUPINGS
+    class_keys = index_keys | ASCA_GROUPINGS
     if not text or not class_keys:
         return text
 

@@ -47,7 +47,7 @@ _CLASS_AFTER_LABIALIZED = (
 )
 
 _LABIAL = "\u02b7"
-ASCA_NATIVE_GROUPINGS = frozenset(
+ASCA_GROUPINGS = frozenset(
     {
         # Class Groupings
         "C",  # -> Consonants (obstruents and sonorants)          (equiv. to [+cons, -syll])
@@ -98,7 +98,7 @@ def expand_grouping_letter(
     if letter in mappings:
         mapping = mappings[letter]
         return _labialize_mapping(mapping) if labial else mapping
-    if letter in ASCA_NATIVE_GROUPINGS:
+    if letter in ASCA_GROUPINGS:
         return f"{letter}:[+round]" if labial else letter
     return letter
 
@@ -124,7 +124,7 @@ def _apply_asca_group_mappings_outside_brackets(
 ) -> str:
     """Expand Index class letters outside ``[...]`` feature matrices."""
     index_keys = set(mappings.keys())
-    labial_keys = index_keys | ASCA_NATIVE_GROUPINGS
+    labial_keys = index_keys | ASCA_GROUPINGS
 
     optional_labial = _class_letter_pattern(
         labial_keys,
