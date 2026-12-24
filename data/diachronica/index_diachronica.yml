@@ -95899,9 +95899,7 @@ sections:
       patterns:
       - - _
         - a
-        - ' '
-        - kind: gap
-          repeat_of: lolwut
+    comment: (…lolwut)
   - rule_id: Papabuco-Chatino-h_2
     source: index_diachronica.html:10798
     raw: h → t / else (…again, lolwut)
@@ -95912,9 +95910,6 @@ sections:
       patterns:
       - - _
         - a
-        - ' '
-        - kind: gap
-          repeat_of: lolwut
     comment: (…again, lolwut)
   - rule_id: Papabuco-Chatino-j
     source: index_diachronica.html:10799

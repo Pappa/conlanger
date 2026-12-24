@@ -7091,6 +7091,8 @@ section_index,section_name,rule_id,alt_idx,step_idx,source,ok,rule,failure_class
 32.1.1,Proto-Chatino to Papabuco Chatino,Papabuco-Chatino-l,1,,index_diachronica.html:10794,OK,l > n,,,,,
 32.1.1,Proto-Chatino to Papabuco Chatino,Papabuco-Chatino-n,,,index_diachronica.html:10795,OK,n > nʲ,,,,,
 32.1.1,Proto-Chatino to Papabuco Chatino,Papabuco-Chatino-nʲ,,,index_diachronica.html:10796,OK,nʲ > l / #_i,,,,,
+32.1.1,Proto-Chatino to Papabuco Chatino,Papabuco-Chatino-h,,,index_diachronica.html:10797,OK,h > d / _a,,,,,
+32.1.1,Proto-Chatino to Papabuco Chatino,Papabuco-Chatino-h_2,,,index_diachronica.html:10798,OK,h > t // _a,,,,,
 32.1.1,Proto-Chatino to Papabuco Chatino,Papabuco-Chatino-j,,,index_diachronica.html:10799,OK,j > nʲ,,,,,
 32.1.1,Proto-Chatino to Papabuco Chatino,Papabuco-Chatino-i,,,index_diachronica.html:10800,OK,i > e / tʃ_,,,,,
 32.1.1,Proto-Chatino to Papabuco Chatino,Papabuco-Chatino-ı̃,,,index_diachronica.html:10801,OK,j̃ > i,,,,,

@@ -6,8 +6,8 @@
 - Rows: **9485** (one per compile-expanded validation target; optional outputs use `alt_idx`, multi-stage chains use `step_idx`)
 
 ## Rules
-- OK: **9246** (97.5%)
-- Fail: **170** (1.8%)
+- OK: **9248** (97.5%)
+- Fail: **168** (1.8%)
 - Skipped: **69** (0.7%)
 
 
@@ -41,8 +41,8 @@ Fail: **1/150**
 |------:|---------------|
 | 36 | `syntax_other` |
 | 28 | `expected_underscore` |
-| 19 | `expected_ipa` |
 | 17 | `unknown_character` |
+| 17 | `expected_ipa` |
 | 12 | `missing_slash_output_env` |
 | 9 | `unknown_feature` |
 | 9 | `expected_number` |
@@ -211,12 +211,12 @@ Fail: **1/150**
 | count | error_token |
 |------:|-------------|
 | 6 | `(` |
-| 3 | `…` |
 | 3 | `ʷ` |
-| 2 | `{` |
 | 2 | `ʲ` |
-| 1 | `ʱ` |
+| 2 | `{` |
 | 1 | `∅` |
+| 1 | `ʱ` |
+| 1 | `…` |
 | 1 | `@` |
 ### expected_ipa (description)
 

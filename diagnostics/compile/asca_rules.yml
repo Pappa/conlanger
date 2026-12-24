@@ -41084,14 +41084,14 @@ sections:
     source: index_diachronica.html:10797
     input: h
     output: d
-    env: _a (…lolwut)
-    rule: h > d / _a (…lolwut)
+    env: _a
+    rule: h > d / _a
   - rule_id: Papabuco-Chatino-h_2
     source: index_diachronica.html:10798
     input: h
     output: t
-    exception: _a (…lolwut)
-    rule: h > t // _a (…lolwut)
+    exception: _a
+    rule: h > t // _a
   - rule_id: Papabuco-Chatino-j
     source: index_diachronica.html:10799
     input: j
