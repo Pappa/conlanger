@@ -99,7 +99,8 @@ def compile_asca_field_pre_subscript(
         text, section_index=section_index, compiler_config=config
     )
     text = normalize_asca_superscript_modifiers(text, mappings)
-    return apply_asca_group_mappings_to_string(text, mappings)
+    text = apply_asca_group_mappings_to_string(text, mappings)
+    return text
 
 
 def compile_asca_field_post_subscript(text: str) -> str:
@@ -118,7 +119,8 @@ def compile_asca_field_post_subscript(text: str) -> str:
     text = normalize_dot_affricate_notation(text)
     text = normalize_index_affricate_tie_bars(text)
     text = normalize_index_segment_diacritics(text)
-    return expand_meta_notation(text)
+    text = expand_meta_notation(text)
+    return text
 
 
 def compile_asca_rule_field_strings(
