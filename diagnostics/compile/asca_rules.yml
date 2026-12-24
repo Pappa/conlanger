@@ -25305,16 +25305,16 @@ sections:
     rule: VC:[+laryngeal] > V:[+long] / _{C,#}
   - rule_id: Proto-Indo-Aryan-R̊H
     source: index_diachronica.html:6848
-    input: C:[+syl]H
+    input: C:[+syl]C:[+laryngeal]
     output: '{u,i}C:[+son]'
     env: _V
-    rule: C:[+syl]H > {u,i}C:[+son] / _V
+    rule: C:[+syl]C:[+laryngeal] > {u,i}C:[+son] / _V
   - rule_id: Proto-Indo-Aryan-R̊H_2
     source: index_diachronica.html:6849
-    input: C:[+syl]H
+    input: C:[+syl]C:[+laryngeal]
     output: '{u,i}:[+long]C:[+son]'
     env: _C
-    rule: C:[+syl]H > {u,i}:[+long]C:[+son] / _C
+    rule: C:[+syl]C:[+laryngeal] > {u,i}:[+long]C:[+son] / _C
   - rule_id: Proto-Indo-Aryan-ʃ-ʒ
     source: index_diachronica.html:6850
     input: ʃ ʒ

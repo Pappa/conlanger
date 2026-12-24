@@ -6,8 +6,8 @@
 - Rows: **9483** (one per compile-expanded validation target; optional outputs use `alt_idx`, multi-stage chains use `step_idx`)
 
 ## Rules
-- OK: **9232** (97.4%)
-- Fail: **189** (2.0%)
+- OK: **9234** (97.4%)
+- Fail: **187** (2.0%)
 - Skipped: **62** (0.7%)
 
 
@@ -22,8 +22,8 @@ Fail: **1/146**
 
 ## Sections
 
-- All OK: **531 / 656** (80.9%)
-- Some OK: **124 / 656** (18.9%)
+- All OK: **532 / 656** (81.1%)
+- Some OK: **123 / 656** (18.8%)
 - None OK: **1 / 656** (0.2%)
 - Sections skipped: **0 / 656** (0.0%)
 
@@ -42,13 +42,13 @@ Fail: **1/146**
 | 8 | `nested_brackets` |
 | 6 | `prose_or_expected_arrow` |
 | 5 | `stuff_after_word_bound` |
-| 4 | `unknown_grouping` |
 | 3 | `panic_other` |
 | 3 | `segments_before_word` |
 | 2 | `grouped_env_insertion` |
 | 2 | `format_error` |
 | 2 | `runtime_delete_only_segment` |
 | 2 | `multiple_underlines_env` |
+| 2 | `unknown_grouping` |
 | 1 | `incomplete_matrix` |
 | 1 | `invalid_ipa` |
 | 1 | `uneven_parallel_sets` |
@@ -107,7 +107,6 @@ Fail: **1/146**
 
 | count | error_token |
 |------:|-------------|
-| 2 | `H` |
 | 2 | `Y` |
 ### unknown_grouping (description)
 
