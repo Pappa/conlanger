@@ -47,7 +47,7 @@ from conlanger.compile.tools.asca.subscript_references import (
         ),
         (
             ("ɣ", "ʔ", "VV₀_V₀", "V₀ = U"),
-            ("ɣ", "ʔ", "VV=0 _0", "V₀ = U"),
+            ("ɣ", "ʔ", "VV=0_0", "V₀ = U"),
         ),
     ],
 )
@@ -65,3 +65,10 @@ def test_compile_pipeline_applies_subscript_expansion_before_group_mappings():
 
 def test_expand_subscript_references_optional_positional_compile_pipeline():
     assert compile_asca_rule_fields("C₁C₂C₃C₄", "(C₃)C₄") == "C=1 C=2 C=3 C=4 > {3}4"
+
+
+def test_identity_slots_stay_one_environment():
+    _, _, env, _ = expand_subscript_references_across_fields(
+        "V₀", "∅", "V(C)(C)V₀(C)(C)_#", None
+    )
+    assert env == "V(C)(C)0(C)(C)_#"

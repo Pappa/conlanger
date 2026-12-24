@@ -8360,8 +8360,8 @@ sections:
     source: index_diachronica.html:2958
     input: '{ʔ,h}'
     output: ∅
-    env: V:[+high]=1 _V=2
-    rule: '{ʔ,h} > ∅ / V:[+high]=1 _V=2'
+    env: V:[+high]=1_V=2
+    rule: '{ʔ,h} > ∅ / V:[+high]=1_V=2'
   - rule_id: Proto-North-Sarawak-h
     source: index_diachronica.html:2959
     input: h
@@ -8372,8 +8372,8 @@ sections:
     source: index_diachronica.html:2960
     input: h
     output: ʔ
-    env: V=0 _0
-    rule: h > ʔ / V=0 _0
+    env: V=0_0
+    rule: h > ʔ / V=0_0
   - rule_id: Proto-North-Sarawak-h_3
     source: index_diachronica.html:2961
     input: h
@@ -28888,9 +28888,9 @@ sections:
     source: index_diachronica.html:7509
     input: C
     output: ∅
-    env: C=1 _C=2
+    env: C=1_C=2
     exception: C₂ = {r,l}
-    rule: C > ∅ / C=1 _C=2 // C₂ = {r,l}
+    rule: C > ∅ / C=1_C=2 // C₂ = {r,l}
   - rule_id: French-t_2
     source: index_diachronica.html:7510
     input: t
@@ -30126,9 +30126,9 @@ sections:
     source: index_diachronica.html:7716
     input: C
     output: ∅
-    env: C=1 _C=2
+    env: C=1_C=2
     exception: C₂ = L
-    rule: C > ∅ / C=1 _C=2 // C₂ = L
+    rule: C > ∅ / C=1_C=2 // C₂ = L
   - rule_id: Portuguese-k_5
     source: index_diachronica.html:7717
     input: k
@@ -30163,9 +30163,9 @@ sections:
     source: index_diachronica.html:7722
     input: k
     output: ɡ
-    env: V=1 _V=2
+    env: V=1_V=2
     exception: V₂ = ɔ
-    rule: k > ɡ / V=1 _V=2 // V₂ = ɔ
+    rule: k > ɡ / V=1_V=2 // V₂ = ɔ
   - rule_id: Portuguese-j_3
     source: index_diachronica.html:7723
     alternatives:
@@ -39303,8 +39303,8 @@ sections:
     source: index_diachronica.html:9863
     input: x
     output: j
-    env: V=0 _0
-    rule: x > j / V=0 _0
+    env: V=0_0
+    rule: x > j / V=0_0
   - rule_id: Hitchiti-x_2
     source: index_diachronica.html:9864
     input: x
@@ -39358,8 +39358,8 @@ sections:
     source: index_diachronica.html:9880
     input: x
     output: j
-    env: V=0 _0
-    rule: x > j / V=0 _0
+    env: V=0_0
+    rule: x > j / V=0_0
   - rule_id: Mikasuri-tʃ
     source: index_diachronica.html:9881
     input: tʃ
@@ -40900,8 +40900,8 @@ sections:
     source: index_diachronica.html:10738
     input: '{w,j}'
     output: ∅
-    env: V=0 _0
-    rule: '{w,j} > ∅ / V=0 _0'
+    env: V=0_0
+    rule: '{w,j} > ∅ / V=0_0'
   - rule_id: Bardi-awu
     source: index_diachronica.html:10739
     input: awu
@@ -40982,8 +40982,8 @@ sections:
     source: index_diachronica.html:10752
     input: V=0
     output: ∅
-    env: '{V(C)0,VC(C)0} {CC_#,C_#,_#}'
-    rule: V=0 > ∅ / {V(C)0,VC(C)0} {CC_#,C_#,_#}
+    env: ':{V(C)0(C)(C)_#,VC(C)0(C)(C)_#}:'
+    rule: 'V=0 > ∅ / :{V(C)0(C)(C)_#,VC(C)0(C)(C)_#}:'
   - rule_id: Bardi-V
     source: index_diachronica.html:10754
     input: V:[+stress, +stress]
@@ -46902,8 +46902,8 @@ sections:
     source: index_diachronica.html:12558
     input: V=0
     output: ∅
-    env: V:[+stress]C(C)(C)0 ʔ_C(C)(C)#
-    rule: V=0 > ∅ / V:[+stress]C(C)(C)0 ʔ_C(C)(C)#
+    env: V:[+stress]C(C)(C)0ʔ_C(C)(C)#
+    rule: V=0 > ∅ / V:[+stress]C(C)(C)0ʔ_C(C)(C)#
   - rule_id: Mohawk-∅
     source: index_diachronica.html:12559
     input: ∅

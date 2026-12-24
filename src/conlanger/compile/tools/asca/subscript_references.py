@@ -63,6 +63,7 @@ def _expand_field_segment(
     declared: set[int],
     *,
     redeclare_identity_matrix: bool = False,
+    separate_slots: bool = True,
 ) -> str:
     parts: list[str] = []
     last = 0
@@ -104,8 +105,13 @@ def _expand_field_segment(
             parts.append(_emit_ref(match.group("po_base"), digit, declared))
         else:
             parts.append(_emit_ref(match.group("id_base"), 0, declared))
-        parts.append(" ")
         last = match.end()
+        if separate_slots:
+            parts.append(" ")
+        # A space would break one environment in two, so add it there only to
+        # stop adjacent reference numbers merging.
+        elif parts[-1][0].isdigit() and "".join(parts[:-1])[-1:].isdigit():
+            parts.insert(-1, " ")
     parts.append(segment[last:])
     return _normalize_field_spacing("".join(parts))
 
@@ -115,6 +121,7 @@ def _expand_field(
     declared: set[int],
     *,
     redeclare_identity_matrix: bool = False,
+    separate_slots: bool = True,
 ) -> str:
     if not text:
         return text
@@ -124,6 +131,7 @@ def _expand_field(
         text,
         declared,
         redeclare_identity_matrix=redeclare_identity_matrix,
+        separate_slots=separate_slots,
     )
 
 
@@ -145,12 +153,12 @@ def expand_subscript_references_across_fields(
 
     if env is not None:
         original_env = env
-        env = _expand_field(env, declared)
+        env = _expand_field(env, declared, separate_slots=False)
         if env != original_env and not _is_prose_field(original_env) and "_" not in env:
             env = f"_ {env}"
 
     if exception is not None:
-        exception = _expand_field(exception, declared)
+        exception = _expand_field(exception, declared, separate_slots=False)
 
     output = _expand_field(output, declared)
     return inp, output, env, exception
