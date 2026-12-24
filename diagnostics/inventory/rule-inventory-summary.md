@@ -7,8 +7,8 @@
 
 ## Rules
 - OK: **9241** (97.4%)
-- Fail: **177** (1.9%)
-- Skipped: **67** (0.7%)
+- Fail: **175** (1.8%)
+- Skipped: **69** (0.7%)
 
 
 ## Corrections
@@ -39,7 +39,7 @@ Fail: **1/148**
 
 | count | failure_class |
 |------:|---------------|
-| 38 | `syntax_other` |
+| 36 | `syntax_other` |
 | 28 | `expected_underscore` |
 | 21 | `expected_ipa` |
 | 17 | `unknown_character` |
@@ -67,7 +67,6 @@ Fail: **1/148**
 | count | error_token |
 |------:|-------------|
 | 3 | `:` |
-| 2 | `,` |
 | 1 | `End Of Line` |
 | 1 | `]` |
 | 1 | `l` |

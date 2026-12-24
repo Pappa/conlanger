@@ -23,3 +23,5 @@ section_index,rule_id,alt_idx,step_idx,source,ok,timestamp
 37.2.7.3,Tutelo-∅,,,index_diachronica.html:13060,SKIPPED,2026-12-24T12:49:37Z
 44.2,Basque-∅_7,,,index_diachronica.html:14164,SKIPPED,2026-12-24T12:49:37Z
 44.2,Basque-∅_7,,,index_diachronica.html:14164,OK,2026-12-24T14:05:48Z
+17.2.3,Lycian-e_2,,,index_diachronica.html:5122,SKIPPED,2026-12-24T14:46:15Z
+17.2.3,Lycian-a,,,index_diachronica.html:5123,SKIPPED,2026-12-24T14:46:15Z

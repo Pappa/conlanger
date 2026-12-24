@@ -16896,16 +16896,12 @@ sections:
     rule: V:[+long] > V:[-long]
   - rule_id: Lycian-e_2
     source: index_diachronica.html:5122
-    input: e
-    output: a
-    env: _%[+u,a]
-    rule: e > a / _%[+u,a]
+    status: skipped
+    rule: "#\te → a / _U[+u,a]"
   - rule_id: Lycian-a
     source: index_diachronica.html:5123
-    input: a
-    output: e
-    env: _%[+e,i]
-    rule: a > e / _%[+e,i]
+    status: skipped
+    rule: "#\ta → e / _U[+e,i]"
 - section: Common Anatolian to Lydian
   index: 17.2.4
   rules:

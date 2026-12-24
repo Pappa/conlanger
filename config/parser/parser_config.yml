@@ -324,3 +324,7 @@ skip_rules:
     reason: "Unsure how to represent"
   - id: Proto-Ongan-c,*C,s,*S
     reason: "Unsure how to represent"
+  - id: Lycian-a
+    reason: "Unsure how to represent syllable structure"
+  - id: Lycian-e_2
+    reason: "Unsure how to represent syllable structure"

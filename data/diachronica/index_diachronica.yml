@@ -39078,37 +39078,15 @@ sections:
   - rule_id: Lycian-e_2
     source: index_diachronica.html:5122
     raw: e → a / _U[+u,a]
-    stages:
-    - e
-    - a
-    env:
-      patterns:
-      - - _
-        - features:
-          - name: u
-            value: +
-          - name: a
-            value: ''
-          matrix_text: +u,a
-          kind: class
-          value: U
+    stages: []
+    comment: Unsure how to represent syllable structure
+    status: skipped
   - rule_id: Lycian-a
     source: index_diachronica.html:5123
     raw: a → e / _U[+e,i]
-    stages:
-    - a
-    - e
-    env:
-      patterns:
-      - - _
-        - features:
-          - name: e
-            value: +
-          - name: i
-            value: ''
-          matrix_text: +e,i
-          kind: class
-          value: U
+    stages: []
+    comment: Unsure how to represent syllable structure
+    status: skipped
 - section: Common Anatolian to Lydian
   index: 17.2.4
   citation: Alces, from http://www.unc.edu/~melchert/anathistphon.pdf (link is dead)

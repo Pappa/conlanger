@@ -13,6 +13,8 @@ section_index,section_name,rule_id,alt_idx,step_idx,source,ok,rule,failure_class
 17.2,Proto-Indo-European to Common Anatolian,Common-Anatolian-T-h2_3,,,index_diachronica.html:5043,SKIPPED,,rule_skipped,,,,held-out (commented rule)
 17.2,Proto-Indo-European to Common Anatolian,Common-Anatolian-T-h2_4,,,index_diachronica.html:5044,SKIPPED,,rule_skipped,,,,held-out (commented rule)
 17.2,Proto-Indo-European to Common Anatolian,Common-Anatolian-t,,,index_diachronica.html:5045,SKIPPED,,rule_skipped,,,,held-out (commented rule)
+17.2.3,Common Anatolian to Lycian,Lycian-e_2,,,index_diachronica.html:5122,SKIPPED,,rule_skipped,,,,held-out (commented rule)
+17.2.3,Common Anatolian to Lycian,Lycian-a,,,index_diachronica.html:5123,SKIPPED,,rule_skipped,,,,held-out (commented rule)
 17.3.1,Proto-Indo-European to Artsakh Armenian,Artsakh-Armenian-j_2,,,index_diachronica.html:5200,SKIPPED,,rule_skipped,,,,held-out (commented rule)
 17.3.1,Proto-Indo-European to Artsakh Armenian,Artsakh-Armenian-V,,,index_diachronica.html:5212,SKIPPED,,rule_skipped,,,,held-out (commented rule)
 17.3.2,Proto-Indo-European to Erevan Armenian,Erevan-Armenian-j_2,,,index_diachronica.html:5237,SKIPPED,,rule_skipped,,,,held-out (commented rule)
